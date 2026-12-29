@@ -23,7 +23,7 @@ window.MathJax={
 /* ---------- módulos e temas (ordem da matéria) ---------- */
 const MODULOS=[
   {id:'geometria-trigonometria',nome:'Geometria e Trigonometria',temas:[
-    ['pontos-retas','Pontos e retas no plano'],
+    ['pontos-retas','Pontos, retas e semiplanos'],
     ['circunferencia-regioes','Mediatriz, circunferência e regiões do plano'],
     ['sistemas-posicao-relativa','Sistemas e posição relativa de retas'],
     ['geometria-espaco','Geometria no espaço'],

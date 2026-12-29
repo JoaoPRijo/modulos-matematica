@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: mediatriz, semiplanos, circunferência, círculo, completar o quadrado e regiões do plano. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: mediatriz, circunferência, círculo, completar o quadrado e regiões do plano. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
 <title>2. Mediatriz, circunferência e regiões do plano · Geometria e Trigonometria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,14 +42,13 @@
   <div style="max-width:46em">
     <ol class="plan">
       <li data-go="sec-med"><span><b>Mediatriz de um segmento de reta</b><span class="small muted">Definição, propriedades e equação.</span></span></li>
-      <li data-go="sec-semi"><span><b>Semiplanos</b><span class="small muted">Semiplanos abertos e fechados, e como passar da condição para o desenho.</span></span></li>
       <li data-go="sec-circ"><span><b>Circunferência</b><span class="small muted">Equação reduzida, centro e raio, círculo, interior e exterior.</span></span></li>
       <li data-go="sec-quad"><span><b>Completar o quadrado</b><span class="small muted">Da equação desenvolvida para a equação reduzida.</span></span></li>
       <li data-go="sec-reg"><span><b>Regiões do plano</b><span class="small muted">Conjunção (e), disjunção (ou), da condição ao desenho e do desenho à condição.</span></span></li>
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Cobertura de duas antenas e circunferência por três pontos.</span></span></li>
     </ol>
-    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#sec-dist">distância entre dois pontos</a>, <a href="../pontos-retas/index.html#sec-medio">ponto médio</a> e <a href="../pontos-retas/index.html#sec-reta">equação reduzida da reta</a>.</p>
+    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#sec-dist">distância entre dois pontos</a>, <a href="../pontos-retas/index.html#sec-medio">ponto médio</a>, <a href="../pontos-retas/index.html#sec-reta">equação reduzida da reta</a> e <a href="../pontos-retas/index.html#sec-semi">semiplanos</a>.</p>
   </div>
 </div>
 </section>
@@ -60,7 +59,7 @@
   <div class="sec-hero">
     <p class="sec-num" aria-hidden="true">2.1</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 1 de 7</p>
+      <p class="kicker">Tema 2 · Secção 1 de 6</p>
       <h1>Mediatriz de um segmento de reta</h1>
       <p class="lead">O conjunto dos pontos que ficam à mesma distância de dois pontos dados.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -199,154 +198,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 2.2: SEMIPLANOS -->
-<section class="slide secao" data-id="sec-semi" data-title="Semiplanos" data-sec="Semiplanos">
+<!-- SECÇÃO 2.2: CIRCUNFERÊNCIA -->
+<section class="slide secao" data-id="sec-circ" data-title="Circunferência" data-sec="Circunferência">
 <div class="wrap">
   <div class="sec-hero">
     <p class="sec-num" aria-hidden="true">2.2</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 2 de 7</p>
-      <h1>Semiplanos</h1>
-      <p class="lead">Uma reta divide o plano em duas partes. Cada parte descreve-se com uma desigualdade.</p>
-      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
-      <div class="sec-track" data-out="sectrack"></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="semiplano" data-title="Semiplanos definidos por uma reta" data-sec="Semiplanos">
-<div class="wrap">
-  <h2>Semiplanos definidos por uma reta</h2>
-<div class="cols mid">
-<div>
-<div class="box def"><span class="k">Definição</span>
-<p>Uma reta divide o plano em duas partes, chamadas <b>semiplanos</b>. A reta é a <b>fronteira</b>.</p>
-<ul>
-<li>Semiplano <b>fechado</b>: inclui a fronteira (\(\le\) ou \(\ge\)). A reta desenha-se a <b>cheio</b>.</li>
-<li>Semiplano <b>aberto</b>: não inclui a fronteira (\(\lt \) ou \(\gt \)). A reta desenha-se a <b>tracejado</b>.</li>
-</ul>
-</div>
-<div class="box ex step"><span class="k">Exemplo</span>
-<p>Com a reta \(y=x-1\):</p>
-<ul>
-<li>\(y\ge x-1\) é o semiplano fechado <b>acima</b> da reta;</li>
-<li>\(y\lt x-1\) é o semiplano aberto <b>abaixo</b> da reta.</li>
-</ul>
-</div>
-<div class="box ideia step"><span class="k">Porque «acima» é \(\ge\)</span>
-<p>Para o mesmo \(x\), um ponto acima da reta tem uma ordenada <b>maior</b> do que a do ponto da reta.</p>
-</div>
-</div>
-<div>
-<svg class="pl" viewBox="0 0 400 400" data-fig="semi" style="--plw:58vh" role="img" aria-label="O semiplano fechado acima da reta y = x - 1"></svg>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="semiplano-ponto" data-title="Exemplo: de que lado da reta fica um ponto" data-sec="Semiplanos">
-<div class="wrap">
-  <h2>Exemplo: de que lado da reta fica um ponto</h2>
-<div class="box erro"><span class="k">Enunciado</span>
-<p>Represente o semiplano definido por \(y\lt -2x+3\) e verifique se os pontos \(O(0,0)\) e \(Q(2,1)\) lhe pertencem.</p>
-</div>
-<div class="cols mid">
-<div>
-<div class="box ex step"><span class="k">Passo 1: desenhar a fronteira</span>
-<p>A fronteira é a reta \(y=-2x+3\), que passa em \((0,3)\) e \((1,1)\). Como o sinal é \(\lt \), a reta fica a <b>tracejado</b>.</p>
-</div>
-<div class="box ex step"><span class="k">Passo 2: escolher o lado</span>
-<p>Substituímos as coordenadas de um ponto que não esteja na reta. Com \(O(0,0)\):</p>
-\[0\lt -2\cdot0+3\iff0\lt 3\]
-<p>É verdade, logo o semiplano é o que <b>contém</b> a origem.</p>
-</div>
-<div class="box ex step"><span class="k">Passo 3: verificar o ponto \(Q(2,1)\)</span>
-\[1\lt -2\cdot2+3\iff1\lt -1\]
-<p>É falso, logo \(Q\) <b>não pertence</b> ao semiplano.</p>
-</div>
-</div>
-<div>
-<svg class="pl" viewBox="0 0 400 400" data-fig="semi2" style="--plw:56vh" role="img" aria-label="O semiplano aberto y menor que -2x+3, com os pontos O e Q"></svg>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="semiplano-explorar" data-title="Explorar: semiplanos" data-sec="Semiplanos" data-w="semiexp">
-<div class="wrap">
-  <h2>Explorar: semiplanos</h2>
-<div class="cols mid">
-<div>
-<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:56vh" role="img" aria-label="Semiplano que muda com a reta e com o sinal escolhido"></svg></div>
-</div>
-<div>
-<div class="panel">
-<div class="seg" data-out="tseg"></div>
-<div data-out="ctl"></div>
-<div class="leit" data-out="leit" style=min-height:6.5em></div>
-</div>
-<div class="box nota"><span class="k">Instruções</span>
-<p>Escolha o sinal, mude a reta com os cursores e arraste o ponto \(P\). Por baixo dos cursores vê se \(P\) pertence ao semiplano.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="semiplano-vertical" data-title="Fronteiras horizontais e verticais" data-sec="Semiplanos">
-<div class="wrap">
-  <h2>Fronteiras horizontais e verticais</h2>
-<div class="cols mid">
-<div>
-<div class="box prop"><span class="k">Fronteira horizontal</span>
-<ul>
-<li>\(y\ge2\): pontos com ordenada maior ou igual a \(2\), <b>acima</b> da reta \(y=2\).</li>
-<li>\(y\lt 2\): pontos <b>abaixo</b> da reta \(y=2\).</li>
-</ul>
-</div>
-<div class="box prop step"><span class="k">Fronteira vertical</span>
-<ul>
-<li>\(x\gt -1\): pontos com abcissa maior do que \(-1\), à <b>direita</b> da reta \(x=-1\).</li>
-<li>\(x\le-1\): pontos à <b>esquerda</b> da reta \(x=-1\), incluindo a reta.</li>
-</ul>
-</div>
-<div class="box ideia step"><span class="k">Atenção</span>
-<p>Com uma reta vertical não há «acima» nem «abaixo»: há esquerda e direita.</p>
-</div>
-</div>
-<div>
-<svg class="pl" viewBox="0 0 400 400" data-fig="semiv" style="--plw:54vh" role="img" aria-label="O semiplano x maior que -1"></svg>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-id="treino-semi" data-title="Exercício aleatório: identificar o semiplano" data-sec="Semiplanos" data-w="banco" data-set="semi">
-<div class="wrap">
-  <h2>Exercício aleatório: identificar o semiplano</h2>
-  <div class="cols c64">
-    <div class="panel">
-      <div class="q" data-out="q" style="min-height:3.2em"></div>
-      <div class="qopts" data-out="opts"></div>
-      <div class="fb" data-out="fb"></div>
-      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
-    </div>
-    <div>
-<svg class="pl" viewBox="0 0 400 400" data-q style="--plw:46vh" role="img" aria-label="Um semiplano sombreado"></svg>
-<p class="small muted">Linha a cheio: a fronteira pertence. Linha a tracejado: a fronteira não pertence.</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- SECÇÃO 2.3: CIRCUNFERÊNCIA -->
-<section class="slide secao" data-id="sec-circ" data-title="Circunferência" data-sec="Circunferência">
-<div class="wrap">
-  <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">2.3</p>
-    <div>
-      <p class="kicker">Tema 2 · Secção 3 de 7</p>
+      <p class="kicker">Tema 2 · Secção 2 de 6</p>
       <h1>Circunferência</h1>
       <p class="lead">Os pontos que ficam todos à mesma distância de um centro.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -532,13 +390,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 2.4: COMPLETAR O QUADRADO -->
+<!-- SECÇÃO 2.3: COMPLETAR O QUADRADO -->
 <section class="slide secao" data-id="sec-quad" data-title="Completar o quadrado" data-sec="Completar o quadrado">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">2.4</p>
+    <p class="sec-num" aria-hidden="true">2.3</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 4 de 7</p>
+      <p class="kicker">Tema 2 · Secção 3 de 6</p>
       <h1>Completar o quadrado</h1>
       <p class="lead">Quando a equação da circunferência aparece desenvolvida, é preciso arrumá-la para se ler o centro e o raio.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -640,13 +498,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 2.5: REGIÕES DO PLANO -->
+<!-- SECÇÃO 2.4: REGIÕES DO PLANO -->
 <section class="slide secao" data-id="sec-reg" data-title="Regiões do plano" data-sec="Regiões do plano">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">2.5</p>
+    <p class="sec-num" aria-hidden="true">2.4</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 5 de 7</p>
+      <p class="kicker">Tema 2 · Secção 4 de 6</p>
       <h1>Regiões do plano</h1>
       <p class="lead">Combinar várias condições para descrever zonas limitadas por retas e circunferências.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -782,13 +640,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 2.6: RESUMO E TREINO -->
+<!-- SECÇÃO 2.5: RESUMO E TREINO -->
 <section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">2.6</p>
+    <p class="sec-num" aria-hidden="true">2.5</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 6 de 7</p>
+      <p class="kicker">Tema 2 · Secção 5 de 6</p>
       <h1>Resumo e treino</h1>
       <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -805,12 +663,12 @@
   <div class="flashcards" data-out="cards">
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a mediatriz de \([AB]\)?</div></div><div class="fc-b"><div>O conjunto dos pontos do plano à mesma distância de \(A\) e de \(B\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em que ponto a mediatriz corta \([AB]\)?</div></div><div class="fc-b"><div>No ponto médio, e é perpendicular a \([AB]\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição dá a equação da mediatriz de \([AB]\)?</div></div><div class="fc-b"><div>\(d(P,A)=d(P,B)\), com \(P(x,y)\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Desenvolva \((x-4)^2\).</div></div><div class="fc-b"><div>\(x^2-8x+16\)</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um semiplano fechado?</div></div><div class="fc-b"><div>Um semiplano que inclui a fronteira (\(\le\) ou \(\ge\)).</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se desenha a fronteira de \(y\lt 2x+1\)?</div></div><div class="fc-b"><div>A tracejado, porque não pertence à região.</div></div></div></div>
-    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que pontos verificam \(x\gt 3\)?</div></div><div class="fc-b"><div>Os que ficam à direita da reta vertical \(x=3\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Equação da circunferência de centro \((a,b)\) e raio \(r\)?</div></div><div class="fc-b"><div>\((x-a)^2+(y-b)^2=r^2\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Centro e raio de \(x^2+(y+5)^2=4\)?</div></div><div class="fc-b"><div>Centro \((0,-5)\) e raio \(2\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o centro da circunferência de diâmetro \([AB]\)?</div></div><div class="fc-b"><div>O ponto médio de \([AB]\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde estão os pontos com \(x^2+y^2\gt 9\)?</div></div><div class="fc-b"><div>No exterior da circunferência de centro na origem e raio \(3\).</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que diferença há entre circunferência e círculo?</div></div><div class="fc-b"><div>O círculo inclui também o interior.</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Complete o quadrado: \(x^2+8x\).</div></div><div class="fc-b"><div>\((x+4)^2-16\)</div></div></div></div>
     <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que região corresponde a \(p\land q\)?</div></div><div class="fc-b"><div>A interseção: os pontos que verificam as duas condições.</div></div></div></div>
@@ -824,7 +682,7 @@
   <h2>Resumo</h2>
 <div class="cols3">
 <div class="card" style="--c:var(--blue)"><h3>Mediatriz</h3><div class="small">Pontos com \(d(P,A)=d(P,B)\). É a reta perpendicular a \([AB]\) no ponto médio.</div></div>
-<div class="card" style="--c:var(--blue)"><h3>Semiplanos</h3><div class="small">\(y\gt mx+b\): acima da reta. \(y\lt mx+b\): abaixo. Com \(\le\) ou \(\ge\) a fronteira pertence e desenha-se a cheio.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Quadrado da soma e da diferença</h3><div class="small">\((a+b)^2=a^2+2ab+b^2\) \[(a-b)^2=a^2-2ab+b^2\]</div></div>
 <div class="card" style="--c:var(--green)"><h3>Circunferência</h3><div class="small">\[(x-\az{a})^2+(y-\lr{b})^2=\rx{r}^2\] Centro \((\az{a},\lr{b})\) e raio \(\rx{r}\).</div></div>
 <div class="card" style="--c:var(--green)"><h3>Círculo e exterior</h3><div class="small">\(\le r^2\): círculo. \(\lt r^2\): interior. \(\gt r^2\): exterior.</div></div>
 <div class="card" style="--c:var(--accent)"><h3>Completar o quadrado</h3><div class="small">\[x^2+kx=\left(x+\tfrac k2\right)^2-\left(\tfrac k2\right)^2\]</div></div>
@@ -874,21 +732,18 @@
   <h2>Mais exercícios</h2>
 <div class="cols">
 <div>
-<div class="box erro"><span class="k">5. Semiplano</span>
-<p>Escreva a condição que define o semiplano fechado que fica <b>abaixo</b> da reta que passa em \((0,2)\) e \((4,0)\).</p>
-</div>
-<div class="box erro"><span class="k">6. Interior ou exterior</span>
+<div class="box erro"><span class="k">5. Interior ou exterior</span>
 <p>Diga se os pontos \(A(4,1)\) e \(B(-3,2)\) pertencem à circunferência \((x-1)^2+(y+3)^2=25\), ao seu interior ou ao seu exterior.</p>
 </div>
-<div class="box erro"><span class="k">7. Descobrir um parâmetro</span>
+<div class="box erro"><span class="k">6. Descobrir um parâmetro</span>
 <p>Determine os valores de \(k\) para os quais o ponto \((k,2)\) pertence à circunferência \((x-1)^2+(y+2)^2=25\).</p>
 </div>
 </div>
 <div>
-<div class="box erro"><span class="k">8. Escrever a condição</span>
+<div class="box erro"><span class="k">7. Escrever a condição</span>
 <p>Escreva uma condição que defina os pontos cuja distância à origem está entre \(2\) e \(5\), incluindo \(2\) e excluindo \(5\).</p>
 </div>
-<div class="box erro"><span class="k">9. Contexto</span>
+<div class="box erro"><span class="k">8. Contexto</span>
 <p>Um aspersor de rega está no ponto \((3,4)\) de um jardim (unidade: metro) e alcança \(5\) m.</p>
 <ol class="al">
 <li>Escreva a condição que define a zona regada.</li>
@@ -905,7 +760,6 @@
   <h2>Mais exercícios: soluções</h2>
 <div class="box nota"><span class="k">Soluções (para confirmar)</span>
 <ol start="5">
-<li>O declive é \(\frac{0-2}{4-0}=-\frac12\) e a ordenada na origem é \(2\). A condição é \(y\le-\frac12x+2\).</li>
 <li>\(A\): \((4-1)^2+(1+3)^2=9+16=25\), logo pertence à circunferência. \(B\): \((-3-1)^2+(2+3)^2=16+25=41\gt 25\), logo está no exterior.</li>
 <li>\((k-1)^2+(2+2)^2=25\iff(k-1)^2=9\). Então \(k-1=3\;\lor\;k-1=-3\), ou seja, \(k=4\;\lor\;k=-2\).</li>
 <li>\(x^2+y^2\ge4\;\land\;x^2+y^2\lt 25\), ou seja, \(4\le x^2+y^2\lt 25\).</li>
@@ -915,13 +769,13 @@
 </div>
 </section>
 
-<!-- SECÇÃO 2.7: EXPLORAR EM CASA -->
+<!-- SECÇÃO 2.6: EXPLORAR EM CASA -->
 <section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
 <div class="wrap">
   <div class="sec-hero">
-    <p class="sec-num" aria-hidden="true">2.7</p>
+    <p class="sec-num" aria-hidden="true">2.6</p>
     <div>
-      <p class="kicker">Tema 2 · Secção 7 de 7</p>
+      <p class="kicker">Tema 2 · Secção 6 de 6</p>
       <h1>Explorar em casa</h1>
       <p class="lead">Para quem quer ver mais: uma aplicação com antenas e a circunferência que passa em três pontos.</p>
       <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
@@ -1015,17 +869,6 @@ W.exmed={init(s){exAleat(s,null,()=>{const A=[entre(-5,5),entre(-5,5)],dx=2*nz(-
      +XS('2. Desenvolver os quadrados',H`$${ex(A)}$<br>$=${ex(B)}$`)
      +XS('3. Simplificar',H`Anulam-se $x^2$ e $y^2$:<br>$${lcT([-2*A[0],-2*A[1],na],['x','y',''])}=${lcT([-2*B[0],-2*B[1],nb],['x','y',''])}$<br>$${lcT([2*dx,2*dy],['x','y'])}=${nb-na}$`)
      +XS('Resultado',H`$$y=${retaT(m,c)}$$<span class="small">Verificação com o ponto médio $M${pT(M)}$: $${ppT(m)}\cdot ${ppT(M[0])}${sg(c)}=${qT(M[1])}$</span>`,true)}})}};
-FIGS.semi=s=>{const P=Plano(s,[-4,5,-4,5]);regiao(P,(x,y)=>y>=x-1,'tq');P.reta(1,-1,LT);P.txt([2.2,1.2],'y = x − 1',K.tq,10,20);P.txt([-2.8,2.4],'y ≥ x − 1',K.ink)};
-FIGS.semi2=s=>{const P=Plano(s,[-4,5,-4,5]);regiao(P,(x,y)=>y<-2*x+3,'tq');P.reta(-2,3,L_('tq',2.8,TR));P.pt([0,0],'O',K.vd,-22,20);P.pt([2,1],'Q',K.vm)};
-FIGS.semiv=s=>{const P=Plano(s,[-4,4,-4,4]);regiao(P,(x,y)=>x>-1,'tq');P.vert(-1,L_('tq',2.8,TR));P.txt([1,2.4],'x > −1',K.ink);P.txt([-1,-3.2],'x = −1',K.tq,-66,4)};
-W.semiexp={init(s){const P=Plano($('svg.pl',s),[-5,5,-5,5]),o=$('[data-out=leit]',s);let sn='≥',p=[2,3],C=null;
-  const d=()=>{if(!C)return;const{m,b}=C.v,M=Q(Math.round(2*m),2);P.clear();const ok=cmp(sn,p[1],m*p[0]+b);regiao(P,(x,y)=>cmp(sn,y,m*x+b),'tq');P.reta(m,b,ch(sn)?LT:L_('tq',2.8,TR));P.handle(p);P.txt(p,'P',ok?K.vd:K.vm,12,-10);
-    setTeX(o,H`<p style="margin:.2em 0"><b>Condição:</b> $y${TS[sn]}${retaT(M,b)}$</p><p style="margin:.2em 0">Com $P${pcT(p.map(v=>Q(Math.round(v*2),2)))}$: $${qT(Q(Math.round(p[1]*2),2))}${TS[sn]}${qT(qadd(qmul(M,Q(Math.round(p[0]*2),2)),Q(b)))}$ é <b class="${ok?'c-vd':'c-vm'}">${ok?'verdade':'falso'}</b>. $P$ ${ok?'pertence':'não pertence'} ao semiplano.</p>`)};
-  segBtns($('[data-out=tseg]',s),SB,k=>{sn=k;d()},'≥');C=cursores(s,[['m','$m$',-3,3,.5,1],['b','$b$',-4,4,1,-1]],()=>d());d();dragPts(P,[{get:()=>p,set:q=>{p=q.map(v=>Math.round(v*2)/2)}}],d)}};
-BANCOS.semi={gen(){const t=rnd(4),sn=pick(['<','≤','>','≥']),op={'<':'>','≤':'≥','>':'<','≥':'≤'}[sn],bo={'<':'≤','≤':'<','>':'≥','≥':'>'}[sn];let c,f,w,exp;
-  if(t<2){const m=nz(-3,3),b=entre(-2,3),e=(s,M,B)=>H`$y${TS[s]}${retaT(M,B)}$`;c=e(sn,m,b);w=[e(op,m,b),e(bo,m,b),e(sn,-m,b),e(op,-m,b)];f=v=>{const P=Plano(v,[-5,5,-5,5]);regiao(P,(x,y)=>cmp(sn,y,m*x+b),'tq');P.reta(m,b,ch(sn)?LT:L_('tq',2.8,TR))};exp=H`A fronteira é a reta $y=${retaT(m,b)}$, a região fica ${sn==='<'||sn==='≤'?'abaixo':'acima'} dela e a linha está a ${ch(sn)?'cheio':'tracejado'}.`}
-  else{const h=t===2,k=nz(-3,3),e=(s,l,K)=>H`$${l}${TS[s]}${K}$`,l=h?'y':'x',n=h?'x':'y';c=e(sn,l,k);w=[e(op,l,k),e(bo,l,k),e(sn,n,k),e(op,n,k)];f=v=>{const P=Plano(v,[-5,5,-5,5]);regiao(P,(x,y)=>cmp(sn,h?y:x,k),'tq');const st=ch(sn)?LT:L_('tq',2.8,TR);h?P.seg([-6,k],[6,k],st):P.vert(k,st)};exp=H`A fronteira é a reta $${l}=${k}$, a região fica ${h?(sn==='<'||sn==='≤'?'abaixo':'acima'):(sn==='<'||sn==='≤'?'à esquerda':'à direita')} dela e a linha está a ${ch(sn)?'cheio':'tracejado'}.`}
-  return{q:'Que condição define a região sombreada?',ok:c,maus:w,exp:exp,fig:f}}};
 
 FIGS.circ=s=>{const P=Plano(s,[-2,6,-3,5],{semNum:true}),C=[2,1],r=3,a=.85,p=[2+r*Math.cos(a),1+r*Math.sin(a)];P.circ(C,r);P.seg(C,p,L_('rx',3));P.txt([2+r/2*Math.cos(a),1+r/2*Math.sin(a)],'r',K.rx,-18,-4);P.pt(C,'C(a, b)',K.ink,-20,26);P.pt(p,'P(x, y)',K.tq,-10,-12)};
 FIGS.circ2=s=>{const P=Plano(s,[-6,3,-3,6]);P.circ([-2,1],3);P.seg([-2,1],[1,1],L_('rx',3));P.txt([-.5,1],'3',K.rx,-4,-8);P.pt([-2,1],'C(−2, 1)',K.ink,-46,24)};
