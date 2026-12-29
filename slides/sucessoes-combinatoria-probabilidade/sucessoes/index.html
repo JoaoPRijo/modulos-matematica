@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: majorantes e minorantes, sucessões, monotonia, sucessões limitadas e somatórios. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>1. Sucessões · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Sucessões</h1>
+      <p class="lead">Uma lista ordenada de números que segue uma regra. Com a regra calculamos qualquer termo, sem escrever a lista toda.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-int"><span><b>Intervalos, majorantes e minorantes</b><span class="small muted">Intervalos, majorantes, minorantes, supremo, ínfimo, máximo e mínimo.</span></span></li>
+      <li data-go="sec-suc"><span><b>Sucessões</b><span class="small muted">Termo geral, ordem, termo e representação gráfica.</span></span></li>
+      <li data-go="sec-mon"><span><b>Monotonia</b><span class="small muted">Sucessões crescentes e decrescentes: sinal de \(u_{n+1}-u_n\).</span></span></li>
+      <li data-go="sec-lim"><span><b>Sucessões limitadas</b><span class="small muted">Sucessões limitadas e como o justificar.</span></span></li>
+      <li data-go="sec-som"><span><b>Somatórios</b><span class="small muted">Notação \(\sum\) e propriedades.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Uma poupança, mudança de índice e uma soma telescópica.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> Operações com frações e resolução de equações do 1.º grau. Não é preciso mais nada: tudo o resto é explicado de raiz.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: INTERVALOS, MAJORANTES E MINORANTES -->
+<section class="slide secao" data-id="sec-int" data-title="Intervalos, majorantes e minorantes" data-sec="Intervalos, majorantes e minorantes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 7</p>
+      <h1>Intervalos, majorantes e minorantes</h1>
+      <p class="lead">Antes das sucessões, uma linguagem para falar de conjuntos de números e dos seus limites.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="intervalos" data-title="Intervalos de números reais" data-sec="Intervalos, majorantes e minorantes">
+<div class="wrap">
+  <h2>Intervalos de números reais</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um <b>intervalo</b> é o conjunto de todos os números reais entre dois valores, ou a partir de um valor.</p>
+<ul>
+<li>\([a,b]\): \(\;a\le x\le b\) (os extremos pertencem)</li>
+<li>\(]a,b[\): \(\;a\lt x\lt b\) (os extremos não pertencem)</li>
+<li>\([a,b[\): \(\;a\le x\lt b\)</li>
+<li>\(]a,+\infty[\): \(\;x\gt a\)</li>
+<li>\(]-\infty,b]\): \(\;x\le b\)</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Parênteses</span>
+<p>O parêntese reto virado para <b>dentro</b> inclui o extremo. Virado para <b>fora</b>, exclui-o. Em \(+\infty\) e \(-\infty\) fica sempre para fora, porque não são números.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: \([-2,3[\)</span>
+<svg class="gr nu" viewBox="0 0 420 84" data-fig="int1" role="img" aria-label="Intervalo de menos 2, incluído, a 3, excluído"></svg>
+<p>O círculo cheio indica que \(-2\) pertence. O círculo aberto indica que \(3\) não pertence.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(]1,+\infty[\)</span>
+<svg class="gr nu" viewBox="0 0 420 84" data-fig="int2" role="img" aria-label="Intervalo dos números maiores do que 1"></svg>
+<p>Todos os números maiores do que \(1\). O número \(1\) não pertence.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="majorantes" data-title="Majorantes e minorantes de um conjunto" data-sec="Intervalos, majorantes e minorantes">
+<div class="wrap">
+  <h2>Majorantes e minorantes de um conjunto</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Seja \(A\) um conjunto de números reais.</p>
+<ul>
+<li>\(M\) é <b>majorante</b> de \(A\) se \(x\le M\) para todo o \(x\in A\).</li>
+<li>\(m\) é <b>minorante</b> de \(A\) se \(x\ge m\) para todo o \(x\in A\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(A=[-2,3[\)</span>
+<ul>
+<li>\(3\), \(4\) e \(10\) são majorantes. O conjunto dos majorantes é \([3,+\infty[\).</li>
+<li>\(-2\), \(-5\) e \(-100\) são minorantes. O conjunto dos minorantes é \(]-\infty,-2]\).</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Conjunto limitado</span>
+<p>Um conjunto é <b>limitado</b> quando tem majorantes e minorantes. O conjunto \(]1,+\infty[\) não é limitado: não tem majorantes.</p>
+</div>
+</div>
+<div>
+<svg class="gr nu" viewBox="0 0 420 150" data-fig="reta1" aria-hidden="true"></svg>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Um conjunto limitado tem uma infinidade de majorantes: se \(3\) é majorante, qualquer número maior também é.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="supremo" data-title="Supremo, ínfimo, máximo e mínimo" data-sec="Intervalos, majorantes e minorantes">
+<div class="wrap">
+  <h2>Supremo, ínfimo, máximo e mínimo</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<ul>
+<li>O <b>supremo</b> de \(A\) é o <b>menor</b> dos majorantes.</li>
+<li>O <b>ínfimo</b> de \(A\) é o <b>maior</b> dos minorantes.</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Máximo e mínimo</span>
+<ul>
+<li>Se o supremo pertence a \(A\), chama-se <b>máximo</b> de \(A\).</li>
+<li>Se o ínfimo pertence a \(A\), chama-se <b>mínimo</b> de \(A\).</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: \(A=[-2,3[\)</span>
+<p class="step">Supremo: \(3\). Não pertence a \(A\), logo \(A\) <b>não tem máximo</b>.</p>
+<p class="step">Ínfimo: \(-2\). Pertence a \(A\), logo o <b>mínimo</b> é \(-2\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(B=\{1,4,9\}\)</span>
+<p class="step">O supremo é \(9\) e pertence a \(B\): o máximo é \(9\).</p>
+<p class="step">O ínfimo é \(1\) e pertence a \(B\): o mínimo é \(1\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O supremo de \([-2,3[\) é \(3\) e não \(2{,}9\) nem \(2{,}99\): há sempre elementos do conjunto maiores do que esses números.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-maj" data-title="Exercício aleatório: majorantes, supremo e máximo" data-sec="Intervalos, majorantes e minorantes" data-w="exmaj">
+<div class="wrap">
+  <h2>Exercício aleatório: majorantes, supremo e máximo</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Represente primeiro o conjunto na reta real.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: SUCESSÕES -->
+<section class="slide secao" data-id="sec-suc" data-title="Sucessões" data-sec="Sucessões">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 7</p>
+      <h1>Sucessões</h1>
+      <p class="lead">A cada número natural corresponde um termo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sucessao" data-title="Sucessão de números reais" data-sec="Sucessões">
+<div class="wrap">
+  <h2>Sucessão de números reais</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>Um auditório tem \(12\) lugares na 1.ª fila, \(15\) na 2.ª, \(18\) na 3.ª, e assim por diante, com mais \(3\) lugares em cada fila.</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>Uma <b>sucessão</b> de números reais faz corresponder a cada número natural \(\az n\) um número real \(\lr{u_n}\).</p>
+<ul>
+<li>\(\az n\) é a <b>ordem</b> (1.º, 2.º, 3.º, …);</li>
+<li>\(\lr{u_n}\) é o <b>termo</b> de ordem \(n\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>No auditório, a expressão \(\lr{u_n}=3\az n+9\) dá o número de lugares da fila \(\az n\). Chama-se <b>termo geral</b>.</p>
+<p class="step">\(u_{\az1}=3\cdot\az1+9=\lr{12}\)</p>
+<p class="step">\(u_{\az{20}}=3\cdot\az{20}+9=\lr{69}\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 400 340" data-fig="audit" style="--grh:44vh" role="img" aria-label="Filas do auditório com 12, 15, 18, 21 e 24 lugares"></svg>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Confundir a <b>ordem</b> com o <b>termo</b>. A ordem é a posição na lista: a fila \(\az{20}\). O termo é o valor que está nessa posição: \(\lr{69}\) lugares.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="termo-geral" data-title="Exemplo: calcular termos e procurar uma ordem" data-sec="Sucessões">
+<div class="wrap">
+  <h2>Exemplo: calcular termos e procurar uma ordem</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere a sucessão de termo geral \(u_n=\dfrac{2n+1}{n+3}\). Calcule os dois primeiros termos e verifique se \(\dfrac{17}{11}\) e \(\dfrac{8}{5}\) são termos da sucessão.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: calcular termos</span>
+<p class="step">\(u_1=\dfrac{2\cdot1+1}{1+3}=\dfrac34\)</p>
+<p class="step">\(u_2=\dfrac{2\cdot2+1}{2+3}=\dfrac55=1\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: resolver \(u_n=\frac{17}{11}\)</span>
+<p class="step">\(\dfrac{2n+1}{n+3}=\dfrac{17}{11}\iff11(2n+1)=17(n+3)\)</p>
+<p class="step">\(22n+11=17n+51\iff5n=40\iff n=8\)</p>
+<p class="step">\(8\in\N\), logo \(\frac{17}{11}\) é o termo de ordem \(8\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: resolver \(u_n=\frac85\)</span>
+<p class="step">\(\dfrac{2n+1}{n+3}=\dfrac85\iff5(2n+1)=8(n+3)\)</p>
+<p class="step">\(10n+5=8n+24\iff2n=19\iff n=9{,}5\)</p>
+<p class="step">\(9{,}5\notin\N\), logo \(\frac85\) não é termo da sucessão.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>A ordem tem de ser um <b>número natural</b> (\(1,2,3,\dots\)). Se a equação der outro valor, o número não é termo da sucessão.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="grafico-sucessao" data-title="Explorar: gráfico de uma sucessão" data-sec="Sucessões" data-w="gsuc">
+<div class="wrap">
+  <h2>Explorar: gráfico de uma sucessão</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:50vh" role="img" aria-label="Gráfico da sucessão escolhida, formado por pontos isolados"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha uma sucessão e mude a ordem \(\az n\) com o cursor.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+<div class="box ideia"><span class="k">Porque são pontos separados</span>
+<p>A ordem só toma os valores \(1,2,3,\dots\) Não há termo de ordem \(1{,}5\), e por isso não se unem os pontos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-termos" data-title="Exercício aleatório: termos de uma sucessão" data-sec="Sucessões" data-w="exter">
+<div class="wrap">
+  <h2>Exercício aleatório: termos de uma sucessão</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">A ordem é sempre um número natural.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: MONOTONIA -->
+<section class="slide secao" data-id="sec-mon" data-title="Monotonia" data-sec="Monotonia">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 7</p>
+      <h1>Monotonia</h1>
+      <p class="lead">A sucessão sobe sempre, desce sempre, ou nem uma coisa nem outra?</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="monotonia" data-title="Sucessões monótonas" data-sec="Monotonia">
+<div class="wrap">
+  <h2>Sucessões monótonas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma sucessão \((u_n)\) é</p>
+<ul>
+<li><b>crescente</b> se \(u_{n+1}\ge u_n\) para todo o \(n\in\N\);</li>
+<li><b>decrescente</b> se \(u_{n+1}\le u_n\) para todo o \(n\in\N\).</li>
+</ul>
+<p>Com \(\gt \) ou \(\lt \), diz-se <b>estritamente</b> crescente ou decrescente. Uma sucessão crescente ou decrescente chama-se <b>monótona</b>.</p>
+</div>
+<div class="box nota step"><span class="k">Como estudar a monotonia</span>
+<ol>
+<li>Escrever \(u_{n+1}\): substituir \(n\) por \(n+1\).</li>
+<li>Calcular \(u_{n+1}-u_n\).</li>
+<li>Estudar o sinal: se é sempre positivo, a sucessão é estritamente crescente; se é sempre negativo, é estritamente decrescente.</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Estude a monotonia de \(u_n=5-2n\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(u_{n+1}=5-2(n+1)=3-2n\)</p>
+<p class="step">\(u_{n+1}-u_n=(3-2n)-(5-2n)=-2\)</p>
+<p class="step">\(-2\lt 0\), logo a sucessão é estritamente decrescente.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Calcular alguns termos ajuda a prever a resposta, mas não chega para a justificar. Para mostrar que <b>não</b> é monótona, sim: bastam três termos, como \(u_1\lt u_2\) e \(u_2\gt u_3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="monotonia-exemplo" data-title="Exemplo: monotonia de uma sucessão com fração" data-sec="Monotonia">
+<div class="wrap">
+  <h2>Exemplo: monotonia de uma sucessão com fração</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Estude a monotonia da sucessão \(u_n=\dfrac{2n+1}{n+1}\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever \(u_{n+1}\)</span>
+<p class="step">\(u_{n+1}=\dfrac{2(n+1)+1}{(n+1)+1}=\dfrac{2n+3}{n+2}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: calcular a diferença</span>
+<p class="step">\(\dfrac{2n+3}{n+2}-\dfrac{2n+1}{n+1}=\dfrac{(2n+3)(n+1)-(2n+1)(n+2)}{(n+2)(n+1)}\)</p>
+<p class="step">\(\phantom{x}=\dfrac{(2n^2+5n+3)-(2n^2+5n+2)}{(n+2)(n+1)}=\dfrac{1}{(n+2)(n+1)}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: estudar o sinal</span>
+<p>\(n+2\) e \(n+1\) são positivos, porque \(n\in\N\). A diferença é sempre positiva: a sucessão é <b>estritamente crescente</b>.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gmon" style="--grh:44vh" role="img" aria-label="Pontos da sucessão, a subir e a aproximar-se de 2"></svg>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Substituir mal: em \(2n+1\), trocar \(n\) por \(n+1\) dá \(2(n+1)+1=2n+3\) e não \(2n+2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mon" data-title="Exercício aleatório: monotonia" data-sec="Monotonia" data-w="exmon">
+<div class="wrap">
+  <h2>Exercício aleatório: monotonia</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Substitua \(n\) por \(n+1\) entre parênteses.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: SUCESSÕES LIMITADAS -->
+<section class="slide secao" data-id="sec-lim" data-title="Sucessões limitadas" data-sec="Sucessões limitadas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 7</p>
+      <h1>Sucessões limitadas</h1>
+      <p class="lead">Os termos ficam todos dentro de uma faixa, por muito que a ordem aumente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="limitada" data-title="Sucessão limitada" data-sec="Sucessões limitadas">
+<div class="wrap">
+  <h2>Sucessão limitada</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma sucessão \((u_n)\) é <b>limitada</b> se o conjunto dos seus termos é limitado, isto é, se existem números \(m\) e \(M\) tais que</p>
+\[m\le u_n\le M,\quad\text{para todo o }n\in\N\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Mostre que \(u_n=\dfrac{2n+1}{n+1}\) é limitada.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{2n+1}{n+1}=\dfrac{2(n+1)-1}{n+1}=2-\dfrac{1}{n+1}\)</p>
+<p class="step">\(\dfrac1{n+1}\gt 0\), logo \(u_n\lt 2\).</p>
+<p class="step">A sucessão é crescente, logo \(u_n\ge u_1=\dfrac32\).</p>
+<p class="step">Portanto \(\dfrac32\le u_n\lt 2\): a sucessão é limitada.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="glim" style="--grh:44vh" role="img" aria-label="Os pontos da sucessão ficam entre as retas y=1,5 e y=2"></svg>
+<div class="box nota step"><span class="k">Outra forma de dizer</span>
+<p>\((u_n)\) é limitada quando existe \(M\gt 0\) tal que \(|u_n|\le M\) para todo o \(n\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="limitada-exemplos" data-title="Exemplo: sucessões limitadas e não limitadas" data-sec="Sucessões limitadas">
+<div class="wrap">
+  <h2>Exemplo: sucessões limitadas e não limitadas</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">\(a_n=\dfrac1n\)</span>
+<p class="step">Os termos são \(1,\;\dfrac12,\;\dfrac13,\dots\) Todos positivos e nenhum maior do que \(1\).</p>
+<p class="step">\(0\lt a_n\le1\): é limitada.</p>
+</div>
+<div class="box ex step"><span class="k">\(b_n=(-1)^n\)</span>
+<p class="step">Os termos são \(-1,\,1,\,-1,\,1,\dots\)</p>
+<p class="step">\(-1\le b_n\le1\): é limitada, embora não seja monótona.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">\(c_n=n^2\)</span>
+<p class="step">Os termos são \(1,\,4,\,9,\,16,\dots\) e ultrapassam qualquer número.</p>
+<p class="step">Não tem majorantes: não é limitada.</p>
+</div>
+<div class="box ideia step"><span class="k">Monótona não é o mesmo que limitada</span>
+<ul>
+<li>Crescente e limitada: \(\frac{2n+1}{n+1}\).</li>
+<li>Crescente e não limitada: \(n^2\).</li>
+<li>Limitada e não monótona: \((-1)^n\).</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Resultado útil</span>
+<p>Uma sucessão crescente tem sempre um minorante, o primeiro termo. Uma sucessão decrescente tem sempre um majorante, também o primeiro termo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-lim" data-title="Exercício aleatório: sucessões limitadas" data-sec="Sucessões limitadas" data-w="exlim">
+<div class="wrap">
+  <h2>Exercício aleatório: sucessões limitadas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Separe primeiro a parte constante da fração.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: SOMATÓRIOS -->
+<section class="slide secao" data-id="sec-som" data-title="Somatórios" data-sec="Somatórios">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 7</p>
+      <h1>Somatórios</h1>
+      <p class="lead">Uma forma curta de escrever somas com muitas parcelas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="somatorio" data-title="Símbolo de somatório" data-sec="Somatórios">
+<div class="wrap">
+  <h2>Símbolo de somatório</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+\[\sum_{\az{k=1}}^{\az n}\lr{a_k}=a_1+a_2+a_3+\dots+a_n\]
+<p>Lê-se «soma de \(a_k\), com \(k\) de \(1\) a \(n\)». O \(\az k\) é o <b>índice</b>: toma os valores inteiros de \(1\) até \(n\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[\sum_{\az{k=1}}^{\az4}\lr{(2k+1)}=\underbrace{3}_{k=1}+\underbrace{5}_{k=2}+\underbrace{7}_{k=3}+\underbrace{9}_{k=4}=24\]
+</div>
+<div class="box ex step"><span class="k">Exemplo com outro início</span>
+\[\sum_{k=3}^{5}k^2=3^2+4^2+5^2=9+16+25=50\]
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Como ler o símbolo</span>
+<ol>
+<li>Em baixo: a letra do índice e o primeiro valor.</li>
+<li>Em cima: o último valor.</li>
+<li>À direita: a expressão de cada parcela.</li>
+</ol>
+</div>
+<div class="box ideia step"><span class="k">Número de parcelas</span>
+<p>De \(k=p\) até \(k=n\) há \(n-p+1\) parcelas. De \(3\) a \(5\) são \(5-3+1=3\), e não \(2\).</p>
+</div>
+<div class="box nota step"><span class="k">A letra não importa</span>
+<p>\(\sum_{k=1}^{4}k^2\) e \(\sum_{i=1}^{4}i^2\) são a mesma soma.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="somatorio-prop" data-title="Propriedades dos somatórios" data-sec="Somatórios">
+<div class="wrap">
+  <h2>Propriedades dos somatórios</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Propriedades</span>
+\[\sum_{k=1}^{n}(a_k+b_k)=\sum_{k=1}^{n}a_k+\sum_{k=1}^{n}b_k\]
+\[\sum_{k=1}^{n}c\,a_k=c\sum_{k=1}^{n}a_k\]
+\[\sum_{k=1}^{n}c=n\cdot c\]
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Somar uma constante uma só vez. Em \(\sum_{k=1}^{10}5\) há dez parcelas iguais a \(5\), logo a soma é \(50\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Sabendo que \(\sum_{k=1}^{10}a_k=12\) e \(\sum_{k=1}^{10}b_k=7\), calcule \(\sum_{k=1}^{10}(3a_k-b_k+2)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(=3\sum_{k=1}^{10}a_k-\sum_{k=1}^{10}b_k+\sum_{k=1}^{10}2\)</p>
+<p class="step">\(=3\cdot12-7+10\cdot2=49\)</p>
+</div>
+<div class="box nota step"><span class="k">Produtos</span>
+<p>Não há uma propriedade igual para o produto: a soma dos produtos não é o produto das somas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="escrever-somatorio" data-title="Exemplo: escrever uma soma com o símbolo de somatório" data-sec="Somatórios">
+<div class="wrap">
+  <h2>Exemplo: escrever uma soma com o símbolo de somatório</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Escreva com o símbolo de somatório: \(\;4+7+10+\dots+61\).</p>
+</div>
+<div class="box ideia step"><span class="k">O que é preciso</span>
+<p>A expressão da parcela, em função de \(k\), e o último valor de \(k\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">As parcelas aumentam de \(3\) em \(3\): a expressão é \(3k+c\).</p>
+<p class="step">Com \(k=1\) tem de dar \(4\): \(c=1\). A parcela é \(3k+1\).</p>
+<p class="step">Última parcela: \(3k+1=61\iff k=20\).</p>
+<p class="step">\[4+7+\dots+61=\sum_{k=1}^{20}(3k+1)\]</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-som" data-title="Exercício aleatório: somatórios" data-sec="Somatórios" data-w="exsom">
+<div class="wrap">
+  <h2>Exercício aleatório: somatórios</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Conte o número de parcelas antes de somar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-suc" data-title="Perguntas rápidas: sucessões" data-sec="Somatórios" data-w="mcq" data-set="su">
+<div class="wrap">
+  <h2>Perguntas rápidas: sucessões</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um majorante de um conjunto \(A\)?</div></div><div class="fc-b"><div>Um número maior ou igual a todos os elementos de \(A\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o supremo?</div></div><div class="fc-b"><div>O menor dos majorantes.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que o supremo é o máximo?</div></div><div class="fc-b"><div>Quando pertence ao conjunto.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em \(u_{20}=69\), qual é a ordem e qual é o termo?</div></div><div class="fc-b"><div>A ordem é \(20\) e o termo é \(69\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se verifica se um número é termo de uma sucessão?</div></div><div class="fc-b"><div>Resolve-se \(u_n=\) número e vê-se se \(n\in\N\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Porque não se unem os pontos do gráfico de uma sucessão?</div></div><div class="fc-b"><div>Porque a ordem só toma valores naturais.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se estuda a monotonia?</div></div><div class="fc-b"><div>Estuda-se o sinal de \(u_{n+1}-u_n\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma sucessão é estritamente crescente?</div></div><div class="fc-b"><div>Quando \(u_{n+1}\gt u_n\) para todo o \(n\in\N\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma sucessão limitada?</div></div><div class="fc-b"><div>Todos os termos estão entre dois números: \(m\le u_n\le M\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Indique uma sucessão limitada que não é monótona.</div></div><div class="fc-b"><div>\((-1)^n\), por exemplo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\sum_{k=1}^{8}3\)?</div></div><div class="fc-b"><div>\(8\cdot3=24\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas parcelas tem \(\sum_{k=4}^{10}a_k\)?</div></div><div class="fc-b"><div>\(10-4+1=7\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Conjuntos limitados</h3><div class="small">Majorante: maior ou igual a todos os elementos. Supremo: o menor majorante. Se pertence ao conjunto, é o máximo.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Sucessão</h3><div class="small">A cada ordem \(n\in\N\) corresponde um termo \(u_n\). O gráfico é formado por pontos.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Monotonia</h3><div class="small">Sinal de \(u_{n+1}-u_n\): sempre positivo, estritamente crescente; sempre negativo, estritamente decrescente.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Limitada</h3><div class="small">\(m\le u_n\le M\) para todo o \(n\in\N\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Somatório</h3><div class="small">\(\sum_{k=1}^{n}a_k=a_1+a_2+\dots+a_n\)</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Propriedades</h3><div class="small">Separa somas, põe constantes em evidência e \(\sum_{k=1}^{n}c=nc\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Conjuntos</span>
+<p>Indique, se existirem, o supremo, o ínfimo, o máximo e o mínimo de \(A=\;]-1,4]\) e de \(B=[2,+\infty[\).</p>
+</div>
+<div class="box erro"><span class="k">2. Termos</span>
+<p>Considere \(u_n=\frac{3n-1}{n+2}\). Calcule \(u_4\) e verifique se \(\frac52\) é termo da sucessão.</p>
+</div>
+<div class="box erro"><span class="k">3. Monotonia</span>
+<p>Estude a monotonia de \(u_n=\frac{n+4}{n}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Somatório</span>
+<p>Calcule \(\sum_{k=1}^{5}(k^2-2)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(A\): supremo e máximo \(4\); ínfimo \(-1\), sem mínimo. \(B\): não tem supremo nem máximo; ínfimo e mínimo \(2\).</li>
+<li>\(u_4=\frac{11}6\). \(\;2(3n-1)=5(n+2)\iff n=12\): é o termo de ordem \(12\).</li>
+<li>\(u_{n+1}-u_n=\frac{n+5}{n+1}-\frac{n+4}{n}=\frac{-4}{n(n+1)}\lt 0\): estritamente decrescente.</li>
+<li>\((1+4+9+16+25)-5\cdot2=45\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Encontrar o termo geral</span>
+<p>Escreva um termo geral para as sucessões:</p>
+<ol class="al">
+<li>\(5,\,9,\,13,\,17,\dots\)</li>
+<li>\(\frac12,\,\frac23,\,\frac34,\,\frac45,\dots\)</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">6. Sucessão limitada</span>
+<p>Considere \(u_n=\frac{3n+5}{n+1}\). Mostre que \(u_n=3+\frac{2}{n+1}\) e que a sucessão é limitada.</p>
+</div>
+<div class="box erro"><span class="k">7. Não monótona</span>
+<p>Mostre que \(u_n=n^2-6n\) não é monótona.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Ordem a partir da qual</span>
+<p>Considere \(u_n=4n-15\). A partir de que ordem os termos são maiores do que \(100\)?</p>
+</div>
+<div class="box erro"><span class="k">9. Propriedades</span>
+<p>Sabe-se que \(\sum_{k=1}^{20}a_k=30\). Calcule \(\sum_{k=1}^{20}(2a_k-1)\).</p>
+</div>
+<div class="box erro"><span class="k">10. Escrever a soma</span>
+<p>Escreva com o símbolo de somatório a soma dos números pares de \(2\) a \(100\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>a) \(u_n=4n+1\). b) \(u_n=\frac{n}{n+1}\).</li>
+<li>\(\frac{3n+5}{n+1}=\frac{3(n+1)+2}{n+1}=3+\frac{2}{n+1}\). Como \(0\lt \frac2{n+1}\le1\), temos \(3\lt u_n\le4\).</li>
+<li>\(u_1=-5\), \(u_3=-9\) e \(u_6=0\). Como \(u_1\gt u_3\) e \(u_3\lt u_6\), a sucessão não é crescente nem decrescente.</li>
+<li>\(4n-15\gt 100\iff n\gt 28{,}75\). A partir da ordem \(29\), inclusive.</li>
+<li>\(2\cdot30-20\cdot1=40\)</li>
+<li>\(\sum_{k=1}^{50}2k\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.7</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: uma poupança mês a mês, a mudança de índice e uma soma que se simplifica quase toda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-poupanca" data-title="Aplicação: uma poupança que aumenta todos os meses" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: uma poupança que aumenta todos os meses</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma pessoa põe de lado \(20\) € no primeiro mês e, em cada mês seguinte, mais \(5\) € do que no mês anterior. Quanto põe de lado no 12.º mês e quanto junta num ano?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: termo geral</span>
+<p class="step">No mês \(n\) põe de lado \(p_n=5n+15\) euros.</p>
+<p class="step">Verificação: \(p_1=20\) e \(p_2=25\).</p>
+<p class="step">No 12.º mês: \(p_{12}=5\cdot12+15=75\) €.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: total do ano</span>
+<p class="step">\(\sum_{k=1}^{12}(5k+15)=5\sum_{k=1}^{12}k+12\cdot15\)</p>
+<p class="step">\(1+2+\dots+12=78\)</p>
+<p class="step">\(5\cdot78+180=570\) €</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="poup" style="--grh:46vh" role="img" aria-label="Barras com o valor de cada um dos doze meses, de 20 a 75 euros"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mudanca-indice" data-title="Mudar o índice de um somatório" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Mudar o índice de um somatório</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Escreva \(\sum_{k=1}^{6}(k+2)^2\) com um índice \(j=k+2\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Quando \(k=1\), \(j=3\). Quando \(k=6\), \(j=8\).</p>
+<p class="step">\[\sum_{k=1}^{6}(k+2)^2=\sum_{j=3}^{8}j^2\]</p>
+<p class="step">As duas somas são \(3^2+4^2+\dots+8^2\).</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Mudança de índice</span>
+<p>As parcelas são as mesmas. Só muda a letra e a maneira de as numerar, por isso mudam os dois limites <b>e</b> a expressão.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-telescopica" data-title="Exemplo: uma soma em que quase tudo se anula" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: uma soma em que quase tudo se anula</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Calcular \(\sum_{k=1}^{99}\dfrac{1}{k(k+1)}\) sem somar \(99\) frações.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever cada parcela como diferença</span>
+<p class="step">\(\dfrac1k-\dfrac1{k+1}=\dfrac{(k+1)-k}{k(k+1)}=\dfrac1{k(k+1)}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: escrever a soma</span>
+<p class="step">\(\left(1-\dfrac12\right)+\left(\dfrac12-\dfrac13\right)+\left(\dfrac13-\dfrac14\right)+\dots+\left(\dfrac1{99}-\dfrac1{100}\right)\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: simplificar</span>
+<p>O \(-\frac12\) anula-se com o \(+\frac12\), o \(-\frac13\) com o \(+\frac13\), e assim por diante. Só ficam a primeira e a última parcela:</p>
+<p class="step">\(1-\dfrac1{100}=\dfrac{99}{100}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Observação</span>
+<p>Com \(n\) parcelas, a soma é \(1-\frac1{n+1}=\frac{n}{n+1}\). É uma sucessão crescente e limitada: nunca chega a \(1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+/* polinómio com os coeficientes por ordem crescente do grau */
+const pA=(c,v)=>polyT(c.slice().reverse(),v);
+const GS=(s,x,y,o)=>Graf(s,Object.assign({x,y,lx:'n',ly:'uₙ'},o||{}));
+FIGS.int1=s=>{RetaReal(s,[-5,6],[[-2,3,true,false]])};
+FIGS.int2=s=>{RetaReal(s,[-5,6],[[1,Infinity,false,false]])};
+FIGS.reta1=s=>{const X=RetaReal(s,[-7,8],[[-2,3,true,false,K.tq],[3,Infinity,true,false,K.lr,2],[-Infinity,-2,false,true,K.az,2]]);T(s,X(.5),88,'A','m',{'text-anchor':'middle',style:'fill:'+K.tq});T(s,X(5.6),66,'majorantes','',{'text-anchor':'middle',style:'fill:'+K.lr+';font-size:15px;font-weight:600'});T(s,X(-4.7),66,'minorantes','',{'text-anchor':'middle',style:'fill:'+K.az+';font-size:15px;font-weight:600'})};
+FIGS.audit=s=>{const g=S('g',{},s);[12,15,18,21,24].forEach((n,i)=>{const y=60+i*62;for(let j=0;j<n;j++){const x=206+(j-(n-1)/2)*12.4;S('rect',{x:x-5,y:y-6,width:10,height:13,rx:3,style:'fill:var(--teal);fill-opacity:'+(.35+.12*i)},g)}T(g,14,y+6,(i+1)+'.ª','',{style:'fill:'+K.az+';font-size:17px;font-weight:600'});T(g,388,y+6,String(n),'',{'text-anchor':'end',style:'fill:'+K.lr+';font-size:17px;font-weight:600'})});T(g,14,26,'fila','',{style:'fill:'+K.az+';font-size:14px'});T(g,388,26,'lugares','',{'text-anchor':'end',style:'fill:'+K.lr+';font-size:14px'})};
+const f1=n=>(2*n+1)/(n+1);
+FIGS.gmon=s=>{const P=GS(s,[-.8,12.5],[-.35,2.7],{ty:.5});P.hl(2,K.cz);suc(P,f1,1,12,K.lr,5.5,true)};
+FIGS.glim=s=>{const P=GS(s,[-.8,12.5],[-.35,2.7],{ty:.5});S('rect',{x:0,y:P.Y(2),width:P.W,height:P.Y(1.5)-P.Y(2),style:'fill:var(--teal);fill-opacity:.13'},P.base);P.hl(2,K.tq);P.hl(1.5,K.tq);suc(P,f1,1,12,K.lr,5.5)};
+FIGS.poup=s=>{const P=GS(s,[-.9,13],[-9,88],{ty:10,tx:1,ly:'€',semGrelha:true});for(let n=1;n<=12;n++){S('rect',{x:P.X(n-.36),y:P.Y(5*n+15),width:.72*P.UX,height:P.Y(0)-P.Y(5*n+15),rx:3,style:'fill:var(--teal);fill-opacity:'+(n===12?.75:.35)},P.dyn)}P.txt([12,75],'75',K.lr,-9,-8,null,'')};
+W.gsuc={init(s){const F={a:{t:'2n-3',f:n=>2*n-3,y:[-2.5,18],ty:2},b:{t:H`\frac{6}{n}`,f:n=>6/n,y:[-1,7],ty:1},c:{t:H`(-1)^n\cdot\frac{n+1}{n}`,f:n=>(n%2?-1:1)*(n+1)/n,y:[-2.6,2.6],ty:1},d:{t:'n^2-8n+12',f:n=>n*n-8*n+12,y:[-6,24],ty:4}},V={a:n=>String(2*n-3),b:n=>qT(Q(6,n)),c:n=>qT(Q((n%2?-1:1)*(n+1),n)),d:n=>String(n*n-8*n+12)},svg=$('svg.gr',s),o=$('[data-out=leit]',s);let k='a',P=null,C;
+  const d=()=>{const n=C?C.v.n:3,q=F[k];P.clear();suc(P,q.f,1,10,K.lr,4.5);P.ler([n,q.f(n)]);P.dot([n,q.f(n)],K.lr,8);setTeX(o,BX('def','Leitura',H`<p>$u_n=${q.t}$</p><p>Ordem $\az{${n}}$: $\;u_{${n}}=\lr{${V[k](n)}}$</p>`))};
+  const nv=x=>{k=x;svg.innerHTML='';P=GS(svg,[-.8,10.8],F[k].y,{ty:F[k].ty});if(C)d()};nv('a');
+  segBtns($('[data-out=tseg]',s),[['a','$2n-3$'],['b',H`$\frac6n$`],['c','com sinais alternados'],['d','$n^2-8n+12$']],nv,'a');C=cursores(s,[['n','$n$',1,10,1,3]],()=>{if(C)d()});d()}};
+W.exmaj={init(s){exAleat(s,[['i','Intervalo'],['f','Conjunto finito'],['u','União']],tp=>{let a=entre(-8,4),b=a+entre(2,7);const fa=rnd(2),fb=rnd(2);
+  if(tp==='f'){const L=[];while(L.length<4){const x=entre(-9,9);if(!L.includes(x))L.push(x)}const m=Math.min(...L),M=Math.max(...L);return{en:H`<p>Indique o conjunto dos majorantes, o conjunto dos minorantes, o máximo e o mínimo de</p>$$A=\{${L.join(',\\;')}\}$$`,h:XS('1. Majorantes',H`Têm de ser maiores ou iguais ao maior elemento, $${M}$: $\;[${M},+\infty[$`)+XS('2. Minorantes',H`Têm de ser menores ou iguais ao menor elemento, $${m}$: $\;]-\infty,${m}]$`)+XS('Resultado',H`O máximo é $${M}$ e o mínimo é $${m}$, porque pertencem a $A$.`,true)}}
+  if(tp==='u'){const c=b+entre(1,4),el=c;return{en:H`<p>Indique, se existirem, o supremo, o ínfimo, o máximo e o mínimo de</p>$$A=${intT(a,b,fa,fb)}\,\cup\,\{${el}\}$$`,h:XS('1. Descrever o conjunto',H`Todos os números de $${a}$ a $${b}$ e ainda o número $${el}$.`)+XS('2. Supremo e máximo',H`O menor majorante é $${el}$ e pertence a $A$: é o máximo.`)+XS('3. Ínfimo e mínimo',H`O maior minorante é $${a}$. ${fa?'Pertence a $A$: é o mínimo.':'Não pertence a $A$: não há mínimo.'}`)+XS('Resultado',H`Supremo e máximo: $${el}$. Ínfimo: $${a}$. ${fa?'Mínimo: $'+a+'$.':'Não tem mínimo.'}`,true)}}
+  const inf=rnd(4);if(inf===0)b=Infinity;if(inf===1)a=-Infinity;const A=isFinite(a),B=isFinite(b);return{en:H`<p>Indique, se existirem, o supremo, o ínfimo, o máximo e o mínimo de</p>$$A=${intT(a,b,fa,fb)}$$`,h:XS('1. Supremo e máximo',B?H`O menor majorante é $${b}$. ${fb?'Pertence a $A$: é o máximo.':'Não pertence a $A$: não há máximo.'}`:'O conjunto não tem majorantes: não há supremo nem máximo.')+XS('2. Ínfimo e mínimo',A?H`O maior minorante é $${a}$. ${fa?'Pertence a $A$: é o mínimo.':'Não pertence a $A$: não há mínimo.'}`:'O conjunto não tem minorantes: não há ínfimo nem mínimo.')+XS('Resultado',(A&&B?'O conjunto é limitado.':'O conjunto não é limitado.'),true)}})}};
+const rac=(a,b,c)=>H`\frac{${pA([b,a],'n')}}{${pA([c,1],'n')}}`;
+W.exter={init(s){exAleat(s,[['c','Calcular termos'],['e','É termo?'],['o','A partir de que ordem']],tp=>{
+  if(tp==='o'){const a=entre(2,7),b=entre(-20,20),L=pick([50,80,100,200]),x=(L-b)/a,n=Math.floor(x)+1;return{en:H`<p>Considere $u_n=${pA([b,a],'n')}$. A partir de que ordem os termos são maiores do que $${L}$?</p>`,h:XS('1. Escrever a condição',H`$${pA([b,a],'n')}>${L}$`)+XS('2. Resolver',H`$${a}n>${L-b}\iff n>${qT(Q(L-b,a))}${Number.isInteger(x)?'':H`\approx ${dT(x,2)}`}$`)+XS('Resultado',H`O primeiro número natural que verifica a condição é $${n}$: a partir da ordem $${n}$, inclusive.`,true)}}
+  const a=entre(1,5),b=nz(-4,6),c=entre(1,5);if(a*c===b)return null;const u=n=>Q(a*n+b,n+c);
+  if(tp==='c'){const p=entre(1,3),q=entre(5,12);return{en:H`<p>Considere $u_n=${rac(a,b,c)}$. Calcule $u_{${p}}$ e $u_{${q}}$.</p>`,h:[p,q].map((n,i)=>XS((i+1)+'. Ordem '+n,H`$$u_{${n}}=\frac{${co(a)||''}${a===1?'':H`\cdot`}${n}${sg(b)}}{${n}${sg(c)}}=\frac{${a*n+b}}{${n+c}}${gcd(a*n+b,n+c)>1||(a*n+b)===0?'='+qT(u(n)):''}$$`)).join('')+XS('Resultado',H`$u_{${p}}=${qT(u(p))}\;$ e $\;u_{${q}}=${qT(u(q))}$`,true)}}
+  const n0=entre(4,20),ok=rnd(2),v=ok?u(n0):Q(entre(1,9),entre(2,7));/* (an+b)d=(n+c)N */const A=a*v.d-v.n,B=c*v.n-b*v.d;if(!A||v.d>30)return null;const n=Q(B,A),e=n.d===1&&n.n>0;if(!ok&&e)return null;return{en:H`<p>Verifique se $${qT(v)}$ é termo da sucessão</p>$$u_n=${rac(a,b,c)}$$`,h:XS('1. Escrever a equação',H`$$${rac(a,b,c)}=${qT(v)}$$`)+XS('2. Resolver',(v.d===1?H`$${pA([b,a],'n')}=${ppT(v)}(${pA([c,1],'n')})$`:H`$${v.d}(${pA([b,a],'n')})=${ppT(v.n)}(${pA([c,1],'n')})$`)+H`<br>$${co(A)}n=${B}\iff n=${qT(n)}$`)+XS('Resultado',e?H`$${n.n}\in\N$: é o termo de ordem $${n.n}$.`:H`$${qT(n)}$ não é um número natural: não é termo da sucessão.`,true)}})}};
+W.exmon={init(s){exAleat(s,[['r','Fração'],['l','Polinómio']],tp=>{
+  if(tp==='l'){const t=rnd(3);if(t===0){const a=nz(-6,6),b=entre(-9,9),d=rnd(2)?1:entre(2,5),u=pA([b,a],'n'),w=(x)=>d===1?x:H`\frac{${x}}{${d}}`;return{en:H`<p>Estude a monotonia da sucessão</p>$$u_n=${w(u)}$$`,h:XS('1. Escrever o termo de ordem n+1',H`$$u_{n+1}=${w(H`${a===1?'':a===-1?'-':a}(n+1)${sg(b)}`)}=${w(pA([a+b,a],'n'))}$$`)+XS('2. Diferença',H`$$u_{n+1}-u_n=${qT(Q(a,d))}$$`)+XS('Resultado',a>0?'A diferença é sempre positiva: a sucessão é estritamente crescente.':'A diferença é sempre negativa: a sucessão é estritamente decrescente.',true)}}
+    const b=t===1?entre(0,5):-entre(4,9),c=entre(-5,9);const u=pA([c,b,1],'n');if(t===1)return{en:H`<p>Estude a monotonia da sucessão</p>$$u_n=${u}$$`,h:XS('1. Escrever o termo de ordem n+1',H`$u_{n+1}=(n+1)^2${b?sg(b).replace(/1$/,b===1?'':'1')+'(n+1)':''}${sg(c)}=${pA([1+b+c,b+2,1],'n')}$`)+XS('2. Diferença',H`$u_{n+1}-u_n=${pA([1+b,2],'n')}$`)+XS('Resultado',H`Como $n\ge1$, a diferença é sempre positiva: a sucessão é estritamente crescente.`,true)};
+    const f=n=>n*n+b*n+c,m=Math.floor(-b/2),e=m+3;if(m<2)return null;return{en:H`<p>Mostre que a sucessão não é monótona:</p>$$u_n=${u}$$`,h:XS('1. Calcular termos',H`$u_1=${f(1)}$, $\;u_{${m}}=${f(m)}\;$ e $\;u_{${e}}=${f(e)}$`)+XS('2. Comparar',H`$u_1>u_{${m}}$, mas $u_{${m}}<u_{${e}}$.`)+XS('Resultado','Os termos descem e depois sobem: a sucessão não é monótona.',true)}}
+  const a=entre(1,5),b=entre(-5,8),c=entre(0,4),D=a*c-b;if(!D)return null;const R=c?rac(a,b,c):H`\frac{${pA([b,a],'n')}}{n}`,den=H`(${pA([c+1,1],'n')})${c?`(${pA([c,1],'n')})`:'n'}`,n1=pA([a+b,a],'n'),n0=pA([b,a],'n'),d1=pA([c+1,1],'n'),d0=c?H`(${pA([c,1],'n')})`:'n';
+  return{en:H`<p>Estude a monotonia da sucessão</p>$$u_n=${R}$$`,h:XS('1. Escrever o termo de ordem n+1',H`$$u_{n+1}=\frac{${a===1?'':a}(n+1)${sg(b)}}{(n+1)${sg(c)}}=\frac{${n1}}{${d1}}$$`)+XS('2. Diferença',H`$$u_{n+1}-u_n=\frac{(${n1})${d0}-(${n0})(${d1})}{${den}}=\frac{${D}}{${den}}$$`)+XS('Resultado',H`O denominador é positivo para todo o $n\in\N$ e o numerador é $${D}${D>0?'>':'<'}0$: a sucessão é estritamente ${D>0?'crescente':'decrescente'}.`,true)}})}};
+W.exlim={init(s){exAleat(s,null,()=>{const a=entre(1,6),c=entre(1,5),r=nz(-6,6),b=a*c+r,dc=r<0,u1=Q(a+b,1+c);if(!b)return null;return{en:H`<p>Mostre que a sucessão é limitada:</p>$$u_n=${rac(a,b,c)}$$`,h:XS('1. Separar a parte constante',H`$$${rac(a,b,c)}=\frac{${a===1?'(':a+'('}${pA([c,1],'n')})${sg(r)}}{${pA([c,1],'n')}}=${a}${r<0?'-':'+'}\frac{${Math.abs(r)}}{${pA([c,1],'n')}}$$`)+XS('2. Enquadrar a fração',H`Como $n\ge1$, $\;0<\dfrac{${Math.abs(r)}}{${pA([c,1],'n')}}\le ${qT(Q(Math.abs(r),1+c))}$`)+XS('3. Enquadrar o termo geral',dc?H`$${a}-${qT(Q(-r,1+c))}\le u_n<${a}\iff ${qT(u1)}\le u_n<${a}$`:H`$${a}<u_n\le ${a}+${qT(Q(r,1+c))}\iff ${a}<u_n\le ${qT(u1)}$`)+XS('Resultado',H`Todos os termos estão entre $${dc?qT(u1):a}$ e $${dc?a:qT(u1)}$: a sucessão é limitada.`,true)}})}};
+W.exsom={init(s){exAleat(s,[['c','Calcular'],['p','Propriedades'],['e','Escrever a soma']],tp=>{
+  if(tp==='c'){const p=entre(1,4),n=p+entre(2,4),t=rnd(3),a=nz(-3,4),b=entre(-4,6),f=t===0?k=>a*k+b:t===1?k=>k*k+b:k=>a*2**k;if(t===2&&n>5)return null;const e=t===0?pA([b,a],'k'):t===1?pA([b,0,1],'k'):H`${a===1?'':a===-1?'-':a+H`\cdot`}2^k`,L=[];for(let k=p;k<=n;k++)L.push(f(k));return{en:H`<p>Calcule</p>$$\sum_{k=${p}}^{${n}}${/[+-]/.test(e.slice(1))?'('+e+')':e}$$`,h:XS('1. Contar as parcelas',H`$${n}-${p}+1=${n-p+1}$ parcelas`)+XS('2. Escrever as parcelas',H`$${L.map((x,i)=>i?ppT(x):x).join('+')}$`)+XS('Resultado',H`$${L.reduce((x,y)=>x+y,0)}$`,true)}}
+  if(tp==='p'){const n=pick([5,8,10,12,20]),A=entre(3,30),B=entre(3,30),a=entre(2,5),b=nz(-4,4),c=nz(-5,5),r=a*A+b*B+n*c;return{en:H`<p>Sabe-se que $\sum_{k=1}^{${n}}a_k=${A}$ e $\sum_{k=1}^{${n}}b_k=${B}$. Calcule</p>$$\sum_{k=1}^{${n}}(${a}a_k${st(b,'b_k')}${sg(c)})$$`,h:XS('1. Separar as somas',H`$$${a}\sum_{k=1}^{${n}}a_k${st(b,'')||''}${Math.abs(b)===1?'':''}\sum_{k=1}^{${n}}b_k+\sum_{k=1}^{${n}}${ppT(c)}$$`)+XS('2. Substituir',H`$${a}\cdot ${A}${sg(b)}\cdot ${B}${sg(c)}\cdot ${n}$`)+XS('Resultado',H`$${a*A}${sg(b*B)}${sg(c*n)}=${r}$`,true)}}
+  const r=entre(2,7),c=entre(-5,8),n=entre(8,30),f=k=>r*k+c;if(f(1)<=0)return null;return{en:H`<p>Escreva com o símbolo de somatório:</p>$$${f(1)}+${f(2)}+${f(3)}+\dots+${f(n)}$$`,h:XS('1. Expressão da parcela',H`Aumenta de $${r}$ em $${r}$: $\;${r}k+c$. Com $k=1$ dá $${f(1)}$, logo $c=${c}$.`)+XS('2. Último valor do índice',H`$${pA([c,r],'k')}=${f(n)}\iff k=${n}$`)+XS('Resultado',H`$$\sum_{k=1}^{${n}}${c?`(${pA([c,r],'k')})`:pA([c,r],'k')}$$`,true)}})}};
+MCQS.su=[
+  [H`O conjunto $A=[0,5[$…`,'tem supremo $5$ e não tem máximo',['tem máximo $5$','tem máximo $4$','não tem supremo'],H`$5$ é o menor dos majorantes, mas não pertence a $A$.`],
+  [H`Em $u_n=n^2+1$, o termo de ordem $4$ é…`,'$17$',['$4$','$9$','$5$'],H`$u_4=4^2+1=17$.`],
+  [H`$30$ é termo da sucessão $u_n=4n+3$?`,'Não, porque $n=6\'75$ não é natural'.replace("6'75","6{,}75"),['Sim, é o termo de ordem $7$','Sim, porque $30>7$','Não, porque $30$ é par e $n$ é ímpar'],H`$4n+3=30\iff n=\frac{27}4$, que não é um número natural.`],
+  [H`Se $u_{n+1}-u_n=-\frac{3}{n(n+1)}$, a sucessão é…`,'estritamente decrescente',['estritamente crescente','não monótona','constante'],H`$n(n+1)>0$, logo a diferença é sempre negativa.`],
+  [H`Qual destas sucessões é limitada?`,H`$\frac{5}{n}$`,['$5n$','$-n^2$','$2^n$'],H`$0<\frac5n\le5$. As outras não são limitadas.`],
+  [H`$\sum_{k=1}^{6}(k+1)$ é igual a…`,'$27$',['$22$','$21$','$28$'],H`$2+3+4+5+6+7=27$. Também se pode fazer $21+6\cdot1$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.9,11],y:[-3.2,4.4],lx:'n',ly:'uₙ',semNum:true}),n:3,leg:k=>['Uma sucessão crescente','Uma sucessão limitada','Uma sucessão não monótona'][k],dur:1500,
+  draw(P,k,u){P.clear();const F=[n=>-2.4+.62*n,n=>2.6-3/n,n=>(n%2?-1:1)*(1.2+.9*Math.cos(n/2))],A=F[(k+2)%3],B=F[k];if(k===1){S('rect',{x:0,y:P.Y(2.6),width:P.W,height:P.Y(-.4)-P.Y(2.6),style:'fill:var(--teal);fill-opacity:'+.12*u},P.dyn)}suc(P,n=>A(n)+(B(n)-A(n))*u,1,10,K.lr,6,true)}});
+
+start();
+</script>
+</body>
+</html>

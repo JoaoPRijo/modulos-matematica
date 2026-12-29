@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: vetores, operações com vetores, coordenadas, equação vetorial e equações paramétricas da reta no plano e no espaço. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>5. Vetores e equações da reta · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="5">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 5 · Geometria e Trigonometria</p>
+      <h1>Vetores e equações da reta</h1>
+      <p class="lead">Um vetor descreve um deslocamento: para onde, em que sentido e quanto. Com um ponto e um vetor escreve-se a equação de qualquer reta.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-vet"><span><b>Vetores</b><span class="small muted">Direção, sentido e norma. Vetores colineares e simétricos.</span></span></li>
+      <li data-go="sec-op"><span><b>Operações com vetores</b><span class="small muted">Ponto mais vetor, soma, diferença e produto por um número.</span></span></li>
+      <li data-go="sec-coord"><span><b>Coordenadas de um vetor</b><span class="small muted">Vetor definido por dois pontos, operações, norma e colinearidade.</span></span></li>
+      <li data-go="sec-retav"><span><b>Equações da reta no plano</b><span class="small muted">Vetor diretor, equação vetorial e equações paramétricas.</span></span></li>
+      <li data-go="sec-reta3"><span><b>Vetores e retas no espaço</b><span class="small muted">Coordenadas e norma no espaço, equação vetorial e equações paramétricas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Rota de um navio e divisão de um segmento.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#sec-dist">distância entre dois pontos</a>, <a href="../pontos-retas/index.html#sec-reta">equação reduzida da reta</a> e <a href="../geometria-espaco/index.html#sec-ref3">coordenadas no espaço</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.1: VETORES -->
+<section class="slide secao" data-id="sec-vet" data-title="Vetores" data-sec="Vetores">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.1</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 1 de 7</p>
+      <h1>Vetores</h1>
+      <p class="lead">Um deslocamento tem direção, sentido e comprimento.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="vetor" data-title="O que é um vetor" data-sec="Vetores">
+<div class="wrap">
+  <h2>O que é um vetor</h2>
+<div class="cols mid">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>
+<p>«Andar \(5\) km» não diz onde se chega. «Andar \(5\) km para norte» já diz. Um deslocamento precisa de um <b>comprimento</b>, de uma <b>direção</b> e de um <b>sentido</b>.</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>Um segmento de reta com origem em \(A\) e extremidade em \(B\) é um <b>segmento orientado</b>. Representa o <b>vetor</b> \(\ve{AB}\), que fica caracterizado por:</p>
+<ul>
+<li><b>direção</b>: a da reta \(AB\);</li>
+<li><b>sentido</b>: de \(A\) para \(B\);</li>
+<li><b>norma</b>: o comprimento do segmento, \(\norm{\ve{AB}}=d(A,B)\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O vetor não depende do sítio onde é desenhado. Na figura, todas as setas representam o <b>mesmo</b> vetor \(\vec u\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="vet" style="--plw:56vh" role="img" aria-label="Várias setas com a mesma direção, o mesmo sentido e o mesmo comprimento"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="colineares" data-title="Vetores colineares, vetores simétricos e vetor nulo" data-sec="Vetores">
+<div class="wrap">
+  <h2>Vetores colineares, vetores simétricos e vetor nulo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Vetores colineares</span>
+<p>Dois vetores são <b>colineares</b> quando têm a <b>mesma direção</b>. O sentido e a norma podem ser diferentes.</p>
+</div>
+<div class="box def step"><span class="k">Vetores simétricos</span>
+<p>O <b>simétrico</b> de \(\vec u\) é \(-\vec u\): tem a mesma direção e a mesma norma, mas <b>sentido contrário</b>. Por exemplo, \(\ve{BA}=-\ve{AB}\).</p>
+</div>
+<div class="box def step"><span class="k">Vetor nulo</span>
+<p>O <b>vetor nulo</b>, \(\vec0\), tem norma \(0\). É o deslocamento de quem não sai do lugar: \(\ve{AA}=\vec0\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="colin" style="--plw:56vh" role="img" aria-label="Vetores colineares u, v e w e um vetor t com outra direção"></svg>
+<div class="box ex step"><span class="k">Na figura</span>
+<p>\(\vec u\), \(\vec v\) e \(-\vec u\) são colineares. O vetor \(\vec t\) não é colinear com eles.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.2: OPERAÇÕES COM VETORES -->
+<section class="slide secao" data-id="sec-op" data-title="Operações com vetores" data-sec="Operações com vetores">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.2</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 2 de 7</p>
+      <h1>Operações com vetores</h1>
+      <p class="lead">Somar vetores é fazer um deslocamento a seguir ao outro.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="ponto-vetor" data-title="Soma de um ponto com um vetor e soma de vetores" data-sec="Operações com vetores">
+<div class="wrap">
+  <h2>Soma de um ponto com um vetor e soma de vetores</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Ponto mais vetor</span>
+<p>\(A+\vec u\) é o <b>ponto</b> \(B\) a que se chega partindo de \(A\) e fazendo o deslocamento \(\vec u\):</p>
+\[A+\vec u=B\iff\vec u=\ve{AB}\]
+</div>
+<div class="box def step"><span class="k">Soma de vetores</span>
+<p>\(\az{\vec u}+\lr{\vec v}\) é o deslocamento total: primeiro \(\az{\vec u}\) e depois \(\lr{\vec v}\). Em particular:</p>
+\[\ve{AB}+\ve{BC}=\ve{AC}\]
+</div>
+<div class="box nota step"><span class="k">Duas construções</span>
+<ul>
+<li><b>Triângulo</b>: coloca-se \(\lr{\vec v}\) na extremidade de \(\az{\vec u}\).</li>
+<li><b>Paralelogramo</b>: colocam-se os dois na mesma origem e a soma é a diagonal.</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="soma" style="--plw:56vh" role="img" aria-label="Soma de dois vetores pela regra do triângulo e do paralelogramo"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="diferenca-produto" data-title="Diferença de vetores e produto por um número" data-sec="Operações com vetores">
+<div class="wrap">
+  <h2>Diferença de vetores e produto por um número</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Diferença</span>
+<p>Subtrair um vetor é somar o seu simétrico:</p>
+\[\vec u-\vec v=\vec u+(-\vec v)\]
+</div>
+<div class="box def step"><span class="k">Produto de um número real por um vetor</span>
+<p>\(k\vec u\) é um vetor com a direção de \(\vec u\) e norma \(|k|\cdot\norm{\vec u}\):</p>
+<ul>
+<li>se \(k\gt 0\), tem o <b>mesmo</b> sentido de \(\vec u\);</li>
+<li>se \(k\lt 0\), tem <b>sentido contrário</b>;</li>
+<li>se \(k=0\), é o vetor nulo.</li>
+</ul>
+<p class="small muted">\(|k|\) é o <b>valor absoluto</b> de \(k\): o número sem o sinal. Por exemplo, \(|-2|=2\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="prod" style="--plw:40vh" role="img" aria-label="Os vetores u, 2u, menos u e metade de u"></svg>
+<div class="box prop step"><span class="k">Colinearidade</span>
+<p>Dois vetores não nulos \(\vec u\) e \(\vec v\) são colineares quando um é <b>múltiplo</b> do outro: existe um número \(k\) tal que</p>
+\[\vec v=k\vec u\]
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="explorar-op" data-title="Explorar: operações com vetores" data-sec="Operações com vetores" data-w="opvet">
+<div class="wrap">
+  <h2>Explorar: operações com vetores</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Dois vetores com a mesma origem, que se podem arrastar"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Arraste as extremidades de \(\az{\vec u}\) e de \(\lr{\vec v}\). Escolha a operação nos botões.</p>
+</div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Em \(\vec u+\vec v\), mova \(\lr{\vec v}\) até a soma ser o vetor nulo. O que têm \(\vec u\) e \(\vec v\) em comum?</li>
+<li>Em \(\vec u-\vec v\), repare que o resultado vai da extremidade de \(\vec v\) para a de \(\vec u\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="op-figura" data-title="Exemplo: operações com vetores numa figura" data-sec="Operações com vetores">
+<div class="wrap">
+  <h2>Exemplo: operações com vetores numa figura</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>\([ABCD]\) é um paralelogramo e \(M\) é o ponto de encontro das diagonais. Escreva cada expressão da forma mais simples: a) \(A+\ve{BC}\); b) \(\ve{AB}+\ve{BC}\); c) \(\ve{AB}-\ve{AD}\); d) \(2\,\ve{AM}\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">a) \(\ve{BC}\) e \(\ve{AD}\) representam o mesmo vetor. Logo \(A+\ve{BC}=A+\ve{AD}=D\).</p>
+<p class="step">b) \(\ve{AB}+\ve{BC}=\ve{AC}\): vamos de \(A\) para \(B\) e de \(B\) para \(C\).</p>
+<p class="step">c) \(\ve{AB}-\ve{AD}=\ve{AB}+\ve{DA}=\ve{DA}+\ve{AB}=\ve{DB}.\)</p>
+<p class="step">d) \(M\) é o ponto médio de \([AC]\), logo \(2\,\ve{AM}=\ve{AC}\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="paralg" style="--plw:52vh" role="img" aria-label="Paralelogramo ABCD com as diagonais e o ponto M"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-vet" data-title="Exercício aleatório: vetores numa grelha" data-sec="Operações com vetores" data-w="banco" data-set="grelha">
+<div class="wrap">
+  <h2>Exercício aleatório: vetores numa grelha</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:3.6em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<svg class="pl" viewBox="0 0 400 400" data-q style="--plw:44vh" role="img" aria-label="Grelha de nove pontos, de A a I"></svg>
+<p class="small muted">Conte os passos na horizontal e na vertical.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.3: COORDENADAS DE UM VETOR -->
+<section class="slide secao" data-id="sec-coord" data-title="Coordenadas de um vetor" data-sec="Coordenadas de um vetor">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.3</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 3 de 7</p>
+      <h1>Coordenadas de um vetor</h1>
+      <p class="lead">Com coordenadas, as operações com vetores passam a ser cálculos com números.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="coord-vetor" data-title="Coordenadas de um vetor" data-sec="Coordenadas de um vetor">
+<div class="wrap">
+  <h2>Coordenadas de um vetor</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>As coordenadas de \(\vec v(\az{v_1},\lr{v_2})\) dizem quanto se anda na <b class="c-az">horizontal</b> e na <b class="c-lr">vertical</b>. No espaço há uma terceira: \(\vec v(\az{v_1},\lr{v_2},\vd{v_3})\).</p>
+</div>
+<div class="box teo step"><span class="k">Vetor definido por dois pontos</span>
+\[\ve{AB}=B-A=(\az{b_1-a_1},\lr{b_2-a_2})\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(A(\az{-2},\lr{1})\) e \(B(\az{3},\lr{4})\):</p>
+<div class="step">\[\ve{AB}=B-A=(\az{3-(-2)},\lr{4-1})=(\az{5},\lr{3})\]</div>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>É sempre <b>extremidade menos origem</b>. \(A-B\) dá o vetor \(\ve{BA}\), com os sinais trocados.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="coordv" style="--plw:56vh" role="img" aria-label="O vetor AB com as suas coordenadas 5 e 3"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="op-coord" data-title="Operações com coordenadas" data-sec="Coordenadas de um vetor">
+<div class="wrap">
+  <h2>Operações com coordenadas</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regras</span>
+<p>Com \(\vec u(u_1,u_2)\) e \(\vec v(v_1,v_2)\):</p>
+<ul>
+<li>\(\vec u+\vec v=(u_1+v_1,\;u_2+v_2)\)</li>
+<li>\(\vec u-\vec v=(u_1-v_1,\;u_2-v_2)\)</li>
+<li>\(k\vec u=(ku_1,\;ku_2)\)</li>
+<li>\(\norm{\vec u}=\sqrt{u_1^2+u_2^2}\)</li>
+<li>\(A+\vec u=(a_1+u_1,\;a_2+u_2)\)</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">No espaço</span>
+<p>As regras são as mesmas, com a terceira coordenada: \(\norm{\vec u}=\sqrt{u_1^2+u_2^2+u_3^2}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Com \(\vec u(3,-1)\) e \(\vec v(-2,4)\), calcule \(\vec u+\vec v\), \(2\vec u-3\vec v\) e \(\norm{\vec v}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\vec u+\vec v=(3+(-2),\;-1+4)=(1,3)\)</p>
+<p class="step">\(2\vec u-3\vec v=(6,-2)-(-6,12)=(12,-14)\)</p>
+<p class="step">\(\norm{\vec v}=\sqrt{(-2)^2+4^2}=\sqrt{20}=2\sqrt5\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="colinear-coord" data-title="Exemplo: verificar se dois vetores são colineares" data-sec="Coordenadas de um vetor">
+<div class="wrap">
+  <h2>Exemplo: verificar se dois vetores são colineares</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Verifique se \(\vec v\) é colinear com \(\vec u(2,-3)\):</p>
+<ol class="al">
+<li>\(\vec v(-4,6)\)</li>
+<li>\(\vec v(6,9)\)</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>Procuramos um número \(k\) com \(\vec v=k\vec u\), ou seja, um só \(k\) que sirva para as duas coordenadas.</p>
+<p class="step">a) \(-4=2k\iff k=-2\) e \(6=-3k\iff k=-2\). São colineares: \(\vec v=-2\vec u\).</p>
+<p class="step">b) \(6=2k\iff k=3\), mas \(9=-3k\iff k=-3\). Não são colineares.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine \(m\) de forma que \(\vec w(m,6)\) seja colinear com \(\vec u(2,-3)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Da segunda coordenada: \(6=-3k\iff k=-2\).</p>
+<p class="step">Da primeira: \(m=2k=2\cdot(-2)=-4\).</p>
+</div>
+<div class="box ideia step"><span class="k">Regra prática</span>
+<p>Se as coordenadas não forem \(0\), os vetores são colineares quando são <b>proporcionais</b>: \(\dfrac{v_1}{u_1}=\dfrac{v_2}{u_2}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-vet" data-title="Exercício aleatório: coordenadas de vetores" data-sec="Coordenadas de um vetor" data-w="exvet">
+<div class="wrap">
+  <h2>Exercício aleatório: coordenadas de vetores</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece sempre por escrever as coordenadas dos vetores.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.4: EQUAÇÕES DA RETA NO PLANO -->
+<section class="slide secao" data-id="sec-retav" data-title="Equações da reta no plano" data-sec="Equações da reta no plano">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.4</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 4 de 7</p>
+      <h1>Equações da reta no plano</h1>
+      <p class="lead">Um ponto diz por onde passa a reta. Um vetor diz a sua direção.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="vetor-diretor" data-title="Vetor diretor de uma reta" data-sec="Equações da reta no plano">
+<div class="wrap">
+  <h2>Vetor diretor de uma reta</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um <b>vetor diretor</b> de uma reta é um vetor não nulo com a direção da reta.</p>
+</div>
+<div class="box prop step"><span class="k">Vetor diretor e declive</span>
+<p>Se \(\vec v(\az{v_1},\lr{v_2})\) é um vetor diretor e \(\az{v_1}\neq0\), o declive da reta é</p>
+\[\vd{m}=\frac{\lr{v_2}}{\az{v_1}}\]
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\(\vec v(2,6)\): declive \(\frac62=3\).</li>
+<li>\(\vec v(0,5)\): a reta é vertical e não tem declive.</li>
+<li>A reta \(y=\vd{m}x+b\) tem o vetor diretor \((1,\vd{m})\). Por exemplo, \(y=-4x+7\) tem o vetor diretor \((1,-4)\).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">Há muitos vetores diretores</span>
+<p>Qualquer múltiplo não nulo também serve: \((1,-4)\), \((2,-8)\) e \((-1,4)\) definem a mesma direção.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="diretor" style="--plw:54vh" role="img" aria-label="Uma reta com vários vetores diretores"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-vetorial" data-title="Equação vetorial da reta" data-sec="Equações da reta no plano" data-w="retavet">
+<div class="wrap">
+  <h2>Equação vetorial da reta</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Equação vetorial</span>
+<p>A reta que passa em \(A(a_1,a_2)\) e tem vetor diretor \(\vec v(v_1,v_2)\) é definida por</p>
+\[(x,y)=(a_1,a_2)+\rx{k}(v_1,v_2),\quad \rx{k}\in\R\]
+</div>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>Partindo de \(A\), somamos múltiplos de \(\vec v\). A cada valor de \(\rx{k}\) corresponde um ponto da reta, e todos os pontos da reta se obtêm assim.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\((x,y)=(1,2)+\rx{k}(2,1),\;\rx{k}\in\R\)</p>
+<p class="step">\(\rx{k=0}\): \((1,2)\). \(\quad\rx{k=1}\): \((3,3)\). \(\quad\rx{k=-1}\): \((-1,1)\).</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:48vh" role="img" aria-label="Pontos da reta para cada valor de k"></svg>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:1.6em></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="parametricas" data-title="Exemplo: três formas de escrever a mesma reta" data-sec="Equações da reta no plano">
+<div class="wrap">
+  <h2>Exemplo: três formas de escrever a mesma reta</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A reta \(r\) passa em \(A(1,-2)\) e tem vetor diretor \(\vec v(2,6)\). Escreva a equação vetorial, as equações paramétricas e a equação reduzida.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Equação vetorial</span>
+\[(x,y)=(1,-2)+k(2,6),\quad k\in\R\]
+</div>
+<div class="box ex step"><span class="k">Equações paramétricas</span>
+<p>Escreve-se uma equação para cada coordenada:</p>
+\[\begin{cases}x=1+2k\\y=-2+6k\end{cases},\quad k\in\R\]
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Equação reduzida</span>
+<p class="step">O declive é \(m=\dfrac{6}{2}=3\), logo \(y=3x+b\).</p>
+<p class="step">Com \(A(1,-2)\): \(\;-2=3\cdot1+b\iff b=-5\).</p>
+<p class="step">\[y=3x-5\]</p>
+</div>
+<div class="box ideia step"><span class="k">Verificar se um ponto pertence à reta</span>
+<p>O ponto \((4,7)\) pertence a \(r\)? Nas paramétricas, \(4=1+2k\) dá \(k=\frac32\) e \(7=-2+6k\) dá \(k=\frac32\). O valor de \(k\) é o mesmo, logo pertence.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-retav" data-title="Exercício aleatório: equações da reta no plano" data-sec="Equações da reta no plano" data-w="exretav">
+<div class="wrap">
+  <h2>Exercício aleatório: equações da reta no plano</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Precisa sempre de um ponto e de uma direção.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.5: VETORES E RETAS NO ESPAÇO -->
+<section class="slide secao" data-id="sec-reta3" data-title="Vetores e retas no espaço" data-sec="Vetores e retas no espaço">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.5</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 5 de 7</p>
+      <h1>Vetores e retas no espaço</h1>
+      <p class="lead">No espaço não há equação reduzida, mas a equação vetorial funciona da mesma maneira.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="vetores-espaco" data-title="Vetores no espaço" data-sec="Vetores e retas no espaço">
+<div class="wrap">
+  <h2>Vetores no espaço</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Mais uma coordenada</span>
+<p>As fórmulas do plano ganham uma terceira parcela. Com \(A(a_1,a_2,a_3)\), \(B(b_1,b_2,b_3)\) e \(\vec v(v_1,v_2,v_3)\):</p>
+\[\ve{AB}=B-A=(b_1-a_1,\;b_2-a_2,\;b_3-a_3)\]
+\[\norm{\vec v}=\sqrt{v_1^2+v_2^2+v_3^2}\]
+</div>
+<div class="box prop step"><span class="k">Colinearidade</span>
+<p>\(\vec v\) é colinear com \(\vec u\) quando \(\vec v=k\vec u\), com o <b>mesmo</b> \(k\) nas três coordenadas.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Considere \(A(1,2,0)\), \(B(3,1,2)\) e \(\vec w(-4,2,-4)\). a) Calcule \(\ve{AB}\) e a sua norma. b) \(\ve{AB}\) e \(\vec w\) são colineares?</p>
+</div>
+<div class="box ex step"><span class="k">a) Vetor e norma</span>
+<p class="step">\(\ve{AB}=(3-1,\;1-2,\;2-0)=(2,-1,2)\)</p>
+<p class="step">\(\norm{\ve{AB}}=\sqrt{2^2+(-1)^2+2^2}=\sqrt9=3\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Colinearidade</span>
+<p class="step">\(-4=2k\iff k=-2\)</p>
+<p class="step">\(2=-k\iff k=-2\)</p>
+<p class="step">\(-4=2k\iff k=-2\)</p>
+<p class="step">São colineares: \(\vec w=-2\,\ve{AB}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-espaco" data-title="Reta no espaço" data-sec="Vetores e retas no espaço">
+<div class="wrap">
+  <h2>Reta no espaço</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Equação vetorial e equações paramétricas</span>
+<p>A reta que passa em \(A(a_1,a_2,a_3)\) com vetor diretor \(\vec v(v_1,v_2,v_3)\) é</p>
+\[(x,y,z)=(a_1,a_2,a_3)+k(v_1,v_2,v_3),\;k\in\R\]
+\[\begin{cases}x=a_1+kv_1\\y=a_2+kv_2\\z=a_3+kv_3\end{cases},\quad k\in\R\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>No espaço, uma equação como \(y=2x+1\) não define uma reta. Define um plano, porque \(z\) fica livre.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="reta3" style="--plw:54vh" role="img" aria-label="Uma reta no espaço que passa em A com vetor diretor v"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-espaco-exemplo" data-title="Exemplo: reta definida por dois pontos do espaço" data-sec="Vetores e retas no espaço">
+<div class="wrap">
+  <h2>Exemplo: reta definida por dois pontos do espaço</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere os pontos \(A(1,0,3)\) e \(B(3,-1,6)\). a) Escreva uma equação vetorial da reta \(AB\). b) O ponto \(P(5,-2,9)\) pertence à reta? c) Em que ponto é que a reta corta o plano \(xOy\)?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Equação vetorial</span>
+<p class="step">\(\ve{AB}=B-A=(3-1,\;-1-0,\;6-3)=(2,-1,3)\)</p>
+<p class="step">\((x,y,z)=(1,0,3)+k(2,-1,3),\;k\in\R\)</p>
+</div>
+<div class="box ex step"><span class="k">b) O ponto \(P(5,-2,9)\)</span>
+<p class="step">\(5=1+2k\iff k=2\)</p>
+<p class="step">\(-2=-k\iff k=2\)</p>
+<p class="step">\(9=3+3k\iff k=2\)</p>
+<p class="step">O valor de \(k\) é sempre o mesmo, logo \(P\) pertence à reta.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">c) Interseção com o plano \(xOy\)</span>
+<p>No plano \(xOy\), \(z=0\):</p>
+<p class="step">\(3+3k=0\iff k=-1\)</p>
+<p class="step">Substituindo \(k=-1\): \(\;x=1-2=-1\) e \(y=0+1=1\).</p>
+<p class="step">O ponto é \((-1,1,0)\).</p>
+</div>
+<div class="box nota step"><span class="k">Outras respostas certas</span>
+<p>A equação vetorial não é única. Podia usar-se o ponto \(B\) em vez de \(A\), ou o vetor \((-2,1,-3)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-reta3" data-title="Exercício aleatório: reta no espaço" data-sec="Vetores e retas no espaço" data-w="exreta3">
+<div class="wrap">
+  <h2>Exercício aleatório: reta no espaço</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O mesmo valor de \(k\) tem de servir para as três coordenadas.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-vet" data-title="Perguntas rápidas: vetores e retas" data-sec="Vetores e retas no espaço" data-w="mcq" data-set="vet">
+<div class="wrap">
+  <h2>Perguntas rápidas: vetores e retas</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.6</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que caracteriza um vetor?</div></div><div class="fc-b"><div>A direção, o sentido e a norma.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que dois vetores são colineares?</div></div><div class="fc-b"><div>Quando têm a mesma direção: \(\vec v=k\vec u\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o simétrico de \(\ve{AB}\)?</div></div><div class="fc-b"><div>\(-\ve{AB}=\ve{BA}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\ve{AB}+\ve{BC}\)?</div></div><div class="fc-b"><div>\(\ve{AC}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(\ve{AB}\) com coordenadas?</div></div><div class="fc-b"><div>\(\ve{AB}=B-A\): extremidade menos origem.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a norma de \(\vec u(3,4)\)?</div></div><div class="fc-b"><div>\(\sqrt{3^2+4^2}=5\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece a \(\vec u\) quando se multiplica por \(-2\)?</div></div><div class="fc-b"><div>O sentido troca e a norma duplica. A direção mantém-se.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que declive tem uma reta de vetor diretor \((v_1,v_2)\)?</div></div><div class="fc-b"><div>\(m=\dfrac{v_2}{v_1}\), se \(v_1\neq0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Indique um vetor diretor de \(y=5x-2\).</div></div><div class="fc-b"><div>\((1,5)\), ou qualquer múltiplo não nulo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Equação vetorial da reta que passa em \(A\) com direção \(\vec v\)?</div></div><div class="fc-b"><div>\((x,y)=(a_1,a_2)+k(v_1,v_2)\), \(k\in\R\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se verifica se um ponto pertence a uma reta?</div></div><div class="fc-b"><div>Vê-se se o mesmo \(k\) serve para todas as coordenadas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Existe equação reduzida da reta no espaço?</div></div><div class="fc-b"><div>Não. Usa-se a equação vetorial ou as paramétricas.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Vetor</h3><div class="small">Direção, sentido e norma. \(\ve{AB}=B-A\) e \(\norm{\vec u}=\sqrt{u_1^2+u_2^2}\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Operações</h3><div class="small">Somam-se e subtraem-se as coordenadas. \(k\vec u=(ku_1,ku_2)\). \(\ve{AB}+\ve{BC}=\ve{AC}\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Colinearidade</h3><div class="small">\(\vec v=k\vec u\): o mesmo \(k\) em todas as coordenadas.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Vetor diretor</h3><div class="small">Declive \(m=\frac{v_2}{v_1}\). A reta \(y=mx+b\) tem o vetor diretor \((1,m)\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Equação vetorial</h3><div class="small">\[(x,y)=(a_1,a_2)+k(v_1,v_2),\;k\in\R\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>No espaço</h3><div class="small">A mesma equação com três coordenadas. Não há equação reduzida.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Operações</span>
+<p>Com \(\vec u(-1,3)\) e \(\vec v(4,-2)\), calcule:</p>
+<ol class="al">
+<li>\(3\vec u-\vec v\)</li>
+<li>\(\norm{\vec u+\vec v}\)</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">2. Colinearidade</span>
+<p>Determine \(m\) de forma que \(\vec a(m,-6)\) e \(\vec b(3,2)\) sejam colineares.</p>
+</div>
+<div class="box erro"><span class="k">3. Reta no plano</span>
+<p>A reta \(r\) passa em \(A(2,5)\) e \(B(-1,-1)\). Escreva uma equação vetorial e a equação reduzida de \(r\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Reta no espaço</span>
+<p>Escreva as equações paramétricas da reta que passa em \(A(0,2,-1)\) com vetor diretor \(\vec v(1,-1,2)\) e indique o ponto em que corta o plano \(xOz\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \((-7,11)\); b) \(\vec u+\vec v=(3,1)\) e a norma é \(\sqrt{10}\)</li>
+<li>\(k=-3\), logo \(m=-9\)</li>
+<li>\(\ve{AB}=(-3,-6)\): por exemplo, \((x,y)=(2,5)+k(1,2)\), \(k\in\R\); \(\;y=2x+1\)</li>
+<li>\(x=k\), \(y=2-k\), \(z=-1+2k\), \(k\in\R\). Com \(y=0\), \(k=2\): ponto \((2,0,3)\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Quarto vértice</span>
+<p>\([ABCD]\) é um paralelogramo com \(A(1,2)\), \(B(5,3)\) e \(C(6,7)\). Determine as coordenadas de \(D\).</p>
+</div>
+<div class="box erro"><span class="k">6. Norma dada</span>
+<p>Determine um vetor colinear com \(\vec u(3,-4)\), com sentido contrário e norma \(15\).</p>
+</div>
+<div class="box erro"><span class="k">7. Paralelismo</span>
+<p>As retas \(r:\;(x,y)=(0,1)+k(2,-6),\;k\in\R\) e \(s:\;y=-3x+4\) são paralelas?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Do reduzido para o vetorial</span>
+<p>Escreva uma equação vetorial da reta \(y=\frac23x-1\), com um vetor diretor de coordenadas inteiras.</p>
+</div>
+<div class="box erro"><span class="k">9. Pontos alinhados</span>
+<p>Verifique se os pontos \(A(1,-1,2)\), \(B(3,0,5)\) e \(C(7,2,11)\) pertencem à mesma reta.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\ve{BC}=(1,4)\) e \(\ve{AD}=\ve{BC}\), logo \(D=A+\ve{BC}=(1+1,2+4)=(2,6)\).</li>
+<li>\(\norm{\vec u}=5\). Para a norma ser \(15\) com sentido contrário, \(k=-3\): o vetor é \((-9,12)\).</li>
+<li>O declive de \(r\) é \(\frac{-6}{2}=-3\), igual ao de \(s\). O ponto \((0,1)\) de \(r\) não verifica \(y=-3x+4\). São estritamente paralelas.</li>
+<li>Um vetor diretor é \((1,\frac23)\), ou \((3,2)\). O ponto \((0,-1)\) pertence à reta. Uma equação é \((x,y)=(0,-1)+k(3,2),\;k\in\R\).</li>
+<li>\(\ve{AB}=(2,1,3)\) e \(\ve{AC}=(6,3,9)=3\,\ve{AB}\). Os vetores são colineares, logo os três pontos estão alinhados.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.7</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o movimento de um navio e o ponto que divide um segmento em partes dadas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-navio" data-title="Aplicação: a rota de um navio" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: a rota de um navio</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Num radar (unidade: milha), um navio está em \(A(-4,1)\) às \(10\) h e desloca-se \((3,2)\) por hora. a) Onde está às \(12\) h? b) A que velocidade navega? c) Passa por um recife situado em \(R(8,8)\)?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">a) Posição às \(12\) h</span>
+<p>Com \(k\) o número de horas depois das \(10\) h: \((x,y)=(-4,1)+k(3,2)\)</p>
+<p class="step">Com \(k=2\): \((-4+6,\;1+4)=(2,5)\).</p>
+</div>
+<div class="box ex step"><span class="k">b) Velocidade</span>
+<p>É a norma do deslocamento por hora:</p>
+<p class="step">\(\sqrt{3^2+2^2}=\sqrt{13}\approx3{,}6\) milhas por hora.</p>
+</div>
+<div class="box ex step"><span class="k">c) O recife</span>
+<p class="step">\(8=-4+3k\iff k=4\;\) e \(\;8=1+2k\iff k=3{,}5\)</p>
+<p class="step">Os valores de \(k\) são diferentes: o navio não passa em \(R\). Às \(14\) h está em \((8,9)\), a uma milha do recife.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="navio" style="--plw:54vh" role="img" aria-label="A rota do navio e o recife R"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dividir-segmento" data-title="Exemplo: dividir um segmento em partes iguais" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: dividir um segmento em partes iguais</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine os pontos \(P\) e \(Q\) que dividem o segmento \([AB]\) em três partes iguais, com \(A(-3,-1)\) e \(B(6,5)\).</p>
+</div>
+<div class="box ideia step"><span class="k">Ideia</span>
+<p>De \(A\) até \(P\) percorre-se um terço do vetor \(\ve{AB}\). De \(A\) até \(Q\), dois terços.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\ve{AB}=(6-(-3),\;5-(-1))=(9,6)\)</p>
+<p class="step">\(P=A+\frac13\ve{AB}=(-3,-1)+(3,2)=(0,1)\)</p>
+<p class="step">\(Q=A+\frac23\ve{AB}=(-3,-1)+(6,4)=(3,3)\)</p>
+</div>
+<div class="box nota step"><span class="k">Caso particular</span>
+<p>Com \(\frac12\ve{AB}\) obtém-se o ponto médio.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="terco" style="--plw:54vh" role="img" aria-label="O segmento AB dividido em três partes iguais pelos pontos P e Q"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const setaT=(P,p,v,c,l,dx,dy,w,par)=>{P.arrow(p,[p[0]+v[0],p[1]+v[1]],K[c],w||3,'',par);if(l){const x=P.X(p[0]+v[0]/2)+(dx||0),y=P.Y(p[1]+v[1]/2)+(dy||0),t=T(par||P.dyn,x,y,l,'m',{style:'fill:'+K[c]+';font-size:21px'});if(/^[-−\d½]*[a-z]$/.test(l)){const n=l.length;S('path',{d:'M'+(x+(n-1)*9.5)+' '+(y-14)+'h9m-3.5 -3l3.5 3l-3.5 3',style:'fill:none;stroke:'+K[c]+';stroke-width:1.4'},par||P.dyn)}}};
+FIGS.vet=s=>{const P=PlaneB(s,[0,10,0,10],{noAx:true});[[1,.8],[5.8,.6],[.5,3.9],[6.2,4.2]].forEach(p=>setaT(P,p,[3,2.4],'az','u',-22,-6));setaT(P,[3.2,7],[3,2.4],'lr');P.pt=(p,l,x,y)=>{P.dot(p,K.ink,4.5);P.txt(p,l,K.ink,x,y)};P.pt([3.2,7],'A',-20,-4);P.pt([6.2,9.4],'B',9,6)};
+FIGS.colin=s=>{const P=PlaneB(s,[0,10,0,10],{noAx:true});setaT(P,[1,1],[3,1.5],'az','u',-6,-14);setaT(P,[3,4],[5,2.5],'vd','v',-6,-16);setaT(P,[4,8.6],[-3,-1.5],'lr','−u',-12,-16);setaT(P,[6,1],[1,3],'rx','t',14,8)};
+FIGS.soma=s=>{const P=Plano(s,[-1,8,-1,8],{semNum:true}),u=[4,1],v=[2,4];setaT(P,[0,0],u,'az','u',0,24);setaT(P,u,v,'lr','v',14,8);const g=gStep(P.dyn);P.seg([0,0],v,L_('lr',1.6,'5 5'),g);P.seg(v,[6,5],L_('az',1.6,'5 5'),g);P.arrow([0,0],[6,5],K.rx,3.6,'',g);P.txt([2.6,2.5],'soma',K.rx,-34,-8,g)};
+FIGS.prod=s=>{const P=PlaneB(s,[0,10,0,10],{noAx:true});setaT(P,[1,1],[2.4,1.6],'az','u',-14,-16);setaT(P,[1,5],[4.8,3.2],'vd','2u',-30,-18);setaT(P,[9,3.2],[-2.4,-1.6],'lr','−u',-34,-14);setaT(P,[7,6.4],[1.2,.8],'rx','½u',-14,-20)};
+W.opvet={init(s){const P=Plano($('svg.pl',s),[-6,6,-6,6]),o=$('[data-out=leit]',s);let u=[3,1],v=[1,4],m='+';
+  const vt=(p,c,l)=>{const L=Math.hypot(...p)||1;T(P.dyn,P.X(p[0])+p[0]/L*16-6,P.Y(p[1])-p[1]/L*16+6,l,'m',{style:'fill:'+K[c]+';font-size:22px'})};
+  function d(){P.clear();const O=[0,0];let r;if(m==='+'){r=[u[0]+v[0],u[1]+v[1]];P.seg(u,r,L_('lr',1.6,'5 5'));P.seg(v,r,L_('az',1.6,'5 5'))}else if(m==='-'){r=[u[0]-v[0],u[1]-v[1]];P.arrow(v,u,K.rx,2,'');P.seg(O,[-v[0],-v[1]],L_('lr',1.6,'5 5'));P.seg([-v[0],-v[1]],r,L_('az',1.6,'5 5'))}else{r=u.map(x=>x*+m)}
+    if(+m){P.arrow(O,r,K.rx,6,'')}P.arrow(O,u,K.az,3.2,'');vt(u,'az','u');if(!+m){P.arrow(O,v,K.lr,3.2,'');vt(v,'lr','v');P.arrow(O,r,K.rx,3.6,'')}P.handle(u);if(!+m)P.handle(v);
+    setTeX(o,H`<p style="margin:.2em 0">$\az{\vec u=${pT(u)}}${+m?'':H`\qquad\lr{\vec v=${pT(v)}}`}$</p><p style="margin:.2em 0">$\rx{${m==='+'?H`\vec u+\vec v`:m==='-'?H`\vec u-\vec v`:m+H`\vec u`}=${pT(r)}}$</p>`)}
+  segBtns($('[data-out=tseg]',s),[['+',H`$\vec u+\vec v$`],['-',H`$\vec u-\vec v$`],['2',H`$2\vec u$`],['-1',H`$-\vec u$`]],k=>{m=k;d()},'+');
+  const R=q=>q.map(x=>Math.round(clamp(x,-4,4)));dragPts(P,[{get:()=>u,set:q=>{u=R(q)}},{get:()=>v,set:q=>{v=R(q)},off:()=>!!+m}],d);d()}};
+FIGS.paralg=s=>{const P=PlaneB(s,[-1,8,-2,7],{noAx:true}),A=[0,0],B=[5,.5],C=[7,4.5],D=[2,4];P.path([A,B,C,D],'fill:var(--teal);fill-opacity:.1;stroke:var(--teal);stroke-width:2.4',null,true);P.seg(A,C,L_('cz',1.6,'5 4'));P.seg(B,D,L_('cz',1.6,'5 4'));[[A,'A',-20,14],[B,'B',4,22],[C,'C',8,-4],[D,'D',-18,-8],[[3.5,2.25],'M',-6,-12]].forEach(([p,l,x,y])=>{P.dot(p,K.ink,4.8);P.txt(p,l,K.ink,x,y)})};
+const GN='ABCDEFGHI',GP=[...Array(9)].map((_,i)=>[i%3,2-Math.floor(i/3)]);
+const gVet=(L,cs)=>v=>{const P=PlaneB(v,[-.7,2.7,-.7,2.7],{noAx:true});L.forEach(([a,b],i)=>P.arrow(GP[a],GP[b],K[cs?cs[i]:['az','lr'][i]],3.4,''));GP.forEach((p,i)=>{P.dot(p,K.ink,5.5);P.txt(p,GN[i],K.ink,9,-9)})};
+BANCOS.grelha={gen(){const id=(x,y)=>x<0||x>2||y<0||y>2?-1:(2-y)*3+x,t=rnd(3),a=rnd(9),b=rnd(9),c=rnd(9);if(a===b)return null;const V=(i,j)=>H`\ve{${GN[i]}${GN[j]}}`;
+  if(t===0){if(c===a)return null;const q=id(GP[c][0]+GP[b][0]-GP[a][0],GP[c][1]+GP[b][1]-GP[a][1]);if(q<0)return null;const w=[...Array(9).keys()].filter(i=>i!==q).map(i=>'$'+GN[i]+'$');return{q:H`$${GN[c]}+${V(a,b)}=\;?$`,ok:'$'+GN[q]+'$',maus:shuf(w).slice(0,3).concat('$'+GN[b]+'$'),exp:H`Partindo de $${GN[c]}$, fazemos o deslocamento que leva $${GN[a]}$ a $${GN[b]}$ e chegamos a $${GN[q]}$.`,fig:gVet([[a,b]])}}
+  if(t===1){if(b===c||a===c)return null;return{q:H`$${V(a,b)}+${V(b,c)}=\;?$`,ok:'$'+V(a,c)+'$',maus:['$'+V(c,a)+'$','$'+V(b,c)+'$','$'+V(a,b)+'$','$'+V(c,b)+'$'],exp:H`Vamos de $${GN[a]}$ para $${GN[b]}$ e de $${GN[b]}$ para $${GN[c]}$: o deslocamento total é $${V(a,c)}$.`,fig:gVet([[a,b],[b,c]])}}
+  const d=rnd(9);if(c===d||(c===a&&d===b))return null;const p=GP[b].map((x,i)=>x-GP[a][i]),q=GP[d].map((x,i)=>x-GP[c][i]);if(p[0]*q[1]!==p[1]*q[0])return null;const k=p[0]?Q(q[0],p[0]):Q(q[1],p[1]);return{q:H`$${V(c,d)}=\;?\;${V(a,b)}$`,ok:H`$${qT(k)}$`,maus:[H`$${qT(qn(k))}$`,H`$${qT(qdiv(Q(1),k))}$`,H`$${qT(qn(qdiv(Q(1),k)))}$`,'$2$','$-2$','$1$','$-1$',H`$\frac12$`],exp:H`Os vetores têm a mesma direção, ${qv(k)>0?'o mesmo sentido':'sentidos contrários'} e a norma de $${V(c,d)}$ é $${qT(qabs(k))}$ ${qv(qabs(k))===1?'vez':'vezes'} a de $${V(a,b)}$.`,fig:gVet([[a,b],[c,d]])}}};
+FIGS.coordv=s=>{const P=Plano(s,[-4,5,-2,7]);P.seg([-2,1],[3,1],LX);P.seg([3,1],[3,4],LY);P.arrow([-2,1],[3,4],K.rx,3.6,'');P.txt([.5,1],'5',K.az,-4,24);P.txt([3,2.5],'3',K.lr,10,6);P.pt([-2,1],'A',K.ink,-22,14);P.pt([3,4],'B')};
+W.exvet={init(s){exAleat(s,[['p','Plano'],['e','Espaço'],['c','Colinearidade']],tp=>{const n=tp==='e'?3:2,V=()=>[...Array(n)].map(()=>entre(-5,5)),nm=v=>rootT(Q(iDot(v,v)));
+  if(tp==='c'){const u=[nz(-5,5),nz(-5,5)],k=pick([2,3,-1,-2,-3]),i=rnd(2);if(Math.abs(u[0])===Math.abs(u[1]))return null;const w=u.map(x=>x*k),L=w.map((x,j)=>j===i?'m':x);return{en:H`<p>Determine $m$ de forma que os vetores sejam colineares:</p>$$\vec u${pT(u)}\qquad\vec v(${L.join(',')})$$`,h:XS('1. Escrever a condição',H`Existe $k$ com $\vec v=k\vec u$:$$\begin{cases}${L[0]}=${co(u[0])}k\\${L[1]}=${co(u[1])}k\end{cases}$$`)+XS('2. Calcular k',H`$${w[1-i]}=${co(u[1-i])}k\iff k=${k}$`)+XS('Resultado',H`$m=${ppT(u[i])}\cdot ${ppT(k)}=${w[i]}$, ou seja, $\vec v=${k===-1?'-':k}\vec u=${pT(w)}$.`,true)}}
+  const A=V(),B=V(),v=V(),u=B.map((x,i)=>x-A[i]);if(u.filter(x=>x).length<2||!v.some(x=>x))return null;const a=pick([2,3,-2]),b=pick([-1,1]),r=u.map((x,i)=>a*x+b*v[i]);
+  return{en:H`<p>Com $A${pcT(A)}$, $B${pcT(B)}$ e $\vec v${pcT(v)}$, calcule $\ve{AB}$, $\norm{\ve{AB}}$ e $${a}\,\ve{AB}${b<0?'-':'+'}\vec v$.</p>`,h:XS('1. Extremidade menos origem',H`$\ve{AB}=B-A=(${A.map((x,i)=>'\\'+CORC[i]+'{'+B[i]+'-'+ppT(x)+'}').join(',\\,')})=${pcT(u)}$`)+XS('2. Norma',H`$\norm{\ve{AB}}=\sqrt{${sqSumT(u)}}=${nm(u)}$`)+XS('3. Multiplicar e '+(b<0?'subtrair':'somar'),H`$${a}\,\ve{AB}${b<0?'-':'+'}\vec v=${pT(u.map(x=>a*x))}${b<0?'-':'+'}${pT(v)}$`)+XS('Resultado',H`$\ve{AB}=${pT(u)}$, $\;\norm{\ve{AB}}=${sqrtQT(Q(iDot(u,u)))}\;$ e $\;${a}\,\ve{AB}${b<0?'-':'+'}\vec v=${pT(r)}$`,true)}})}};
+FIGS.diretor=s=>{const P=Plano(s,[-4,6,-5,5]);P.reta(2,-1,L_('tq',2));setaT(P,[0,-1],[1,2],'az','v',12,14,4.2);setaT(P,[1.8,3],[1,2],'az');setaT(P,[-2.6,-3.6],[1,2],'az');const g=gStep(P.dyn);setaT(P,[-1.6,2.8],[2,4],'lr','',0,0,3,g);setaT(P,[4.6,1],[-1,-2],'rx','',0,0,3,g);P.txt([-1.6,2.8],'2v',K.lr,-12,20,g);P.txt([4.6,1],'−v',K.rx,8,2,g)};
+const rvInit=s=>{const P=Plano($('svg.pl',s),[-4,6,-3,7]),o=$('[data-out=leit]',s),A=[1,2],v=[2,1];cursores(s,[['k','$\\rx{k}$',-2,2,.5,1.5]],({k})=>{P.clear();P.reta(.5,1.5,L_('tq',1.6,'5 5'));const p=[A[0]+k*v[0],A[1]+k*v[1]];P.arrow([0,0],A,K.cz,2,'');if(k)P.arrow(A,p,K.rx,4.4,'');P.arrow(A,[3,3],K.az,3,'');P.txt([3,3],'v',K.az,-14,22);P.pt(A,'A',K.ink,-8,-10);P.pt(p,'P',K.rx,-2,24);setTeX(o,H`$P=(1,2)+${ppT(Q(Math.round(2*k),2))}\cdot(2,1)=${pT(p.map(x=>Q(Math.round(2*x),2)))}$`)})};
+W.retavet={init:rvInit};
+W.exretav={init(s){exAleat(s,[['v','Vetorial para reduzida'],['r','Reduzida para vetorial'],['p','Dois pontos']],tp=>{const m=Q(nz(-5,5),pick([1,1,1,2,3])),v1=m.d*pick([1,1,2,-1]),v=[v1,m.n*v1/m.d],b=entre(-6,6),x=m.d*entre(-3,3),A=[x,m.n*x/m.d+b];if(Math.max(...A.map(Math.abs))>12)return null;const EV=(P,w)=>H`(x,y)=${pT(P)}+k${pT(w)},\;k\in\R`;
+  if(tp==='v')return{en:H`<p>Determine a equação reduzida da reta</p>$$${EV(A,v)}$$`,h:XS('1. Declive',H`O vetor diretor é $${pcT(v)}$:$$\vd{m}=\frac{\lr{${v[1]}}}{\az{${v[0]}}}=\vd{${qT(m)}}$$`)+XS('2. Ordenada na origem',H`$A${pT(A)}$ pertence à reta $y=\vd{${co(m)}}x+\rx{b}$:<br>$${A[1]}=${ppT(m)}\cdot ${ppT(A[0])}+\rx{b}\iff\rx{b}=${b}$`)+XS('Resultado',H`$$y=${retaT(m,b)}$$`,true)};
+  if(tp==='r')return{en:H`<p>Escreva uma equação vetorial da reta</p>$$y=${retaT(m,b)}$$`,h:XS('1. Vetor diretor',H`O declive é $\vd{${qT(m)}}$: um vetor diretor é $(1,${qT(m)})$${m.d>1?H`, ou, multiplicando por $${m.d}$, $${pT([m.d,m.n])}$`:''}.`)+XS('2. Um ponto da reta',H`Com $x=0$, $y=${b}$: a reta passa em $(0,${b})$.`)+XS('Resultado',H`$$${EV([0,b],[m.d,m.n])}$$<span class="small">Há outras respostas certas: outro ponto da reta ou outro vetor diretor.</span>`,true)};
+  const B=[A[0]+v[0],A[1]+v[1]];return{en:H`<p>Escreva uma equação vetorial e a equação reduzida da reta que passa em</p>$$A${pcT(A)}\qquad B${pcT(B)}$$`,h:XS('1. Vetor diretor',H`$\ve{AB}=B-A=${pcT(v)}$`)+XS('2. Equação vetorial',H`$${EV(A,v)}$`)+XS('3. Declive e ordenada na origem',H`$m=\frac{${v[1]}}{${v[0]}}=${qT(m)}\;$ e $\;${A[1]}=${ppT(m)}\cdot ${ppT(A[0])}+b\iff b=${b}$`)+XS('Resultado',H`$${EV(A,v)}$<br>$y=${retaT(m,b)}$`,true)}})}};
+FIGS.reta3=s=>v3(s,42,V=>{const A=[2,1,1.2],v=[-.8,1.4,.9],q=k=>A.map((x,i)=>x+k*v[i]);eixos3(V,[4.4,5,4.4],{semNum:true});V.ln([A[0],A[1],0],A,L_('cz',1.2,'4 4'));V.ln([0,0,0],[A[0],A[1],0],L_('cz',1.2,'4 4'));V.ln(q(-1.2),q(2.6),L_('tq',2.4));V.arr(q(1),K.az,4,'',A);const w=q(.6);V.txt(w,'v',K.az,0,22);V.dot(A,K.ink,5);V.txt(A,'A',K.ink,-8,-11);V.dot(q(2),K.rx,5);V.txt(q(2),'A + 2v',K.rx,-10,-12)},{cx:165,cy:235});
+W.exreta3={init(s){exAleat(s,[['e','Equação por dois pontos'],['p','Pertence ou não'],['i','Interseção com um plano']],tp=>{const A=[entre(-4,4),entre(-4,4),entre(-4,4)],v=[nz(-4,4),nz(-4,4),nz(-4,4)],B=A.map((x,i)=>x+v[i]),EV=H`(x,y,z)=${pT(A)}+k${pT(v)},\;k\in\R`,N=['x','y','z'];
+  if(tp==='e')return{en:H`<p>Escreva uma equação vetorial e as equações paramétricas da reta $AB$, com</p>$$A${pcT(A)}\quad B${pcT(B)}$$`,h:XS('1. Vetor diretor',H`$\ve{AB}=B-A=${pcT(v)}$`)+XS('2. Equação vetorial',H`$${EV}$`)+XS('Resultado',H`$$\begin{cases}${N.map((n,i)=>n+'='+lcT([A[i],v[i]],['','k'])).join('\\\\')}\end{cases},\quad k\in\R$$`,true)};
+  if(tp==='p'){const k=pick([2,3,-1,-2]),P=A.map((x,i)=>x+k*v[i]),ok=rnd(2),i=rnd(3);if(!ok)P[i]+=v[i]*pick([1,-1]);const ks=P.map((x,j)=>(x-A[j])/v[j]);return{en:H`<p>Verifique se o ponto $P${pT(P)}$ pertence à reta</p>$$${EV}$$`,h:XS('1. Uma equação para cada coordenada',P.map((x,j)=>H`$${x}=${lcT([A[j],v[j]],['','k'])}\iff k=${ks[j]}$`).join('<br>'))+XS('Resultado',ok?H`O valor de $k$ é sempre $${k}$: $P$ pertence à reta.`:'Os valores de $k$ não são todos iguais: $P$ não pertence à reta.',true)}}
+  const i=rnd(3),k=pick([1,2,-1,-2]);A[i]=-k*v[i];if(Math.abs(A[i])>8)return null;const P=A.map((x,j)=>x+k*v[j]),pl=['yOz','xOz','xOy'][i];return{en:H`<p>Determine o ponto em que a reta corta o plano $${pl}$:</p>$$(x,y,z)=${pT(A)}+k${pT(v)},\;k\in\R$$`,h:XS('1. Equação do plano',H`No plano $${pl}$, $${N[i]}=0$.`)+XS('2. Calcular k',H`$${lcT([A[i],v[i]],['','k'])}=0\iff k=${k}$`)+XS('3. Substituir',[0,1,2].filter(j=>j!==i).map(j=>H`$${N[j]}=${A[j]}+${ppT(v[j])}\cdot ${ppT(k)}=${P[j]}$`).join('<br>'))+XS('Resultado',H`O ponto é $${pT(P)}$.`,true)}})}};
+MCQS.vet=[
+  [H`Com $A(4,-1)$ e $B(1,3)$, $\ve{AB}$ é igual a…`,'$(-3,4)$',['$(3,-4)$','$(5,2)$','$(4,-3)$'],H`$B-A=(1-4,\;3-(-1))=(-3,4)$.`],
+  [H`$\ve{PQ}-\ve{RQ}$ é igual a…`,H`$\ve{PR}$`,[H`$\ve{RP}$`,H`$\ve{QR}$`,H`$\vec0$`],H`$-\ve{RQ}=\ve{QR}$, logo $\ve{PQ}+\ve{QR}=\ve{PR}$.`],
+  [H`Qual destes vetores é colinear com $\vec u(-2,5)$?`,'$(4,-10)$',['$(5,-2)$','$(-4,-10)$','$(2,5)$'],H`$(4,-10)=-2\cdot(-2,5)$.`],
+  [H`Um vetor diretor da reta $y=-3x+2$ é…`,'$(1,-3)$',['$(-3,1)$','$(-3,2)$','$(1,2)$'],H`É $(1,m)$, com $m=-3$.`],
+  [H`O ponto da reta $(x,y)=(2,-1)+k(3,4)$ que corresponde a $k=-1$ é…`,'$(-1,-5)$',['$(5,3)$','$(1,3)$','$(-1,3)$'],H`$(2-3,\;-1-4)=(-1,-5)$.`],
+  [H`$\norm{\vec u}=4$. A norma de $-3\vec u$ é…`,'$12$',['$-12$','$1$','$7$'],H`$|-3|\cdot4=12$. Uma norma nunca é negativa.`]];
+FIGS.navio=s=>{const P=Plano(s,[-6,12,-4,14],{passo:2});P.seg([-4,1],[11,11],L_('tq',2.2));[0,1,2,3,4].forEach(k=>{const p=[-4+3*k,1+2*k];P.dot(p,K.az,4.5);P.txt(p,(10+k)+' h',K.az,-14,-11,null,'')});P.arrow([-4,1],[-1,3],K.az,3.4,'');P.pt([8,8],'R',K.vm,8,16)};
+FIGS.terco=s=>{const P=Plano(s,[-5,8,-5,8]);P.seg([-3,-1],[6,5],L_('tq',2.6));const g=gStep(P.dyn);P.arrow([-3,-1],[0,1],K.az,3.6,'',g);P.arrow([0,1],[3,3],K.lr,3.6,'',g);P.pt([0,1],'P',K.ink,-8,-12,g);P.pt([3,3],'Q',K.ink,-8,-12,g);P.pt([-3,-1],'A',K.ink,-22,14);P.pt([6,5],'B')};
+capaCenas({init:v=>Plano(v,[-1,8,-1,8],{semNum:true}),n:3,
+  leg:k=>[H`Primeiro o deslocamento $\az{\vec u}$…`,H`… depois o deslocamento $\lr{\vec v}$.`,H`O deslocamento total é a soma $\rx{\vec u+\vec v}$.`][k],
+  draw(P,k,u){P.clear();const a=[4,1.4],b=[2,4],q=(p,v,t)=>[p[0]+v[0]*t,p[1]+v[1]*t];const O=[.6,.6],A=q(O,a,1),B=q(A,b,1);P.arrow(O,q(O,a,k===0?Math.max(.05,u):1),K.az,4,'');if(k>=1)P.arrow(A,q(A,b,k===1?Math.max(.05,u):1),K.lr,4,'');if(k===2)P.arrow(O,q(O,[6,5.4],Math.max(.05,u)),K.rx,4.4,'');P.dot(O,K.ink,5)}});
+
+start();
+</script>
+</body>
+</html>

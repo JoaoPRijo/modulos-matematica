@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: continuidade num ponto, funções por ramos, teorema do valor intermédio e método da bisseção. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>3. Continuidade · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Derivadas de Funções e Aplicações</p>
+      <h1>Continuidade</h1>
+      <p class="lead">Um gráfico sem saltos nem falhas. Se uma função contínua passa de negativa a positiva, tem de se anular pelo caminho.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-con"><span><b>Continuidade num ponto</b><span class="small muted">Definição, operações e funções por ramos.</span></span></li>
+      <li data-go="sec-tvi"><span><b>Teorema do valor intermédio</b><span class="small muted">O teorema, a existência de zeros e a justificação completa.</span></span></li>
+      <li data-go="sec-bis"><span><b>Método da bisseção</b><span class="small muted">Dividir o intervalo ao meio e controlar o erro.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">A taxa de juro de um crédito.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../limites/index.html#laterais">Limites laterais</a>, <a href="../limites/index.html#ind-ponto">indeterminação \(\frac00\)</a> e <a href="../../funcoes-numeros-complexos/racionais-modulo-raizes/index.html#sec-ram">funções definidas por ramos</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: CONTINUIDADE NUM PONTO -->
+<section class="slide secao" data-id="sec-con" data-title="Continuidade num ponto" data-sec="Continuidade num ponto">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 5</p>
+      <h1>Continuidade num ponto</h1>
+      <p class="lead">O valor da função é o que se esperava ao ver os valores vizinhos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="continua" data-title="Função contínua num ponto" data-sec="Continuidade num ponto">
+<div class="wrap">
+  <h2>Função contínua num ponto</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(f\) é <b>contínua</b> em \(a\in D_f\) se</p>
+\[\lim_{x\to a}f(x)=f(a)\]
+</div>
+<div class="box nota step"><span class="k">O que é preciso verificar</span>
+<ol>
+<li>\(f(a)\) existe.</li>
+<li>O limite existe: os limites laterais são iguais.</li>
+<li>O limite é igual a \(f(a)\).</li>
+</ol>
+</div>
+<div class="box prop step"><span class="k">Funções contínuas no seu domínio</span>
+<ul>
+<li>Polinomiais, racionais, raízes, exponenciais, logarítmicas, seno, cosseno e tangente.</li>
+<li>A soma, a diferença, o produto, o quociente e a composta de funções contínuas.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Consequência</span>
+<p>Só é preciso estudar a continuidade nos pontos em que a expressão <b>muda</b>, como nas funções por ramos.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gcon" style="--grh:42vh" role="img" aria-label="Gráfico de uma função contínua ou com uma descontinuidade em x igual a 1"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cont-ramos" data-title="Exemplo: continuidade de uma função por ramos" data-sec="Continuidade num ponto">
+<div class="wrap">
+  <h2>Exemplo: continuidade de uma função por ramos</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Averigue se \(f\) é contínua em \(x=2\):</p>
+\[f(x)=\begin{cases}x^2-1&\text{se }x\le2\\5-x&\text{se }x\gt 2\end{cases}\]
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(f(2)=2^2-1=3\)</p>
+<p class="step">Esquerda: \(\lim_{x\to2^-}(x^2-1)=3\)</p>
+<p class="step">Direita: \(\lim_{x\to2^+}(5-x)=3\)</p>
+<p class="step">\(\lim_{x\to2}f(x)=3=f(2)\): \(f\) é contínua em \(2\). Nos outros pontos também é, porque cada ramo é um polinómio. Logo, é contínua em \(\R\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine \(k\) para que \(g\) seja contínua em \(x=3\):</p>
+\[g(x)=\begin{cases}\dfrac{x^2-9}{x-3}&\text{se }x\ne3\\[1em]2k&\text{se }x=3\end{cases}\]
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\lim_{x\to3}\dfrac{x^2-9}{x-3}=\lim_{x\to3}(x+3)=6\)</p>
+<p class="step">\(g(3)=2k\)</p>
+<p class="step">\(2k=6\iff k=3\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Calcular só os dois limites laterais e esquecer \(f(a)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cont" data-title="Exercício aleatório: continuidade" data-sec="Continuidade num ponto" data-w="excont">
+<div class="wrap">
+  <h2>Exercício aleatório: continuidade</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Três valores: à esquerda, à direita e no ponto.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: TEOREMA DO VALOR INTERMÉDIO -->
+<section class="slide secao" data-id="sec-tvi" data-title="Teorema do valor intermédio" data-sec="Teorema do valor intermédio">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 5</p>
+      <h1>Teorema do valor intermédio</h1>
+      <p class="lead">Uma função contínua não salta valores.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="tvi" data-title="Teorema do valor intermédio" data-sec="Teorema do valor intermédio">
+<div class="wrap">
+  <h2>Teorema do valor intermédio</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Teorema do valor intermédio (Bolzano-Cauchy)</span>
+<p>Se \(f\) é <b>contínua</b> em \([a,b]\) e \(k\) está entre \(f(a)\) e \(f(b)\), então existe pelo menos um \(c\in\,]a,b[\) tal que \(f(c)=k\).</p>
+</div>
+<div class="box teo step"><span class="k">Corolário: existência de zeros</span>
+<p>Se \(f\) é contínua em \([a,b]\) e \(f(a)\cdot f(b)\lt 0\), então \(f\) tem pelo menos um <b>zero</b> em \(]a,b[\).</p>
+</div>
+<div class="box ideia step"><span class="k">O que o teorema não diz</span>
+<ul>
+<li>Não diz <b>quantas</b> soluções há nem <b>quais</b> são.</li>
+<li>Se \(f(a)\) e \(f(b)\) têm o mesmo sinal, nada se conclui.</li>
+<li>Sem continuidade, a conclusão pode falhar.</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" data-fig="tvi" style="--grh:42vh" role="img" aria-label="Função contínua em a b e reta horizontal y igual a k"></svg></div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tvi-exemplo" data-title="Exemplo: mostrar que uma equação tem solução" data-sec="Teorema do valor intermédio">
+<div class="wrap">
+  <h2>Exemplo: mostrar que uma equação tem solução</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Mostre que a equação \(x^3+x=1\) tem pelo menos uma solução em \(]0,1[\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: definir a função</span>
+<p class="step">\(x^3+x=1\iff x^3+x-1=0\). Seja \(f(x)=x^3+x-1\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: continuidade</span>
+<p class="step">\(f\) é um polinómio: é contínua em \(\R\) e, em particular, em \([0,1]\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: sinais nos extremos</span>
+<p class="step">\(f(0)=-1\lt 0\;\) e \(\;f(1)=1\gt 0\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: conclusão</span>
+<p class="step">\(f(0)\cdot f(1)\lt 0\). Pelo corolário do teorema do valor intermédio, existe \(c\in\,]0,1[\) com \(f(c)=0\), ou seja, \(c^3+c=1\).</p>
+</div>
+<div class="box nota step"><span class="k">Uma só solução</span>
+<p>\(f\) é estritamente crescente, por ser soma de \(x^3\) e de \(x-1\), que são estritamente crescentes. Por isso, a solução é única.</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Não referir a <b>continuidade</b>. Sem ela, a troca de sinal não garante um zero: \(f(x)=\frac1x\) muda de sinal entre \(-1\) e \(1\) e nunca se anula.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tvi" data-title="Exercício aleatório: teorema do valor intermédio" data-sec="Teorema do valor intermédio" data-w="extvi">
+<div class="wrap">
+  <h2>Exercício aleatório: teorema do valor intermédio</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Passe tudo para um membro antes de definir a função.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: MÉTODO DA BISSEÇÃO -->
+<section class="slide secao" data-id="sec-bis" data-title="Método da bisseção" data-sec="Método da bisseção">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 5</p>
+      <h1>Método da bisseção</h1>
+      <p class="lead">O teorema garante que há um zero. Este método encontra-o, com o erro que se quiser.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="bissecao" data-title="Método da bisseção" data-sec="Método da bisseção" data-w="biss">
+<div class="wrap">
+  <h2>Método da bisseção</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 300" style="--grh:38vh" role="img" aria-label="Gráfico da função e intervalo atual da bisseção"></svg></div>
+<div class="ctrl"><button class="btn primary" type="button" data-act="passo">Passo seguinte</button><button class="btn" type="button" data-act="zero">Recomeçar</button></div>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+</div>
+<div>
+<div class="box prop"><span class="k">Passos, com \(f\) contínua e \(f(a)\cdot f(b)\lt 0\)</span>
+<ol>
+<li>Calcular o ponto médio \(m=\dfrac{a+b}2\) e \(f(m)\).</li>
+<li>Ficar com a metade em que \(f\) <b>muda de sinal</b>.</li>
+<li>Repetir até o intervalo ser pequeno.</li>
+</ol>
+</div>
+<div data-out="tab" style="min-height:12em"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="erro-bissecao" data-title="Exemplo: quantos passos são precisos" data-sec="Método da bisseção">
+<div class="wrap">
+  <h2>Exemplo: quantos passos são precisos</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Amplitude ao fim de \(n\) passos</span>
+<p>Em cada passo, a amplitude do intervalo passa a metade:</p>
+\[\frac{b-a}{2^n}\]
+<p>O zero está dentro do intervalo. Por isso, a distância entre o zero e qualquer ponto do intervalo é menor do que essa amplitude.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Para aproximar \(\sqrt2\) a partir de \([1,2]\), quantos passos garantem um intervalo de amplitude inferior a \(0{,}01\)?</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{2-1}{2^n}\lt 0{,}01\iff2^n\gt 100\)</p>
+<p class="step">\(2^6=64\;\) e \(\;2^7=128\): bastam \(7\) passos.</p>
+</div>
+<div class="box ex step"><span class="k">Com logaritmos</span>
+<p class="step">\(2^n\gt 100\iff n\gt \log_2100=\dfrac{\ln100}{\ln2}\approx6{,}64\)</p>
+<p class="step">O menor inteiro é \(n=7\).</p>
+</div>
+<div class="box ideia step"><span class="k">Vantagem e desvantagem</span>
+<p>O método funciona sempre que há continuidade e mudança de sinal. É seguro, mas lento: ganha-se uma casa decimal em cada \(3\) ou \(4\) passos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-bis" data-title="Exercício aleatório: dois passos da bisseção" data-sec="Método da bisseção" data-w="exbis">
+<div class="wrap">
+  <h2>Exercício aleatório: dois passos da bisseção</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Em cada passo, só interessa o sinal de \(f(m)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-cont" data-title="Perguntas rápidas: continuidade" data-sec="Método da bisseção" data-w="mcq" data-set="ct">
+<div class="wrap">
+  <h2>Perguntas rápidas: continuidade</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(f\) é contínua em \(a\)?</div></div><div class="fc-b"><div>Quando \(\lim_{x\to a}f(x)=f(a)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que três valores se comparam numa função por ramos?</div></div><div class="fc-b"><div>Limite à esquerda, limite à direita e \(f(a)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Os polinómios são contínuos em que conjunto?</div></div><div class="fc-b"><div>Em \(\R\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Uma função racional é contínua em que conjunto?</div></div><div class="fc-b"><div>No seu domínio.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde pode falhar a continuidade numa função por ramos?</div></div><div class="fc-b"><div>Nos pontos em que a expressão muda.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição exige o teorema do valor intermédio?</div></div><div class="fc-b"><div>\(f\) contínua em \([a,b]\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que garante \(f(a)\cdot f(b)\lt 0\), com \(f\) contínua?</div></div><div class="fc-b"><div>Pelo menos um zero em \(]a,b[\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O teorema diz quantos zeros há?</div></div><div class="fc-b"><div>Não. Diz que há pelo menos um.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o ponto médio de \([a,b]\)?</div></div><div class="fc-b"><div>\(m=\dfrac{a+b}2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que metade se escolhe na bisseção?</div></div><div class="fc-b"><div>Aquela em que \(f\) muda de sinal.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a amplitude ao fim de \(n\) passos?</div></div><div class="fc-b"><div>\(\dfrac{b-a}{2^n}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantos passos reduzem a amplitude \(8\) vezes?</div></div><div class="fc-b"><div>\(3\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Continuidade em \(a\)</h3><div class="small">\(\lim_{x\to a}f(x)=f(a)\): o limite existe e é igual ao valor da função.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Funções por ramos</h3><div class="small">Comparar os limites laterais e \(f(a)\) no ponto em que a expressão muda.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Valor intermédio</h3><div class="small">\(f\) contínua em \([a,b]\) toma todos os valores entre \(f(a)\) e \(f(b)\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Existência de zeros</h3><div class="small">Contínua e \(f(a)\cdot f(b)\lt 0\): há pelo menos um zero em \(]a,b[\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Bisseção</h3><div class="small">Ponto médio, sinal de \(f(m)\) e metade em que muda o sinal.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Erro</h3><div class="small">Amplitude \(\frac{b-a}{2^n}\) ao fim de \(n\) passos.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Averiguar</span>
+<p>\(f(x)=\begin{cases}2x+1&\text{se }x\lt 1\\x^2+3&\text{se }x\ge1\end{cases}\) é contínua em \(x=1\)?</p>
+</div>
+<div class="box erro"><span class="k">2. Parâmetro</span>
+<p>Determine \(k\) para que \(f(x)=\begin{cases}x+k&\text{se }x\le2\\3x-1&\text{se }x\gt 2\end{cases}\) seja contínua em \(\R\).</p>
+</div>
+<div class="box erro"><span class="k">3. Existência de solução</span>
+<p>Mostre que \(x^3-4x+1=0\) tem uma solução em \(]1,2[\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Bisseção</span>
+<p>Com \(f(x)=x^2-5\) e \([2,3]\), faça dois passos do método da bisseção.</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>Esquerda: \(3\). Direita: \(4\), que é \(f(1)\). Não é contínua.</li>
+<li>\(2+k=5\iff k=3\)</li>
+<li>\(f\) é um polinómio, logo é contínua. \(f(1)=-2\lt 0\) e \(f(2)=1\gt 0\): há um zero em \(]1,2[\).</li>
+<li>\(f(2{,}5)=1{,}25\gt 0\): \([2;\;2{,}5]\). \(\;f(2{,}25)=0{,}0625\gt 0\): \([2;\;2{,}25]\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Ponto isolado</span>
+<p>Determine \(k\) para que \(f(x)=\begin{cases}\frac{x^2+x-6}{x-2}&\text{se }x\ne2\\k&\text{se }x=2\end{cases}\) seja contínua.</p>
+</div>
+<div class="box erro"><span class="k">6. Valor intermédio</span>
+<p>\(f\) é contínua em \([1,4]\), com \(f(1)=2\) e \(f(4)=9\). Mostre que \(f(x)=5\) tem solução.</p>
+</div>
+<div class="box erro"><span class="k">7. Exponencial</span>
+<p>Mostre que \(e^x=3-x\) tem uma solução em \(]0,1[\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Número de passos</span>
+<p>A partir de um intervalo de amplitude \(1\), quantos passos garantem amplitude inferior a \(0{,}001\)?</p>
+</div>
+<div class="box erro"><span class="k">9. Dois parâmetros</span>
+<p>Determine \(a\) e \(b\) para que \(f(x)=\begin{cases}2&\text{se }x\le0\\ax+b&\text{se }0\lt x\lt 3\\8&\text{se }x\ge3\end{cases}\) seja contínua.</p>
+</div>
+<div class="box erro"><span class="k">10. Aplicar com cuidado</span>
+<p>\(f(x)=\frac1{x-1}\) tem \(f(0)\lt 0\) e \(f(2)\gt 0\). Tem um zero em \(]0,2[\)? Explique.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\frac{(x-2)(x+3)}{x-2}=x+3\to5\): \(\;k=5\)</li>
+<li>\(f\) é contínua em \([1,4]\) e \(2\lt 5\lt 9\). Pelo teorema do valor intermédio, existe \(c\in\,]1,4[\) com \(f(c)=5\).</li>
+<li>\(f(x)=e^x+x-3\) é contínua, \(f(0)=-2\lt 0\) e \(f(1)=e-2\gt 0\).</li>
+<li>\(\frac1{2^n}\lt 0{,}001\iff2^n\gt 1000\): \(\;n=10\), porque \(2^{10}=1024\).</li>
+<li>Em \(0\): \(b=2\). Em \(3\): \(3a+2=8\iff a=2\).</li>
+<li>Não. \(\frac1{x-1}\) nunca é \(0\). O teorema não se aplica, porque \(f\) não está definida em \(x=1\) e não é contínua em \([0,2]\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: descobrir a taxa de juro de um crédito com a bisseção.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-credito" data-title="Aplicação: descobrir a taxa de juro de um crédito" data-sec="Explorar em casa" data-w="credito">
+<div class="wrap">
+  <h2>Aplicação: descobrir a taxa de juro de um crédito</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um crédito de \(1000\) € é pago em três prestações anuais de \(380\) €, a primeira ao fim de um ano. Qual é a taxa de juro anual?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Escrever a equação</span>
+<p>Com a taxa \(r\), seja \(x=1+r\). A dívida multiplica-se por \(x\) em cada ano e, depois, paga-se \(380\) €:</p>
+<p class="step">1.º ano: \(1000x-380\)</p>
+<p class="step">2.º ano: \((1000x-380)x-380\)</p>
+<p class="step">3.º ano: \(1000x^3-380x^2-380x-380=0\)</p>
+</div>
+<div class="box ex step"><span class="k">Localizar a solução</span>
+<p class="step">\(f(1)=-140\lt 0\;\) e \(\;f(1{,}1)=73{,}2\gt 0\)</p>
+<p class="step">\(f\) é contínua: há uma solução em \(]1;\;1{,}1[\).</p>
+</div>
+</div>
+<div>
+<div class="box ex"><span class="k">Bisseção</span>
+<div class="leit" data-out="leit" style=min-height:11em></div>
+<div class="ctrl"><button class="btn primary" type="button" data-act="passo">Passo seguinte</button><button class="btn" type="button" data-act="zero">Recomeçar</button></div>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>A taxa é cerca de \(6{,}85\%\). Não há uma fórmula simples para esta equação do 3.º grau, mas a bisseção resolve-a com poucos cálculos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-dois" data-title="Exemplo: separar várias soluções" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: separar várias soluções</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Mostre que \(f(x)=x^3-3x+1\) tem três zeros e indique um intervalo de amplitude \(1\) para cada um.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Tabela de valores</span>
+<p class="step"><table class="tab"><tr><th>\(x\)</th><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td></tr><tr><th>\(f(x)\)</th><td>\(-1\)</td><td>\(3\)</td><td>\(1\)</td><td>\(-1\)</td><td>\(3\)</td></tr></table></p>
+</div>
+<div class="box ex step"><span class="k">Mudanças de sinal</span>
+<p>\(f\) é um polinómio, logo é contínua. Há um zero em cada um dos intervalos:</p>
+<p class="step">\(]-2,-1[\), \(\;]0,1[\;\) e \(\;]1,2[\)</p>
+</div>
+<div class="box ex step"><span class="k">Não há mais zeros</span>
+<p class="step">Um polinómio do 3.º grau tem, no máximo, três zeros.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gtres" style="--grh:42vh" role="img" aria-label="Gráfico da função com três zeros"></svg>
+<div class="box ideia step"><span class="k">Em geral</span>
+<p>Uma tabela de valores com vários pontos ajuda a separar as soluções antes de usar a bisseção.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const nd=(v,n)=>dZ(Math.round(v*10**n)/10**n,n);
+FIGS.gcon=s=>{const P=Graf(s,{x:[-2.4,4.6],y:[-1.4,5]}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),D={c:['É contínua em $1$','O limite é $2$ e $f(1)=2$.',P=>{P.fn(x=>x*.5+1.5,K.tq,null,null,3.2);P.dot([1,2],K.vd,6.5)}],s:['Não é contínua: salto','Os limites laterais são diferentes: não existe limite.',P=>{P.fn(x=>.5*x+1,K.tq,null,1,3.2);P.fn(x=>-.6*x+4,K.tq,1,null,3.2);P.dot([1,1.5],K.vm,6.5);P.oco([1,3.4],K.vm,6)}],f:['Não é contínua: valor fora do sítio','O limite é $2$, mas $f(1)=3{,}5$.',P=>{P.fn(x=>.5*x+1.5,K.tq,null,null,3.2);P.oco([1,2],K.vm,6);P.dot([1,3.5],K.vm,6.5)}],i:['Não é contínua: limite infinito','$f(x)$ cresce sem limite perto de $1$.',P=>{P.fn(x=>.35/(x-1)**2+.4,K.tq,null,.75,3.2);P.fn(x=>.35/(x-1)**2+.4,K.tq,1.25,null,3.2);P.dot([1,1],K.vm,6.5);P.vl(1,'cz','5 5')}]},d=k=>{P.clear();D[k][2](P);setTeX(o,BX(k==='c'?'def':'erro',D[k][0],'<p>'+D[k][1]+'</p>'))};segBtns($('[data-out=tseg]',sl),[['c','contínua'],['s','salto'],['f','valor diferente'],['i','limite infinito']],d,'c');d('c')};
+FIGS.tvi=s=>{const P=Graf(s,{x:[-.6,6.6],y:[-3.2,4.6],semNum:true}),sl=s.closest('.slide'),F={u:x=>-2+.16*(x-1)**2+.35*(x-1),v:x=>-2+(x-1)*1.1+2.1*Math.sin((x-1)*PI2)},a=1,b=5.4,PI2_=0;let k='u',C;const d=()=>{if(!C)return;const f=F[k],fa=f(a),fb=f(b),y=fa+(fb-fa)*C.v.k/20;P.clear();P.fn(f,'var(--line)',null,null,1.8);P.fn(f,K.tq,a,b,3.4);[[a,'a'],[b,'b']].forEach(([x,t])=>{P.seg([x,0],[x,f(x)],L_('cz',1.4,'4 4'));P.dot([x,f(x)],K.tq,6);P.txt([x,0],t,K.az,-4,f(x)>0?20:-8)});P.seg([0,fa],[a,fa],L_('cz',1.4,'4 4'));P.seg([0,fb],[b,fb],L_('cz',1.4,'4 4'));P.txt([0,fa],'f(a)',K.lr,-34,5);P.txt([0,fb],'f(b)',K.lr,-34,5);P.hl(y,'rx','');P.txt([6.3,y],'k',K.rx,-4,-8);let n=0;for(let x=a;x<b;x+=.004){if((f(x)-y)*(f(x+.004)-y)<=0){n++;P.seg([x,0],[x,y],L_('vd',1.8,'4 4'));P.dot([x,y],K.vd,6.5);P.dot([x,0],K.vd,5)}}};segBtns($('[data-out=tseg]',sl),[['u','uma solução'],['v','várias soluções']],x=>{k=x;d()},'u');C=cursores(sl,[['k','Valor $k$',1,19,1,9]],d,{k:()=>''});d()};
+const PI2=1.45*Math.PI/2;
+FIGS.gtres=s=>{const P=Graf(s,{x:[-2.9,2.9],y:[-3.4,4.4]}),f=x=>x**3-3*x+1;P.fn(f,K.tq,null,null,3.2);[[-2,-1],[0,1],[1,2]].forEach(([a,b])=>{P.seg([a,0],[b,0],'stroke:'+K.vd+';stroke-width:7;opacity:.4');let l=a,h=b;for(let i=0;i<30;i++){const m=(l+h)/2;(f(l)*f(m)<=0)?h=m:l=m}P.dot([l,0],K.vd,6)});[-2,-1,0,1,2].forEach(x=>P.dot([x,f(x)],K.lr,5))};
+W.biss={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),t=$('[data-out=tab]',s),D={r:['x^2-2',x=>x*x-2,1,2,[-2.4,2.6],1],c:['x^3+x-1',x=>x**3+x-1,0,1,[-1.4,1.5],.5],k:[H`\cos x-x`,x=>Math.cos(x)-x,0,1,[-.9,1.4],.5]};let k='r',L;
+  const d=()=>{const [tx,f,a0,b0,Y,ty]=D[k],q=L[L.length-1],[a,b]=q,m=(a+b)/2,n=L.length-1,dc=Math.min(6,n+1);svg.innerHTML='';const P=Graf(svg,{x:[a0-.14,b0+.14],y:Y,tx:.25,ty});P.path([[a,Y[0]],[b,Y[0]],[b,Y[1]],[a,Y[1]]],'fill:'+K.rx+';fill-opacity:.13;stroke:none',null,true);P.fn(f,K.tq,null,null,3);P.dot([a,0],f(a)>0?K.vd:K.vm,6);P.dot([b,0],f(b)>0?K.vd:K.vm,6);P.seg([m,0],[m,f(m)],L_('lr',2,'4 4'));P.dot([m,f(m)],K.lr,6);
+    setTeX(o,H`<p style="margin:.2em 0">$f(x)=${tx}$, intervalo atual $[${nd(a,6)};\;${nd(b,6)}]$, amplitude $${nd(b-a,6)}$.</p><p style="margin:.2em 0">Ponto médio: $m=${nd(m,7)}\;$ e $\;f(m)${f(m)>0?'>':'<'}0$.</p>`);
+    const R=L.slice(-6).map((q,i)=>{const N=L.length-Math.min(6,L.length)+i,[a,b]=q,m=(a+b)/2;return`<tr><td>${N+1}</td><td>$${nd(a,5)}$</td><td>$${nd(b,5)}$</td><td>$${nd(m,5)}$</td><td class="${f(m)>0?'pos':'neg'}">${f(m)>0?'+':'−'}</td></tr>`}).join('');setTeX(t,H`<div class="tbl-wrap"><table class="tab"><tr><th>Passo</th><th>$a$</th><th>$b$</th><th>$m$</th><th>$f(m)$</th></tr>${R}</table></div>`)};
+  const z=()=>{L=[[D[k][2],D[k][3]]];d()};$('[data-act=passo]',s).addEventListener('click',()=>{if(L.length>14)return z();const [a,b]=L[L.length-1],m=(a+b)/2,f=D[k][1];L.push(f(a)*f(m)<0?[a,m]:[m,b]);d()});$('[data-act=zero]',s).addEventListener('click',z);segBtns($('[data-out=tseg]',s),[['r','$x^2-2$'],['c','$x^3+x-1$'],['k',H`$\cos x-x$`]],x=>{k=x;z()},'r');z()}};
+W.credito={init(s){const o=$('[data-out=leit]',s),f=x=>1000*x**3-380*x*x-380*x-380;let L;const d=()=>{const R=L.slice(-5).map((q,i)=>{const N=L.length-Math.min(5,L.length)+i,[a,b]=q,m=(a+b)/2;return`<tr><td>${N+1}</td><td>$${nd(a,5)}$</td><td>$${nd(b,5)}$</td><td>$${nd(m,5)}$</td><td class="${f(m)>0?'pos':'neg'}">${f(m)>0?'+':'−'}</td></tr>`}).join(''),[a,b]=L[L.length-1];setTeX(o,H`<div class="tbl-wrap"><table class="tab"><tr><th>Passo</th><th>$a$</th><th>$b$</th><th>$m$</th><th>$f(m)$</th></tr>${R}</table></div><p style="margin:.3em 0">A taxa está entre $${nd((a-1)*100,3)}\%$ e $${nd((b-1)*100,3)}\%$.</p>`)},z=()=>{L=[[1,1.1]];d()};$('[data-act=passo]',s).addEventListener('click',()=>{if(L.length>10)return z();const [a,b]=L[L.length-1],m=(a+b)/2;L.push(f(a)*f(m)<0?[a,m]:[m,b]);d()});$('[data-act=zero]',s).addEventListener('click',z);z()}};
+const lin=(a,b)=>polyT([a,b],'x'),xt=a=>H`x\to ${a<0?a:' '+a}`;
+W.excont={init(s){exAleat(s,[['a','Averiguar'],['k','Parâmetro'],['p','Ponto isolado']],tp=>{const c=entre(-2,3);
+  if(tp==='p'){const p=entre(-5,5);if(p===c)return null;const L=c-p,m=pick([1,1,2,3]);if(L%m)return null;return{en:H`<p>Determine $k$ para que $f$ seja contínua em $x=${c}$.</p>$$f(x)=\begin{cases}\dfrac{${polyT([1,-c-p,c*p],'x')}}{${xm(c)}}&\text{se }x\ne ${c}\\[1em]${m===1?'k':m+'k'}&\text{se }x=${c}\end{cases}$$`,h:XS('1. Limite',H`$$\lim_{${xt(c)}}\frac{${xmp(c)}${xmp(p)}}{${xm(c)}}=\lim_{${xt(c)}}(${xm(p)})=${L}$$`)+XS('2. Valor no ponto',H`$f(${c})=${m===1?'k':m+'k'}$`)+XS('Resultado',H`$${m===1?'':m+'k='+L+H`\iff `}k=${L/m}$`,true)}}
+  const m1=nz(-3,3),m2=nz(-3,3),q=rnd(2);
+  if(tp==='k'){const e=entre(-6,6),R=q?c*c+e:m2*c+e,E2=q?polyT([1,0,e],'x'):lin(m2,e),t=rnd(2);if(t===0){const k=R-m1*c;return{en:H`<p>Determine $k$ para que $f$ seja contínua em $\R$.</p>$$f(x)=\begin{cases}${co(m1)}x+k&\text{se }x\le ${c}\\${E2}&\text{se }x>${c}\end{cases}$$`,h:XS('1. À esquerda e no ponto',H`$\lim_{${xt(c)}^-}f(x)=f(${c})=${m1*c}+k$`)+XS('2. À direita',H`$\lim_{${xt(c)}^+}(${E2})=${R}$`)+XS('Resultado',H`$${m1*c}+k=${R}\iff k=${k}$`,true)}}
+    const b=entre(-6,6);if(!c)return null;const k=Q(R-b,c);return{en:H`<p>Determine $k$ para que $f$ seja contínua em $\R$.</p>$$f(x)=\begin{cases}${lin(1,0).replace('x','kx')}${sg(b)}&\text{se }x<${c}\\${E2}&\text{se }x\ge ${c}\end{cases}$$`,h:XS('1. À esquerda',H`$\lim_{${xt(c)}^-}(kx${sg(b)})=${co(c)}k${sg(b)}$`)+XS('2. À direita e no ponto',H`$\lim_{${xt(c)}^+}f(x)=f(${c})=${R}$`)+XS('Resultado',H`$${co(c)}k${sg(b)}=${R}\iff k=${qT(k)}$`,true)}}
+  const ok=rnd(2),b1=entre(-6,6),L=m1*c+b1,e=q?(ok?L-c*c:entre(-6,6)):(ok?L-m2*c:entre(-6,6)),R=q?c*c+e:m2*c+e,E2=q?polyT([1,0,e],'x'):lin(m2,e);if((!q&&m1===m2)||(!ok&&L===R)||Math.abs(e)>14)return null;const eq=rnd(2);return{en:H`<p>Averigue se $f$ é contínua em $x=${c}$.</p>$$f(x)=\begin{cases}${lin(m1,b1)}&\text{se }x${eq?H`\le`:'<'} ${c}\\${E2}&\text{se }x${eq?'>':H`\ge`} ${c}\end{cases}$$`,h:XS('1. Valor no ponto',H`$f(${c})=${eq?L:R}$`)+XS('2. Limites laterais',H`$\lim_{${xt(c)}^-}f(x)=${L}\;$ e $\;\lim_{${xt(c)}^+}f(x)=${R}$`)+XS('Resultado',L===R?H`O limite é $${L}=f(${c})$: $f$ é contínua em $${c}$.`:H`Os limites laterais são diferentes: $f$ não é contínua em $${c}$.`,true)}})}};
+W.extvi={init(s){exAleat(s,[['p','Polinómio'],['e','Exponencial'],['v','Valor intermédio']],tp=>{
+  if(tp==='e'){const m=entre(1,4),k=entre(2,Math.floor(Math.E+m)),fb=Math.E+m-k;if(fb<=.05)return null;return{en:H`<p>Mostre que a equação $e^x=${lin(-m,k)}$ tem pelo menos uma solução em $]0,1[$.</p>`,h:XS('1. Definir a função',H`$f(x)=e^x${sg(m)==='+1'?'+':sg(m)}x${sg(-k)}$`)+XS('2. Continuidade',H`É a soma de uma exponencial e de um polinómio: é contínua em $[0,1]$.`)+XS('3. Extremos',H`$f(0)=1${sg(-k)}=${1-k}<0\;$ e $\;f(1)=e${sg(m-k)}\approx ${dT(fb,2)}>0$`)+XS('Resultado','Pelo corolário do teorema do valor intermédio, $f$ tem um zero em $]0,1[$, que é solução da equação.',true)}}
+  const p=nz(-5,5),q=entre(-9,9),c=entre(-3,2),f=x=>x**3+p*x+q,A=f(c),B=f(c+1),F=polyT([1,0,p,q],'x'),va=x=>H`${ppT(x)}^3${st(p,'\\cdot'+ppT(x)).replace(/^([+-])\\cdot/,'$1')}${sg(q)}`;
+  if(tp==='p'){if(A*B>=0)return null;return{en:H`<p>Mostre que a equação $x^3=${polyT([-p,-q],'x')}$ tem pelo menos uma solução em $]${c},${c+1}[$.</p>`,h:XS('1. Definir a função',H`$f(x)=${F}$`)+XS('2. Continuidade',H`É um polinómio: é contínua em $[${c},${c+1}]$.`)+XS('3. Extremos',H`$f(${c})=${A}${A>0?'>':'<'}0\;$ e $\;f(${c+1})=${B}${B>0?'>':'<'}0$`)+XS('Resultado',H`$f(${c})\cdot f(${c+1})<0$: há pelo menos um zero em $]${c},${c+1}[$.`,true)}}
+  const lo=Math.min(A,B),hi=Math.max(A,B);if(hi-lo<3)return null;const k=entre(lo+1,hi-1);if(!k)return null;return{en:H`<p>Com $f(x)=${F}$, mostre que existe $c\in\,]${c},${c+1}[$ tal que $f(c)=${k}$.</p>`,h:XS('1. Continuidade',H`$f$ é um polinómio: é contínua em $[${c},${c+1}]$.`)+XS('2. Extremos',H`$f(${c})=${A}\;$ e $\;f(${c+1})=${B}$`)+XS('Resultado',H`$${lo}<${k}<${hi}$. Pelo teorema do valor intermédio, existe $c\in\,]${c},${c+1}[$ com $f(c)=${k}$.`,true)}})}};
+W.exbis={init(s){exAleat(s,[['r','Raiz quadrada'],['c','Cúbica']],tp=>{let F,f,a;if(tp==='r'){const N=pick([3,5,6,7,10,11,13,14,17,20,22,30]);a=Math.floor(Math.sqrt(N));F='x^2-'+N;f=x=>x*x-N}else{const p=entre(1,4),q=entre(1,20);f=x=>x**3+p*x-q;F=polyT([1,0,p,-q],'x');a=0;while(f(a+1)<0)a++;if(f(a+1)===0||f(a)===0)return null}const b=a+1,m=a+.5,fm=f(m),I=fm>0?[a,m]:[m,b],m2=(I[0]+I[1])/2,f2=f(m2);if(!fm||!f2)return null;const J=f2>0?[I[0],m2]:[m2,I[1]],v=(x,y)=>H`${Math.abs(y*1e4-Math.round(y*1e4))<1e-7?'=':H`\approx `}${nd(y,4)}`;return{en:H`<p>$f(x)=${F}$ tem um zero em $]${a},${b}[$. Faça dois passos do método da bisseção${tp==='r'?H` para aproximar $\sqrt{${F.slice(4)}}$`:''}.</p>`,h:XS('1. Sinais nos extremos',H`$f(${a})=${f(a)}<0\;$ e $\;f(${b})=${f(b)}>0$`)+XS('2. Primeiro passo',H`$m=${nd(m,3)}\;$ e $\;f(m)${v(m,fm)}${fm>0?'>':'<'}0$<br>Novo intervalo: $[${nd(I[0],3)};\;${nd(I[1],3)}]$`)+XS('3. Segundo passo',H`$m=${nd(m2,3)}\;$ e $\;f(m)${v(m2,f2)}${f2>0?'>':'<'}0$`)+XS('Resultado',H`O zero está em $]${nd(J[0],3)};\;${nd(J[1],3)}[$.`,true)}})}};
+MCQS.ct=[
+  [H`$f$ é contínua em $a$ quando…`,H`$\lim_{x\to a}f(x)=f(a)$`,[H`$\lim_{x\to a}f(x)$ existe`,H`$f(a)$ existe`,H`$f(a)=0$`],H`Não basta o limite existir: tem de ser igual ao valor da função.`],
+  [H`$f(x)=\begin{cases}x+1&\text{se }x<2\\k&\text{se }x\ge2\end{cases}$ é contínua se $k$ for…`,'$3$',['$2$','$1$','$0$'],H`O limite à esquerda é $2+1=3$.`],
+  [H`$f$ é contínua em $[0,5]$, $f(0)=-3$ e $f(5)=4$. Então…`,'há pelo menos um zero em $]0,5[$',['há exatamente um zero em $]0,5[$',H`$f$ é crescente`,'o zero é o ponto médio'],H`O teorema garante a existência, mas não a quantidade.`],
+  [H`$f$ é contínua em $[1,3]$, $f(1)=2$ e $f(3)=6$. Qual destas equações tem solução garantida em $]1,3[$?`,'$f(x)=5$',['$f(x)=0$','$f(x)=1$','$f(x)=7$'],H`$5$ está entre $2$ e $6$.`],
+  [H`Na bisseção de $[1,2]$, com $f(1)<0$ e $f(2)>0$, obteve-se $f(1{,}5)<0$. O intervalo seguinte é…`,H`$[1{,}5;\;2]$`,[H`$[1;\;1{,}5]$`,H`$[1{,}25;\;1{,}75]$`,H`$[1;\;2]$`],H`A mudança de sinal está entre $1{,}5$ e $2$.`],
+  [H`Ao fim de $5$ passos, um intervalo de amplitude $8$ fica com amplitude…`,H`$0{,}25$`,[H`$1{,}6$`,'$1$',H`$0{,}5$`],H`$\frac8{2^5}=\frac8{32}=0{,}25$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.4,5.6],y:[-2.9,3.2],semNum:true}),n:2,leg:k=>['De negativa a positiva','Dividir o intervalo ao meio'][k],dur:2200,
+  draw(P,k,u){P.clear();const f=x=>-2+.13*x*x+.28*x,a=.4,b=5;let z=0,l=a,h=b;for(let i=0;i<40;i++){z=(l+h)/2;f(z)<0?l=z:h=z}if(k===0){const x=a+(b-a)*u;P.fn(f,'var(--line)',a,b,1.8);P.fn(f,K.vm,a,Math.min(x,z),3.6);if(x>z){P.fn(f,K.vd,z,x,3.6);P.dot([z,0],K.lr,7.5)}P.dot([x,f(x)],K.ink,6)}else{let A=a,B=b;const n=Math.floor(u*4.99);for(let i=0;i<n;i++){const m=(A+B)/2;f(m)<0?A=m:B=m}P.path([[A,-2.9],[B,-2.9],[B,3.2],[A,3.2]],'fill:'+K.rx+';fill-opacity:.15;stroke:none',null,true);P.fn(f,K.vm,a,z,3.6);P.fn(f,K.vd,z,b,3.6);P.dot([z,0],K.lr,7.5)}}});
+
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: funções racionais, funções definidas por ramos, módulo, raízes e equações irracionais. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>5. Funções racionais, módulo e raízes · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="5">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 5 · Funções e Números Complexos</p>
+      <h1>Funções racionais, módulo e raízes</h1>
+      <p class="lead">Frações, ramos, módulos e raízes: funções em que é preciso saber que expressão usar e para que valores de \(x\).</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-rac"><span><b>Funções racionais</b><span class="small muted">Domínio, zeros, sinal e inequações.</span></span></li>
+      <li data-go="sec-ram"><span><b>Funções por ramos e módulo</b><span class="small muted">Funções definidas por ramos, módulo e gráficos.</span></span></li>
+      <li data-go="sec-mod"><span><b>Equações e inequações com módulos</b><span class="small muted">Regras, exemplos e interpretação gráfica.</span></span></li>
+      <li data-go="sec-rai"><span><b>Raízes e equações irracionais</b><span class="small muted">Domínio, gráfico e equações em que é preciso verificar as soluções.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Tarifários por escalões e controlo de qualidade.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../polinomios/index.html#sec-eq">Equações e inequações polinomiais</a>, <a href="../funcoes/index.html#sec-dom">domínio de uma expressão</a> e <a href="../transformacoes-quadratica/index.html#sec-tra">transformações do gráfico</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.1: FUNÇÕES RACIONAIS -->
+<section class="slide secao" data-id="sec-rac" data-title="Funções racionais" data-sec="Funções racionais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.1</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 1 de 6</p>
+      <h1>Funções racionais</h1>
+      <p class="lead">Quocientes de polinómios: o denominador nunca pode ser zero.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="racional" data-title="Função racional: domínio e zeros" data-sec="Funções racionais">
+<div class="wrap">
+  <h2>Função racional: domínio e zeros</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função racional</span>
+<p>É uma função que se pode escrever como quociente de dois polinómios:</p>
+\[f(x)=\frac{P(x)}{Q(x)}\qquad D_f=\{x\in\R:\;Q(x)\ne0\}\]
+</div>
+<div class="box prop step"><span class="k">Zeros</span>
+<p>Uma fração é \(0\) quando o <b>numerador</b> é \(0\) e o denominador não:</p>
+\[\frac{P(x)}{Q(x)}=0\iff P(x)=0\;\land\;Q(x)\ne0\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Determine o domínio antes de simplificar. Um valor que anula os dois termos da fração não é zero da função: não pertence ao domínio.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine o domínio e os zeros de \(f(x)=\dfrac{x^2-x-6}{x^2-9}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: domínio</span>
+<p class="step">\(x^2-9\ne0\iff x\ne-3\;\land\;x\ne3\)</p>
+<p class="step">\(D_f=\R\setminus\{-3,3\}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: zeros</span>
+<p class="step">\(x^2-x-6=0\iff x=-2\;\lor\;x=3\)</p>
+<p class="step">\(3\notin D_f\), logo o único zero é \(-2\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: simplificar</span>
+<p class="step">\(f(x)=\dfrac{(x-3)(x+2)}{(x-3)(x+3)}=\dfrac{x+2}{x+3}\), para \(x\in D_f\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racional-inequacao" data-title="Exemplo: inequação com frações" data-sec="Funções racionais">
+<div class="wrap">
+  <h2>Exemplo: inequação com frações</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva a inequação \(\dfrac{x-1}{x+2}\ge2\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: tudo num membro e uma só fração</span>
+<p class="step">\(\dfrac{x-1}{x+2}-2\ge0\iff\dfrac{x-1-2(x+2)}{x+2}\ge0\)</p>
+<p class="step">\(\dfrac{-x-5}{x+2}\ge0\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: quadro de sinal</span>
+<div data-out="tabq"></div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: ler o quadro</span>
+<p class="step">\(S=[-5,-2[\)</p>
+<p class="step">\(-5\) entra, porque a fração é \(0\). \(-2\) não entra, porque anula o denominador.</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Multiplicar os dois membros por \(x+2\) dá \(x-1\ge2x+4\), ou seja, \(x\le-5\), que está errado. O sinal de \(x+2\) depende de \(x\) e, quando é negativo, a desigualdade muda de sentido.</p>
+</div>
+<div class="box nota step"><span class="k">n.d.</span>
+<p>No quadro, «n.d.» quer dizer «não definida».</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-rac" data-title="Exercício aleatório: funções racionais" data-sec="Funções racionais" data-w="exrac">
+<div class="wrap">
+  <h2>Exercício aleatório: funções racionais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O domínio vem sempre primeiro.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.2: FUNÇÕES POR RAMOS E MÓDULO -->
+<section class="slide secao" data-id="sec-ram" data-title="Funções por ramos e módulo" data-sec="Funções por ramos e módulo">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.2</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 2 de 6</p>
+      <h1>Funções por ramos e módulo</h1>
+      <p class="lead">A expressão a usar depende do valor de \(x\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="ramos" data-title="Exemplo: um tarifário por escalões" data-sec="Funções por ramos e módulo">
+<div class="wrap">
+  <h2>Exemplo: um tarifário por escalões</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um tarifário de água cobra \(1\) € por m\(^3\) até \(5\) m\(^3\) e \(1{,}5\) € por cada m\(^3\) acima de \(5\). Escreva o valor a pagar em função do consumo \(x\) e calcule-o para \(4\) e para \(9\) m\(^3\).</p>
+</div>
+<div class="box ex step"><span class="k">Função</span>
+<p class="step">Até \(5\) m\(^3\): \(x\).</p>
+<p class="step">Acima de \(5\): \(5+1{,}5(x-5)=1{,}5x-2{,}5\).</p>
+<div class="step">\[f(x)=\begin{cases}\az{x}&\text{se }0\le x\le5\\\lr{1{,}5x-2{,}5}&\text{se }x\gt 5\end{cases}\]</div>
+</div>
+<div class="box ex step"><span class="k">Calcular</span>
+<p class="step">\(4\le5\): usa-se o 1.º ramo. \(f(4)=\az4\) €.</p>
+<p class="step">\(9\gt 5\): usa-se o 2.º ramo. \(f(9)=1{,}5\cdot9-2{,}5=\lr{11}\) €.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gramo" style="--grh:44vh" role="img" aria-label="Gráfico do tarifário com dois segmentos de declives diferentes"></svg>
+<div class="box def step"><span class="k">Função definida por ramos</span>
+<p>Tem expressões diferentes em partes diferentes do domínio. Para calcular uma imagem, vê-se primeiro a que parte pertence \(x\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="modulo" data-title="Módulo de um número" data-sec="Funções por ramos e módulo">
+<div class="wrap">
+  <h2>Módulo de um número</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Módulo ou valor absoluto</span>
+\[|x|=\begin{cases}\az x&\text{se }x\ge0\\\lr{-x}&\text{se }x\lt 0\end{cases}\]
+<p>É a <b>distância</b> de \(x\) a \(0\) na reta real. Por isso, \(|x|\ge0\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p>\(|7|=7\qquad|-7|=-(-7)=7\qquad|0|=0\)</p>
+</div>
+<div class="box prop step"><span class="k">Distância entre dois números</span>
+<p>\(|x-a|\) é a distância entre \(x\) e \(a\).</p>
+</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(|x|=|-x|\;\) e \(\;|x\cdot y|=|x|\cdot|y|\)</li>
+<li>\(\sqrt{x^2}=|x|\). Por exemplo, \(\sqrt{(-3)^2}=3=|-3|\).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 300" data-fig="gmod" style="--grh:40vh" role="img" aria-label="Gráfico do módulo de x e de uma translação"></svg>
+<div class="box ex step"><span class="k">Escrever sem módulo</span>
+<p>\(|2x-6|=\begin{cases}2x-6&\text{se }x\ge3\\-2x+6&\text{se }x\lt 3\end{cases}\)</p>
+<p>O ramo muda onde \(2x-6=0\), ou seja, em \(x=3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.3: EQUAÇÕES E INEQUAÇÕES COM MÓDULOS -->
+<section class="slide secao" data-id="sec-mod" data-title="Equações e inequações com módulos" data-sec="Equações e inequações com módulos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.3</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 3 de 6</p>
+      <h1>Equações e inequações com módulos</h1>
+      <p class="lead">Pensar em distâncias evita quase todos os erros.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="modulo-regras" data-title="Equações e inequações com módulos" data-sec="Equações e inequações com módulos">
+<div class="wrap">
+  <h2>Equações e inequações com módulos</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Regras, com \(a\gt 0\)</span>
+<ul>
+<li>\(|u|=a\iff u=a\;\lor\;u=-a\)</li>
+<li>\(|u|\lt a\iff u\gt -a\;\land\;u\lt a\)</li>
+<li>\(|u|\gt a\iff u\lt -a\;\lor\;u\gt a\)</li>
+</ul>
+<p>Com \(\le\) e \(\ge\) é igual.</p>
+</div>
+<svg class="gr nu" viewBox="0 0 420 150" data-fig="nmod" role="img" aria-label="Reta real com os números a uma distância de 0 menor e maior do que a"></svg>
+<div class="box ideia step"><span class="k">Quando \(a\) é negativo</span>
+<p>\(|u|=-2\) e \(|u|\lt -2\) são impossíveis. \(|u|\gt -2\) é verdade para todo o \(x\) do domínio.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(|2x-1|=5\), \(|x-2|\lt 3\) e \(|3-x|\ge4\).</p>
+</div>
+<div class="box ex step"><span class="k">Equação</span>
+<p class="step">\(2x-1=5\;\lor\;2x-1=-5\)</p>
+<p class="step">\(x=3\;\lor\;x=-2\)</p>
+</div>
+<div class="box ex step"><span class="k">Com \(\lt \): condições ao mesmo tempo</span>
+<p class="step">\(x-2\gt -3\;\land\;x-2\lt 3\iff x\gt -1\;\land\;x\lt 5\)</p>
+<p class="step">\(S=\,]-1,5[\)</p>
+</div>
+<div class="box ex step"><span class="k">Com \(\ge\): uma ou outra</span>
+<p class="step">\(3-x\le-4\;\lor\;3-x\ge4\iff x\ge7\;\lor\;x\le-1\)</p>
+<p class="step">\(S=\,]-\infty,-1]\cup[7,+\infty[\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="modulo-explorar" data-title="Explorar: resolver no gráfico" data-sec="Equações e inequações com módulos" data-w="modexp">
+<div class="wrap">
+  <h2>Explorar: resolver no gráfico</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 330" style="--grh:46vh" role="img" aria-label="Gráfico do módulo de x menos a e reta horizontal y igual a c"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Compare o gráfico de \(\az{y=|x-a|}\) com a reta \(\lr{y=c}\). As soluções leem-se no eixo \(Ox\), a verde.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6.5em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mod" data-title="Exercício aleatório: módulos" data-sec="Equações e inequações com módulos" data-w="exmod">
+<div class="wrap">
+  <h2>Exercício aleatório: módulos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece por ver se o segundo membro é positivo.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.4: RAÍZES E EQUAÇÕES IRRACIONAIS -->
+<section class="slide secao" data-id="sec-rai" data-title="Raízes e equações irracionais" data-sec="Raízes e equações irracionais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.4</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 4 de 6</p>
+      <h1>Raízes e equações irracionais</h1>
+      <p class="lead">A raiz de índice \(n\) desfaz a potência de expoente \(n\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="raizes" data-title="Funções com raízes" data-sec="Raízes e equações irracionais">
+<div class="wrap">
+  <h2>Funções com raízes</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Raiz de índice \(n\)</span>
+\[\sqrt[n]x=y\iff y^n=x\]
+<p>com \(y\ge0\) quando \(n\) é par.</p>
+</div>
+<div class="box prop step"><span class="k">Domínio</span>
+<ul>
+<li><b>Índice par</b>: o radicando tem de ser \(\ge0\).</li>
+<li><b>Índice ímpar</b>: não há restrição. \(\sqrt[3]{-8}=-2\), porque \((-2)^3=-8\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\(f(x)=\sqrt[4]{x-5}\): \(\;D_f=[5,+\infty[\)</li>
+<li>\(g(x)=\sqrt[3]{x-5}\): \(\;D_g=\R\)</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 330" data-fig="grai" style="--grh:42vh" role="img" aria-label="Gráficos da raiz quadrada e da raiz cúbica"></svg>
+<div class="box prop step"><span class="k">Potência de expoente fracionário</span>
+<p>Para \(x\gt 0\): \(\;\sqrt[n]{x^m}=x^{\frac mn}\). Por exemplo, \(\sqrt x=x^{\frac12}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="irracionais" data-title="Exemplo: equações irracionais" data-sec="Raízes e equações irracionais">
+<div class="wrap">
+  <h2>Exemplo: equações irracionais</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Isolar a raiz num dos membros.</li>
+<li>Elevar os dois membros ao índice da raiz.</li>
+<li>Resolver a equação obtida.</li>
+<li><b>Verificar</b> as soluções na equação inicial.</li>
+</ol>
+</div>
+<div class="box ideia step"><span class="k">Porque se verifica</span>
+<p>Elevar ao quadrado pode criar soluções a mais: \(-2\ne2\), mas \((-2)^2=2^2\).</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva a equação \(x-\sqrt{x+1}=5\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passos 1 e 2: isolar e elevar ao quadrado</span>
+<p class="step">\(x-5=\sqrt{x+1}\)</p>
+<p class="step">\((x-5)^2=x+1\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: resolver</span>
+<p class="step">\(x^2-10x+25=x+1\iff x^2-11x+24=0\)</p>
+<p class="step">\(x=\dfrac{11\pm5}2\iff x=3\;\lor\;x=8\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 4: verificar em \(x-\sqrt{x+1}=5\)</span>
+<p class="step">\(x=3\): \(\;3-\sqrt4=1\ne5\). <b>Não</b> é solução.</p>
+<p class="step">\(x=8\): \(\;8-\sqrt9=5\). É solução.</p>
+<p class="step">\(S=\{8\}\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-irr" data-title="Exercício aleatório: equações irracionais" data-sec="Raízes e equações irracionais" data-w="exirr">
+<div class="wrap">
+  <h2>Exercício aleatório: equações irracionais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Não se esqueça de verificar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-rac" data-title="Perguntas rápidas: racionais, módulo e raízes" data-sec="Raízes e equações irracionais" data-w="mcq" data-set="rm">
+<div class="wrap">
+  <h2>Perguntas rápidas: racionais, módulo e raízes</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.5</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma fração é igual a \(0\)?</div></div><div class="fc-b"><div>Quando o numerador é \(0\) e o denominador não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Porque não se multiplica uma inequação por \(x+2\)?</div></div><div class="fc-b"><div>Não se sabe o sinal de \(x+2\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz primeiro numa inequação com frações?</div></div><div class="fc-b"><div>Passar tudo para um membro e reduzir a uma só fração.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função definida por ramos?</div></div><div class="fc-b"><div>Tem expressões diferentes em partes diferentes do domínio.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(|x|\) se \(x\lt 0\)?</div></div><div class="fc-b"><div>\(-x\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(|x-a|\)?</div></div><div class="fc-b"><div>A distância entre \(x\) e \(a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se escreve \(|u|\lt a\) sem módulo (\(a\gt 0\))?</div></div><div class="fc-b"><div>\(u\gt -a\;\land\;u\lt a\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se escreve \(|u|\gt a\) sem módulo (\(a\gt 0\))?</div></div><div class="fc-b"><div>\(u\lt -a\;\lor\;u\gt a\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as soluções de \(|x|=-3\)?</div></div><div class="fc-b"><div>Nenhuma.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\sqrt{x^2}\)?</div></div><div class="fc-b"><div>\(|x|\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que índice de raiz obriga a radicando não negativo?</div></div><div class="fc-b"><div>Índice par.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Porque se verificam as soluções de uma equação irracional?</div></div><div class="fc-b"><div>Elevar ao quadrado pode criar soluções a mais.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Racionais</h3><div class="small">Denominador diferente de \(0\). Zeros do numerador que pertencem ao domínio.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Inequações com frações</h3><div class="small">Tudo num membro, uma só fração, quadro de sinal.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Ramos</h3><div class="small">Ver primeiro a que parte do domínio pertence \(x\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Módulo</h3><div class="small">\(|x-a|\) é a distância entre \(x\) e \(a\). \(|u|\lt a\): entre \(-a\) e \(a\). \(|u|\gt a\): fora.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Raízes</h3><div class="small">Índice par: radicando \(\ge0\). Índice ímpar: sem restrição.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Equações irracionais</h3><div class="small">Isolar, elevar, resolver e verificar.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Domínio e zeros</span>
+<p>Determine o domínio e os zeros de \(f(x)=\frac{x^2-4x}{x^2-16}\).</p>
+</div>
+<div class="box erro"><span class="k">2. Inequação</span>
+<p>Resolva \(\frac{x-3}{x+1}\le0\).</p>
+</div>
+<div class="box erro"><span class="k">3. Módulos</span>
+<p>Resolva \(|x+4|=6\) e \(|2x-3|\le7\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Equação irracional</span>
+<p>Resolva \(\sqrt{x+6}=x\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(D_f=\R\setminus\{-4,4\}\). O único zero é \(0\), porque \(4\notin D_f\).</li>
+<li>\(S=\,]-1,3]\)</li>
+<li>\(x=2\;\lor\;x=-10\); \(\;-7\le2x-3\le7\iff-2\le x\le5\): \(\;S=[-2,5]\)</li>
+<li>\(x^2-x-6=0\iff x=3\;\lor\;x=-2\). Só \(3\) verifica: \(S=\{3\}\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Inequação com frações</span>
+<p>Resolva \(\frac{2x}{x-1}\lt 1\).</p>
+</div>
+<div class="box erro"><span class="k">6. Função por ramos</span>
+<p>Com \(f(x)=\begin{cases}x^2-1&\text{se }x\lt 2\\2x+3&\text{se }x\ge2\end{cases}\), calcule \(f(-3)\) e \(f(2)\) e determine os zeros.</p>
+</div>
+<div class="box erro"><span class="k">7. Módulo e distância</span>
+<p>Escreva com um módulo: «\(x\) está a uma distância de \(5\) não superior a \(0{,}2\)». Resolva.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Dois módulos</span>
+<p>Resolva \(|x-1|=|2x+4|\).</p>
+</div>
+<div class="box erro"><span class="k">9. Raiz cúbica</span>
+<p>Resolva \(\sqrt[3]{2x-1}=3\).</p>
+</div>
+<div class="box erro"><span class="k">10. Domínio</span>
+<p>Determine o domínio de \(f(x)=\sqrt{\frac{x-2}{x+5}}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\frac{2x-(x-1)}{x-1}\lt 0\iff\frac{x+1}{x-1}\lt 0\): \(\;S=\,]-1,1[\)</li>
+<li>\(f(-3)=8\); \(\;f(2)=7\). Zeros: \(x^2-1=0\) com \(x\lt 2\) dá \(-1\) e \(1\). \(2x+3=0\) dá \(-1{,}5\), que não é \(\ge2\). Logo, os zeros são \(-1\) e \(1\).</li>
+<li>\(|x-5|\le0{,}2\iff4{,}8\le x\le5{,}2\): \(\;S=[4{,}8;\;5{,}2]\)</li>
+<li>\(x-1=2x+4\;\lor\;x-1=-2x-4\), logo \(x=-5\;\lor\;x=-1\).</li>
+<li>\(2x-1=27\iff x=14\)</li>
+<li>\(\frac{x-2}{x+5}\ge0\): \(\;D_f=\,]-\infty,-5[\,\cup\,[2,+\infty[\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.6</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: comparar dois tarifários e a tolerância no fabrico de peças.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-tarifas" data-title="Aplicação: comparar dois tarifários" data-sec="Explorar em casa" data-w="tarifas">
+<div class="wrap">
+  <h2>Aplicação: comparar dois tarifários</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O tarifário A cobra \(10\) € fixos com \(20\) GB incluídos e \(1\) € por cada GB a mais. O tarifário B cobra \(0{,}6\) € por GB, sem valor fixo. Para que consumos compensa cada um?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 330" style="--grh:42vh" role="img" aria-label="Gráficos dos dois tarifários em função dos gigabytes consumidos"></svg>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Funções</span>
+<div class="step">\[\az{A(x)}=\begin{cases}10&\text{se }0\le x\le20\\x-10&\text{se }x\gt 20\end{cases}\qquad\lr{B(x)}=0{,}6x\]</div>
+</div>
+<div class="box ex step"><span class="k">Onde são iguais</span>
+<p class="step">1.º ramo: \(0{,}6x=10\iff x=\frac{50}3\approx16{,}7\)</p>
+<p class="step">2.º ramo: \(0{,}6x=x-10\iff x=25\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>O tarifário A compensa entre cerca de \(16{,}7\) e \(25\) GB. Abaixo e acima desses valores, compensa o B.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-tolerancia" data-title="Aplicação: tolerância no fabrico de peças" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: tolerância no fabrico de peças</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma máquina corta barras de \(50\) cm. Uma barra é aceite se o seu comprimento \(x\) diferir de \(50\) no máximo \(0{,}3\) cm. Escreva a condição com um módulo e indique os comprimentos aceites. A máquina está desregulada e corta \(x=0{,}98t+1{,}2\), em que \(t\) é o valor pedido. Que valores de \(t\) dão barras aceites?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Condição</span>
+<p class="step">\(|x-50|\le0{,}3\)</p>
+<p class="step">\(-0{,}3\le x-50\le0{,}3\iff49{,}7\le x\le50{,}3\)</p>
+</div>
+<div class="box ex step"><span class="k">Substituir \(x\)</span>
+<p class="step">\(49{,}7\le0{,}98t+1{,}2\le50{,}3\)</p>
+<p class="step">\(48{,}5\le0{,}98t\le49{,}1\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolver em \(t\)</span>
+<p class="step">\(\dfrac{48{,}5}{0{,}98}\le t\le\dfrac{49{,}1}{0{,}98}\)</p>
+<p class="step">\(49{,}49\le t\le50{,}10\;\) (valores aproximados)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro e módulo</span>
+<p>O módulo aparece sempre que interessa o <b>tamanho</b> de uma diferença e não o seu sinal: erros de medição, margens e tolerâncias.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+{const e=$('[data-out=tabq]');if(e)setTeX(e,tabProduto([-5,-2],[['$-x-5$',x=>-x-5],['$x+2$',x=>x+2]],[1],H`$\frac{-x-5}{x+2}$`))}
+FIGS.gramo=s=>{const P=Graf(s,{x:[-1.2,12.6],y:[-1.6,16.5],tx:2,ty:2,lx:'m³',ly:'€'});P.seg([5,0],[5,5],L_('cz',1.4,'4 4'));P.seg([0,0],[5,5],L_('az',3.4));P.seg([5,5],[12.4,16.1],L_('lr',3.4));P.dot([5,5],K.ink,5.5);P.ler([4,4]);P.ler([9,11]);P.dot([4,4],K.az,6);P.dot([9,11],K.lr,6)};
+FIGS.gmod=s=>{const P=Graf(s,{x:[-5.4,7.4],y:[-1.4,5.8]});P.fn(x=>x,K.az,0,null,3.2);P.fn(x=>-x,K.lr,null,0,3.2);P.fn(x=>Math.abs(x-3)+1,K.cz,null,3,2.2);P.fn(x=>Math.abs(x-3)+1,K.cz,3,null,2.2);P.txt([-3.6,3.6],'y = |x|',K.lr,-58,0);P.txt([3,1],'y = |x − 3| + 1',K.cz,10,16);P.dot([0,0],K.ink,5);P.dot([3,1],K.cz,5)};
+FIGS.nmod=s=>{const y1=44,y2=112,a=80,c=210,g=S('g',{},s);[[y1,'|u| < a','vd',[[c-a,c+a]]],[y2,'|u| > a','rx',[[14,c-a],[c+a,406]]]].forEach(([y,l,k,I])=>{S('line',{x1:10,y1:y,x2:410,y2:y,style:'stroke:var(--muted);stroke-width:1.5'},g);I.forEach(([p,q])=>S('line',{x1:p,y1:y,x2:q,y2:y,style:L_(k,6)+';opacity:.75'},g));[[c-a,'−a'],[c,'0'],[c+a,'a']].forEach(([x,t])=>{T(g,x,y+24,t,'',{'text-anchor':'middle',style:'font-size:15px;fill:var(--ink)'});if(t!=='0')S('circle',{cx:x,cy:y,r:5.5,style:'fill:var(--surface);stroke:'+K[k]+';stroke-width:2.4'},g);else S('line',{x1:x,y1:y-5,x2:x,y2:y+5,style:'stroke:var(--ink);stroke-width:1.6'},g)});T(g,k==='vd'?c:360,y-14,l,'',{'text-anchor':'middle',style:'font-size:15px;font-weight:600;fill:'+K[k]})})};
+FIGS.grai=s=>{const P=Graf(s,{x:[-8.6,9.4],y:[-3.2,3.8],tx:2,ty:1});P.fn(x=>x<0?NaN:Math.sqrt(x),K.tq,0,null,3.2);P.fn(Math.cbrt,K.lr,-8.6,0,3);P.fn(Math.cbrt,K.lr,0,null,3);P.dot([0,0],K.tq,5);P.dot([-8,-2],K.lr,5.5);P.dot([4,2],K.tq,5.5);P.txt([6,2.45],'√x',K.tq,-10,-14);P.txt([6,1.8],'∛x',K.lr,14,24);P.txt([-8,-2],'(−8, −2)',K.lr,6,26,null,'');P.txt([4,2],'(4, 2)',K.tq,-34,-12,null,'')};
+W.modexp={init(s){const P=Graf($('svg.gr',s),{x:[-6.4,7.4],y:[-2.6,6.4]}),o=$('[data-out=leit]',s);let r='=',C;const d=()=>{if(!C)return;const {a,c}=C.v,f=x=>Math.abs(x-a),x1=a-c,x2=a+c;P.clear();P.fn(f,K.az,null,a,3);P.fn(f,K.az,a,null,3);P.fn(()=>c,K.lr,null,null,2.6);const vd=L_('vd',7)+';opacity:.6';let sol,ex;const u=xm(a),U=a?`|${u}|`:'|x|';
+    if(c>0){[x1,x2].forEach(x=>P.seg([x,0],[x,c],L_('cz',1.4,'4 4')));if(r==='<')P.seg([x1,0],[x2,0],vd);if(r==='>'){P.seg([-6.4,0],[x1,0],vd);P.seg([x2,0],[7.2,0],vd)}[x1,x2].forEach(x=>r==='='?P.dot([x,0],K.vd,6.5):P.oco([x,0],K.vd,6));sol=r==='='?H`x=${x1}\;\lor\;x=${x2}`:r==='<'?H`S=\,]${x1},${x2}[`:H`S=\,]-\infty,${x1}[\,\cup\,]${x2},+\infty[`;ex=r==='='?'Há dois números a essa distância.':r==='<'?'A curva está abaixo da reta entre os dois pontos.':'A curva está acima da reta fora dos dois pontos.'}
+    else if(c===0){if(r==='='){P.dot([a,0],K.vd,6.5);sol=`x=${a}`;ex='Só há um ponto comum.'}else if(r==='<'){sol=H`S=\varnothing`;ex='Um módulo nunca é negativo.'}else{P.seg([-6.4,0],[7.2,0],vd);P.oco([a,0],K.vd,6);sol=H`S=\R\setminus\{${a}\}`;ex='Todos os números, exceto o que anula o módulo.'}}
+    else{if(r==='>'){P.seg([-6.4,0],[7.2,0],vd);sol=H`S=\R`;ex='Um módulo é sempre maior do que um número negativo.'}else{sol=H`S=\varnothing`;ex='Um módulo nunca é negativo.'}}
+    setTeX(o,BX('def',H`$${U}${r}${c}$`,H`<p>$${sol}$</p><p>${ex}</p>`))};
+  segBtns($('[data-out=tseg]',s),[['=','$|x-a|=c$'],['<','$|x-a|<c$'],['>','$|x-a|>c$']],x=>{r=x;d()},'=');C=cursores(s,[['a','$a$',-3,4,1,1],['c','$c$',-2,5,1,3]],d);d()}};
+const lin=(a,b)=>polyT([a,b],'x');
+W.exrac={init(s){exAleat(s,[['d','Domínio e zeros'],['i','Inequação simples'],['c','Reduzir a uma fração']],tp=>{
+  if(tp==='d'){const p=nz(-5,5),q=nz(-5,5),r=entre(-5,5);if(p===q||q===r||p===r)return null;const c=rnd(2),N=[1,-(p+q),p*q],D=c?[1,-(p+r),p*r]:[1,-2*r,r*r];if(!c&&!r)return null;const dz=c?[p,r].sort((a,b)=>a-b):[r];return{en:H`<p>Determine o domínio e os zeros de</p>$$f(x)=\frac{${polyT(N,'x')}}{${polyT(D,'x')}}$$`,h:XS('1. Domínio',H`$${polyT(D,'x')}=0\iff ${dz.map(z=>'x='+z).join(H`\;\lor\;`)}$<br>$D_f=\R\setminus\{${dz.join(',')}\}$`)+XS('2. Zeros do numerador',H`$${polyT(N,'x')}=0\iff ${[p,q].sort((a,b)=>a-b).map(z=>'x='+z).join(H`\;\lor\;`)}$`)+XS('Resultado',c?H`$${p}\notin D_f$: o único zero é $${q}$.`:H`Os zeros são $${Math.min(p,q)}$ e $${Math.max(p,q)}$, que pertencem ao domínio.`,true)}}
+  const op=pick(['<','>',H`\le`,H`\ge`]),ab=op.length>1,gt=op==='>'||op===H`\ge`;const S2=(z,d,k)=>{/* k·(x-z)/(x-d) op 0 */const pos=k>0===gt,lo=Math.min(z,d),hi=Math.max(z,d),cz=ab,A=lo===z?cz:false,B=hi===z?cz:false;return pos?H`\left]-\infty,${lo}\right ${A?']':'['}\cup\left ${B?'[':']'}${hi},+\infty\right[`:H`\left ${A?'[':']'}${lo},${hi}\right ${B?']':'['}`};
+  if(tp==='i'){const a=pick([1,-1,2]),z=entre(-5,5),d=entre(-5,5);if(z===d)return null;return{en:H`<p>Resolva a inequação</p>$$\frac{${lin(a,-a*z)}}{${xm(d)}}${op} 0$$`,h:XS('1. Domínio e zero',H`O denominador anula-se em $${d}$ e o numerador em $${z}$.`)+XS('2. Quadro de sinal',tabProduto([z,d].sort((p,q)=>p-q),[[H`$${lin(a,-a*z)}$`,x=>a*(x-z)],[H`$${xm(d)}$`,x=>x-d]],[1],'$f(x)$'))+XS('Resultado',H`$S=${S2(z,d,a)}$`,true)}}
+  const k=nz(-3,3),d=entre(-4,4),a=entre(1,4),b=entre(-6,6);/* (ax+b)/(x-d) op k → ((a-k)x+b+kd)/(x-d) */const A=a-k,B=b+k*d;if(!A||B%A||a*d+b===0)return null;const z=-B/A;if(z===d)return null;return{en:H`<p>Resolva a inequação</p>$$\frac{${lin(a,b)}}{${xm(d)}}${op} ${k}$$`,h:XS('1. Tudo num membro',H`$$\frac{${lin(a,b)}}{${xm(d)}}${sg(-k)}${op} 0$$`)+XS('2. Uma só fração',H`$$\frac{${lin(a,b)}${sg(-k)==='+1'?'+':sg(-k)==='-1'?'-':sg(-k)}(${xm(d)})}{${xm(d)}}${op} 0\iff\frac{${lin(A,B)}}{${xm(d)}}${op} 0$$`)+XS('3. Quadro de sinal',tabProduto([z,d].sort((p,q)=>p-q),[[H`$${lin(A,B)}$`,x=>A*(x-z)],[H`$${xm(d)}$`,x=>x-d]],[1],'fração'))+XS('Resultado',H`$S=${S2(z,d,A)}$`,true)}})}};
+W.exmod={init(s){exAleat(s,[['e','Equação'],['m','Com < ou ≤'],['M','Com > ou ≥']],tp=>{const a=pick([1,1,2,3,-1,-2]),b=entre(-7,7),c=rnd(8)?entre(1,9):-entre(1,5),U=lin(a,b),V=b?U:U;
+  if(tp==='e'){if(c<0)return{en:H`<p>Resolva $|${V}|=${c}$.</p>`,h:XS('1. Ver o segundo membro',H`$${c}<0$ e um módulo nunca é negativo.`)+XS('Resultado',H`$S=\varnothing$`,true)};return{en:H`<p>Resolva $|${V}|=${c}$.</p>`,h:XS('1. Retirar o módulo',H`$${V}=${c}\;\lor\;${V}=-${c}$`)+XS('2. Resolver cada equação',H`$${co(a)}x=${c-b}\;\lor\;${co(a)}x=${-c-b}$`)+XS('Resultado',H`$x=${qT(Q(c-b,a))}\;\lor\;x=${qT(Q(-c-b,a))}$`,true)}}
+  const ab=rnd(2),men=tp==='m',op=men?(ab?H`\le`:'<'):(ab?H`\ge`:'>');if(c<0)return{en:H`<p>Resolva $|${V}|${op} ${c}$.</p>`,h:XS('1. Ver o segundo membro',H`$${c}<0$ e um módulo é sempre maior ou igual a $0$.`)+XS('Resultado',men?H`$S=\varnothing$`:H`$S=\R$`,true)};
+  const p=Q(-c-b,a),q=Q(c-b,a),[l,h]=qv(p)<qv(q)?[p,q]:[q,p],o1=ab?H`\ge`:'>',o2=ab?H`\le`:'<',A=ab?'[':']',B=ab?']':'[';
+  return men?{en:H`<p>Resolva $|${V}|${op} ${c}$.</p>`,h:XS('1. Retirar o módulo',H`$${V}${o1} -${c}\;\land\;${V}${o2} ${c}$`)+XS('2. Resolver',H`$${co(a)}x${o1} ${-c-b}\;\land\;${co(a)}x${o2} ${c-b}$${a<0?'<br>Ao dividir por um número negativo, as desigualdades mudam de sentido.':''}`)+XS('Resultado',H`$S=\left ${A}${qT(l)},${qT(h)}\right ${B}$`,true)}:
+   {en:H`<p>Resolva $|${V}|${op} ${c}$.</p>`,h:XS('1. Retirar o módulo',H`$${V}${o2} -${c}\;\lor\;${V}${o1} ${c}$`)+XS('2. Resolver',H`$${co(a)}x${o2} ${-c-b}\;\lor\;${co(a)}x${o1} ${c-b}$${a<0?'<br>Ao dividir por um número negativo, as desigualdades mudam de sentido.':''}`)+XS('Resultado',H`$S=\left]-\infty,${qT(l)}\right ${B}\cup\left ${A}${qT(h)},+\infty\right[$`,true)}})}};
+W.exirr={init(s){exAleat(s,[['s','Uma raiz'],['v','Com verificação'],['c','Raiz cúbica']],tp=>{
+  if(tp==='c'){const a=nz(-3,3),r=nz(-3,3),x=entre(-5,5),b=r**3-a*x;if(Math.abs(b)>30||!b)return null;return{en:H`<p>Resolva $\sqrt[3]{${lin(a,b)}}=${r}$.</p>`,h:XS('1. Elevar ao cubo',H`$${lin(a,b)}=${ppT(r)}^3=${r**3}$`)+XS('Resultado',H`$${co(a)}x=${r**3-b}\iff x=${x}$`,true)}}
+  if(tp==='s'){const a=nz(-3,3),r=entre(1,6),x=entre(-6,6),b=r*r-a*x,k=nz(-5,5);return{en:H`<p>Resolva $\sqrt{${lin(a,b)}}${sg(k)}=${r+k}$.</p>`,h:XS('1. Isolar a raiz',H`$\sqrt{${lin(a,b)}}=${r}$`)+XS('2. Elevar ao quadrado',H`$${lin(a,b)}=${r*r}\iff x=${x}$`)+XS('Resultado',H`Verificação: $\sqrt{${r*r}}${sg(k)}=${r}${sg(k)}=${r+k}$. $\;S=\{${x}\}$`,true)}}
+  /* sqrt(x+b)=x-h; soluções x1 (válida) e x2 (falsa ou válida) */const h=entre(-4,5),d=entre(1,5),x1=h+d,b=d*d-x1;/* x²-(2h+1)x+h²-b=0 → soma 2h+1 */const x2=2*h+1-x1,c0=h*h-b;if(x1===x2||Math.abs(b)>25)return null;const ok2=x2-h>=0,Z=[x1,x2].sort((p,q)=>p-q),ver=x=>H`$x=${x}$: $\;\sqrt{${x+b}}=${Math.abs(x-h)}\;$ e $\;${x}${sg(-h)}=${x-h}$. ${x-h>=0?'É solução.':'Não é solução.'}`;if(!h&&!b)return null;
+  return{en:H`<p>Resolva $\sqrt{${xm(-b)}}${sg(h)}=x$.</p>`,h:XS('1. Isolar a raiz',H`$\sqrt{${xm(-b)}}=${xm(h)}$`)+XS('2. Elevar ao quadrado',H`$${xm(-b)}=${h?`(${xm(h)})^2`:'x^2'}\iff ${polyT([1,-2*h-1,c0],'x')}=0$<br>$x=${Z[0]}\;\lor\;x=${Z[1]}$`)+XS('3. Verificar',Z.map(ver).join('<br>'))+XS('Resultado',H`$S=\{${(ok2?Z:[x1]).join(',')}\}$`,true)}})}};
+MCQS.rm=[
+  [H`Os zeros de $f(x)=\dfrac{x^2-1}{x-1}$ são…`,H`só $-1$`,[H`$-1$ e $1$`,H`só $1$`,'não tem zeros'],H`$1$ não pertence ao domínio. Só $-1$ é zero.`],
+  [H`A inequação $\dfrac1x<1$ tem conjunto-solução…`,H`$]-\infty,0[\cup]1,+\infty[$`,[H`$]1,+\infty[$`,H`$]0,1[$`,H`$]-\infty,1[$`],H`$\frac{1-x}x<0$. Todos os números negativos também servem.`],
+  [H`$|x-2|<3$ é equivalente a…`,H`$-1<x<5$`,[H`$x<5$`,H`$x<-1\;\lor\;x>5$`,H`$-5<x<1$`],H`$x-2>-3\;\land\;x-2<3$.`],
+  [H`$\sqrt{(-5)^2}$ é igual a…`,'$5$',['$-5$','$25$','não existe'],H`$\sqrt{x^2}=|x|$ e $|-5|=5$.`],
+  [H`O domínio de $f(x)=\sqrt[3]{x+1}$ é…`,H`$\R$`,[H`$[-1,+\infty[$`,H`$]-1,+\infty[$`,H`$\R\setminus\{-1\}$`],H`O índice é ímpar: não há restrição.`],
+  [H`A equação $\sqrt{x+3}=-2$…`,'não tem soluções',['tem solução $x=1$','tem solução $x=-7$','tem duas soluções'],H`A raiz quadrada nunca é negativa. Elevar ao quadrado daria $x=1$, que não verifica.`]];
+W.tarifas={init(s){const P=Graf($('svg.gr',s),{x:[-3.4,42],y:[-3.2,33],tx:5,ty:5,lx:'GB',ly:'€'}),o=$('[data-out=leit]',s),A=x=>x<=20?10:x-10,B=x=>.6*x;cursores(s,[['x','Consumo (GB)',0,40,1,20]],({x})=>{P.clear();P.fn(A,K.az,0,20,3);P.fn(A,K.az,20,41,3);P.fn(B,K.lr,0,41,3);P.seg([x,0],[x,Math.max(A(x),B(x))],L_('cz',1.5,'4 4'));P.dot([x,A(x)],K.az,6.5);P.dot([x,B(x)],K.lr,6.5);P.dot([25,15],K.ink,4);P.dot([50/3,10],K.ink,4);const a=A(x),b=B(x);setTeX(o,BX('def',H`Consumo de $${x}$ GB`,H`<p>$\az{A(${x})=${dZ(a,2)}}$ €, $\;\lr{B(${x})=${dZ(b,2)}}$ €. ${Math.abs(a-b)<1e-9?'Custam o mesmo.':'Compensa o '+(a<b?'A':'B')+'.'}</p>`))},{x:x=>x+' GB'})}};
+capaCenas({init:v=>Graf(v,{x:[-5,5.4],y:[-2.6,5.2],semNum:true}),n:3,leg:k=>['Módulo','Função por ramos','Raiz quadrada'][k],dur:1300,
+  draw(P,k,u){P.clear();if(k===0){P.fn(x=>-x,K.lr,-4.6*u,0,3.4);P.fn(x=>x,K.az,0,4.6*u,3.4);P.dot([0,0],K.ink,6)}else if(k===1){P.fn(()=>1,K.az,-4.6,-4.6+5.6*Math.min(1,u*2),3.4);if(u>.5)P.fn(x=>1+1.3*(x-1),K.lr,1,1+3.2*(2*u-1),3.4);P.dot([1,1],K.ink,6)}else{P.fn(x=>Math.sqrt(Math.max(0,x+3))*1.4,K.tq,-3,-3+8.2*u,3.4);P.dot([-3,0],K.ink,6)}}});
+
+start();
+</script>
+</body>
+</html>

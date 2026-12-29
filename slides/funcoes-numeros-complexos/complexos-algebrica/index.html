@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: unidade imaginária, forma algébrica, operações, plano de Argand, conjugado, módulo e divisão. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>7. Números complexos: forma algébrica · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="7">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 7 · Funções e Números Complexos</p>
+      <h1>Números complexos: forma algébrica</h1>
+      <p class="lead">Um número cujo quadrado é \(-1\). Com ele, todas as equações do 2.º grau passam a ter solução, e cada número passa a ser um ponto do plano.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-uni"><span><b>Unidade imaginária</b><span class="small muted">O número \(i\), forma algébrica e equações do 2.º grau.</span></span></li>
+      <li data-go="sec-ope"><span><b>Operações na forma algébrica</b><span class="small muted">Adição, subtração, multiplicação e potências de \(i\).</span></span></li>
+      <li data-go="sec-pla"><span><b>Plano complexo</b><span class="small muted">Afixo, simétrico, conjugado e módulo.</span></span></li>
+      <li data-go="sec-div"><span><b>Divisão</b><span class="small muted">Multiplicar pelo conjugado do denominador.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Multiplicar por \(i\) e circuitos de corrente alternada.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../../geometria-trigonometria/sistemas-posicao-relativa/index.html#formula-resolvente">Fórmula resolvente</a>, <a href="../polinomios/index.html#sec-pol">operações com polinómios</a> e <a href="../../geometria-trigonometria/vetores-retas/index.html#sec-coord">vetores no plano</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.1: UNIDADE IMAGINÁRIA -->
+<section class="slide secao" data-id="sec-uni" data-title="Unidade imaginária" data-sec="Unidade imaginária">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.1</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 1 de 6</p>
+      <h1>Unidade imaginária</h1>
+      <p class="lead">Algumas equações não têm solução em \(\R\). Um conjunto maior de números resolve o problema.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="unidade" data-title="O número i e a forma algébrica" data-sec="Unidade imaginária">
+<div class="wrap">
+  <h2>O número \(i\) e a forma algébrica</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>\(x^2+4=0\iff x^2=-4\) não tem soluções em \(\R\), porque nenhum quadrado de um número real é negativo.</p>
+</div>
+<div class="box def step"><span class="k">Unidade imaginária</span>
+<p>\(i\) é um número tal que</p>
+\[i^2=-1\]
+</div>
+<div class="box ex step"><span class="k">Resolver a equação</span>
+<p class="step">\((2i)^2=4i^2=-4\;\) e \(\;(-2i)^2=4i^2=-4\)</p>
+<p class="step">\(x^2=-4\iff x=-2i\;\lor\;x=2i\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\(i^2=-1\), e não \(1\). É este o sinal que mais se esquece.</p>
+</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Número complexo</span>
+<p>É um número que se escreve na <b>forma algébrica</b></p>
+\[z=\az a+\lr bi,\qquad \az a,\lr b\in\R\]
+<ul>
+<li>\(\az a=\Re(z)\) é a <b>parte real</b>.</li>
+<li>\(\lr b=\Im(z)\) é a <b>parte imaginária</b> (o número \(b\), sem o \(i\)).</li>
+</ul>
+<p>O conjunto destes números representa-se por \(\C\).</p>
+</div>
+<div class="box prop step"><span class="k">Casos especiais e igualdade</span>
+<ul>
+<li>\(\lr b=0\): \(z\) é um número real. Por isso, \(\R\subset\C\).</li>
+<li>\(\az a=0\) e \(\lr b\ne0\): \(z\) é um <b>imaginário puro</b>, como \(5i\).</li>
+<li>Dois complexos são iguais quando têm a mesma parte real <b>e</b> a mesma parte imaginária.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-complexas" data-title="Exemplo: equação do 2.º grau com Δ&lt;0" data-sec="Unidade imaginária">
+<div class="wrap">
+  <h2>Exemplo: equação do 2.º grau com \(\Delta\lt 0\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva em \(\C\) a equação \(x^2-2x+5=0\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box prop step"><span class="k">Raiz quadrada de um número negativo</span>
+<p>Se \(k\gt 0\), os números de quadrado \(-k\) são \(\sqrt k\,i\) e \(-\sqrt k\,i\). Na fórmula resolvente escreve-se \(\pm\sqrt{-k}=\pm\sqrt k\,i\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: fórmula resolvente</span>
+<p class="step">\(x=\dfrac{2\pm\sqrt{4-20}}2=\dfrac{2\pm\sqrt{-16}}2\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: usar \(i\)</span>
+<p class="step">\(x=\dfrac{2\pm4i}2=1\pm2i\)</p>
+<p class="step">\(S=\{1-2i,\;1+2i\}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Verificação com \(1+2i\)</span>
+<p class="step">\((1+2i)^2=1+4i+4i^2=1+4i-4=-3+4i\)</p>
+<p class="step">\(x^2-2x+5=(-3+4i)-2(1+2i)+5\)</p>
+<p class="step">\(=-3+4i-2-4i+5=0\)</p>
+</div>
+<div class="box nota step"><span class="k">O que muda</span>
+<p>Em \(\C\), todas as equações do 2.º grau têm solução. Quando os coeficientes são reais e \(\Delta\lt 0\), as duas soluções têm a mesma parte real e partes imaginárias simétricas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-uni" data-title="Exercício aleatório: forma algébrica e equações" data-sec="Unidade imaginária" data-w="exuni">
+<div class="wrap">
+  <h2>Exercício aleatório: forma algébrica e equações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">A parte imaginária é um número real: não leva o \(i\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.2: OPERAÇÕES NA FORMA ALGÉBRICA -->
+<section class="slide secao" data-id="sec-ope" data-title="Operações na forma algébrica" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.2</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 2 de 6</p>
+      <h1>Operações na forma algébrica</h1>
+      <p class="lead">Calcula-se como com polinómios em \(i\) e, no fim, troca-se \(i^2\) por \(-1\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-c" data-title="Exemplo: adição, subtração e multiplicação" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <h2>Exemplo: adição, subtração e multiplicação</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Regras</span>
+<ul>
+<li>Somar e subtrair: parte real com parte real, parte imaginária com parte imaginária.</li>
+<li>Multiplicar: propriedade distributiva e \(i^2=-1\).</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Com \(z=2+3i\) e \(w=4-i\), calcule \(z+w\), \(z-w\) e \(z\cdot w\).</p>
+</div>
+<div class="box ex step"><span class="k">Soma e diferença</span>
+<p class="step">\(z+w=(\az2+\az4)+(\lr3-\lr1)i=6+2i\)</p>
+<p class="step">\(z-w=(2+3i)-(4-i)=2+3i-4+i=-2+4i\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Produto</span>
+<p class="step">\((2+3i)(4-i)=8-2i+12i-3i^2\)</p>
+<p class="step">\(=8+10i-3\cdot(-1)\)</p>
+<p class="step">\(=8+10i+3=11+10i\)</p>
+</div>
+<div class="box ex step"><span class="k">Quadrado</span>
+<p class="step">\((2+3i)^2=4+12i+9i^2=4+12i-9=-5+12i\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Em \(z-w\), trocar os <b>dois</b> sinais de \(w\).</li>
+<li>\((2+3i)^2\) não é \(4+9i^2\): falta o dobro do produto.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-i" data-title="Potências de i" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <h2>Potências de \(i\)</h2>
+<div class="cols mid">
+<div>
+<div class="box ex"><span class="k">Calcular as primeiras</span>
+<p class="step">\(i^0=1\qquad i^1=i\qquad i^2=-1\)</p>
+<p class="step">\(i^3=i^2\cdot i=-i\qquad i^4=i^2\cdot i^2=1\)</p>
+</div>
+<div class="box prop step"><span class="k">Repetem-se de 4 em 4</span>
+\[i^n=i^{\,r}\]
+<p>em que \(r\) é o <b>resto</b> da divisão de \(n\) por \(4\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(i^{27}\) e \(i^{50}\)</span>
+<p class="step">\(27=4\cdot6+3\), logo \(i^{27}=i^3=-i\)</p>
+<p class="step">\(50=4\cdot12+2\), logo \(i^{50}=i^2=-1\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="pot" style="--plw:48vh" role="img" aria-label="As quatro potências de i dispostas em ciclo no plano"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ope" data-title="Exercício aleatório: operações" data-sec="Operações na forma algébrica" data-w="exope">
+<div class="wrap">
+  <h2>Exercício aleatório: operações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Troque \(i^2\) por \(-1\) antes de juntar os termos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.3: PLANO COMPLEXO -->
+<section class="slide secao" data-id="sec-pla" data-title="Plano complexo" data-sec="Plano complexo">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.3</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 3 de 6</p>
+      <h1>Plano complexo</h1>
+      <p class="lead">Cada número complexo é um ponto do plano.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="argand" data-title="Plano complexo" data-sec="Plano complexo">
+<div class="wrap">
+  <h2>Plano complexo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Afixo</span>
+<p>Ao número \(z=\az a+\lr bi\) corresponde o ponto \(P(\az a,\lr b)\), a que se chama <b>afixo</b> de \(z\). O plano assim usado chama-se plano complexo ou plano de Argand.</p>
+<ul>
+<li>O eixo \(Ox\) é o <b>eixo real</b>.</li>
+<li>O eixo \(Oy\) é o <b>eixo imaginário</b>.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Soma</span>
+<p>Somar complexos é como <a href="../../geometria-trigonometria/vetores-retas/index.html#sec-coord">somar vetores</a>: \(\az{a}\) com \(\az{a}\) e \(\lr{b}\) com \(\lr{b}\). O afixo de \(z+w\) é o quarto vértice do paralelogramo.</p>
+</div>
+<div class="box ex step"><span class="k">Na figura</span>
+<p>\(z=3+i\), \(w=1+3i\) e \(z+w=4+4i\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="argand" style="--plw:52vh" role="img" aria-label="Os afixos de z, w e z mais w no plano complexo"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="conjugado" data-title="Conjugado, simétrico e módulo" data-sec="Plano complexo">
+<div class="wrap">
+  <h2>Conjugado, simétrico e módulo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Com \(z=a+bi\)</span>
+<ul>
+<li><b>Simétrico</b>: \(-z=-a-bi\). Trocam os dois sinais.</li>
+<li><b>Conjugado</b>: \(\overline z=a-bi\). Troca só o sinal da parte imaginária.</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Módulo</span>
+<p>É a distância do afixo à origem:</p>
+\[\rx{|z|}=\sqrt{\az a^2+\lr b^2}\]
+</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(z\cdot\overline z=a^2+b^2=|z|^2\), que é um número <b>real</b></li>
+<li>\(\overline{z+w}=\overline z+\overline w\;\) e \(\;\overline{z\cdot w}=\overline z\cdot\overline w\)</li>
+<li>\(|z\cdot w|=|z|\cdot|w|\)</li>
+<li>\(|z-w|\) é a <b>distância</b> entre os afixos de \(z\) e de \(w\).</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" data-fig="conj" style="--plw:48vh" role="img" aria-label="Um número complexo, o conjugado e o simétrico; o ponto z pode ser arrastado"></svg></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="modulo-exemplo" data-title="Exemplo: módulo e distância" data-sec="Plano complexo">
+<div class="wrap">
+  <h2>Exemplo: módulo e distância</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Com \(z=3-4i\) e \(w=-2+8i\), calcule \(|z|\), \(z\cdot\overline z\) e a distância entre os afixos de \(z\) e de \(w\).</p>
+</div>
+<div class="box ex step"><span class="k">Módulo</span>
+<p class="step">\(|z|=\sqrt{3^2+(-4)^2}=\sqrt{25}=5\)</p>
+</div>
+<div class="box ex step"><span class="k">Produto pelo conjugado</span>
+<p class="step">\(z\cdot\overline z=(3-4i)(3+4i)=9-16i^2=9+16=25=|z|^2\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Distância</span>
+<p class="step">\(z-w=(3-4i)-(-2+8i)=5-12i\)</p>
+<p class="step">\(|z-w|=\sqrt{25+144}=\sqrt{169}=13\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>No módulo entram só os números \(a\) e \(b\), sem o \(i\): \(\sqrt{3^2+(-4)^2}\), e não \(\sqrt{3^2+(-4i)^2}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.4: DIVISÃO -->
+<section class="slide secao" data-id="sec-div" data-title="Divisão" data-sec="Divisão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.4</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 4 de 6</p>
+      <h1>Divisão</h1>
+      <p class="lead">Para dividir, transforma-se o denominador num número real.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="divisao-c" data-title="Exemplo: divisão na forma algébrica" data-sec="Divisão">
+<div class="wrap">
+  <h2>Exemplo: divisão na forma algébrica</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Método</span>
+<p>Multiplicam-se os dois termos da fração pelo <b>conjugado do denominador</b>. Como \(w\cdot\overline w=|w|^2\) é real, a divisão fica simples:</p>
+\[\frac zw=\frac{z\cdot\overline w}{w\cdot\overline w}=\frac{z\cdot\overline w}{|w|^2}\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva \(\dfrac{3+i}{1-2i}\) na forma algébrica.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{3+i}{1-2i}=\dfrac{(3+i)(\vd{1+2i})}{(1-2i)(\vd{1+2i})}\)</p>
+<p class="step">Numerador: \(3+6i+i+2i^2=3+7i-2=1+7i\)</p>
+<p class="step">Denominador: \(1^2+2^2=5\)</p>
+<p class="step">\(\dfrac{3+i}{1-2i}=\dfrac{1+7i}5=\dfrac15+\dfrac75i\)</p>
+</div>
+<div class="box ideia step"><span class="k">Verificação</span>
+<p>\(\left(\dfrac15+\dfrac75i\right)(1-2i)=\dfrac15-\dfrac25i+\dfrac75i-\dfrac{14}5i^2=3+i\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-div" data-title="Exercício aleatório: módulo e divisão" data-sec="Divisão" data-w="exdiv">
+<div class="wrap">
+  <h2>Exercício aleatório: módulo e divisão</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Conjugado do denominador nos dois termos da fração.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-c" data-title="Perguntas rápidas: números complexos" data-sec="Divisão" data-w="mcq" data-set="co">
+<div class="wrap">
+  <h2>Perguntas rápidas: números complexos</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.5</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(i^2\)?</div></div><div class="fc-b"><div>\(-1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a parte imaginária de \(4-7i\)?</div></div><div class="fc-b"><div>\(-7\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um imaginário puro?</div></div><div class="fc-b"><div>\(bi\), com \(b\ne0\): parte real igual a \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as soluções de \(x^2=-9\) em \(\C\)?</div></div><div class="fc-b"><div>\(-3i\) e \(3i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(i^3\)?</div></div><div class="fc-b"><div>\(-i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>De quantos em quantos se repetem as potências de \(i\)?</div></div><div class="fc-b"><div>De \(4\) em \(4\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o conjugado de \(a+bi\)?</div></div><div class="fc-b"><div>\(a-bi\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se obtém o afixo do conjugado?</div></div><div class="fc-b"><div>Por reflexão em relação ao eixo real.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(|a+bi|\)?</div></div><div class="fc-b"><div>\(\sqrt{a^2+b^2}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(z\cdot\overline z\)?</div></div><div class="fc-b"><div>\(|z|^2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(|z-w|\)?</div></div><div class="fc-b"><div>A distância entre os afixos de \(z\) e de \(w\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se divide na forma algébrica?</div></div><div class="fc-b"><div>Multiplicando os dois termos pelo conjugado do denominador.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Forma algébrica</h3><div class="small">\(z=a+bi\), com \(a=\Re(z)\), \(b=\Im(z)\) e \(i^2=-1\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Operações</h3><div class="small">Como em polinómios, trocando \(i^2\) por \(-1\). \(i^n\): resto da divisão por \(4\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Plano complexo</h3><div class="small">O afixo de \(a+bi\) é o ponto \((a,b)\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Conjugado</h3><div class="small">\(\overline z=a-bi\) e \(z\cdot\overline z=a^2+b^2\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Módulo</h3><div class="small">\(|z|=\sqrt{a^2+b^2}\). \(|z-w|\) é uma distância.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Divisão</h3><div class="small">Multiplicar pelo conjugado do denominador.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Equações</span>
+<p>Resolva em \(\C\): \(z^2+9=0\) e \(z^2-4z+13=0\).</p>
+</div>
+<div class="box erro"><span class="k">2. Operações</span>
+<p>Calcule \((5-2i)-(3+4i)\) e \((1+2i)(3-i)\).</p>
+</div>
+<div class="box erro"><span class="k">3. Potências de \(i\)</span>
+<p>Calcule \(i^{18}\), \(i^{45}\) e \(i^{103}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Divisão</span>
+<p>Escreva \(\frac{2+i}{1+i}\) na forma algébrica.</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(\pm3i\); \(\;\frac{4\pm6i}2=2\pm3i\)</li>
+<li>\(2-6i\); \(\;3-i+6i-2i^2=5+5i\)</li>
+<li>\(i^2=-1\); \(\;i^1=i\); \(\;i^3=-i\)</li>
+<li>\(\frac{(2+i)(1-i)}2=\frac{3-i}2=\frac32-\frac12i\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Quadrado</span>
+<p>Calcule \((2-3i)^2\) e \((1+i)^4\).</p>
+</div>
+<div class="box erro"><span class="k">6. Módulo e distância</span>
+<p>Calcule \(|-6+8i|\) e a distância entre os afixos de \(1+2i\) e \(4-2i\).</p>
+</div>
+<div class="box erro"><span class="k">7. Igualdade</span>
+<p>Determine os números reais \(x\) e \(y\) tais que \((x+2)+(y-1)i=5-3i\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Parâmetro real</span>
+<p>Para que valores reais de \(k\) é que \((k+2i)(1-i)\) é real? E imaginário puro?</p>
+</div>
+<div class="box erro"><span class="k">9. Equação do 1.º grau</span>
+<p>Resolva \((1+i)z=3-i\).</p>
+</div>
+<div class="box erro"><span class="k">10. Expressão</span>
+<p>Calcule \(\frac{i^{15}-2}{1+2i}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(4-12i+9i^2=-5-12i\); \(\;(1+i)^2=2i\) e \((2i)^2=-4\)</li>
+<li>\(\sqrt{36+64}=10\); \(\;|-3+4i|=5\)</li>
+<li>\(x+2=5\) e \(y-1=-3\): \(\;x=3\) e \(y=-2\)</li>
+<li>\((k+2i)(1-i)=(k+2)+(2-k)i\). Real: \(k=2\). Imaginário puro: \(k=-2\).</li>
+<li>\(z=\frac{3-i}{1+i}=\frac{(3-i)(1-i)}2=\frac{2-4i}2=1-2i\)</li>
+<li>\(i^{15}=-i\): \(\;\frac{-2-i}{1+2i}=\frac{(-2-i)(1-2i)}5=\frac{-4+3i}5=-\frac45+\frac35i\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.6</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o que acontece no plano quando se multiplica por \(i\) e como a eletrotecnia usa números complexos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="multiplicar-i" data-title="Explorar: multiplicar por i" data-sec="Explorar em casa" data-w="multi">
+<div class="wrap">
+  <h2>Explorar: multiplicar por \(i\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O que acontece ao afixo de um número complexo quando se multiplica por \(i\)?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:48vh" role="img" aria-label="O afixo de z e dos produtos sucessivos por i"></svg></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Calcular</span>
+<p class="step">\(i\cdot(a+bi)=ai+bi^2=-b+ai\)</p>
+<p class="step">O ponto \((a,b)\) passa para \((-b,a)\).</p>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Arraste \(z\) e carregue no botão para multiplicar por \(i\).</p>
+</div>
+<div class="ctrl"><button class="btn primary" type="button" data-act="vezes">Multiplicar por i</button><button class="btn" type="button" data-act="zero">Recomeçar</button></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Multiplicar por \(i\) é <b>rodar \(90^\circ\)</b> em torno da origem, no sentido positivo. Quatro vezes seguidas dão uma volta completa: por isso, \(i^4=1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-circuito" data-title="Aplicação: impedância num circuito elétrico" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: impedância num circuito elétrico</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Em corrente alternada, uma resistência de \(30\) ohms e uma bobina com reatância de \(40\) ohms, em série, representam-se pelo número complexo \(Z=30+40i\), chamado impedância. Com uma tensão eficaz de \(230\) V, qual é a intensidade da corrente?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Módulo da impedância</span>
+<p class="step">\(|Z|=\sqrt{30^2+40^2}=50\) ohms</p>
+</div>
+<div class="box ex step"><span class="k">Intensidade</span>
+<p>A lei de Ohm usa o módulo:</p>
+<p class="step">\(I=\dfrac{230}{50}=4{,}6\) A</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Não se somam os valores: \(30+40=70\) ohms daria uma corrente errada. A resistência e a reatância atuam em «direções» diferentes, como os catetos de um triângulo.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 350" data-fig="imped" style="--grh:44vh" role="img" aria-label="Triângulo com catetos 30 e 40 e hipotenusa 50"></svg>
+<div class="box nota step"><span class="k">Notação</span>
+<p>Em eletrotecnia escreve-se \(j\) em vez de \(i\), porque \(i\) já representa a corrente.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const zP=(a,b)=>'('+zT(a,b)+')',arg=(P,p,c,l,dx,dy,w)=>{P.arrow([0,0],p,K[c],w||2.6);P.dot(p,K[c],5.5);P.txt(p,l,K[c],dx==null?8:dx,dy==null?-8:dy)};
+FIGS.pot=s=>{const P=Plano(s,[-1.7,1.7,-1.7,1.7],{semNum:true});eixosC(P);P.circ([0,0],1,L_('cz',1.5,'5 5'));[[[1,0],'1 = i⁴',-60,-12,K.az],[[0,1],'i',12,28,K.lr],[[-1,0],'−1 = i²',14,-12,K.az],[[0,-1],'−i = i³',12,-14,K.lr]].forEach(([p,t,dx,dy,c])=>{P.dot(p,c,7);P.txt(p,t,c,dx,dy,null,'').style.fontSize='17px'});[45,135,225,315].forEach(g=>{const a=[],r=1.32;for(let k=-26;k<=26;k+=2){const t=(g+k)*Math.PI/180;a.push([r*Math.cos(t),r*Math.sin(t)])}P.path(a,L_('rx',2));const e=a[a.length-1],b=a[a.length-3];arrowAt(S('path',{d:AH,style:'fill:'+K.rx},P.dyn),P.X(e[0]),P.Y(e[1]),Math.atan2(-(e[1]-b[1]),e[0]-b[0])*180/Math.PI);P.txt([1.5*Math.cos(g*Math.PI/180),1.5*Math.sin(g*Math.PI/180)],'× i',K.rx,-10,5,null,'')})};
+FIGS.argand=s=>{const P=Plano(s,[-1.5,5.5,-1.5,5.5]);eixosC(P);P.seg([3,1],[4,4],L_('cz',1.6,'5 4'));P.seg([1,3],[4,4],L_('cz',1.6,'5 4'));P.seg([3,0],[3,1],L_('lr',2.2,'5 4'));P.seg([0,0],[3,0],L_('az',4));arg(P,[3,1],'tq','z',10,14);arg(P,[1,3],'vd','w',-18,-6);arg(P,[4,4],'rx','z + w',-10,-12)};
+FIGS.conj=s=>{const P=Plano(s,[-5.5,5.5,-5.5,5.5]),o=$('[data-out=leit]',s.closest('.slide'));eixosC(P);let z=[3,2];const d=()=>{const [a,b]=z,n=a*a+b*b;P.clear();P.seg([a,b],[a,-b],L_('cz',1.4,'5 4'));P.seg([0,0],[a,0],L_('az',3.4));P.seg([a,0],[a,b],L_('lr',3.4));arg(P,[-a,-b],'cz','−z',-24,b>0?20:-8,2);arg(P,[a,-b],'vd','z̄',10,b>0?20:-8,2.2);P.arrow([0,0],z,K.rx,3);P.handle?P.handle(z,K.rx):P.dot(z,K.rx,7);P.txt(z,'z',K.rx,10,b>0?-10:22);setTeX(o,BX('ex','Arraste o ponto z',H`<p>$z=${zT(a,b)}\qquad\overline z=${zT(a,-b)}\qquad-z=${zT(-a,-b)}$</p><p>$|z|=\sqrt{${ppT(a)}^2+${ppT(b)}^2}=${sqrtQT(Q(n))}$</p>`))};dragPts(P,[{get:()=>z,set:q=>{z=q.map(x=>Math.round(clamp(x,-5,5)))}}],d);d()};
+FIGS.imped=s=>{const P=Graf(s,{x:[-9,53],y:[-6,43],tx:10,ty:10,lx:'Re',ly:'Im'});$$('text',s).forEach(t=>{if(t.textContent==='Re')t.setAttribute('text-anchor','end')});P.seg([0,0],[30,0],L_('az',4));P.seg([30,0],[30,40],L_('lr',4));P.seg([0,0],[30,40],L_('rx',3.4));P.dot([30,40],K.rx,6);P.txt([15,0],'30',K.az,-10,-10);P.txt([30,20],'40',K.lr,12,5);P.txt([15,20],'|Z| = 50',K.rx,-84,0);P.txt([30,40],'Z',K.rx,10,-8)};
+W.multi={init(s){const P=Plano($('svg.pl',s),[-5.5,5.5,-5.5,5.5]),o=$('[data-out=leit]',s);let z=[4,1],n=0,run=0;eixosC(P);const rot=(p,g)=>{const t=g*Math.PI/180;return[p[0]*Math.cos(t)-p[1]*Math.sin(t),p[0]*Math.sin(t)+p[1]*Math.cos(t)]},R=p=>rot(p,90).map(x=>Math.round(x)+0),d=u=>{P.clear();let q=z;arg(P,z,'cz','z',10,-6,2.2);for(let k=1;k<=n;k++){const w=R(q);const last=k===n,p=last&&u!=null?rot(q,90*u):w;if(last&&u!=null&&u<1){P.arrow([0,0],p,K.rx,3)}else arg(P,p,last?'rx':'cz',k===1?'iz':'i'+['','','²','³','⁴'][k]+'z',10,-6,last?3:2);q=w}const [a,b]=q;setTeX(o,BX('def',n?H`$i${n>1?'^'+n:''}z$`:'$z$',H`<p>$${n?`i${n>1?'^'+n:''}\\cdot ${zP(...z)}=`:'z='}${zT(a,b)}$</p>`))};
+  dragPts(P,[{get:()=>z,set:q=>{const c=q.map(x=>Math.round(clamp(x,-5,5)));if(c[0]||c[1]){z=c;n=0}}}],()=>d());$('[data-act=vezes]',s).addEventListener('click',()=>{if(run)return;if(n===4)n=0;n++;if(RM)return d();run=1;animate(700,u=>d(u),()=>{run=0;d()})});$('[data-act=zero]',s).addEventListener('click',()=>{n=0;d()});d()}};
+W.exuni={init(s){exAleat(s,[['e','Equação'],['p','Partes real e imaginária'],['q','Só com x²']],tp=>{
+  if(tp==='e'){const a=entre(-5,5),b=entre(1,6),B=-2*a,C=a*a+b*b;if(!a)return null;return{en:H`<p>Resolva em $\C$ a equação</p>$$${polyT([1,B,C],'x')}=0$$`,h:XS('1. Discriminante',H`$\Delta=${ppT(B)}^2-4\cdot1\cdot ${C}=${B*B-4*C}$`)+XS('2. Fórmula resolvente',H`$$x=\frac{${-B}\pm\sqrt{${B*B-4*C}}}2=\frac{${-B}\pm ${2*b}i}2$$`)+XS('Resultado',H`$x=${zT(a,-b)}\;\lor\;x=${zT(a,b)}$`,true)}}
+  if(tp==='q'){const k=pick([1,4,9,16,25,2,3,5,7,8,12,18]),m=pick([1,1,2,3]);const [p,r]=sqrtParts(k),v=(p===1&&r!==1?'':p===1?'':p)+(r===1?'':H`\sqrt{${r}}\,`)+'i';return{en:H`<p>Resolva em $\C$ a equação</p>$$${polyT([m,0,m*k],'x')}=0$$`,h:XS('1. Isolar o quadrado',H`$x^2=${-k}$`)+XS('2. Usar i',H`$${v.replace(/^i$/,'i')}$ e $-${v}$ têm quadrado $${-k}$`)+XS('Resultado',H`$x=-${v}\;\lor\;x=${v}$`,true)}}
+  const a=entre(-9,9),b=entre(-9,9);if(!a&&!b)return null;const rv=rnd(2)&&a&&b;const t=rv?H`${b===1?'':b===-1?'-':b}i${sg(a)}`:zT(a,b);return{en:H`<p>Indique a parte real e a parte imaginária de $z=${t}$ e diga se é real, imaginário puro ou nem uma coisa nem outra.</p>`,h:XS('1. Forma algébrica',H`$z=${a}${sg(b)==='+1'?'+1':b===0?'+0':sg(b)}\cdot i$`)+XS('2. Partes',H`$\Re(z)=${a}\;$ e $\;\Im(z)=${b}$`)+XS('Resultado',b===0?'A parte imaginária é $0$: é um número real.':a===0?'A parte real é $0$ e a imaginária não: é um imaginário puro.':'Não é real nem imaginário puro.',true)}})}};
+W.exope={init(s){exAleat(s,[['s','Soma e diferença'],['m','Produto'],['p','Potências de i']],tp=>{const [a,b,c,d]=[nz(-6,6),nz(-6,6),nz(-6,6),nz(-6,6)];
+  if(tp==='s'){const m=rnd(2);return{en:H`<p>Calcule $${zP(a,b)}${m?'-':'+'}${zP(c,d)}$.</p>`,h:XS('1. Retirar os parênteses',H`$${zT(a,b)}${m?zT(-c,-d).replace(/^(?!-)/,'+'):zT(c,d).replace(/^(?!-)/,'+')}$`)+XS('2. Juntar',H`Parte real: $${a}${sg(m?-c:c)}=${m?a-c:a+c}$. Parte imaginária: $${b}${sg(m?-d:d)}=${m?b-d:b+d}$.`)+XS('Resultado',H`$${zT(m?a-c:a+c,m?b-d:b+d)}$`,true)}}
+  if(tp==='m'){if(rnd(3)===0)return{en:H`<p>Calcule $${zP(a,b)}^2$.</p>`,h:XS('1. Quadrado do binómio',H`$${ppT(a)}^2+2\cdot ${ppT(a)}\cdot ${b<0?'('+zT(0,b)+')':zT(0,b)}+(${zT(0,b)})^2=${a*a}${st(2*a*b,'i')}${st(b*b,'i^2')}$`)+XS('2. Trocar i² por −1',H`$${a*a}${st(2*a*b,'i')}-${b*b}$`)+XS('Resultado',H`$${zT(a*a-b*b,2*a*b)}$`,true)};
+    return{en:H`<p>Calcule $${zP(a,b)}${zP(c,d)}$.</p>`,h:XS('1. Propriedade distributiva',H`$${a*c}${st(a*d,'i')}${st(b*c,'i')}${st(b*d,'i^2')}$`)+XS('2. Trocar i² por −1',H`$${a*c}${st(a*d+b*c,'i')}${sg(-b*d)}$`)+XS('Resultado',H`$${zT(a*c-b*d,a*d+b*c)}$`,true)}}
+  const n=entre(9,130),r=n%4,V=['1','i','-1','-i'][r];if(rnd(2))return{en:H`<p>Calcule $i^{${n}}$.</p>`,h:XS('1. Dividir por 4',H`$${n}=4\cdot ${(n-r)/4}+${r}$`)+XS('Resultado',H`$i^{${n}}=i^${r}=${V}$`,true)};const k=nz(-5,5),R=[[1,0],[0,1],[-1,0],[0,-1]][r];return{en:H`<p>Calcule $${k}${sg(b)==='+1'?'+':sg(b)==='-1'?'-':sg(b)+H`\cdot `}i^{${n}}$.</p>`,h:XS('1. Potência de i',H`$${n}=4\cdot ${(n-r)/4}+${r}$, logo $i^{${n}}=i^${r}=${V}$`)+XS('Resultado',H`$${k}${sg(b)}\cdot ${ppT(0)==='0'?(V[0]==='-'?'('+V+')':V):V}=${zT(k+b*R[0],b*R[1])}$`,true)}})}};
+W.exdiv={init(s){exAleat(s,[['d','Divisão'],['m','Módulo e distância'],['e','Equação do 1.º grau']],tp=>{let [a,b,c,d]=[nz(-6,6),nz(-6,6),nz(-4,4),nz(-4,4)];
+  if(tp==='m'){const T3=pick([[3,4],[6,8],[5,12],[1,2],[2,3],[1,1],[2,2],[4,2]]),q=shuf(T3).map(x=>x*pick([1,-1])),z=[entre(-4,4),entre(-4,4)],w=[z[0]-q[0],z[1]-q[1]];return{en:H`<p>Com $z=${zT(...z)}$ e $w=${zT(...w)}$, calcule a distância entre os afixos de $z$ e de $w$.</p>`,h:XS('1. Diferença',H`$z-w=${zT(...q)}$`)+XS('2. Módulo',H`$|z-w|=\sqrt{${ppT(q[0])}^2+${ppT(q[1])}^2}=\sqrt{${q[0]**2+q[1]**2}}$`)+XS('Resultado',H`$|z-w|=${sqrtQT(Q(q[0]**2+q[1]**2))}$`,true)}}
+  if(rnd(2)){const p=[nz(-4,4),nz(-4,4)];a=p[0]*c-p[1]*d;b=p[0]*d+p[1]*c}const n=c*c+d*d,N=[a*c+b*d,b*c-a*d];if(!a&&!b)return null;const R=[Q(N[0],n),Q(N[1],n)],den=zT(c,d),cj=zT(c,-d);const passos=XS(tp==='e'?'2. Conjugado do denominador':'1. Conjugado do denominador',H`$$\frac{(${zT(a,b)})(${cj})}{(${den})(${cj})}$$`)+XS(tp==='e'?'3. Calcular':'2. Calcular',H`Numerador: $${a*c}${st(-a*d,'i')}${st(b*c,'i')}${st(-b*d,'i^2')}=${zT(...N)}$<br>Denominador: $${ppT(c)}^2+${ppT(d)}^2=${n}$`)+XS('Resultado',H`$${tp==='e'?'z=':''}${zT(...R)}$`,true);
+  return tp==='e'?{en:H`<p>Resolva em $\C$ a equação $(${den})z=${zT(a,b)}$.</p>`,h:XS('1. Isolar z',H`$z=\dfrac{${zT(a,b)}}{${den}}$`)+passos}:{en:H`<p>Escreva na forma algébrica</p>$$\frac{${zT(a,b)}}{${den}}$$`,h:passos}})}};
+MCQS.co=[
+  [H`$(3i)^2$ é igual a…`,'$-9$',['$9$','$9i$','$-9i$'],H`$9i^2=9\cdot(-1)=-9$.`],
+  [H`A parte imaginária de $z=2-5i$ é…`,'$-5$',['$-5i$','$5$','$2$'],H`É o número real que multiplica $i$.`],
+  [H`$i^{22}$ é igual a…`,'$-1$',['$1$','$i$','$-i$'],H`$22=4\cdot5+2$, logo $i^{22}=i^2$.`],
+  [H`O conjugado de $-3+2i$ é…`,'$-3-2i$',['$3-2i$','$3+2i$','$2-3i$'],H`Só muda o sinal da parte imaginária.`],
+  [H`$(2+i)(2-i)$ é igual a…`,'$5$',['$3$','$4-i$','$5+4i$'],H`$z\cdot\overline z=2^2+1^2=5$.`],
+  [H`Para escrever $\dfrac1{3-i}$ na forma algébrica, multiplicam-se os dois termos por…`,'$3+i$',['$3-i$','$-3+i$','$i$'],H`Usa-se o conjugado do denominador.`]];
+capaCenas({init:v=>{const P=Plano(v,[-4.6,4.6,-4.6,4.6],{semNum:true});eixosC(P);return P},n:4,leg:k=>['z','iz','i²z = −z','i³z'][k]+': multiplicar por i roda 90°',dur:1200,
+  draw(P,k,u){P.clear();const t=(27+90*(k-1+u))*Math.PI/180,r=3.6,p=[r*Math.cos(t),r*Math.sin(t)];P.circ([0,0],r,L_('cz',1.4,'5 5'));P.seg([0,0],[p[0],0],L_('az',4));P.seg([p[0],0],p,L_('lr',4));P.arrow([0,0],p,K.rx,3.2);P.dot(p,K.rx,7)}});
+
+start();
+</script>
+</body>
+</html>

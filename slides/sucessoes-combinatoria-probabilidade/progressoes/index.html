@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: sucessões por recorrência, progressões aritméticas e geométricas, somas de termos e comportamento das potências. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>2. Progressões · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="2">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 2 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Progressões</h1>
+      <p class="lead">Somar sempre a mesma quantidade ou multiplicar sempre pelo mesmo fator: duas regras simples que descrevem salários, poupanças e dívidas.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:64em">
+    <ol class="plan p2">
+      <li data-go="sec-rec"><span><b>Sucessões definidas por recorrência</b><span class="small muted">Primeiro termo e regra de passagem ao termo seguinte.</span></span></li>
+      <li data-go="sec-pa"><span><b>Progressões aritméticas</b><span class="small muted">Definição, razão e termo geral.</span></span></li>
+      <li data-go="sec-pg"><span><b>Progressões geométricas</b><span class="small muted">Definição, razão e termo geral.</span></span></li>
+      <li data-go="sec-somapa"><span><b>Soma de termos de uma progressão aritmética</b><span class="small muted">Fórmula da soma e exemplos.</span></span></li>
+      <li data-go="sec-somapg"><span><b>Soma de termos de uma progressão geométrica</b><span class="small muted">Fórmula da soma e exemplos.</span></span></li>
+      <li data-go="sec-potencias"><span><b>Comportamento das potências</b><span class="small muted">Potências de base maior ou menor do que \(1\), com um exemplo de juros compostos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Juros compostos, depósitos anuais e justificação da soma geométrica.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../sucessoes/index.html#sec-suc">termo geral de uma sucessão</a>, <a href="../sucessoes/index.html#sec-mon">monotonia</a> e <a href="../sucessoes/index.html#sec-som">somatórios</a>. Potências de expoente natural.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.1: SUCESSÕES DEFINIDAS POR RECORRÊNCIA -->
+<section class="slide secao" data-id="sec-rec" data-title="Sucessões definidas por recorrência" data-sec="Sucessões definidas por recorrência">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.1</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 1 de 8</p>
+      <h1>Sucessões definidas por recorrência</h1>
+      <p class="lead">Em vez de uma fórmula para cada termo, uma regra para passar de um termo ao seguinte.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="recorrencia" data-title="Sucessão definida por recorrência" data-sec="Sucessões definidas por recorrência">
+<div class="wrap">
+  <h2>Sucessão definida por recorrência</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma sucessão está definida <b>por recorrência</b> quando se conhecem o primeiro termo e a regra que permite obter cada termo a partir do anterior.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+\[\begin{cases}u_1=3\\ u_{n+1}=2u_n-1\end{cases}\]
+<p class="step">\(u_2=2u_1-1=2\cdot3-1=5\)</p>
+<p class="step">\(u_3=2u_2-1=2\cdot5-1=9\)</p>
+<p class="step">\(u_4=2u_3-1=2\cdot9-1=17\)</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Como ler a regra</span>
+<p>\(u_{n+1}\) é o termo <b>seguinte</b> a \(u_n\). A regra \(u_{n+1}=2u_n-1\) diz: «para obter o termo seguinte, multiplica-se por \(2\) e subtrai-se \(1\)».</p>
+</div>
+<div class="box ex step"><span class="k">Num contexto</span>
+<p>Uma pessoa deve \(900\) € e paga \(75\) € por mês. A dívida \(d_n\) no início do mês \(n\) é dada por</p>
+\[\begin{cases}d_1=900\\ d_{n+1}=d_n-75\end{cases}\]
+</div>
+<div class="box nota step"><span class="k">Vantagem e desvantagem</span>
+<p>A regra costuma ser fácil de escrever. Mas, para saber \(u_{50}\), é preciso calcular todos os termos anteriores. Um termo geral evita esse trabalho.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-rec" data-title="Exercício aleatório: sucessão por recorrência" data-sec="Sucessões definidas por recorrência" data-w="exrec">
+<div class="wrap">
+  <h2>Exercício aleatório: sucessão por recorrência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Calcule um termo de cada vez.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.2: PROGRESSÕES ARITMÉTICAS -->
+<section class="slide secao" data-id="sec-pa" data-title="Progressões aritméticas" data-sec="Progressões aritméticas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.2</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 2 de 8</p>
+      <h1>Progressões aritméticas</h1>
+      <p class="lead">De um termo para o seguinte soma-se sempre o mesmo número.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="progressao-aritmetica" data-title="Progressão aritmética" data-sec="Progressões aritméticas">
+<div class="wrap">
+  <h2>Progressão aritmética</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma sucessão é uma <b>progressão aritmética</b> quando a diferença entre termos consecutivos é constante:</p>
+\[u_{n+1}-u_n=\vd r\]
+<p>O número \(\vd r\) é a <b>razão</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Um contrato começa com o salário de \(1200\) € e prevê um aumento de \(\vd{30}\) € por ano: \(1200,\,1230,\,1260,\dots\)</p>
+</div>
+<div class="box teo step"><span class="k">Termo geral</span>
+\[u_n=u_1+(n-1)\,\vd r\]
+</div>
+<div class="box ideia step"><span class="k">Porquê \(n-1\)</span>
+<p>Para chegar ao termo de ordem \(n\) partindo do primeiro, soma-se a razão \(n-1\) vezes. Para o 2.º termo soma-se uma vez, para o 3.º duas vezes.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gpa" style="--grh:46vh" role="img" aria-label="Pontos de uma progressão aritmética, com degraus sempre da mesma altura r"></svg>
+<div class="box ex step"><span class="k">No exemplo do salário</span>
+<p>\(u_n=1200+30(n-1)\). No 10.º ano: \(u_{10}=1200+30\cdot9=1470\) €.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="pa-exemplo" data-title="Exemplo: mostrar que é progressão aritmética" data-sec="Progressões aritméticas">
+<div class="wrap">
+  <h2>Exemplo: mostrar que é progressão aritmética</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Mostre que \(u_n=7-3n\) é uma progressão aritmética. Indique a razão e a monotonia.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(u_{n+1}-u_n=[7-3(n+1)]-(7-3n)\)</p>
+<p class="step">\(\phantom{u_{n+1}-u_n}=4-3n-7+3n=-3\)</p>
+<p class="step">A diferença é constante: é uma progressão aritmética de razão \(r=-3\).</p>
+<p class="step">Como \(r\lt 0\), é estritamente decrescente.</p>
+</div>
+<div class="box prop step"><span class="k">Monotonia</span>
+<p>\(r\gt 0\): crescente. \(\;r\lt 0\): decrescente. \(\;r=0\): constante.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Numa progressão aritmética, \(u_4=11\) e \(u_{10}=29\). Determine o termo geral.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: razão</span>
+<p>De \(u_4\) para \(u_{10}\) soma-se a razão \(10-4=6\) vezes:</p>
+<p class="step">\(u_{10}=u_4+6r\iff29=11+6r\iff r=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: termo geral</span>
+<p class="step">\(u_1=u_4-3r=11-9=2\)</p>
+<p class="step">\(u_n=2+3(n-1)=3n-1\)</p>
+</div>
+<div class="box nota step"><span class="k">Relação útil</span>
+<p>Entre dois termos quaisquer: \(u_n=u_p+(n-p)\,r\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pa" data-title="Exercício aleatório: progressões aritméticas" data-sec="Progressões aritméticas" data-w="expa">
+<div class="wrap">
+  <h2>Exercício aleatório: progressões aritméticas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Conte quantas vezes se soma a razão.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.3: PROGRESSÕES GEOMÉTRICAS -->
+<section class="slide secao" data-id="sec-pg" data-title="Progressões geométricas" data-sec="Progressões geométricas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.3</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 3 de 8</p>
+      <h1>Progressões geométricas</h1>
+      <p class="lead">De um termo para o seguinte multiplica-se sempre pelo mesmo número.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="progressao-geometrica" data-title="Progressão geométrica" data-sec="Progressões geométricas">
+<div class="wrap">
+  <h2>Progressão geométrica</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma sucessão de termos não nulos é uma <b>progressão geométrica</b> quando o quociente entre termos consecutivos é constante:</p>
+\[\frac{u_{n+1}}{u_n}=\vd r\]
+<p>O número \(\vd r\) é a <b>razão</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Um salário de \(1200\) € aumenta \(2\%\) por ano. Aumentar \(2\%\) é multiplicar por \(\vd{1{,}02}\): \(\;1200;\;1224;\;1248{,}48;\dots\)</p>
+</div>
+<div class="box teo step"><span class="k">Termo geral</span>
+\[u_n=u_1\cdot\vd r^{\,n-1}\]
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Usar o expoente \(n\) em vez de \(n-1\). No 1.º termo ainda não se multiplicou nenhuma vez: \(u_1\cdot r^{0}=u_1\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gpg" style="--grh:46vh" role="img" aria-label="Pontos de uma progressão geométrica, com degraus cada vez maiores"></svg>
+<div class="box ex step"><span class="k">No exemplo do salário</span>
+<p>\(u_n=1200\cdot1{,}02^{\,n-1}\). No 10.º ano: \(u_{10}=1200\cdot1{,}02^{9}\approx1434{,}11\) €.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="pg-exemplo" data-title="Exemplo: mostrar que é progressão geométrica" data-sec="Progressões geométricas">
+<div class="wrap">
+  <h2>Exemplo: mostrar que é progressão geométrica</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Mostre que \(u_n=5\cdot2^{n+1}\) é uma progressão geométrica. Indique a razão e o primeiro termo.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{u_{n+1}}{u_n}=\dfrac{5\cdot2^{n+2}}{5\cdot2^{n+1}}=2^{(n+2)-(n+1)}=2\)</p>
+<p class="step">O quociente é constante: é uma progressão geométrica de razão \(r=2\).</p>
+<p class="step">\(u_1=5\cdot2^2=20\)</p>
+</div>
+<div class="box nota step"><span class="k">Percentagens</span>
+<p>Aumentar \(p\%\): multiplicar por \(1+\frac{p}{100}\). Diminuir \(p\%\): multiplicar por \(1-\frac{p}{100}\). Uma descida de \(15\%\) é uma multiplicação por \(0{,}85\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Numa progressão geométrica de termos positivos, \(u_2=6\) e \(u_4=54\). Determine o termo geral.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: razão</span>
+<p>De \(u_2\) para \(u_4\) multiplica-se pela razão \(2\) vezes:</p>
+<p class="step">\(u_4=u_2\cdot r^2\iff54=6r^2\iff r^2=9\)</p>
+<p class="step">\(r=3\) ou \(r=-3\). Os termos são positivos, logo \(r=3\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: termo geral</span>
+<p class="step">\(u_1=\dfrac{u_2}{r}=2\)</p>
+<p class="step">\(u_n=2\cdot3^{n-1}\)</p>
+</div>
+<div class="box nota step"><span class="k">Relação útil</span>
+<p>Entre dois termos quaisquer: \(u_n=u_p\cdot r^{\,n-p}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pg" data-title="Exercício aleatório: progressões geométricas" data-sec="Progressões geométricas" data-w="expg">
+<div class="wrap">
+  <h2>Exercício aleatório: progressões geométricas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Conte quantas vezes se multiplica pela razão.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="comparar" data-title="Explorar: aumento fixo ou aumento percentual" data-sec="Progressões geométricas" data-w="cmp">
+<div class="wrap">
+  <h2>Explorar: aumento fixo ou aumento percentual</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:50vh" role="img" aria-label="Comparação dos valores das duas propostas ao longo dos anos"></svg></div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Duas propostas de trabalho começam com \(1200\) € por mês. A proposta <b class="c-az">A</b> aumenta uma quantia fixa por ano. A proposta <b class="c-lr">B</b> aumenta uma percentagem fixa por ano. Qual é a melhor?</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Conclusão</span>
+<p>A proposta A é uma progressão aritmética e a B é geométrica. Com o tempo suficiente, uma progressão geométrica de razão maior do que \(1\) ultrapassa sempre a aritmética.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.4: SOMA DE TERMOS DE UMA PROGRESSÃO ARITMÉTICA -->
+<section class="slide secao" data-id="sec-somapa" data-title="Soma de termos de uma progressão aritmética" data-sec="Soma de termos de uma progressão aritmética">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.4</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 4 de 8</p>
+      <h1>Soma de termos de uma progressão aritmética</h1>
+      <p class="lead">Uma ideia simples: juntar o primeiro com o último, o segundo com o penúltimo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-pa" data-title="Soma de termos de uma progressão aritmética" data-sec="Soma de termos de uma progressão aritmética">
+<div class="wrap">
+  <h2>Soma de termos de uma progressão aritmética</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcular \(1+2+3+\dots+100\).</p>
+</div>
+<div class="box ex step"><span class="k">Ideia</span>
+<p>Escreve-se a soma duas vezes, a segunda por ordem inversa:</p>
+<p class="step">\[\begin{array}{r}1+\;\;2\;+\;\;3\;+\dots+100\\ 100+99+98+\dots+\;\;\;1\\ \hline 101+101+101+\dots+101\end{array}\]</p>
+<p class="step">São \(100\) parcelas iguais a \(101\). O total é o dobro da soma: \(\;S=\dfrac{100\cdot101}{2}=5050\).</p>
+</div>
+<div class="box teo step"><span class="k">Fórmula</span>
+<p>A soma dos \(n\) primeiros termos de uma progressão aritmética é</p>
+\[S_n=\frac{u_1+u_n}{2}\cdot n\]
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 300" data-fig="gauss" style="--grh:40vh" role="img" aria-label="Duas escadas de quadrados que se encaixam num retângulo"></svg>
+<div class="box ideia step"><span class="k">Leitura</span>
+<p>\(\frac{u_1+u_n}2\) é a <b>média</b> entre o primeiro e o último termo. Multiplica-se pelo <b>número de termos</b>.</p>
+</div>
+<div class="box nota step"><span class="k">Outros termos consecutivos</span>
+<p>A fórmula vale para quaisquer termos consecutivos: (primeiro + último) a dividir por \(2\), vezes o número de termos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-pa-exemplo" data-title="Exemplo: lugares de um auditório" data-sec="Soma de termos de uma progressão aritmética">
+<div class="wrap">
+  <h2>Exemplo: lugares de um auditório</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um auditório tem \(20\) filas. A 1.ª fila tem \(12\) lugares e cada fila tem mais \(3\) lugares do que a anterior. Quantos lugares tem o auditório? E as filas da 11.ª à 20.ª?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: termo geral e último termo</span>
+<p class="step">\(u_n=12+3(n-1)=3n+9\)</p>
+<p class="step">\(u_{20}=69\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: soma dos 20 termos</span>
+<p class="step">\(S_{20}=\dfrac{12+69}{2}\cdot20=81\cdot10=810\)</p>
+<p class="step">O auditório tem \(810\) lugares.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: da 11.ª à 20.ª fila</span>
+<p class="step">\(u_{11}=3\cdot11+9=42\)</p>
+<p class="step">São \(20-11+1=10\) filas.</p>
+<p class="step">\(\dfrac{42+69}{2}\cdot10=555\) lugares</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Contar mal os termos. Da 11.ª à 20.ª fila são \(10\) filas, e não \(9\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-spa" data-title="Exercício aleatório: soma de uma progressão aritmética" data-sec="Soma de termos de uma progressão aritmética" data-w="exspa">
+<div class="wrap">
+  <h2>Exercício aleatório: soma de uma progressão aritmética</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Precisa do primeiro termo, do último e do número de termos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.5: SOMA DE TERMOS DE UMA PROGRESSÃO GEOMÉTRICA -->
+<section class="slide secao" data-id="sec-somapg" data-title="Soma de termos de uma progressão geométrica" data-sec="Soma de termos de uma progressão geométrica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.5</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 5 de 8</p>
+      <h1>Soma de termos de uma progressão geométrica</h1>
+      <p class="lead">Outra ideia para uma soma longa: multiplicar tudo pela razão e subtrair.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-pg" data-title="Soma de termos de uma progressão geométrica" data-sec="Soma de termos de uma progressão geométrica">
+<div class="wrap">
+  <h2>Soma de termos de uma progressão geométrica</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Fórmula</span>
+<p>A soma dos \(n\) primeiros termos de uma progressão geométrica de razão \(\vd r\ne1\) é</p>
+\[S_n=u_1\cdot\frac{1-\vd r^{\,n}}{1-\vd r}\]
+</div>
+<div class="box ex step"><span class="k">Justificação com um exemplo</span>
+<p>Seja \(S=1+2+4+8+16\), com \(\vd r=\vd2\). Multiplicamos tudo por \(\vd2\) e subtraímos:</p>
+<p class="step">\(\phantom{2}S=1+2+4+8+16\)</p>
+<p class="step">\(\vd2S=\phantom{1+{}}2+4+8+16+32\)</p>
+<p class="step">\(S-\vd2S=1-32\iff S(1-\vd2)=1-\vd2^5\)</p>
+<p class="step">\(S=\dfrac{1-\vd2^5}{1-\vd2}=\dfrac{-31}{-1}=31\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule a soma dos \(6\) primeiros termos da progressão geométrica \(3,\,6,\,12,\dots\)</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(u_1=3\) e \(r=2\).</p>
+<p class="step">\(S_6=3\cdot\dfrac{1-2^6}{1-2}=3\cdot\dfrac{-63}{-1}=189\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Trocar as duas fórmulas. A da média, \(\frac{u_1+u_n}{2}\,n\), só serve para progressões <b>aritméticas</b>.</li>
+<li>No expoente da soma está o <b>número de termos</b>, \(n\). No termo geral está \(n-1\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-pg-exemplo" data-title="Exemplo: soma com o símbolo de somatório" data-sec="Soma de termos de uma progressão geométrica">
+<div class="wrap">
+  <h2>Exemplo: soma com o símbolo de somatório</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\sum_{k=1}^{5}4\cdot\left(\dfrac12\right)^k\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: identificar a progressão</span>
+<p class="step">As parcelas são \(2,\;1,\;\dfrac12,\;\dfrac14,\;\dfrac18\).</p>
+<p class="step">É uma progressão geométrica com \(u_1=2\) e \(r=\dfrac12\), com \(5\) termos.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar a fórmula</span>
+<p class="step">\(S_5=2\cdot\dfrac{1-\left(\frac12\right)^5}{1-\frac12}=2\cdot\dfrac{\frac{31}{32}}{\frac12}=\dfrac{31}{8}\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Uma mensagem é enviada a \(3\) pessoas. Cada uma reenvia-a a outras \(3\), e assim sucessivamente. Quantas pessoas a receberam ao fim de \(8\) rondas, se ninguém a receber duas vezes?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Ronda 1: \(3\) pessoas. Ronda 2: \(9\). Ronda 3: \(27\). É uma progressão geométrica com \(u_1=3\) e \(r=3\).</p>
+<p class="step">\(S_8=3\cdot\dfrac{1-3^8}{1-3}=3\cdot\dfrac{-6560}{-2}=9840\)</p>
+<p class="step">Receberam-na \(9840\) pessoas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-spg" data-title="Exercício aleatório: soma de uma progressão geométrica" data-sec="Soma de termos de uma progressão geométrica" data-w="exspg">
+<div class="wrap">
+  <h2>Exercício aleatório: soma de uma progressão geométrica</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Identifique \(u_1\), \(r\) e o número de termos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.6: COMPORTAMENTO DAS POTÊNCIAS -->
+<section class="slide secao" data-id="sec-potencias" data-title="Comportamento das potências" data-sec="Comportamento das potências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.6</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 6 de 8</p>
+      <h1>Comportamento das potências</h1>
+      <p class="lead">Quando o expoente aumenta, as potências crescem sem parar ou aproximam-se de zero.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="potencia" data-title="Explorar: comportamento de aⁿ" data-sec="Comportamento das potências" data-w="pot">
+<div class="wrap">
+  <h2>Explorar: comportamento de \(a^n\)</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:50vh" role="img" aria-label="Gráfico da sucessão a elevado a n para o valor de a escolhido"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Mude o valor da base \(a\) e observe os termos da sucessão \(a^n\).</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:7em></div>
+<div class="box prop"><span class="k">Conclusão</span>
+<ul>
+<li>\(a\gt 1\): \(a^n\) é crescente e ultrapassa qualquer número.</li>
+<li>\(0\lt a\lt 1\): \(a^n\) é decrescente e aproxima-se de \(0\).</li>
+<li>\(a=1\): todos os termos são iguais a \(1\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="juros" data-title="Exemplo de aplicação: juros compostos" data-sec="Comportamento das potências">
+<div class="wrap">
+  <h2>Exemplo de aplicação: juros compostos</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>Depositam-se \(1000\) € à taxa anual de \(5\%\). No fim de cada ano, o juro é calculado sobre o capital <b>já acumulado</b>. Chamam-se <b>juros compostos</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Que sucessão é?</span>
+<p>Aumentar \(5\%\) é multiplicar por \(1{,}05\). O capital no fim do ano \(n\) é</p>
+\[C_n=1000\cdot1{,}05^{\,n}\]
+<p>É uma progressão <b class="c-lr">geométrica</b> de razão \(1{,}05\). Ao fim de \(10\) anos: \(1000\cdot1{,}05^{10}\approx1628{,}89\) €.</p>
+</div>
+<div class="box ideia step"><span class="k">Comparação</span>
+<p>Como \(1{,}05\gt 1\), o capital cresce cada vez mais depressa. Se o juro fosse sempre de \(50\) € por ano (juros simples), o capital seria \(1000+50n\), uma progressão <b class="c-az">aritmética</b>.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gjuros" style="--grh:46vh" role="img" aria-label="Capital com juros simples e com juros compostos ao longo de 30 anos"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-prog" data-title="Perguntas rápidas: progressões" data-sec="Comportamento das potências" data-w="mcq" data-set="prog">
+<div class="wrap">
+  <h2>Perguntas rápidas: progressões</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.7</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é preciso para definir uma sucessão por recorrência?</div></div><div class="fc-b"><div>O primeiro termo e a regra que dá \(u_{n+1}\) a partir de \(u_n\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que caracteriza uma progressão aritmética?</div></div><div class="fc-b"><div>\(u_{n+1}-u_n\) é constante.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que caracteriza uma progressão geométrica?</div></div><div class="fc-b"><div>\(\dfrac{u_{n+1}}{u_n}\) é constante.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Termo geral de uma progressão aritmética?</div></div><div class="fc-b"><div>\(u_n=u_1+(n-1)r\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Termo geral de uma progressão geométrica?</div></div><div class="fc-b"><div>\(u_n=u_1\cdot r^{\,n-1}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Soma dos \(n\) primeiros termos de uma progressão aritmética?</div></div><div class="fc-b"><div>\(S_n=\dfrac{u_1+u_n}{2}\cdot n\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Soma dos \(n\) primeiros termos de uma progressão geométrica?</div></div><div class="fc-b"><div>\(S_n=u_1\cdot\dfrac{1-r^n}{1-r}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Por quanto se multiplica para aumentar \(4\%\)?</div></div><div class="fc-b"><div>Por \(1{,}04\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Por quanto se multiplica para diminuir \(20\%\)?</div></div><div class="fc-b"><div>Por \(0{,}8\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Um capital aumenta \(5\%\) por ano. Que progressão formam os seus valores?</div></div><div class="fc-b"><div>Geométrica, de razão \(1{,}05\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>De \(u_3\) para \(u_9\), quantas vezes se soma a razão?</div></div><div class="fc-b"><div>\(9-3=6\) vezes.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece a \(0{,}5^n\) quando \(n\) aumenta?</div></div><div class="fc-b"><div>Decresce e aproxima-se de \(0\).</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Progressão aritmética</h3><div class="small">Soma-se sempre \(r\). \[u_n=u_1+(n-1)r\]</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Progressão geométrica</h3><div class="small">Multiplica-se sempre por \(r\). \[u_n=u_1\cdot r^{\,n-1}\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Soma na aritmética</h3><div class="small">\[S_n=\frac{u_1+u_n}{2}\cdot n\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Soma na geométrica</h3><div class="small">\[S_n=u_1\cdot\frac{1-r^n}{1-r}\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Recorrência</h3><div class="small">O primeiro termo e a regra para passar de \(u_n\) a \(u_{n+1}\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Potências</h3><div class="small">\(a^n\) cresce sem parar se \(a\gt 1\) e aproxima-se de \(0\) se \(0\lt a\lt 1\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Recorrência</span>
+<p>Calcule os quatro primeiros termos da sucessão \(u_1=10\), \(u_{n+1}=\frac{u_n}2+4\).</p>
+</div>
+<div class="box erro"><span class="k">2. Progressão aritmética</span>
+<p>Numa progressão aritmética, \(u_3=8\) e \(u_8=33\). Determine o termo geral e a soma dos \(20\) primeiros termos.</p>
+</div>
+<div class="box erro"><span class="k">3. Progressão geométrica</span>
+<p>Numa progressão geométrica, \(u_1=5\) e \(r=2\). Calcule \(u_7\) e \(S_7\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Uma dívida</span>
+<p>Uma dívida de \(1500\) € cresce \(2\%\) ao mês. Que tipo de progressão formam os seus valores? Quanto é a dívida ao fim de um ano, se não se fizer nenhum pagamento?</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(10,\;9,\;8{,}5,\;8{,}25\)</li>
+<li>\(33=8+5r\iff r=5\), \(u_1=-2\), \(u_n=5n-7\). \(\;u_{20}=93\) e \(S_{20}=\frac{-2+93}{2}\cdot20=910\)</li>
+<li>\(u_7=5\cdot2^6=320\); \(S_7=5\cdot\frac{1-2^7}{1-2}=635\)</li>
+<li>Geométrica, de razão \(1{,}02\). Ao fim de um ano: \(1500\cdot1{,}02^{12}\approx1902{,}36\) €</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Aritmética ou geométrica</span>
+<p>Indique se é progressão aritmética, geométrica ou nenhuma: a) \(u_n=4n-1\); b) \(v_n=3^{2-n}\); c) \(w_n=n^2\).</p>
+</div>
+<div class="box erro"><span class="k">6. Três termos seguidos</span>
+<p>Determine \(x\) de forma que \(x\), \(x+6\) e \(4x\) sejam, por esta ordem, termos consecutivos de uma progressão aritmética.</p>
+</div>
+<div class="box erro"><span class="k">7. Soma pedida</span>
+<p>Quantos termos da progressão \(5,\,8,\,11,\dots\) é preciso somar para obter \(258\)?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Medicamento</span>
+<p>Um medicamento no sangue diminui \(20\%\) por hora. A dose inicial é de \(250\) mg. Quanto resta ao fim de \(5\) horas?</p>
+</div>
+<div class="box erro"><span class="k">9. Soma com somatório</span>
+<p>Calcule \(\sum_{k=1}^{40}(2k+3)\).</p>
+</div>
+<div class="box erro"><span class="k">10. Dois contratos</span>
+<p>O contrato A começa em \(1100\) € e aumenta \(40\) € por ano. O contrato B começa em \(1100\) € e aumenta \(3\%\) por ano. Qual paga mais no 15.º ano?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>a) \(u_{n+1}-u_n=4\): aritmética, \(r=4\). b) \(\frac{v_{n+1}}{v_n}=\frac{3^{1-n}}{3^{2-n}}=\frac13\): geométrica, \(r=\frac13\). c) \(1,4,9\): diferenças \(3\) e \(5\), quocientes \(4\) e \(\frac94\): nenhuma.</li>
+<li>As diferenças são iguais: \((x+6)-x=4x-(x+6)\iff6=3x-6\iff x=4\).</li>
+<li>\(u_n=3n+2\) e \(\frac{5+3n+2}{2}\cdot n=258\iff3n^2+7n-516=0\iff n=12\) (a outra solução é negativa).</li>
+<li>\(250\cdot0{,}8^5=81{,}92\) mg</li>
+<li>É uma progressão aritmética com primeiro termo \(5\) e último \(83\): \(\frac{5+83}{2}\cdot40=1760\).</li>
+<li>A: \(1100+40\cdot14=1660\) €. B: \(1100\cdot1{,}03^{14}\approx1663{,}85\) €. O contrato B paga mais no 15.º ano.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.8</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: contas com juros compostos, uma poupança com depósitos todos os anos e a justificação da fórmula da soma.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="juros-exemplo" data-title="Aplicações: uma poupança e um carro que desvaloriza" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicações: uma poupança e um carro que desvaloriza</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Depositam-se \(2000\) € a uma taxa anual de \(3\%\), com juros compostos. Qual é o capital ao fim de \(10\) anos? Quanto se ganha em juros?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(C_{10}=2000\cdot1{,}03^{10}\approx2687{,}83\) €</p>
+<p class="step">Juros: \(2687{,}83-2000=687{,}83\) €</p>
+</div>
+<div class="box ideia step"><span class="k">Comparação</span>
+<p>Com juros simples ganhavam-se \(10\cdot60=600\) €.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Um carro custou \(20\,000\) € e desvaloriza \(15\%\) por ano. Qual é o seu valor ao fim de \(4\) anos? Ao fim de quantos anos completos vale menos de metade?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Desvalorizar \(15\%\) é multiplicar por \(0{,}85\): \(\;V_n=20\,000\cdot0{,}85^{\,n}\).</p>
+<p class="step">\(V_4=20\,000\cdot0{,}85^4\approx10\,440{,}13\) €</p>
+<p class="step">\(V_5\approx8874{,}11\) €, menos de \(10\,000\) €: ao fim de \(5\) anos.</p>
+</div>
+<div class="box nota step"><span class="k">Erro frequente</span>
+<p>Fazer \(4\cdot15\%=60\%\) de desvalorização. Cada percentagem é calculada sobre o valor do ano anterior, não sobre o valor inicial.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-juros" data-title="Exercício aleatório: percentagens e juros compostos" data-sec="Explorar em casa" data-w="exjur">
+<div class="wrap">
+  <h2>Exercício aleatório: percentagens e juros compostos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escreva primeiro o fator pelo qual se multiplica em cada período.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-depositos" data-title="Aplicação: depósitos todos os anos" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: depósitos todos os anos</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>No início de cada ano depositam-se \(1000\) €, com juros compostos à taxa anual de \(3\%\). Que capital se tem no fim do 10.º ano?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: valor de cada depósito no fim</span>
+<p class="step">O último depósito rende \(1\) ano: \(1000\cdot1{,}03\).</p>
+<p class="step">O penúltimo rende \(2\) anos: \(1000\cdot1{,}03^2\).</p>
+<p class="step">O primeiro rende \(10\) anos: \(1000\cdot1{,}03^{10}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: somar</span>
+<p>É uma progressão geométrica com \(u_1=1030\), \(r=1{,}03\) e \(10\) termos:</p>
+<p class="step">\(S_{10}=1030\cdot\dfrac{1-1{,}03^{10}}{1-1{,}03}\approx11\,807{,}80\) €</p>
+</div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>Foram depositados \(10\,000\) €. Os juros são cerca de \(1807{,}80\) €.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="depos" style="--grh:46vh" role="img" aria-label="Valor final de cada um dos dez depósitos"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-soma-pg" data-title="Demonstração: soma de uma progressão geométrica" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: soma de uma progressão geométrica</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Mostrar que \(u_1+u_1r+u_1r^2+\dots+u_1r^{n-1}=u_1\cdot\dfrac{1-r^n}{1-r}\), com \(r\ne1\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever a soma e multiplicá-la por \(r\)</span>
+<p class="step">\(S_n=u_1+u_1r+u_1r^2+\dots+u_1r^{n-1}\)</p>
+<p class="step">\(rS_n=\phantom{u_1+{}}u_1r+u_1r^2+\dots+u_1r^{n-1}+u_1r^n\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: subtrair</span>
+<p>As parcelas de \(u_1r\) até \(u_1r^{n-1}\) estão nas duas somas e anulam-se:</p>
+<p class="step">\(S_n-rS_n=u_1-u_1r^n\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: pôr em evidência</span>
+<p class="step">\(S_n(1-r)=u_1(1-r^n)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 4: dividir</span>
+<p>Como \(r\ne1\), \(1-r\ne0\) e podemos dividir:</p>
+<p class="step">\(S_n=u_1\cdot\dfrac{1-r^n}{1-r}\)</p>
+</div>
+<div class="box nota step"><span class="k">E se \(r=1\)</span>
+<p>Todos os termos são iguais a \(u_1\) e a soma é simplesmente \(n\cdot u_1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const GS=(s,x,y,o)=>Graf(s,Object.assign({x,y,lx:'n',ly:'uₙ'},o||{}));
+const eur=(v,d)=>{const t=(Math.round(v*100)/100).toFixed(d==null?(Math.abs(v-Math.round(v))<.005?0:2):d).split('.');return t[0].replace(/\B(?=(\d{3})+$)/g,t[0].length>4?'\\,':'')+(t[1]?'{,}'+t[1]:'')};
+const eurS=v=>{const t=(Math.round(v*100)/100).toFixed(2).split('.');return t[0].replace(/\B(?=(\d{3})+$)/g,t[0].length>4?' ':'')+','+t[1]};
+const pasT=(v,d)=>{const e=Math.abs(v*100-Math.round(v*100))<1e-7;return(e?'=':'\\approx ')+eur(v,d)};
+const degraus=(P,f,a,b,l)=>{for(let n=a;n<b;n++){P.seg([n,f(n)],[n+1,f(n)],L_('cz',1.3,'4 4'));P.seg([n+1,f(n)],[n+1,f(n+1)],L_('vd',2.6));const y=(f(n)+f(n+1))/2;if(P.Y(f(n))-P.Y(f(n+1))>15)P.txt([n+1,y],l,K.vd,6,5,null,'')}};
+FIGS.gpa=s=>{const P=GS(s,[-.6,7],[-.9,11],{ty:2,semNum:true}),f=n=>1.4+1.35*n;degraus(P,f,1,6,'+ r');suc(P,f,1,6,K.lr,6)};
+FIGS.gpg=s=>{const P=GS(s,[-.6,7],[-.9,11],{ty:2,semNum:true}),f=n=>1.2*1.52**(n-1);degraus(P,f,1,6,'× r');suc(P,f,1,6,K.lr,6)};
+FIGS.gauss=s=>{const g=S('g',{},s),n=6,u=30,x0=130,y0=50;for(let i=0;i<n;i++)for(let j=0;j<=n;j++){const a=j<=i;S('rect',{x:x0+j*u,y:y0+i*u,width:u-2,height:u-2,rx:4,style:'fill:'+(a?K.az:K.lr)+';fill-opacity:'+(a?.75:.4)},g)}T(g,x0-14,y0+n*u/2+4,'n = 6','',{'text-anchor':'end',style:'font-size:17px;fill:var(--ink)'});T(g,x0+(n+1)*u/2,y0-14,'u₁ + uₙ = 7','',{'text-anchor':'middle',style:'font-size:17px;fill:var(--ink)'});T(g,x0+(n+1)*u/2,y0+n*u+30,'2 · (1 + 2 + 3 + 4 + 5 + 6) = 6 · 7','',{'text-anchor':'middle',style:'font-size:17px;fill:var(--ink)'})};
+FIGS.gjuros=s=>{const P=Graf(s,{x:[-2.6,32],y:[-500,4700],tx:5,ty:1000,lx:' ',ly:'€'});suc(P,n=>1000+50*n,0,30,K.az,3.6);suc(P,n=>1000*1.05**n,0,30,K.lr,3.6);P.txt([22,1000*1.05**22],'compostos',K.lr,-92,-4,null,'');P.txt([24,2200],'simples',K.az,2,26,null,'');P.txt([28.4,0],'anos','var(--ink)',0,-9,null,'')};
+FIGS.depos=s=>{const P=Graf(s,{x:[-.9,11],y:[-160,1500],tx:1,ty:250,lx:' ',ly:'€',semGrelha:true});P.base.lastChild;for(let n=1;n<=10;n++){const v=1000*1.03**(11-n),x=P.X(n-.36),w=.72*P.UX;S('rect',{x,y:P.Y(1000),width:w,height:P.Y(0)-P.Y(1000),style:'fill:var(--teal);fill-opacity:.4'},P.dyn);S('rect',{x,y:P.Y(v),width:w,height:P.Y(1000)-P.Y(v),style:'fill:var(--accent);fill-opacity:.8'},P.dyn)}P.txt([4.4,1400],'juros de cada depósito',K.lr,0,4,null,'');P.txt([3.4,500],'1000 € depositados',K.tq,0,4,null,'')};
+W.exrec={init(s){exAleat(s,[['c','Calcular termos'],['e','Escrever a regra']],tp=>{
+  if(tp==='e'){const a=entre(3,20)*100,r=entre(2,12)*10,i=rnd(3),t=i===0?H`Uma conta tem $${a}$ € e recebe $${r}$ € no fim de cada mês.`:i===1?H`Uma dívida de $${a+600}$ € é paga com prestações mensais de $${r}$ €, sem juros.`:H`Um capital de $${a}$ € aumenta $${r/10}\%$ por ano.`,c=i===1?a+600:a,R=i===0?'u_n+'+r:i===1?'u_n-'+r:H`${dZ(1+r/1000,3)}\,u_n`,w=i===0?c+r:i===1?c-r:c*(1+r/1000),w2=i===0?c+2*r:i===1?c-2*r:c*(1+r/1000)**2;return{en:H`<p>${t} Escreva uma sucessão por recorrência que descreva a situação e calcule $u_3$.</p>`,h:XS('1. Primeiro termo',H`$u_1=${c}$`)+XS('2. Regra',(i===2?H`Aumentar $${r/10}\%$ é multiplicar por $${dZ(1+r/1000,3)}$: `:'De um termo para o seguinte: ')+H`$u_{n+1}=${R}$`)+XS('Resultado',H`$u_2${pasT(w)}\;$ e $\;u_3${pasT(w2)}$`,true)}}
+  const a=pick([2,3,-1,-2,1]),b=nz(-6,6),u1=entre(-4,6),n=a===1||a===-1?5:4,L=[u1];while(L.length<n)L.push(a*L[L.length-1]+b);if(new Set(L).size<2)return null;const R=co(a)+'u_n'+sg(b);return{en:H`<p>Calcule os $${n}$ primeiros termos da sucessão</p>$$\begin{cases}u_1=${u1}\\ u_{n+1}=${R}\end{cases}$$`,h:L.slice(1).map((x,i)=>XS('Termo de ordem '+(i+2),H`$u_{${i+2}}=${a===1?'':a===-1?'-':a+H`\cdot`}${a===1?L[i]:ppT(L[i])}${sg(b)}=${x}$`)).join('')+XS('Resultado',H`$${L.join(',\\;')}$`,true)}})}};
+const tgA=(u,r)=>polyT([r,u-r],'n');
+W.expa={init(s){exAleat(s,[['t','Termo geral'],['d','Dois termos'],['m','Mostrar que é'],['c','Em contexto']],tp=>{const u=entre(-9,12),r=nz(-6,7),f=n=>u+(n-1)*r;
+  if(tp==='t'){const k=entre(15,60);return{en:H`<p>Considere a progressão aritmética $${f(1)},\;${f(2)},\;${f(3)},\dots$ Determine o termo geral e calcule $u_{${k}}$.</p>`,h:XS('1. Razão',H`$r=${f(2)}-${ppT(f(1))}=${r}$`)+XS('2. Termo geral',H`$u_n=${u}${sg(r)}(n-1)=${tgA(u,r)}$`)+XS('Resultado',H`$u_{${k}}=${r}\cdot ${k}${sg(u-r)}=${f(k)}$`,true)}}
+  if(tp==='d'){const p=entre(2,6),q=p+entre(3,9);return{en:H`<p>Numa progressão aritmética, $u_{${p}}=${f(p)}$ e $u_{${q}}=${f(q)}$. Determine o termo geral.</p>`,h:XS('1. Razão',H`$u_{${q}}=u_{${p}}+${q-p}r\iff ${f(q)}=${f(p)}+${q-p}r\iff r=${r}$`)+XS('2. Primeiro termo',H`$u_1=u_{${p}}-${p-1===1?'':p-1}r=${f(p)}-${p-1===1?'':(p-1)+H`\cdot`}${ppT(r)}=${u}$`)+XS('Resultado',H`$$u_n=${u}${sg(r)}(n-1)=${tgA(u,r)}$$`,true)}}
+  if(tp==='m'){const d=entre(1,4),b=entre(-9,9),w=x=>d===1?x:H`\frac{${x}}{${d}}`,R=Q(r,d);return{en:H`<p>Mostre que é uma progressão aritmética e indique a razão e a monotonia:</p>$$u_n=${w(polyT([r,b],'n'))}$$`,h:XS('1. Termo de ordem n+1',H`$$u_{n+1}=${w(H`${co(r)}(n+1)${sg(b)}`)}=${w(polyT([r,r+b],'n'))}$$`)+XS('2. Diferença',H`$$u_{n+1}-u_n=${qT(R)}$$`)+XS('Resultado',H`A diferença é constante: é uma progressão aritmética de razão $${qT(R)}$, estritamente ${r>0?'crescente':'decrescente'}.`,true)}}
+  const a=entre(18,30)*50,k=entre(2,8)*5,n=entre(6,20),i=rnd(2),v=i?a+(n-1)*k:a-(n-1)*k;if(!i&&v<=0)return null;return{en:i?H`<p>Um salário começa em $${a}$ € e aumenta $${k}$ € por ano. Quanto é no $${n}$.º ano?</p>`:H`<p>Uma dívida é de $${a}$ € no início do 1.º mês e diminui $${k}$ € por mês. Quanto falta pagar no início do $${n}$.º mês?</p>`,h:XS('1. Identificar',H`É uma progressão aritmética com $u_1=${a}$ e $r=${i?k:-k}$.`)+XS('2. Termo geral',H`$u_n=${a}${i?'+':'-'}${k}(n-1)$`)+XS('Resultado',H`$u_{${n}}=${a}${i?'+':'-'}${k}\cdot ${n-1}=${v}$ €`,true)}})}};
+W.expg={init(s){exAleat(s,[['t','Termo geral'],['d','Dois termos'],['m','Mostrar que é']],tp=>{const u=nz(-6,8),R=pick([Q(2),Q(3),Q(-2),Q(1,2),Q(1,3),Q(4),Q(-1,2)]),pw=(q,n)=>{let r=Q(1);for(let i=0;i<n;i++)r=qmul(r,q);return r};
+  if(tp==='t'){const U=R.d>1?Q(u*R.d**2):Q(u),f=n=>qmul(U,pw(R,n-1)),k=entre(5,7);return{en:H`<p>Considere a progressão geométrica $${[1,2,3].map(n=>qT(f(n))).join(',\\;')},\dots$ Determine o termo geral e calcule $u_{${k}}$.</p>`,h:XS('1. Razão',H`$$r=\frac{${qT(f(2))}}{${qT(f(1))}}=${qT(R)}$$`)+XS('2. Termo geral',H`$$u_n=${qT(U)}\cdot ${potB(R)}^{n-1}$$`)+XS('Resultado',H`$$u_{${k}}=${qT(U)}\cdot ${potB(R)}^{${k-1}}=${qT(f(k))}$$`,true)}}
+  if(tp==='d'){const r=pick([2,3,4]),a=entre(1,6),p=entre(2,3),d=pick([2,3]),q=p+d,f=n=>a*r**(n-1);return{en:H`<p>Numa progressão geométrica de termos positivos, $u_{${p}}=${f(p)}$ e $u_{${q}}=${f(q)}$. Determine o termo geral.</p>`,h:XS('1. Razão',H`$u_{${q}}=u_{${p}}\cdot r^{${d}}\iff ${f(q)}=${f(p)}\cdot r^{${d}}\iff r^{${d}}=${r**d}$<br>Os termos são positivos, logo $r=${r}$.`)+XS('2. Primeiro termo',H`$$u_1=\frac{u_{${p}}}{r${p>2?'^{'+(p-1)+'}':''}}=\frac{${f(p)}}{${r**(p-1)}}=${a}$$`)+XS('Resultado',H`$$u_n=${a===1?'':a+H`\cdot`}${r}^{n-1}$$`,true)}}
+  const r=pick([2,3,5]),c=nz(1,7),e=pick([['n+1','n+2',1],['n-2','n-1',-1],['2-n','1-n',1]]),inv=e[0]==='2-n',q=inv?Q(1,r):Q(r),u1=qmul(Q(c),e[0]==='n+1'?Q(r*r):inv?Q(r):Q(1,r)),cc=c===1?'':c+H`\cdot`;return{en:H`<p>Mostre que é uma progressão geométrica. Indique a razão e o primeiro termo:</p>$$u_n=${cc}${r}^{${e[0]}}$$`,h:XS('1. Quociente de termos consecutivos',H`$$\frac{u_{n+1}}{u_n}=\frac{${cc}${r}^{${e[1]}}}{${cc}${r}^{${e[0]}}}=${r}^{${inv?-1:1}}${inv?'='+qT(q):`=${r}`}$$`)+XS('2. Primeiro termo',H`$u_1=${qT(u1)}$`)+XS('Resultado',H`O quociente é constante: é uma progressão geométrica de razão $${qT(q)}$.`,true)}})}};
+W.cmp={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);cursores(s,[['a','A: aumento fixo (€)',10,60,5,40],['p','B: aumento (%)',1,5,.5,2.5],['n','Ano',1,25,1,10]],v=>{svg.innerHTML='';const P=Graf(svg,{x:[-3.4,26.5],y:[850,3900],tx:5,ty:500,lx:'ano',ly:'€'});P.seg([0,850],[26,850],L_('cz',0));const A=n=>1200+v.a*(n-1),B=n=>1200*(1+v.p/100)**(n-1);suc(P,A,1,25,K.az,3.6);suc(P,B,1,25,K.lr,3.6);P.vl(v.n,K.cz);P.dot([v.n,A(v.n)],K.az,7);P.dot([v.n,B(v.n)],K.lr,7);let q=null;for(let n=2;n<=60;n++)if(B(n)>A(n)){q=n;break}
+  setTeX(o,BX('def','Leitura',H`<p>Ano $${v.n}$: A paga $\az{${eur(A(v.n))}}$ € e B paga $\lr{${eur(B(v.n))}}$ €.</p><p>${q?H`B passa a pagar mais do que A a partir do $${q}$.º ano.`:H`Nos primeiros $60$ anos, B nunca paga mais do que A.`}</p>`))})}};
+W.exspa={init(s){exAleat(s,[['p','Primeiros termos'],['i','Termos intermédios'],['c','Em contexto']],tp=>{const u=entre(-8,15),r=nz(-4,6),f=n=>u+(n-1)*r;
+  if(tp==='p'){const n=pick([10,12,15,20,25,30,40]);return{en:H`<p>Calcule a soma dos $${n}$ primeiros termos da progressão aritmética $${f(1)},\;${f(2)},\;${f(3)},\dots$</p>`,h:XS('1. Razão e último termo',H`$r=${r}$ e $u_{${n}}=${u}${sg(r)}\cdot ${n-1}=${f(n)}$`)+XS('2. Fórmula',H`$$S_{${n}}=\frac{${u}${sg(f(n))||'+0'}}{2}\cdot ${n}$$`)+XS('Resultado',H`$S_{${n}}=${(u+f(n))*n/2}$`,true)}}
+  if(tp==='i'){const p=entre(5,12),q=p+entre(6,20),n=q-p+1;return{en:H`<p>Considere $u_n=${tgA(u,r)}$. Calcule $$u_{${p}}+u_{${p+1}}+\dots+u_{${q}}$$</p>`,h:XS('1. Primeiro e último termo',H`$u_{${p}}=${f(p)}\;$ e $\;u_{${q}}=${f(q)}$`)+XS('2. Número de termos',H`$${q}-${p}+1=${n}$`)+XS('Resultado',H`$$\frac{${f(p)}${sg(f(q))||'+0'}}{2}\cdot ${n}=${qT(Q((f(p)+f(q))*n,2))}$$`,true)}}
+  const a=entre(2,10)*5,k=entre(1,4)*5,n=pick([12,18,24]),l=a+(n-1)*k,i=rnd(2);return{en:i?H`<p>Uma pessoa poupa $${a}$ € no 1.º mês e, em cada mês, mais $${k}$ € do que no anterior. Quanto junta em $${n}$ meses?</p>`:H`<p>Uma sala tem $${n}$ filas. A 1.ª tem $${a}$ lugares e cada fila tem mais $${k}$ do que a anterior. Quantos lugares tem a sala?</p>`,h:XS('1. Identificar',H`Progressão aritmética com $u_1=${a}$ e $r=${k}$.`)+XS('2. Último termo',H`$u_{${n}}=${a}+${k}\cdot ${n-1}=${l}$`)+XS('Resultado',H`$$S_{${n}}=\frac{${a}+${l}}{2}\cdot ${n}=${(a+l)*n/2}\;\text{${i?'€':'lugares'}}$$`,true)}})}};
+W.exspg={init(s){exAleat(s,[['p','Primeiros termos'],['s','Somatório']],tp=>{const pw=(q,n)=>{let r=Q(1);for(let i=0;i<n;i++)r=qmul(r,q);return r},R=pick([Q(2),Q(3),Q(-2),Q(1,2),Q(4),Q(1,3)]),n=R.d>1?entre(4,5):Math.abs(R.n)===2?entre(5,9):entre(4,6),a=tp==='s'?nz(1,6):R.d>1?R.d**(n-1)*pick([1,2]):entre(1,6),u=tp==='s'?qmul(Q(a),R):Q(a),D=qsub(Q(1),pw(R,n)),d=qsub(Q(1),R),S_=qdiv(qmul(u,D),d),f=k=>qmul(u,pw(R,k-1));
+  return{en:tp==='s'?H`<p>Calcule</p>$$\sum_{k=1}^{${n}}${a===1?'':a+H`\cdot`}${potB(R)}^{k}$$`:H`<p>Calcule a soma dos $${n}$ primeiros termos da progressão geométrica $${[1,2,3].map(k=>qT(f(k))).join(',\\;')},\dots$</p>`,h:XS('1. Identificar',(tp==='s'?H`As parcelas são $${[1,2,3].map(k=>qT(f(k))).join(',\\;')},\dots$<br>`:'')+H`$u_1=${qT(u)}$, $\;r=${qT(R)}\;$ e $\;${n}$ termos.`)+XS('2. Fórmula',H`$$S_{${n}}=${qT(u)}\cdot\frac{1-${potB(R)}^{${n}}}{1-${ppT(R)}}$$`)+XS('3. Calcular',H`$1-${potB(R)}^{${n}}=${qT(D)}\;$ e $\;1-${ppT(R)}=${qT(d)}$`)+XS('Resultado',H`$$S_{${n}}=${qT(S_)}$$`,true)}})}};
+W.pot={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);cursores(s,[['a','$a$',.2,2,.1,1.3]],v=>{svg.innerHTML='';const a=Math.round(v.a*10)/10,P=Graf(svg,{x:[-.9,13],y:[-.7,8],lx:'n',ly:'aⁿ'});suc(P,n=>a**n,1,12,a>1?K.vd:a<1?K.lr:K.cz,5.5,true);const q=n=>{const y=a**n;return y>=1e5?String(Math.round(y)).replace(/\B(?=(\d{3})+$)/g,'\\,'):y>=100?dT(y,1):y>=.001||y===0?dT(y,3):dT(y,6)};setTeX(o,BX('def','Valores',H`<p>$${dT(a,1)}^{5}${a===1?'=':H`\approx`}${q(5)}$</p><p>$${dT(a,1)}^{10}${a===1?'=':H`\approx`}${q(10)}$</p><p>$${dT(a,1)}^{20}${a===1?'=':H`\approx`}${q(20)}$</p>`))})}};
+W.exjur={init(s){exAleat(s,[['j','Juros compostos'],['d','Desvalorização'],['c','Quanto tempo']],tp=>{const C=entre(4,40)*250,p=pick([1,1.5,2,2.5,3,4,5]),q=1+p/100,n=entre(3,15),pc=x=>dZ(x,1);
+  if(tp==='j'){const v=C*q**n;return{en:H`<p>Depositam-se $${eur(C)}$ € à taxa anual de $${pc(p)}\%$, com juros compostos. Qual é o capital ao fim de $${n}$ anos?</p>`,h:XS('1. Fator de cada ano',H`$1+\dfrac{${pc(p)}}{100}=${dZ(q,3)}$`)+XS('2. Fórmula',H`$C_{${n}}=${eur(C)}\cdot ${dZ(q,3)}^{${n}}$`)+XS('Resultado',H`$C_{${n}}${pasT(v)}$ €. Os juros são cerca de $${eur(v-C)}$ €.`,true)}}
+  if(tp==='d'){const d=pick([5,8,10,12,15,20,25]),k=entre(2,8),f=1-d/100,v=C*4*f**k,i=pick(['Um carro','Um equipamento','Uma máquina']);return{en:H`<p>${i} custou $${eur(C*4)}$ € e desvaloriza $${d}\%$ por ano. Quanto vale ao fim de $${k}$ anos?</p>`,h:XS('1. Fator de cada ano',H`$1-\dfrac{${d}}{100}=${dZ(f,2)}$`)+XS('2. Termo geral',H`$V_n=${eur(C*4)}\cdot ${dZ(f,2)}^{n}$`)+XS('Resultado',H`$V_{${k}}=${eur(C*4)}\cdot ${dZ(f,2)}^{${k}}${pasT(v)}$ €`,true)}}
+  const P=pick([4,5,6,8,10]),f=1+P/100,m=pick([1.5,2]),L=C*m;let k=1;while(C*f**k<=L)k++;return{en:H`<p>Um capital de $${eur(C)}$ € cresce $${P}\%$ por ano, com juros compostos. Ao fim de quantos anos completos ultrapassa $${eur(L)}$ €?</p>`,h:XS('1. Termo geral',H`$C_n=${eur(C)}\cdot ${dZ(f,2)}^{n}$`)+XS('2. Experimentar valores de n',H`$C_{${k-1}}${pasT(C*f**(k-1))}$ €<br>$C_{${k}}${pasT(C*f**k)}$ €`)+XS('Resultado',H`Ao fim de $${k}$ anos.`,true)}})}};
+MCQS.prog=[
+  [H`$2,\,-4,\,8,\,-16,\dots$ é uma progressão…`,'geométrica de razão $-2$',['aritmética de razão $-6$','geométrica de razão $2$','aritmética de razão $-2$'],H`$\frac{-4}{2}=\frac{8}{-4}=\frac{-16}{8}=-2$.`],
+  [H`Uma progressão aritmética tem $u_1=4$ e $r=3$. Então $u_{11}=$`,'$34$',['$37$','$33$','$44$'],H`$u_{11}=4+10\cdot3=34$. Soma-se a razão $10$ vezes.`],
+  [H`Um preço de $80$ € sobe $10\%$ e depois desce $10\%$. O preço final é…`,'$79{,}20$ €',['$80$ €','$88$ €','$72$ €'],H`$80\cdot1{,}1\cdot0{,}9=79{,}20$. As percentagens são calculadas sobre valores diferentes.`],
+  [H`A soma $1+3+9+27+81$ é igual a…`,H`$\frac{1-3^5}{1-3}$`,[H`$\frac{1-3^4}{1-3}$`,H`$\frac{1+81}{2}\cdot5$`,H`$\frac{1-3^5}{3}$`],H`São $5$ termos de uma progressão geométrica com $u_1=1$ e $r=3$. A soma é $121$.`],
+  [H`O termo geral da progressão geométrica com $u_1=6$ e $r=\frac12$ é…`,H`$6\cdot\left(\frac12\right)^{n-1}$`,[H`$6\cdot\left(\frac12\right)^{n}$`,H`$3^{n-1}$`,H`$6+\frac12(n-1)$`],H`Usa-se $u_n=u_1\cdot r^{\,n-1}$. Não se pode multiplicar $6$ por $\frac12$ antes de calcular a potência.`],
+  [H`Quantos termos há de $u_7$ a $u_{25}$, incluindo os dois?`,'$19$',['$18$','$17$','$20$'],H`$25-7+1=19$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.8,9.6],y:[-1.4,12],lx:'n',ly:'uₙ',semNum:true}),n:2,leg:k=>['Somar sempre a mesma quantidade','Multiplicar sempre pelo mesmo fator'][k],dur:1500,
+  draw(P,k,u){P.clear();const a=n=>1.2+1.05*n,g=n=>1.1*1.38**(n-1),A=k?a:g,B=k?g:a,f=n=>A(n)+(B(n)-A(n))*u;degraus(P,f,1,8,'');suc(P,f,1,8,K.lr,6.5)}});
+
+start();
+</script>
+</body>
+</html>

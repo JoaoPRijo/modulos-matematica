@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: princípios da adição e da multiplicação, fatorial, arranjos com e sem repetição, permutações e combinações. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>4. Combinatória · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Combinatória</h1>
+      <p class="lead">Quantos códigos, equipas ou menus são possíveis? Contar sem escrever a lista toda é uma questão de método.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-pri"><span><b>Princípios da contagem</b><span class="small muted">Cardinal, princípio da adição e princípio da multiplicação.</span></span></li>
+      <li data-go="sec-fat"><span><b>Fatorial</b><span class="small muted">Definição e simplificação de expressões com fatoriais.</span></span></li>
+      <li data-go="sec-arr"><span><b>Arranjos e permutações</b><span class="small muted">Arranjos com repetição, arranjos sem repetição e permutações.</span></span></li>
+      <li data-go="sec-comb"><span><b>Combinações</b><span class="small muted">Definição, cálculo e comparação com os arranjos.</span></span></li>
+      <li data-go="sec-esc"><span><b>Que contagem usar</b><span class="small muted">Diagrama de decisão e problemas de todos os tipos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Segurança de palavras-passe e trocas de letras.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> Só são necessárias as quatro operações e as potências. Este tema é a base para o cálculo de probabilidades.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: PRINCÍPIOS DA CONTAGEM -->
+<section class="slide secao" data-id="sec-pri" data-title="Princípios da contagem" data-sec="Princípios da contagem">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 7</p>
+      <h1>Princípios da contagem</h1>
+      <p class="lead">Duas regras simples: quando somar e quando multiplicar.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="adicao" data-title="Cardinal e princípio da adição" data-sec="Princípios da contagem">
+<div class="wrap">
+  <h2>Cardinal e princípio da adição</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Cardinal</span>
+<p>O <b>cardinal</b> de um conjunto finito \(A\), \(\#A\), é o número de elementos de \(A\). Por exemplo, se \(A=\{1,3,5,7\}\), então \(\#A=4\).</p>
+</div>
+<div class="box teo step"><span class="k">Princípio da adição</span>
+<p>Se \(A\) e \(B\) não têm elementos comuns:</p>
+\[\#(A\cup B)=\#A+\#B\]
+<p>\(A\cup B\) (reunião) é o conjunto dos elementos que estão em \(A\) <b>ou</b> em \(B\).</p>
+</div>
+<div class="box nota step"><span class="k">Com elementos comuns</span>
+<p>\(\#(A\cup B)=\#A+\#B-\#(A\cap B)\). Os elementos de \(A\cap B\) (interseção: os que estão em \(A\) <b>e</b> em \(B\)) foram contados duas vezes.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Para ir de Lisboa ao Porto num certo dia há \(14\) comboios e \(9\) autocarros. De quantas maneiras se pode escolher o transporte?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Escolhe-se um comboio <b>ou</b> um autocarro: \(14+9=23\) maneiras.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Numa empresa, \(18\) pessoas falam inglês, \(11\) falam francês e \(6\) falam as duas línguas. Quantas falam pelo menos uma delas?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(18+11-6=23\) pessoas</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="multiplicacao" data-title="Princípio da multiplicação" data-sec="Princípios da contagem">
+<div class="wrap">
+  <h2>Princípio da multiplicação</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um restaurante tem \(2\) entradas (sopa, salada) e \(3\) pratos (carne, peixe, massa). Quantos menus com uma entrada e um prato se podem formar?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Para cada uma das \(2\) entradas há \(3\) pratos.</p>
+<p class="step">\(2\cdot3=6\) menus</p>
+</div>
+<div class="box teo step"><span class="k">Princípio da multiplicação</span>
+<p>Se uma escolha é feita em etapas, com \(\az{n_1}\) possibilidades na primeira, \(\lr{n_2}\) na segunda, e assim por diante, o número total de resultados é</p>
+\[\az{n_1}\cdot\lr{n_2}\cdot\ldots\cdot n_k\]
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 330" data-fig="arvore" style="--grh:46vh" role="img" aria-label="Diagrama em árvore com duas entradas e três pratos"></svg>
+<div class="box ideia step"><span class="k">Somar ou multiplicar</span>
+<ul>
+<li><b>Ou</b> uma coisa <b>ou</b> outra: soma-se.</li>
+<li>Primeiro uma coisa <b>e depois</b> outra: multiplica-se.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mult-exemplo" data-title="Exemplo: etapas e casos" data-sec="Princípios da contagem">
+<div class="wrap">
+  <h2>Exemplo: etapas e casos</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Quantos números de três algarismos se podem formar com os algarismos de \(0\) a \(9\)?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">O 1.º algarismo não pode ser \(0\): \(9\) possibilidades.</p>
+<p class="step">O 2.º e o 3.º têm \(10\) possibilidades cada.</p>
+<p class="step">\(9\cdot10\cdot10=900\) números</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Comece pela posição que tem uma <b>restrição</b>. Neste caso, o primeiro algarismo.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Um código tem uma letra (de \(26\)) seguida de \(2\) algarismos, ou então \(4\) algarismos. Quantos códigos existem?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>Há dois casos alternativos, por isso somam-se:</p>
+<p class="step">Com letra: \(26\cdot10\cdot10=2600\).</p>
+<p class="step">Só com algarismos: \(10\cdot10\cdot10\cdot10=10\,000\).</p>
+<p class="step">Total: \(2600+10\,000=12\,600\) códigos.</p>
+</div>
+<div class="box nota step"><span class="k">Produto cartesiano</span>
+<p>O conjunto dos pares \((a,b)\) com \(a\in A\) e \(b\in B\) chama-se <b>produto cartesiano</b>, \(A\times B\), e \(\#(A\times B)=\#A\cdot\#B\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pri" data-title="Exercício aleatório: somar ou multiplicar" data-sec="Princípios da contagem" data-w="expri">
+<div class="wrap">
+  <h2>Exercício aleatório: somar ou multiplicar</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">São casos alternativos ou etapas seguidas?</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: FATORIAL -->
+<section class="slide secao" data-id="sec-fat" data-title="Fatorial" data-sec="Fatorial">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 7</p>
+      <h1>Fatorial</h1>
+      <p class="lead">Uma notação curta para um produto que aparece em quase todas as contagens.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="fatorial" data-title="Fatorial de um número natural" data-sec="Fatorial">
+<div class="wrap">
+  <h2>Fatorial de um número natural</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>O <b>fatorial</b> de \(n\) é o produto dos números naturais de \(n\) até \(1\):</p>
+\[n!=n\cdot(n-1)\cdot(n-2)\cdot\ldots\cdot2\cdot1\]
+<p>Por convenção, \(0!=1\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p class="step">\(3!=3\cdot2\cdot1=6\)</p>
+<p class="step">\(5!=5\cdot4\cdot3\cdot2\cdot1=120\)</p>
+<p class="step">\(10!=3\,628\,800\)</p>
+</div>
+<div class="box prop step"><span class="k">Propriedade</span>
+\[n!=n\cdot(n-1)!\]
+<p>Por exemplo, \(7!=7\cdot6!\) e \(7!=7\cdot6\cdot5!\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule, sem calculadora: a) \(\dfrac{8!}{6!}\quad\) b) \(\dfrac{10!}{7!\cdot3!}\)</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">a) \(\dfrac{8!}{6!}=\dfrac{8\cdot7\cdot6!}{6!}=8\cdot7=56\)</p>
+<p class="step">b) \(\dfrac{10!}{7!\cdot3!}=\dfrac{10\cdot9\cdot8\cdot7!}{7!\cdot3!}=\dfrac{720}{6}=120\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>\(\dfrac{8!}{4!}\) <b>não</b> é \(2!\). Não se simplificam os números, simplificam-se fatores comuns.</li>
+<li>\(3!+4!=6+24=30\), que não é \(7!\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-fat" data-title="Exercício aleatório: expressões com fatoriais" data-sec="Fatorial" data-w="exfat">
+<div class="wrap">
+  <h2>Exercício aleatório: expressões com fatoriais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escreva o fatorial maior até aparecer o menor.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: ARRANJOS E PERMUTAÇÕES -->
+<section class="slide secao" data-id="sec-arr" data-title="Arranjos e permutações" data-sec="Arranjos e permutações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 7</p>
+      <h1>Arranjos e permutações</h1>
+      <p class="lead">Escolhas em que a ordem interessa, com ou sem repetição.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="arranjos-repeticao" data-title="Arranjos com repetição" data-sec="Arranjos e permutações">
+<div class="wrap">
+  <h2>Arranjos com repetição</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um código PIN tem \(4\) algarismos, que se podem repetir. Quantos códigos há?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Há \(4\) posições, com \(10\) possibilidades cada:</p>
+<p class="step">\(10\cdot10\cdot10\cdot10=10^4=10\,000\) códigos</p>
+</div>
+<div class="box def step"><span class="k">Arranjos com repetição</span>
+<p>Com \(\az n\) elementos, o número de sequências de \(\lr p\) elementos, <b>podendo repetir</b>, é</p>
+\[\nAr{\az n}{\lr p}=\az n^{\lr p}\]
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Quantas chaves de \(5\) respostas são possíveis num teste de escolha múltipla com \(4\) opções por pergunta?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Há \(5\) perguntas (posições) e \(4\) opções para cada uma:</p>
+<p class="step">\(\nAr{4}{5}=4^5=1024\) chaves</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Trocar a base e o expoente. A base é o número de <b>possibilidades</b> e o expoente é o número de <b>posições</b>. Neste caso, \(4^5\) e não \(5^4\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="arranjos" data-title="Arranjos sem repetição" data-sec="Arranjos e permutações">
+<div class="wrap">
+  <h2>Arranjos sem repetição</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Oito atletas disputam uma final. De quantas maneiras se podem distribuir as medalhas de ouro, prata e bronze?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Ouro: \(8\) possibilidades. Prata: \(7\). Bronze: \(6\).</p>
+<p class="step">\(8\cdot7\cdot6=336\) maneiras</p>
+</div>
+<div class="box def step"><span class="k">Arranjos sem repetição</span>
+<p>Com \(\az n\) elementos, o número de sequências de \(\lr p\) elementos <b>diferentes</b> é</p>
+\[\nA{\az n}{\lr p}=\frac{\az n!}{(\az n-\lr p)!}\]
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 300" data-fig="podio" style="--grh:40vh" role="img" aria-label="Três posições com 8, 7 e 6 possibilidades"></svg>
+<div class="box nota step"><span class="k">A fórmula e o produto</span>
+<p>\(\nA{8}{3}=\dfrac{8!}{5!}=\dfrac{8\cdot7\cdot6\cdot5!}{5!}=8\cdot7\cdot6\). É um produto de \(p\) fatores, a começar em \(n\) e a descer de \(1\) em \(1\).</p>
+</div>
+<div class="box ideia step"><span class="k">Na calculadora</span>
+<p>Tecla \(nPr\): escreve-se \(8\), \(nPr\), \(3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="permutacoes" data-title="Permutações" data-sec="Arranjos e permutações">
+<div class="wrap">
+  <h2>Permutações</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>De quantas maneiras se podem arrumar \(5\) livros diferentes, lado a lado, numa prateleira?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(5\cdot4\cdot3\cdot2\cdot1=5!=120\) maneiras</p>
+</div>
+<div class="box def step"><span class="k">Permutações</span>
+<p>O número de maneiras de ordenar \(n\) elementos diferentes, usando-os <b>todos</b>, é</p>
+\[P_n=n!\]
+<p>É o caso dos arranjos sem repetição com \(p=n\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Os \(5\) livros são \(3\) de Matemática e \(2\) de História. De quantas maneiras se podem arrumar, se os de Matemática ficarem juntos?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Os \(3\) de Matemática formam um <b>bloco</b>. Ordenam-se o bloco e os \(2\) de História: \(3!\) maneiras.</p>
+<p class="step">Dentro do bloco, os livros trocam entre si: \(3!\) maneiras.</p>
+<p class="step">\(3!\cdot3!=36\) maneiras</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Quando há elementos juntos, não esquecer a ordem <b>dentro</b> do bloco.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-arr" data-title="Exercício aleatório: arranjos e permutações" data-sec="Arranjos e permutações" data-w="exarr">
+<div class="wrap">
+  <h2>Exercício aleatório: arranjos e permutações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Pode haver repetição? Usam-se todos os elementos?</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: COMBINAÇÕES -->
+<section class="slide secao" data-id="sec-comb" data-title="Combinações" data-sec="Combinações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 7</p>
+      <h1>Combinações</h1>
+      <p class="lead">Escolhas em que a ordem não interessa: grupos, equipas, comissões.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="combinacoes" data-title="Combinações" data-sec="Combinações">
+<div class="wrap">
+  <h2>Combinações</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>De um grupo de \(5\) pessoas, \(A,B,C,D,E\), escolhem-se \(3\) para uma comissão. Quantas comissões há?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Se a ordem interessasse: \(\nA{5}{3}=5\cdot4\cdot3=60\) sequências.</p>
+<p class="step">Mas \(ABC,\,ACB,\,BAC,\,BCA,\,CAB,\,CBA\) são a mesma comissão. Cada uma foi contada \(3!=6\) vezes.</p>
+<p class="step">\(\dfrac{60}{6}=10\) comissões</p>
+</div>
+<div class="box def step"><span class="k">Combinações</span>
+<p>Com \(\az n\) elementos, o número de conjuntos de \(\lr p\) elementos (a <b>ordem não interessa</b>) é</p>
+\[\nC{\az n}{\lr p}=\frac{\nA{\az n}{\lr p}}{\lr p!}=\frac{\az n!}{\lr p!\,(\az n-\lr p)!}\]
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 340" data-fig="comis" style="--grh:46vh" role="img" aria-label="As dez comissões de três pessoas, cada uma associada a seis sequências"></svg>
+<div class="box nota step"><span class="k">Casos fáceis</span>
+<p>\(\nC n0=1\), \(\;\nC n1=n\), \(\;\nC nn=1\;\) e \(\;\nC np=\nC n{n-p}\). Escolher \(3\) pessoas para ficar é o mesmo que escolher \(2\) para sair.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="combinacoes-exemplo" data-title="Exemplo: uma comissão com condições" data-sec="Combinações">
+<div class="wrap">
+  <h2>Exemplo: uma comissão com condições</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Num departamento há \(6\) mulheres e \(4\) homens. Escolhe-se uma comissão de \(4\) pessoas. Quantas comissões têm: a) exatamente \(2\) mulheres; b) pelo menos \(1\) homem?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Duas mulheres e dois homens</span>
+<p class="step">Escolher \(2\) das \(6\) mulheres: \(\nC62=15\).</p>
+<p class="step"><b>E</b> escolher \(2\) dos \(4\) homens: \(\nC42=6\).</p>
+<p class="step">\(15\cdot6=90\) comissões</p>
+</div>
+<div class="box nota step"><span class="k">Cálculo</span>
+<p>\(\nC62=\dfrac{6\cdot5}{2!}=15\;\) e \(\;\nC42=\dfrac{4\cdot3}{2!}=6\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Pelo menos um homem</span>
+<p>É mais simples contar o contrário, as comissões <b>sem</b> homens:</p>
+<p class="step">Total de comissões: \(\nC{10}4=210\).</p>
+<p class="step">Sem homens (só mulheres): \(\nC64=15\).</p>
+<p class="step">\(210-15=195\) comissões</p>
+</div>
+<div class="box ideia step"><span class="k">Pelo menos um</span>
+<p>A expressão «pelo menos um» resolve-se quase sempre pelo contrário: total menos os casos com nenhum.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-comb" data-title="Exercício aleatório: combinações" data-sec="Combinações" data-w="excomb">
+<div class="wrap">
+  <h2>Exercício aleatório: combinações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">A ordem não interessa: use combinações.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: QUE CONTAGEM USAR -->
+<section class="slide secao" data-id="sec-esc" data-title="Que contagem usar" data-sec="Que contagem usar">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 7</p>
+      <h1>Que contagem usar</h1>
+      <p class="lead">Três perguntas chegam para escolher a fórmula certa.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="decisao" data-title="Quadro-resumo: que contagem usar" data-sec="Que contagem usar" data-w="diag">
+<div class="wrap">
+  <h2>Quadro-resumo: que contagem usar</h2>
+<div class="quadro arv" data-diag><svg class="lig" aria-hidden="true"></svg>
+<div data-n="a" class="perg a1"><b>A ordem interessa?</b><span class="small">Trocar dois elementos dá um resultado diferente?</span></div>
+<div data-n="b" data-de="a" data-r="Sim" class="step perg a2"><b>Pode haver repetição?</b><span class="small">O mesmo elemento pode aparecer duas vezes?</span></div>
+<div data-n="c" data-de="a" data-r="Não" class="step bom a3"><b>Combinações</b>\(\nC np=\dfrac{n!}{p!\,(n-p)!}\)</div>
+<div data-n="d" data-de="b" data-r="Sim" class="step bom a4"><b>Arranjos com repetição</b>\(\nAr np=n^p\)</div>
+<div data-n="e" data-de="b" data-r="Não" class="step perg a5"><b>Usam-se todos os elementos?</b><span class="small">O número de posições é igual ao número de elementos?</span></div>
+<div data-n="f" data-de="e" data-r="Sim" class="step bom a6"><b>Permutações</b>\(P_n=n!\)</div>
+<div data-n="g" data-de="e" data-r="Não" class="step bom a7"><b>Arranjos sem repetição</b>\(\nA np=\dfrac{n!}{(n-p)!}\)</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-esc" data-title="Exercício aleatório: que contagem usar" data-sec="Que contagem usar" data-w="banco" data-set="esc">
+<div class="wrap">
+  <h2>Exercício aleatório: que contagem usar</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:6em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Três perguntas</span>
+<ol>
+<li>A ordem interessa?</li>
+<li>Pode haver repetição?</li>
+<li>Usam-se todos os elementos?</li>
+</ol>
+</div>
+<div class="box ideia"><span class="k">Palavras que ajudam</span>
+<ul>
+<li>«Comissão», «grupo», «mão de cartas»: a ordem não interessa.</li>
+<li>«Código», «número», «cargos diferentes», «lugares»: a ordem interessa.</li>
+</ul>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="problema-misto" data-title="Exemplo: problema com arranjos e combinações" data-sec="Que contagem usar">
+<div class="wrap">
+  <h2>Exemplo: problema com arranjos e combinações</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Numa turma de \(12\) alunos vão escolher-se um delegado, um subdelegado e, de entre os restantes, um grupo de \(3\) para organizar uma visita. De quantas maneiras se pode fazer a escolha?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: os cargos</span>
+<p>Delegado e subdelegado são cargos diferentes: a ordem interessa.</p>
+<p class="step">\(\nA{12}2=12\cdot11=132\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: o grupo</span>
+<p>Restam \(10\) alunos. No grupo, a ordem não interessa.</p>
+<p class="step">\(\nC{10}3=\dfrac{10\cdot9\cdot8}{3!}=120\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: juntar as etapas</span>
+<p>Fazem-se as duas escolhas, uma depois da outra: multiplica-se.</p>
+<p class="step">\(132\cdot120=15\,840\) maneiras</p>
+</div>
+<div class="box ideia step"><span class="k">Estratégia</span>
+<p>Separe o problema em etapas. Em cada etapa, responda às três perguntas do quadro. No fim, multiplique as etapas e some os casos alternativos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-prob" data-title="Exercício aleatório: problemas de contagem" data-sec="Que contagem usar" data-w="exprob">
+<div class="wrap">
+  <h2>Exercício aleatório: problemas de contagem</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="enun" data-out="enun" style="min-height:4em"></div>
+      <div class="resp" data-out="campos"></div>
+      <div class="ctrl"><button class="btn primary" data-act="ver">Verificar</button><button class="btn" data-act="sol">Ver resolução</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+      <div class="fb" data-out="fb"></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Antes de calcular</span>
+<ul>
+<li>Identifique as etapas e os casos.</li>
+<li>Em cada etapa, pergunte se a ordem interessa.</li>
+<li>Se aparecer «pelo menos um», pense no contrário.</li>
+</ul>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-cont" data-title="Perguntas rápidas: contagem" data-sec="Que contagem usar" data-w="mcq" data-set="co">
+<div class="wrap">
+  <h2>Perguntas rápidas: contagem</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.6</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando se somam as possibilidades?</div></div><div class="fc-b"><div>Quando os casos são alternativos (ou um ou outro).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando se multiplicam as possibilidades?</div></div><div class="fc-b"><div>Quando há etapas seguidas (um e depois outro).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(5!\)?</div></div><div class="fc-b"><div>\(5\cdot4\cdot3\cdot2\cdot1=120\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(0!\)?</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\dfrac{n!}{(n-1)!}\)?</div></div><div class="fc-b"><div>\(n\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se contam sequências com repetição?</div></div><div class="fc-b"><div>\(\nAr np=n^p\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se contam sequências sem repetição?</div></div><div class="fc-b"><div>\(\nA np=\dfrac{n!}{(n-p)!}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se ordenam \(n\) elementos diferentes?</div></div><div class="fc-b"><div>\(P_n=n!\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se contam conjuntos, sem ordem?</div></div><div class="fc-b"><div>\(\nC np=\dfrac{n!}{p!\,(n-p)!}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que pergunta distingue arranjos de combinações?</div></div><div class="fc-b"><div>A ordem interessa?</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se resolve «pelo menos um»?</div></div><div class="fc-b"><div>Total menos os casos com nenhum.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\nC{20}{19}\)?</div></div><div class="fc-b"><div>\(\nC{20}{1}=20\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Princípios</h3><div class="small">Casos alternativos: soma. Etapas seguidas: multiplicação.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Fatorial</h3><div class="small">\(n!=n(n-1)\cdots2\cdot1\) e \(0!=1\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Arranjos com repetição</h3><div class="small">A ordem interessa e pode repetir: \(\nAr np=n^p\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Arranjos e permutações</h3><div class="small">A ordem interessa, sem repetir: \(\nA np=\frac{n!}{(n-p)!}\). Com todos: \(P_n=n!\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Combinações</h3><div class="small">A ordem não interessa: \(\nC np=\frac{n!}{p!(n-p)!}\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Pelo menos um</h3><div class="small">Total menos os casos com nenhum.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Etapas</span>
+<p>Uma pessoa tem \(4\) camisas, \(3\) calças e \(2\) casacos. De quantas maneiras se pode vestir com uma peça de cada tipo?</p>
+</div>
+<div class="box erro"><span class="k">2. Fatoriais</span>
+<p>Calcule \(\frac{9!}{7!}\) e \(\frac{12!}{10!\cdot2!}\).</p>
+</div>
+<div class="box erro"><span class="k">3. Cargos</span>
+<p>Num clube com \(15\) sócios, elegem-se um presidente, um secretário e um tesoureiro. De quantas maneiras?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Equipa</span>
+<p>De \(9\) jogadores escolhem-se \(5\) para entrar em campo, sem posições definidas. De quantas maneiras?</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(4\cdot3\cdot2=24\)</li>
+<li>\(9\cdot8=72\;\) e \(\;\frac{12\cdot11}{2}=66\)</li>
+<li>\(\nA{15}3=15\cdot14\cdot13=2730\)</li>
+<li>\(\nC95=\nC94=\frac{9\cdot8\cdot7\cdot6}{4!}=126\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Palavra-passe</span>
+<p>Uma palavra-passe tem \(3\) letras minúsculas (\(26\) possíveis) seguidas de \(2\) algarismos. Quantas há: a) com repetição; b) sem repetir nem letras nem algarismos?</p>
+</div>
+<div class="box erro"><span class="k">6. Números pares</span>
+<p>Quantos números pares de \(4\) algarismos diferentes se podem formar com \(1,2,3,4,5,6\)?</p>
+</div>
+<div class="box erro"><span class="k">7. Apertos de mão</span>
+<p>Numa reunião com \(12\) pessoas, cada uma cumprimenta todas as outras uma vez. Quantos cumprimentos há?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Lado a lado</span>
+<p>Seis amigos sentam-se numa fila de \(6\) lugares. De quantas maneiras o podem fazer, se dois deles, a Ana e o Rui, ficarem juntos?</p>
+</div>
+<div class="box erro"><span class="k">9. Pelo menos uma</span>
+<p>De \(5\) mulheres e \(6\) homens escolhe-se um grupo de \(3\). Quantos grupos têm pelo menos uma mulher?</p>
+</div>
+<div class="box erro"><span class="k">10. Descobrir \(n\)</span>
+<p>Determine \(n\) de forma que \(\nC n2=45\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>a) \(26^3\cdot10^2=1\,757\,600\). b) \(26\cdot25\cdot24\cdot10\cdot9=1\,404\,000\).</li>
+<li>Começa-se pelo último algarismo, que tem de ser \(2\), \(4\) ou \(6\): \(3\cdot(5\cdot4\cdot3)=180\).</li>
+<li>Cada cumprimento é um par de pessoas, sem ordem: \(\nC{12}2=66\).</li>
+<li>O par é um bloco: \(5!\) maneiras de ordenar e \(2!\) dentro do bloco: \(120\cdot2=240\).</li>
+<li>Total menos os grupos só com homens: \(\nC{11}3-\nC63=165-20=145\).</li>
+<li>\(\frac{n(n-1)}2=45\iff n^2-n-90=0\iff n=10\) (a outra solução é negativa).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.7</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a segurança de uma palavra-passe e palavras com letras repetidas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-senha" data-title="Aplicação: a segurança de uma palavra-passe" data-sec="Explorar em casa" data-w="senha">
+<div class="wrap">
+  <h2>Aplicação: a segurança de uma palavra-passe</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um programa experimenta mil milhões (\(10^9\)) de palavras-passe por segundo. Quanto tempo precisa, no máximo, para descobrir uma palavra-passe?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha os caracteres permitidos e o comprimento da palavra-passe.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:8em></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Como se calcula</span>
+<p class="step">Com \(n\) caracteres possíveis e comprimento \(p\), há \(\nAr np=n^p\) palavras-passe.</p>
+<p class="step">Divide-se por \(10^9\) para obter o tempo em segundos.</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Aumentar o comprimento é muito mais eficaz do que juntar tipos de caracteres. Cada carácter a mais <b>multiplica</b> o número de possibilidades por \(n\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="anagramas" data-title="Exemplo: trocar as letras de uma palavra" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: trocar as letras de uma palavra</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Quantas sequências diferentes de letras se podem formar com todas as letras de cada palavra: a) LIVRO; b) CASACA?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Letras todas diferentes</span>
+<p class="step">São \(5\) letras diferentes: \(5!=120\) sequências.</p>
+</div>
+<div class="box ex step"><span class="k">b) Letras repetidas</span>
+<p>CASACA tem \(6\) letras: \(3\) A, \(2\) C e \(1\) S.</p>
+<p class="step">Lugares para os \(3\) A: \(\nC63=20\).</p>
+<p class="step">Lugares para os \(2\) C, nos \(3\) que sobram: \(\nC32=3\).</p>
+<p class="step">O S fica no último lugar: \(1\) maneira.</p>
+<p class="step">\(20\cdot3\cdot1=60\) sequências</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Outra forma de ver</span>
+<p>Se as letras fossem todas diferentes, seriam \(6!=720\). Mas trocar os três A entre si, ou os dois C, não muda a palavra:</p>
+\[\frac{6!}{3!\cdot2!}=\frac{720}{12}=60\]
+</div>
+<div class="box nota step"><span class="k">Porque se usam combinações</span>
+<p>Escolher os <b>lugares</b> onde ficam os A é escolher um conjunto de \(3\) posições: a ordem não interessa.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const fat=n=>n<2?1:n*fat(n-1),nA=(n,p)=>{let r=1;for(let i=0;i<p;i++)r*=n-i;return r},nC=(n,p)=>Math.round(nA(n,p)/fat(p)),mil=v=>String(v).replace(/\B(?=(\d{3})+$)/g,v>=1e4?'\\,':''),desc=(n,p)=>Array.from({length:p},(_,i)=>n-i).join('\\cdot');
+const ctxt=(par,x,y,t,c,sz,a)=>T(par,x,y,t,'',{'text-anchor':a||'middle',style:'font-size:'+(sz||17)+'px;font-weight:600;fill:'+(c||'var(--ink)')});
+FIGS.arvore=s=>{const g=S('g',{},s),L=(a,b,c,d,k)=>S('line',{x1:a,y1:b,x2:c,y2:d,style:L_(k,2)},g);['Sopa','Salada'].forEach((e,i)=>{const y=85+i*160;L(34,165,112,y,'az');ctxt(g,150,y+6,e,K.az);['Carne','Peixe','Massa'].forEach((p,j)=>{const z=y-50+j*50;L(188,y,268,z,'lr');ctxt(g,278,z+6,p,K.lr,16,'start');ctxt(g,404,z+6,String(i*3+j+1),K.cz,15)})});S('circle',{cx:34,cy:165,r:5,style:'fill:var(--ink)'},g)};
+FIGS.podio=s=>{const g=S('g',{},s);[['Ouro','8',K.lr],['Prata','7',K.cz],['Bronze','6',K.tq]].forEach(([t,n,c],i)=>{const x=80+i*140;S('rect',{x:x-46,y:80,width:92,height:92,rx:12,style:'fill:'+c+';fill-opacity:.14;stroke:'+c+';stroke-width:2'},g);ctxt(g,x,140,n,c,38);ctxt(g,x,204,t,c,18);if(i<2)ctxt(g,x+70,136,'×',K.ink,26)});ctxt(g,220,250,'8 × 7 × 6 = 336',K.ink,20)};
+FIGS.comis=s=>{const g=S('g',{},s),L='ABCDE',C=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<5;k++)C.push(L[i]+L[j]+L[k]);const pm=c=>[c,c[0]+c[2]+c[1],c[1]+c[0]+c[2],c[1]+c[2]+c[0],c[2]+c[0]+c[1],c[2]+c[1]+c[0]];ctxt(g,52,24,'comissão',K.lr,14);ctxt(g,250,24,'6 sequências para cada comissão',K.az,14);C.forEach((c,i)=>{const y=52+i*29;S('rect',{x:18,y:y-18,width:68,height:25,rx:7,style:'fill:var(--accent);fill-opacity:.16'},g);ctxt(g,52,y,c,K.lr,16);pm(c).forEach((q,j)=>ctxt(g,126+j*54,y,q,j?K.cz:K.az,14))})};
+W.expri={init(s){exAleat(s,null,()=>{const t=rnd(6);
+  if(t===0){const a=entre(2,5),b=entre(3,6),c=entre(2,4);return{en:H`<p>Uma ementa tem $${a}$ entradas, $${b}$ pratos e $${c}$ sobremesas. Quantas refeições com uma entrada, um prato e uma sobremesa se podem escolher?</p>`,h:XS('1. Identificar','São três etapas seguidas: multiplica-se.')+XS('Resultado',H`$${a}\cdot ${b}\cdot ${c}=${a*b*c}$ refeições`,true)}}
+  if(t===1){const a=entre(4,12),b=entre(3,9),c=entre(2,6);return{en:H`<p>Para um curso há $${a}$ horários de manhã, $${b}$ à tarde e $${c}$ à noite. De quantas maneiras se pode escolher um horário?</p>`,h:XS('1. Identificar','Escolhe-se um único horário: são casos alternativos, soma-se.')+XS('Resultado',H`$${a}+${b}+${c}=${a+b+c}$ maneiras`,true)}}
+  if(t===2){const a=entre(2,4),b=entre(2,5),c=entre(2,4),d=entre(2,3);return{en:H`<p>De $A$ para $B$ há $${a}$ estradas e de $B$ para $C$ há $${b}$. Há ainda $${c}$ estradas diretas de $A$ para $C$. De quantas maneiras se pode ir de $A$ a $C$?</p>`,h:XS('1. Passar por B',H`Duas etapas: $${a}\cdot ${b}=${a*b}$`)+XS('2. Ir diretamente',H`$${c}$ maneiras`)+XS('Resultado',H`São casos alternativos: $${a*b}+${c}=${a*b+c}$ maneiras.`,true)}}
+  if(t===3){const p=entre(3,5),z=rnd(2);return{en:H`<p>Quantos números de $${p}$ algarismos existem${z?', com todos os algarismos diferentes':''}?</p>`,h:XS('1. Primeiro algarismo','Não pode ser $0$: $9$ possibilidades.')+XS('2. Restantes algarismos',z?H`O segundo pode ser $0$, mas não pode repetir o primeiro: $9$ possibilidades. Depois, uma a menos de cada vez.`:'$10$ possibilidades para cada um.')+XS('Resultado',H`$9\cdot ${z?desc(9,p-1):Array(p-1).fill(10).join('\\cdot')}=${mil(9*(z?nA(9,p-1):10**(p-1)))}$ números`,true)}}
+  if(t===4){const a=entre(15,40),b=entre(12,35),c=entre(4,11);return{en:H`<p>Num ginásio, $${a}$ pessoas fazem natação, $${b}$ fazem musculação e $${c}$ fazem as duas atividades. Quantas fazem pelo menos uma?</p>`,h:XS('1. Identificar',H`Há elementos comuns: as $${c}$ pessoas que fazem as duas foram contadas duas vezes.`)+XS('Resultado',H`$${a}+${b}-${c}=${a+b-c}$ pessoas`,true)}}
+  const l=entre(1,3),d=entre(2,4);return{en:H`<p>Um código tem $${l}$ ${l>1?'letras':'letra'} (de $26$) seguida${l>1?'s':''} de $${d}$ algarismos. Quantos códigos começam por A?</p>`,h:XS('1. Posições com restrição','A primeira letra tem de ser A: $1$ possibilidade.')+XS('2. Restantes posições',H`${l>1?H`$${l-1}$ ${l>2?'letras':'letra'} com $26$ possibilidades e `:''}$${d}$ algarismos com $10$ possibilidades`)+XS('Resultado',H`$1${l>1?H`\cdot26${l>2?'^2':''}`:''}\cdot10^{${d}}=${mil(26**(l-1)*10**d)}$ códigos`,true)}})}};
+W.exfat={init(s){exAleat(s,[['n','Números'],['l','Com a letra n']],tp=>{
+  if(tp==='l'){const t=rnd(3);if(t===0){const k=entre(0,2),u=x=>x===0?'n':H`n${sg(x)}`,A=x=>x===0?'n!':`(${u(x)})!`;return{en:H`<p>Simplifique</p>$$\frac{${A(k)}}{${A(k-2)}}$$`,h:XS('1. Escrever o fatorial maior',H`$${A(k)}=${k===0?'n':`(${u(k)})`}\cdot ${k===1?'n':`(${u(k-1)})`}\cdot ${A(k-2)}$`)+XS('Resultado',H`$${k===0?'n(n-1)':k===1?'(n+1)n':'(n+2)(n+1)'}$`,true)}}
+    if(t===1){const n=entre(4,12),v=n*(n-1);return{en:H`<p>Determine $n$ de forma que</p>$$\frac{n!}{(n-2)!}=${v}$$`,h:XS('1. Simplificar',H`$n(n-1)=${v}\iff n^2-n-${v}=0$`)+XS('2. Resolver',H`$n=${n}$ ou $n=${1-n}$`)+XS('Resultado',H`$n$ é um número natural: $n=${n}$.`,true)}}
+    const n=entre(4,20);return{en:H`<p>Determine $n$ de forma que</p>$$\frac{(n+1)!}{n!}=${n+1}$$`,h:XS('1. Simplificar',H`$(n+1)!=(n+1)\cdot n!$, logo $\dfrac{(n+1)!}{n!}=n+1$`)+XS('Resultado',H`$n+1=${n+1}\iff n=${n}$`,true)}}
+  const n=entre(6,14),k=entre(2,3),m=n-k,q=rnd(2)?k:0,N=nA(n,k);return{en:H`<p>Calcule, sem calculadora:</p>$$\frac{${n}!}{${m}!${q?H`\cdot ${q}!`:''}}$$`,h:XS('1. Escrever o fatorial maior',H`$${n}!=${desc(n,k)}\cdot ${m}!$`)+XS('2. Simplificar',H`$$\frac{${desc(n,k)}\cdot ${m}!}{${m}!${q?H`\cdot ${q}!`:''}}=${q?H`\frac{${N}}{${fat(q)}}`:desc(n,k)}$$`)+XS('Resultado',H`$${mil(q?N/fat(q):N)}$`,true)}})}};
+W.exarr={init(s){exAleat(s,[['m','Todos os tipos'],['j','Elementos juntos']],tp=>{
+  if(tp==='j'){const a=entre(2,4),b=entre(2,4),C=pick([['livros de Matemática','livros de História','arrumar numa prateleira'],['pessoas da família Silva','outras pessoas','sentar numa fila']]);return{en:H`<p>De quantas maneiras se podem ${C[2]} $${a}$ ${C[0]} e $${b}$ ${C[1]}, todos diferentes, se ${C[0].includes('livros')?'os '+C[0]+' ficarem juntos':'as '+C[0]+' ficarem juntas'}?</p>`.replace(', todos diferentes',C[0].includes('livros')?', todos diferentes':''),h:XS('1. Formar um bloco',H`O bloco e ${C[0].includes('livros')?'os':'as'} $${b}$ ${C[1]} são $${b+1}$ elementos: $${b+1}!=${fat(b+1)}$ ordens.`)+XS('2. Dentro do bloco',H`$${a}!=${fat(a)}$ ordens`)+XS('Resultado',H`$${fat(b+1)}\cdot ${fat(a)}=${mil(fat(b+1)*fat(a))}$ maneiras`,true)}}
+  const t=rnd(5);if(t===0){const p=entre(3,6);return{en:H`<p>Quantos códigos de $${p}$ algarismos existem, se os algarismos se puderem repetir?</p>`,h:XS('1. Identificar','A ordem interessa e pode haver repetição: arranjos com repetição.')+XS('Resultado',H`$\nAr{10}{${p}}=10^{${p}}=${mil(10**p)}$`,true)}}
+  if(t===1){const n=entre(8,20),p=entre(2,3);return{en:H`<p>Num concurso com $${n}$ participantes atribuem-se ${p===2?'o 1.º e o 2.º prémios':'os 1.º, 2.º e 3.º prémios'}, a pessoas diferentes. De quantas maneiras?</p>`,h:XS('1. Identificar','Os prémios são diferentes, logo a ordem interessa. Não há repetição: arranjos sem repetição.')+XS('Resultado',H`$\nA{${n}}{${p}}=${desc(n,p)}=${mil(nA(n,p))}$`,true)}}
+  if(t===2){const n=entre(4,8);return{en:H`<p>De quantas maneiras se podem ordenar $${n}$ músicas diferentes numa lista?</p>`,h:XS('1. Identificar','Usam-se todos os elementos, sem repetir: permutações.')+XS('Resultado',H`$P_{${n}}=${n}!=${mil(fat(n))}$`,true)}}
+  if(t===3){const n=pick([2,3,4]),p=entre(4,8);return{en:n===2?H`<p>Lança-se uma moeda $${p}$ vezes e regista-se a sequência de faces. Quantas sequências há?</p>`:H`<p>Num teste com $${p}$ perguntas e $${n}$ opções em cada uma, quantas sequências de respostas são possíveis?</p>`,h:XS('1. Identificar',H`Há $${p}$ posições com $${n}$ possibilidades cada: arranjos com repetição.`)+XS('Resultado',H`$\nAr{${n}}{${p}}=${n}^{${p}}=${mil(n**p)}$`,true)}}
+  const n=entre(5,9),p=entre(2,4);if(p>=n)return null;return{en:H`<p>Quantos números de $${p}$ algarismos diferentes se podem formar com os algarismos de $1$ a $${n}$?</p>`,h:XS('1. Identificar','A ordem interessa e os algarismos são diferentes: arranjos sem repetição.')+XS('Resultado',H`$\nA{${n}}{${p}}=${desc(n,p)}=${mil(nA(n,p))}$`,true)}})}};
+W.excomb={init(s){exAleat(s,[['s','Simples'],['e','Exatamente'],['p','Pelo menos um']],tp=>{const cb=(n,p)=>H`\nC{${n}}{${p}}`;
+  if(tp==='s'){const n=entre(6,14),p=entre(2,4),q=pick(['pessoas para uma comissão','cartas de um baralho reduzido','livros para levar em viagem','perguntas para responder num teste']);return{en:H`<p>De um conjunto de $${n}$, escolhem-se $${p}$ ${q}. De quantas maneiras?</p>`,h:XS('1. Identificar','A ordem não interessa: combinações.')+XS('2. Fórmula',H`$${cb(n,p)}=\dfrac{${desc(n,p)}}{${p}!}=\dfrac{${nA(n,p)}}{${fat(p)}}$`)+XS('Resultado',H`$${mil(nC(n,p))}$ maneiras`,true)}}
+  const a=entre(4,8),b=entre(3,7),k=entre(3,5);if(tp==='e'){const i=entre(1,k-1);if(i>a||k-i>b)return null;return{en:H`<p>De $${a}$ mulheres e $${b}$ homens escolhe-se uma comissão de $${k}$ pessoas. Quantas têm exatamente $${i}$ ${i>1?'mulheres':'mulher'}?</p>`,h:XS('1. Mulheres',H`$${cb(a,i)}=${nC(a,i)}$`)+XS('2. Homens',H`Faltam $${k-i}$: $\;${cb(b,k-i)}=${nC(b,k-i)}$`)+XS('Resultado',H`$${nC(a,i)}\cdot ${nC(b,k-i)}=${mil(nC(a,i)*nC(b,k-i))}$ comissões`,true)}}
+  if(k>b)return null;return{en:H`<p>De $${a}$ mulheres e $${b}$ homens escolhe-se uma comissão de $${k}$ pessoas. Quantas têm pelo menos uma mulher?</p>`,h:XS('1. Total de comissões',H`$${cb(a+b,k)}=${mil(nC(a+b,k))}$`)+XS('2. Comissões sem mulheres',H`$${cb(b,k)}=${nC(b,k)}$`)+XS('Resultado',H`$${mil(nC(a+b,k))}-${nC(b,k)}=${mil(nC(a+b,k)-nC(b,k))}$ comissões`,true)}})}};
+BANCOS.esc={gen(){const t=rnd(4),n=entre(7,15),p=entre(3,4),cb=H`$\nC{${n}}{${p}}$`,ar=H`$\nA{${n}}{${p}}$`,rp=H`$${n}^{${p}}$`,pm=H`$${p}!$`,nm=H`$${n}\cdot ${p}$`;
+  if(t===0){const q=pick([H`Escolher $${p}$ pessoas de um grupo de $${n}$, para uma comissão sem cargos.`,H`Escolher $${p}$ sabores diferentes de gelado, de entre $${n}$, para levar para casa.`,H`Tirar $${p}$ cartas ao mesmo tempo de um conjunto de $${n}$ cartas.`]);return{q,ok:cb,maus:[ar,rp,pm,nm],exp:'A ordem não interessa: combinações.'}}
+  if(t===1){const q=pick([H`Eleger ${p===3?'presidente, secretário e tesoureiro':'presidente, vice-presidente, secretário e tesoureiro'} de entre $${n}$ sócios, sem acumular cargos.`,H`Sentar $${p}$ pessoas em $${n}$ cadeiras numeradas.`,H`Atribuir ${p===3?'os três primeiros lugares':'os quatro primeiros lugares'} numa corrida com $${n}$ atletas.`]);return{q,ok:ar,maus:[cb,rp,pm,nm],exp:'A ordem interessa e não há repetição: arranjos sem repetição.'}}
+  if(t===2){const q=pick([H`Formar um código com $${p}$ símbolos, escolhidos de entre $${n}$, que se podem repetir.`,H`Sortear $${p}$ prémios diferentes entre $${n}$ pessoas, em que a mesma pessoa pode ganhar mais do que um.`]);return{q,ok:rp,maus:[ar,cb,H`$${p}^{${n}}$`,nm],exp:H`Há $${p}$ posições com $${n}$ possibilidades cada: arranjos com repetição.`}}
+  const m=entre(4,9),q=pick([H`Ordenar $${m}$ livros diferentes numa prateleira.`,H`Definir a ordem de intervenção de $${m}$ oradores.`]);return{q,ok:H`$${m}!$`,maus:[H`$${m}^{${m}}$`,H`$\nC{${m}}{${m}}$`,H`$${m}\cdot ${m}$`],exp:'Usam-se todos os elementos e a ordem interessa: permutações.'}}};
+W.exprob={init(s){exResp(s,()=>{const t=rnd(6);
+  if(t===0){const n=entre(8,14),g=entre(2,4),r=nA(n,2)*nC(n-2,g);return{en:H`<p>Numa turma de $${n}$ alunos escolhem-se um delegado, um subdelegado e, de entre os restantes, um grupo de $${g}$. De quantas maneiras?</p>`,campos:[['Número de maneiras:',r]],sol:H`$\nA{${n}}2\cdot\nC{${n-2}}{${g}}=${nA(n,2)}\cdot ${nC(n-2,g)}=${mil(r)}$`}}
+  if(t===1){const a=entre(4,7),b=entre(4,7),k=3,r=nC(a+b,k)-nC(a,k)-nC(b,k);return{en:H`<p>De $${a}$ enfermeiros e $${b}$ médicos escolhe-se uma equipa de $3$ pessoas com as duas profissões representadas. Quantas equipas há?</p>`,campos:[['Número de equipas:',r]],sol:H`$\nC{${a}}1\cdot\nC{${b}}2+\nC{${a}}2\cdot\nC{${b}}1=${a*nC(b,2)}+${nC(a,2)*b}=${r}$`}}
+  if(t===2){const p=entre(3,5),r=10**p-9**p;return{en:H`<p>Quantos códigos de $${p}$ algarismos têm pelo menos um $7$?</p>`,campos:[['Número de códigos:',r]],sol:H`Total menos os que não têm nenhum $7$: $10^{${p}}-9^{${p}}=${mil(10**p)}-${mil(9**p)}=${mil(r)}$`}}
+  if(t===3){const n=entre(5,7),r=2*fat(n-1);return{en:H`<p>$${n}$ pessoas sentam-se numa fila de $${n}$ lugares. Em quantas ordens a Marta e o Luís ficam lado a lado?</p>`,campos:[['Número de ordens:',r]],sol:H`O par é um bloco: $${n-1}!\cdot2!=${fat(n-1)}\cdot2=${mil(r)}$`}}
+  if(t===4){const n=pick([6,7,8,9]),im=Math.ceil(n/2),r=im*nA(n-1,2);return{en:H`<p>Quantos números ímpares de $3$ algarismos diferentes se podem formar com os algarismos de $1$ a $${n}$?</p>`,campos:[['Quantos números:',r]],sol:H`Começa-se pelo último algarismo, que é ímpar: $${im}$ possibilidades. Depois, $\nA{${n-1}}2=${nA(n-1,2)}$. Total: $${im}\cdot ${nA(n-1,2)}=${r}$`}}
+  const n=entre(5,12),r=nC(n,2);return{en:H`<p>Num torneio com $${n}$ equipas, cada equipa joga uma vez com cada uma das outras. Quantos jogos há?</p>`,campos:[['Número de jogos:',r]],sol:H`Cada jogo é um par de equipas, sem ordem: $\nC{${n}}2=${r}$`}})}};
+W.senha={init(s){const o=$('[data-out=leit]',s),N={a:[10,'algarismos'],b:[26,'minúsculas'],c:[62,'letras e algarismos'],d:[94,'todos os símbolos do teclado']};let k='b',C;const tp=x=>{const U=[[1,'segundo','segundos'],[60,'minuto','minutos'],[3600,'hora','horas'],[86400,'dia','dias'],[31557600,'ano','anos']];if(x<1)return'menos de 1 segundo';let u=U[0];U.forEach(q=>{if(x>=q[0])u=q});const v=x/u[0];if(v>=1e6)return'$'+dT(v/10**Math.floor(Math.log10(v)),1)+H`\cdot10^{${Math.floor(Math.log10(v))}}$ anos`;const w=v<10?Math.round(v*10)/10:Math.round(v);return'$'+(Number.isInteger(w)?mil(w):dT(w,1))+'$ '+(w===1?u[1]:u[2])};
+  const d=()=>{if(!C)return;const[n]=N[k],p=C.v.p,v=n**p,e=Math.floor(Math.log10(v));setTeX(o,BX('def','Resultado',H`<p>$${n}^{${p}}${v<1e12?'='+mil(v):H`\approx ${dT(v/10**e,1)}\cdot10^{${e}}`}$ palavras-passe.</p><p>Tempo máximo: ${tp(v/1e9)}.</p>`))};
+  segBtns($('[data-out=tseg]',s),[['a','só algarismos (10)'],['b','só minúsculas (26)'],['c','letras e algarismos (62)'],['d','com símbolos (94)']],x=>{k=x;d()},'b');C=cursores(s,[['p','Comprimento',4,14,1,8]],d);d()}};
+MCQS.co=[
+  [H`Há $5$ camisolas e $4$ calças. O número de conjuntos com uma camisola e umas calças é…`,'$20$',['$9$','$5^4$',H`$\nC54$`],H`São duas etapas: $5\cdot4=20$.`],
+  [H`$\dfrac{7!}{5!}$ é igual a…`,'$42$',['$2$','$2!$',H`$\frac75$`],H`$\frac{7\cdot6\cdot5!}{5!}=42$.`],
+  [H`Escolher $2$ representantes, sem cargos, de um grupo de $10$ pessoas:`,H`$\nC{10}2=45$`,[H`$\nA{10}2=90$`,'$10^2=100$','$2!=2$'],H`A ordem não interessa: são combinações.`],
+  [H`Quantas sequências de $3$ letras diferentes há com um alfabeto de $26$ letras?`,H`$26\cdot25\cdot24$`,['$26^3$',H`$\nC{26}3$`,'$3^{26}$'],H`A ordem interessa e não há repetição: $\nA{26}3$.`],
+  [H`$\nC{8}{6}$ é igual a…`,H`$\nC82$`,[H`$\nA86$`,H`$\nC68$`,'$8\\cdot6$'],H`Escolher $6$ para ficar é o mesmo que escolher $2$ para sair: $28$.`],
+  [H`Quantos códigos de $3$ algarismos têm pelo menos um $0$?`,H`$10^3-9^3$`,[H`$3\cdot10^2$`,'$9^3$','$10^3-1$'],H`Total menos os que não têm nenhum $0$: $1000-729=271$.`]];
+capaCenas({init:v=>{const g=S('g',{},v);return g},n:3,leg:k=>['Etapas: 2 × 3 = 6','Código de 4 algarismos: 10 × 10 × 10 × 10','Grupos de 2 entre 6 pessoas: 15'][k],dur:1300,
+  draw(g,k,u){g.innerHTML='';const op=i=>clamp(u*1.6-i*.12,0,1);if(k===0){[0,1].forEach(i=>{const y=100+i*140;S('line',{x1:60,y1:170,x2:190,y2:y,style:L_('az',2.6)+';opacity:'+op(0)},g);[0,1,2].forEach(j=>{const z=y-46+j*46;S('line',{x1:200,y1:y,x2:340,y2:z,style:L_('lr',2.2)+';opacity:'+op(2)},g);S('circle',{cx:346,cy:z,r:9,style:'fill:'+K.lr+';opacity:'+op(3)},g)});S('circle',{cx:195,cy:y,r:10,style:'fill:'+K.az+';opacity:'+op(1)},g)});S('circle',{cx:58,cy:170,r:8,style:'fill:var(--ink)'},g)}
+    else if(k===1){[0,1,2,3].forEach(i=>{const x=58+i*88;S('rect',{x,y:120,width:72,height:92,rx:12,style:'fill:'+K.tq+';fill-opacity:.13;stroke:'+K.tq+';stroke-width:2;opacity:'+op(i)},g);ctxt(g,x+36,182,String([4,0,7,2][i]),K.tq,40).style.opacity=op(i+1)})}
+    else{const P=[0,1,2,3,4,5].map(i=>[220+118*Math.cos(i*Math.PI/3-Math.PI/2),170+118*Math.sin(i*Math.PI/3-Math.PI/2)]);let c=0;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)S('line',{x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1],style:L_('lr',2)+';opacity:'+clamp(u*2-(c++)*.07,0,1)},g);P.forEach(p=>S('circle',{cx:p[0],cy:p[1],r:13,style:'fill:'+K.az},g))}}});
+
+start();
+</script>
+</body>
+</html>

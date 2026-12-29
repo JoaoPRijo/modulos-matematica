@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: probabilidade condicionada, tabelas de contingência, árvores de probabilidade e acontecimentos independentes. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>6. Probabilidade condicionada · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="6">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 6 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Probabilidade condicionada</h1>
+      <p class="lead">Uma informação nova pode mudar uma probabilidade. Tabelas e árvores ajudam a organizar os cálculos.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 460 320" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-cond"><span><b>Probabilidade condicionada</b><span class="small muted">Definição e tabelas de contingência.</span></span></li>
+      <li data-go="sec-arv"><span><b>Árvores de probabilidade</b><span class="small muted">Probabilidade da interseção e cálculo com árvores.</span></span></li>
+      <li data-go="sec-ind"><span><b>Acontecimentos independentes</b><span class="small muted">Definição, verificação e erro mais frequente.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Testes de diagnóstico e probabilidade total.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../probabilidade/index.html#sec-conj">Operações com conjuntos</a>, <a href="../probabilidade/index.html#laplace">regra de Laplace</a> e <a href="../probabilidade/index.html#propriedades">propriedades da probabilidade</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.1: PROBABILIDADE CONDICIONADA -->
+<section class="slide secao" data-id="sec-cond" data-title="Probabilidade condicionada" data-sec="Probabilidade condicionada">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.1</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 1 de 5</p>
+      <h1>Probabilidade condicionada</h1>
+      <p class="lead">A probabilidade de \(A\) quando já sabemos que \(B\) aconteceu.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="condicionada" data-title="Probabilidade condicionada" data-sec="Probabilidade condicionada">
+<div class="wrap">
+  <h2>Probabilidade condicionada</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um banco classificou \(200\) clientes por idade e por terem ou não crédito à habitação. Escolhe-se um cliente ao acaso. Sabendo que tem <b>menos de \(40\) anos</b>, qual é a probabilidade de ter crédito?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Só interessam os clientes com menos de \(40\) anos: são \(\lr{80}\).</p>
+<p class="step">Desses, \(\rx{48}\) têm crédito: \(\;\dfrac{\rx{48}}{\lr{80}}=0{,}6\).</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>A probabilidade de \(A\), <b>sabendo que</b> \(B\) aconteceu, é</p>
+\[P(A\mid B)=\frac{\rx{P(A\cap B)}}{\lr{P(B)}},\quad\text{com }P(B)\ne0\]
+</div>
+</div>
+<div>
+<table class="tab"><tr><th></th><th>Com crédito</th><th>Sem crédito</th><th>Total</th></tr><tr class="hl"><th class="hl">Menos de 40 anos</th><td><b class="c-rx">48</b></td><td>32</td><td><b class="c-lr">80</b></td></tr><tr><th>40 anos ou mais</th><td>36</td><td>84</td><td>120</td></tr><tr><th>Total</th><td>84</td><td>116</td><td>200</td></tr></table>
+<div class="box nota step"><span class="k">Tabela de contingência</span>
+<p>Cruza duas características de uma população e dá o número de elementos em cada combinação, com totais por linha e por coluna.</p>
+</div>
+<div class="box ideia step"><span class="k">Leitura</span>
+<p>Saber que \(B\) aconteceu <b>reduz</b> os casos possíveis a \(B\). Lê-se só a linha (ou a coluna) de \(B\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="condicionada-ordem" data-title="Exemplo: P(A|B) não é P(B|A)" data-sec="Probabilidade condicionada">
+<div class="wrap">
+  <h2>Exemplo: \(P(A\mid B)\) não é \(P(B\mid A)\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Na mesma tabela, calcule a probabilidade de um cliente: a) ter menos de \(40\) anos, sabendo que tem crédito; b) ter crédito; c) ter crédito e menos de \(40\) anos.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Sabendo que tem crédito</span>
+<p>Lê-se só a coluna «Com crédito», com total \(84\):</p>
+<p class="step">\(P(\text{menos de }40\mid\text{crédito})=\dfrac{48}{84}=\dfrac47\approx0{,}57\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Ter crédito</span>
+<p>Sem nenhuma informação, contam os \(200\) clientes:</p>
+<p class="step">\(P(\text{crédito})=\dfrac{84}{200}=0{,}42\)</p>
+</div>
+<div class="box ex step"><span class="k">c) As duas características</span>
+<p class="step">\(P(\text{crédito}\cap\text{menos de }40)=\dfrac{48}{200}=0{,}24\)</p>
+</div>
+</div>
+<div>
+<table class="tab"><tr><th></th><th class="hl">Com crédito</th><th>Sem crédito</th><th>Total</th></tr><tr><th>Menos de 40 anos</th><td><b class="c-rx">48</b></td><td>32</td><td>80</td></tr><tr><th>40 anos ou mais</th><td>36</td><td>84</td><td>120</td></tr><tr><th>Total</th><td><b class="c-lr">84</b></td><td>116</td><td>200</td></tr></table>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Trocar \(P(A\mid B)\) com \(P(B\mid A)\). O numerador é o mesmo, \(48\), mas o denominador muda: \(80\) num caso e \(84\) no outro.</p>
+</div>
+<div class="box nota step"><span class="k">«Sabendo que» e «e»</span>
+<ul>
+<li>«Sabendo que», «dos que têm», «se»: condicionada.</li>
+<li>«e», «ao mesmo tempo»: interseção.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tabela-explorar" data-title="Explorar: ler uma tabela de contingência" data-sec="Probabilidade condicionada" data-w="tcont">
+<div class="wrap">
+  <h2>Explorar: ler uma tabela de contingência</h2>
+<div class="cols mid">
+<div>
+<div data-out="tab"></div>
+<div class="seg" data-out="tseg"></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>A tabela diz respeito a \(150\) pessoas que responderam a um inquérito. Escolha uma probabilidade e veja que casas da tabela se usam.</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:9em></div>
+<div class="box ideia"><span class="k">Cores</span>
+<p>O <b class="c-lr">denominador</b> é o número de casos possíveis. O <b class="c-rx">numerador</b> é o número de casos favoráveis dentro desses.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tab" data-title="Exercício aleatório: tabelas de contingência" data-sec="Probabilidade condicionada" data-w="extab">
+<div class="wrap">
+  <h2>Exercício aleatório: tabelas de contingência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Descubra primeiro qual é o denominador.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="condicionada-formula" data-title="Exemplo: probabilidade condicionada com a fórmula" data-sec="Probabilidade condicionada">
+<div class="wrap">
+  <h2>Exemplo: probabilidade condicionada com a fórmula</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Numa cidade, \(60\%\) das pessoas usam transportes públicos, \(45\%\) têm carro e \(20\%\) usam transportes públicos e têm carro. Calcule a probabilidade de uma pessoa ter carro, sabendo que usa transportes públicos.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>\(T\): «usa transportes públicos». \(C\): «tem carro».</p>
+<p class="step">\(P(T)=0{,}6\), \(\;P(C)=0{,}45\;\) e \(\;P(T\cap C)=0{,}2\)</p>
+<p class="step">\(P(C\mid T)=\dfrac{P(C\cap T)}{P(T)}=\dfrac{0{,}2}{0{,}6}=\dfrac13\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule também a probabilidade de uma pessoa ter carro, sabendo que <b>não</b> usa transportes públicos.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(P(C\cap\ol T)=P(C)-P(C\cap T)=0{,}45-0{,}2=0{,}25\)</p>
+<p class="step">\(P(C\mid\ol T)=\dfrac{P(C\cap\ol T)}{P(\ol T)}=\dfrac{0{,}25}{0{,}4}=0{,}625\)</p>
+</div>
+<div class="box prop step"><span class="k">Contrário numa condicionada</span>
+\[P(\ol A\mid B)=1-P(A\mid B)\]
+<p>O acontecimento que se sabe que aconteceu, \(B\), não muda.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.2: ÁRVORES DE PROBABILIDADE -->
+<section class="slide secao" data-id="sec-arv" data-title="Árvores de probabilidade" data-sec="Árvores de probabilidade">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.2</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 2 de 5</p>
+      <h1>Árvores de probabilidade</h1>
+      <p class="lead">Quando uma experiência tem etapas, a árvore mostra todos os caminhos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="arvore" data-title="Regra do produto e árvore de probabilidades" data-sec="Árvores de probabilidade">
+<div class="wrap">
+  <h2>Regra do produto e árvore de probabilidades</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Probabilidade da interseção</span>
+<p>Da definição de probabilidade condicionada:</p>
+\[P(A\cap B)=\az{P(A)}\cdot\lr{P(B\mid A)}\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Um saco tem \(3\) bolas brancas e \(2\) pretas. Tiram-se duas, uma a seguir à outra, <b>sem reposição</b>. Qual é a probabilidade de serem as duas brancas?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">1.ª branca: \(\az{\frac35}\). Restam \(4\) bolas, \(2\) delas brancas.</p>
+<p class="step">2.ª branca, sabendo que a 1.ª foi branca: \(\lr{\frac24}\).</p>
+<p class="step">\(P=\az{\frac35}\cdot\lr{\frac24}=\dfrac{6}{20}=\dfrac3{10}\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="arv1" style="--grh:44vh" role="img" aria-label="Árvore com a cor da primeira e da segunda bola"></svg>
+<div class="box ideia step"><span class="k">Como usar a árvore</span>
+<ul>
+<li>Ao longo de um caminho, <b>multiplica-se</b>.</li>
+<li>Vários caminhos que servem: <b>somam-se</b>.</li>
+<li>Os ramos que saem do mesmo ponto somam \(1\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="arvore-exemplo" data-title="Exemplo: duas máquinas" data-sec="Árvores de probabilidade">
+<div class="wrap">
+  <h2>Exemplo: duas máquinas</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma fábrica tem duas máquinas. A máquina A produz \(70\%\) das peças e \(2\%\) delas têm defeito. A máquina B produz \(30\%\) e \(5\%\) delas têm defeito. Escolhe-se uma peça ao acaso. Calcule a probabilidade de: a) ter defeito; b) ter vindo da máquina B, sabendo que tem defeito.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">a) Ter defeito</span>
+<p>Há dois caminhos que terminam em defeito:</p>
+<p class="step">Pela A: \(0{,}7\cdot0{,}02=0{,}014\)</p>
+<p class="step">Pela B: \(0{,}3\cdot0{,}05=0{,}015\)</p>
+<p class="step">\(P(D)=0{,}014+0{,}015=0{,}029\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Da máquina B, sabendo que tem defeito</span>
+<p class="step">\(P(B\mid D)=\dfrac{P(B\cap D)}{P(D)}=\dfrac{0{,}015}{0{,}029}\approx0{,}517\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="arv2" style="--grh:42vh" role="img" aria-label="Árvore com a máquina e a existência de defeito"></svg>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>A máquina B produz menos peças, mas é responsável por mais de metade dos defeitos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="arvore-explorar" data-title="Explorar: construir uma árvore" data-sec="Árvores de probabilidade" data-w="arvexp">
+<div class="wrap">
+  <h2>Explorar: construir uma árvore</h2>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 320" style="--grh:46vh" role="img" aria-label="Árvore de probabilidades com os valores escolhidos"></svg>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma parte dos passageiros de um comboio compra o bilhete na aplicação (\(A\)) e os outros na estação. Alguns têm desconto (\(D\)). Mude as probabilidades e observe a probabilidade de ter desconto.</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:9em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-arv" data-title="Exercício aleatório: árvores de probabilidade" data-sec="Árvores de probabilidade" data-w="exarv">
+<div class="wrap">
+  <h2>Exercício aleatório: árvores de probabilidade</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Multiplique ao longo de cada caminho e some os caminhos que servem.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.3: ACONTECIMENTOS INDEPENDENTES -->
+<section class="slide secao" data-id="sec-ind" data-title="Acontecimentos independentes" data-sec="Acontecimentos independentes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.3</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 3 de 5</p>
+      <h1>Acontecimentos independentes</h1>
+      <p class="lead">Saber que um aconteceu não muda a probabilidade do outro.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="independentes" data-title="Acontecimentos independentes" data-sec="Acontecimentos independentes">
+<div class="wrap">
+  <h2>Acontecimentos independentes</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(A\) e \(B\) são <b>independentes</b> quando</p>
+\[P(A\cap B)=P(A)\cdot P(B)\]
+<p>Se \(P(B)\ne0\), é o mesmo que dizer \(P(A\mid B)=P(A)\): saber que \(B\) aconteceu não muda a probabilidade de \(A\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Lança-se uma moeda e um dado. \(A\): «sai coroa». \(B\): «sai \(6\)».</p>
+<p class="step">\(P(A\cap B)=\dfrac12\cdot\dfrac16=\dfrac1{12}\)</p>
+</div>
+<div class="box nota step"><span class="k">Com e sem reposição</span>
+<p>Tirar bolas <b>com</b> reposição: tiragens independentes. <b>Sem</b> reposição: a 2.ª tiragem depende da 1.ª.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>\(P(A)=0{,}5\), \(P(B)=0{,}4\) e \(P(A\cup B)=0{,}7\). \(A\) e \(B\) são independentes?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(P(A\cap B)=0{,}5+0{,}4-0{,}7=0{,}2\)</p>
+<p class="step">\(P(A)\cdot P(B)=0{,}5\cdot0{,}4=0{,}2\)</p>
+<p class="step">Os valores são iguais: são independentes.</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Confundir <b>independentes</b> com <b>incompatíveis</b>. Se \(A\) e \(B\) são incompatíveis (e possíveis), saber que \(B\) aconteceu garante que \(A\) não aconteceu. Por isso, <b>não</b> são independentes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="independentes-exemplo" data-title="Exemplo: repetir várias vezes" data-sec="Acontecimentos independentes">
+<div class="wrap">
+  <h2>Exemplo: repetir várias vezes</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um atirador acerta no alvo com probabilidade \(0{,}8\). Faz \(3\) tiros independentes. Calcule a probabilidade de: a) acertar nos três; b) acertar em pelo menos um; c) acertar em exatamente dois.</p>
+</div>
+<div class="box ex step"><span class="k">a) Nos três</span>
+<p class="step">\(0{,}8\cdot0{,}8\cdot0{,}8=0{,}8^3=0{,}512\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Pelo menos um</span>
+<p class="step">Falhar os três: \(0{,}2^3=0{,}008\).</p>
+<p class="step">\(1-0{,}008=0{,}992\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">c) Exatamente dois</span>
+<p>O tiro falhado pode ser o 1.º, o 2.º ou o 3.º: há \(3\) casos, todos com a mesma probabilidade.</p>
+<p class="step">\(3\cdot0{,}8^2\cdot0{,}2=0{,}384\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Na alínea c), não basta calcular \(0{,}8^2\cdot0{,}2\). É preciso contar de quantas maneiras os acertos se podem distribuir: \(\nC32=3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ind" data-title="Exercício aleatório: independência" data-sec="Acontecimentos independentes" data-w="exind">
+<div class="wrap">
+  <h2>Exercício aleatório: independência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Compare \(P(A\cap B)\) com \(P(A)\cdot P(B)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-cond" data-title="Perguntas rápidas: probabilidade condicionada" data-sec="Acontecimentos independentes" data-w="mcq" data-set="cd">
+<div class="wrap">
+  <h2>Perguntas rápidas: probabilidade condicionada</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.4</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa \(P(A\mid B)\)?</div></div><div class="fc-b"><div>A probabilidade de \(A\), sabendo que \(B\) aconteceu.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(P(A\mid B)\)?</div></div><div class="fc-b"><div>\(\dfrac{P(A\cap B)}{P(B)}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Numa tabela, qual é o denominador de \(P(A\mid B)\)?</div></div><div class="fc-b"><div>O total da linha ou da coluna de \(B\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(P(A\mid B)\) e \(P(B\mid A)\) são iguais?</div></div><div class="fc-b"><div>Em geral, não. O denominador é diferente.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(P(A\cap B)\) com uma condicionada?</div></div><div class="fc-b"><div>\(P(A)\cdot P(B\mid A)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz ao longo de um caminho da árvore?</div></div><div class="fc-b"><div>Multiplicam-se as probabilidades.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz com vários caminhos que servem?</div></div><div class="fc-b"><div>Somam-se as probabilidades.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto somam os ramos que saem do mesmo ponto?</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando são dois acontecimentos independentes?</div></div><div class="fc-b"><div>Quando \(P(A\cap B)=P(A)\cdot P(B)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Incompatíveis e independentes são a mesma coisa?</div></div><div class="fc-b"><div>Não. Incompatíveis: \(P(A\cap B)=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(P(\ol A\mid B)\)?</div></div><div class="fc-b"><div>\(1-P(A\mid B)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>As tiragens sem reposição são independentes?</div></div><div class="fc-b"><div>Não: a segunda depende da primeira.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Condicionada</h3><div class="small">\[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Tabela</h3><div class="small">Sabendo que \(B\) aconteceu, usa-se só a linha ou a coluna de \(B\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Regra do produto</h3><div class="small">\[P(A\cap B)=P(A)\cdot P(B\mid A)\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Árvore</h3><div class="small">Multiplica-se ao longo do caminho. Somam-se os caminhos que servem.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Independência</h3><div class="small">\(P(A\cap B)=P(A)\cdot P(B)\)</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Atenção</h3><div class="small">Incompatíveis não são independentes (se forem ambos possíveis).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Tabela</span>
+<p>Num curso com \(90\) alunos, \(50\) trabalham e \(40\) não. Tiveram positiva \(30\) dos que trabalham e \(32\) dos que não trabalham. Qual é a probabilidade de um aluno trabalhar, sabendo que teve positiva?</p>
+</div>
+<div class="box erro"><span class="k">2. Fórmula</span>
+<p>\(P(A)=0{,}5\), \(P(B)=0{,}4\) e \(P(A\cap B)=0{,}1\). Calcule \(P(A\mid B)\) e \(P(B\mid A)\).</p>
+</div>
+<div class="box erro"><span class="k">3. Sem reposição</span>
+<p>Uma caixa tem \(4\) canetas azuis e \(6\) pretas. Tiram-se duas, sem reposição. Qual é a probabilidade de serem da mesma cor?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Independência</span>
+<p>\(P(A)=0{,}3\), \(P(B)=0{,}6\) e \(P(A\cup B)=0{,}72\). \(A\) e \(B\) são independentes?</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(\frac{30}{30+32}=\frac{30}{62}=\frac{15}{31}\)</li>
+<li>\(\frac{0{,}1}{0{,}4}=0{,}25\;\) e \(\;\frac{0{,}1}{0{,}5}=0{,}2\)</li>
+<li>\(\frac4{10}\cdot\frac39+\frac6{10}\cdot\frac59=\frac{12+30}{90}=\frac7{15}\)</li>
+<li>\(P(A\cap B)=0{,}3+0{,}6-0{,}72=0{,}18\) e \(0{,}3\cdot0{,}6=0{,}18\): são independentes.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Duas estradas</span>
+<p>Uma pessoa vai para o trabalho pela estrada A em \(60\%\) dos dias e pela B nos outros. Chega atrasada em \(10\%\) dos dias em que vai pela A e em \(25\%\) dos dias em que vai pela B. Qual é a probabilidade de chegar atrasada?</p>
+</div>
+<div class="box erro"><span class="k">6. Voltar atrás</span>
+<p>No exercício anterior, a pessoa chegou atrasada. Qual é a probabilidade de ter ido pela estrada B?</p>
+</div>
+<div class="box erro"><span class="k">7. Descobrir \(P(B)\)</span>
+<p>\(A\) e \(B\) são independentes, \(P(A)=0{,}25\) e \(P(A\cap B)=0{,}15\). Calcule \(P(B)\) e \(P(A\cup B)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Alarmes</span>
+<p>Uma loja tem dois alarmes independentes, que funcionam com probabilidades \(0{,}95\) e \(0{,}9\). Qual é a probabilidade de pelo menos um funcionar?</p>
+</div>
+<div class="box erro"><span class="k">9. Somar os dois caminhos</span>
+<p>\(P(A)=0{,}4\), \(P(B\mid A)=0{,}5\) e \(P(B\mid\ol A)=0{,}3\). Calcule \(P(B)\).</p>
+</div>
+<div class="box erro"><span class="k">10. Cartas</span>
+<p>De um baralho de \(52\) cartas tiram-se duas, sem reposição. Qual é a probabilidade de saírem dois ases?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(0{,}6\cdot0{,}1+0{,}4\cdot0{,}25=0{,}06+0{,}1=0{,}16\).</li>
+<li>\(\frac{0{,}1}{0{,}16}=0{,}625\).</li>
+<li>\(P(B)=\frac{0{,}15}{0{,}25}=0{,}6\;\) e \(\;P(A\cup B)=0{,}25+0{,}6-0{,}15=0{,}7\).</li>
+<li>\(1-0{,}05\cdot0{,}1=1-0{,}005=0{,}995\).</li>
+<li>\(0{,}4\cdot0{,}5+0{,}6\cdot0{,}3=0{,}2+0{,}18=0{,}38\).</li>
+<li>\(\frac4{52}\cdot\frac3{51}=\frac{12}{2652}=\frac1{221}\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.5</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o que significa mesmo um teste médico positivo e o teorema da probabilidade total.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-teste" data-title="Aplicação: um teste médico positivo" data-sec="Explorar em casa" data-w="teste">
+<div class="wrap">
+  <h2>Aplicação: um teste médico positivo</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma doença afeta \(1\%\) das pessoas. O teste dá positivo em \(95\%\) dos doentes e, por engano, em \(4\%\) das pessoas saudáveis. Uma pessoa teve resultado positivo. Qual é a probabilidade de estar doente?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Com 10 000 pessoas</span>
+<p class="step">Doentes: \(100\). Testes positivos: \(95\).</p>
+<p class="step">Saudáveis: \(9900\). Testes positivos: \(396\).</p>
+<p class="step">\(P(\text{doente}\mid\text{positivo})=\dfrac{95}{95+396}\approx0{,}19\)</p>
+</div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>A maior parte dos positivos são pessoas saudáveis, porque há muito mais pessoas saudáveis do que doentes. Por isso se repete o teste.</p>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Mude a percentagem de doentes na população e observe o resultado.</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:11em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="prob-total" data-title="Teorema da probabilidade total" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Teorema da probabilidade total</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Teorema</span>
+<p>Se \(A\) e \(\ol A\) têm probabilidade diferente de \(0\):</p>
+\[P(B)=P(A)\cdot P(B\mid A)+P(\ol A)\cdot P(B\mid\ol A)\]
+</div>
+<div class="box ex step"><span class="k">Justificação</span>
+<p class="step">\(B\) divide-se em duas partes incompatíveis: a que está em \(A\) e a que está fora de \(A\).</p>
+<p class="step">\(P(B)=P(A\cap B)+P(\ol A\cap B)\)</p>
+<p class="step">Aplica-se a regra do produto a cada parcela.</p>
+</div>
+<div class="box nota step"><span class="k">É o que se faz na árvore</span>
+<p>Cada parcela é um caminho que termina em \(B\). O teorema diz que se somam todos esses caminhos.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="arv3" style="--grh:46vh" role="img" aria-label="Árvore com os caminhos que terminam em B destacados"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const pc=x=>dZ(x,4).replace('{,}',','),fr=(a,b)=>a+'/'+b;
+const tabC=(L,C,M,o)=>{o=o||{};const s=M.map(r=>r[0]+r[1]),t=[M[0][0]+M[1][0],M[0][1]+M[1][1]],n=s[0]+s[1],cl=(k,v)=>o.num===k?'<b class="c-rx">'+v+'</b>':o.den===k?'<b class="c-lr">'+v+'</b>':v,bg=(i,j)=>o.lin===i||o.col===j?' style="background:color-mix(in srgb,var(--accent) 10%,transparent)"':'';return'<table class="tab"><tr><th></th><th>'+C[0]+'</th><th>'+C[1]+'</th><th>Total</th></tr>'+M.map((r,i)=>'<tr><th>'+L[i]+'</th>'+r.map((v,j)=>'<td'+bg(i,j)+'>'+cl('c'+i+j,v)+'</td>').join('')+'<td'+bg(i,9)+'>'+cl('l'+i,s[i])+'</td></tr>').join('')+'<tr><th>Total</th><td'+bg(9,0)+'>'+cl('k0',t[0])+'</td><td'+bg(9,1)+'>'+cl('k1',t[1])+'</td><td>'+cl('n',n)+'</td></tr></table>'};
+FIGS.arv1=s=>arvP(s,[['B','3/5',[['B','2/4'],['P','2/4']]],['P','2/5',[['B','3/4'],['P','1/4']]]],{hl:[[0,0]],fim:(i,j)=>[['6/20','6/20'],['6/20','2/20']][i][j]});
+FIGS.arv2=s=>arvP(s,[['A','0,7',[['D','0,02'],['D̅','0,98']]],['B','0,3',[['D','0,05'],['D̅','0,95']]]],{hl:[[0,0],[1,0]],fim:(i,j)=>[['0,014','0,686'],['0,015','0,285']][i][j]});
+FIGS.arv3=s=>arvP(s,[['A','P(A)',[['B','P(B | A)'],['B̅','']]],['A̅','P(A̅)',[['B','P(B | A̅)'],['B̅','']]]],{hl:[[0,0],[1,0]]});
+W.tcont={init(s){const o=$('[data-out=leit]',s),t=$('[data-out=tab]',s),L=['Usa o ginásio','Não usa'],C=['Até 35 anos','Mais de 35'],M=[[42,18],[28,62]],D={a:[{num:'l0',den:'n'},H`Usar o ginásio`,H`P(G)=\dfrac{\rx{60}}{\lr{150}}=0{,}4`,'Todos os casos são possíveis.'],b:[{num:'c00',den:'k0',col:0},H`Usar o ginásio, sabendo que tem até 35 anos`,H`P(G\mid J)=\dfrac{\rx{42}}{\lr{70}}=0{,}6`,'Só interessa a coluna «Até 35 anos».'],c:[{num:'c00',den:'l0',lin:0},H`Ter até 35 anos, sabendo que usa o ginásio`,H`P(J\mid G)=\dfrac{\rx{42}}{\lr{60}}=0{,}7`,'Só interessa a linha «Usa o ginásio».'],d:[{num:'c00',den:'n'},H`Usar o ginásio e ter até 35 anos`,H`P(G\cap J)=\dfrac{\rx{42}}{\lr{150}}=0{,}28`,'É uma interseção: todos os casos são possíveis.']};
+  const d=k=>{t.innerHTML=tabC(L,C,M,D[k][0]);setTeX(o,BX('def',D[k][1],H`<p>$G$: «usa o ginásio». $J$: «tem até $35$ anos».</p><p>$${D[k][2]}$</p><p>${D[k][3]}</p>`))};segBtns($('[data-out=tseg]',s),[['a','$P(G)$'],['b',H`$P(G\mid J)$`],['c',H`$P(J\mid G)$`],['d',H`$P(G\cap J)$`]],d,'b');d('b')}};
+const frT=(a,b)=>{const q=Q(a,b);return H`\dfrac{${a}}{${b}}`+(q.d!==b?'='+(q.d===1?q.n:H`\dfrac{${q.n}}{${q.d}}`):'')};
+W.extab={init(s){exAleat(s,null,()=>{const T_=pick([[['Trabalha','Não trabalha'],['Aprovado','Reprovado'],'alunos','trabalhar','ser aprovado','trabalha','foi aprovado'],[['Tem carro','Não tem carro'],['Vive na cidade','Vive fora'],'pessoas','ter carro','viver na cidade','tem carro','vive na cidade'],[['Com seguro','Sem seguro'],['Teve acidente','Sem acidentes'],'condutores','ter seguro','ter tido um acidente','tem seguro','teve um acidente']]),M=[[entre(8,40),entre(8,40)],[entre(8,40),entre(8,40)]],q=rnd(4),l0=M[0][0]+M[0][1],c0=M[0][0]+M[1][0],n=l0+M[1][0]+M[1][1];
+  const E=[[H`${T_[4]}, sabendo que ${T_[5]}`,{num:'c00',den:'l0',lin:0},M[0][0],l0,'Só interessa a 1.ª linha.'],[H`${T_[3]}, sabendo que ${T_[6]}`,{num:'c00',den:'k0',col:0},M[0][0],c0,'Só interessa a 1.ª coluna.'],[H`${T_[3]} e ${T_[4]}`,{num:'c00',den:'n'},M[0][0],n,'É uma interseção: contam todos os casos.'],[H`${T_[4]}`,{num:'k0',den:'n'},c0,n,'Não há condição: contam todos os casos.']][q];
+  return{en:H`<p>A tabela diz respeito a $${n}$ ${T_[2]}. Escolhe-se um ao acaso. Qual é a probabilidade de ${E[0]}?</p>`.replace('Escolhe-se um ao',T_[2]==='pessoas'?'Escolhe-se uma ao':'Escolhe-se um ao')+tabC(T_[0],T_[1],M),h:XS('1. Casos possíveis',H`${E[4]} São $\lr{${E[3]}}$.`)+XS('2. Casos favoráveis',H`$\rx{${E[2]}}$`)+XS('Resultado',H`$P=${frT(E[2],E[3])}\approx ${dT(E[2]/E[3],2)}$`+tabC(T_[0],T_[1],M,E[1]),true)}})}};
+W.arvexp={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);cursores(s,[['a','Compra na aplicação (%)',10,90,5,70],['b','Desconto na aplicação (%)',5,95,5,40],['c','Desconto na estação (%)',5,95,5,10]],v=>{const a=v.a/100,b=v.b/100,c=v.c/100,P=[[a*b,a*(1-b)],[(1-a)*c,(1-a)*(1-c)]],t=P[0][0]+P[1][0];arvP(svg,[['A',pc(a),[['D',pc(b)],['D̅',pc(1-b)]]],['A̅',pc(1-a),[['D',pc(c)],['D̅',pc(1-c)]]]],{hl:[[0,0],[1,0]],fim:(i,j)=>pc(P[i][j])});const z=x=>dZ(x,4);setTeX(o,BX('def','Resultado',H`<p>$P(D)=${z(a)}\cdot ${z(b)}+${z(1-a)}\cdot ${z(c)}=${z(t)}$</p><p>$P(A\mid D)=\dfrac{${z(P[0][0])}}{${z(t)}}\approx ${dT(P[0][0]/t,2)}$: probabilidade de ter comprado na aplicação, sabendo que tem desconto.</p>`))})}};
+W.exarv={init(s){exAleat(s,[['s','Sem reposição'],['t','Somar os caminhos'],['v','Voltar atrás']],tp=>{
+  if(tp==='s'){const a=entre(3,7),b=entre(2,6),n=a+b,q=rnd(3),L=[['serem as duas brancas',H`\frac{${a}}{${n}}\cdot\frac{${a-1}}{${n-1}}`,a*(a-1)],['terem cores diferentes',H`\frac{${a}}{${n}}\cdot\frac{${b}}{${n-1}}+\frac{${b}}{${n}}\cdot\frac{${a}}{${n-1}}`,2*a*b],['a segunda ser branca, sabendo que a primeira foi preta','',0]][q];if(q===2)return{en:H`<p>Um saco tem $${a}$ bolas brancas e $${b}$ pretas. Tiram-se duas, sem reposição. Qual é a probabilidade de ${L[0]}?</p>`,h:XS('1. Depois da primeira tiragem',H`Saiu uma preta: restam $${n-1}$ bolas, $${a}$ delas brancas.`)+XS('Resultado',H`$P=${frT(a,n-1)}$`,true)};return{en:H`<p>Um saco tem $${a}$ bolas brancas e $${b}$ pretas. Tiram-se duas, sem reposição. Qual é a probabilidade de ${L[0]}?</p>`,h:XS('1. Caminhos que servem',q?'Branca e depois preta, ou preta e depois branca.':'Branca e depois branca.')+XS('2. Calcular',H`$${L[1].replace(/\\frac/g,'\\dfrac')}=\dfrac{${L[2]}}{${n*(n-1)}}$`)+XS('Resultado',H`$P=${qT(Q(L[2],n*(n-1)))}$`,true)}}
+  const p=entre(3,8)*10,a=entre(1,8)*5,b=entre(1,8)*5;if(a===b)return null;const x=p*a/1e4,y=(100-p)*b/1e4,C=pick([['Uma loja recebe $'+p+'\\%$ dos produtos do fornecedor A e os restantes do B.','têm atraso na entrega','um produto ter atraso','A','B'],['Num ginásio, $'+p+'\\%$ dos sócios são mulheres e os restantes são homens.','frequentam aulas de grupo','um sócio frequentar aulas de grupo','M','H']]),z=v=>dZ(v,4),nm=C[3]==='A'?['do A','do B']:['das mulheres','dos homens'];const en0=H`${C[0]} Dos ${C[3]==='A'?'produtos do A':'sócios que são mulheres'}, $${a}\%$ ${C[1]}. ${C[3]==='A'?'Dos produtos do B':'Dos homens'}, $${b}\%$ ${C[1]}.`;
+  if(tp==='t')return{en:H`<p>${en0} Qual é a probabilidade de ${C[2]}?</p>`,h:XS('1. Primeiro caminho',H`$${z(p/100)}\cdot ${z(a/100)}=${z(x)}$`)+XS('2. Segundo caminho',H`$${z(1-p/100)}\cdot ${z(b/100)}=${z(y)}$`)+XS('Resultado',H`$P=${z(x)}+${z(y)}=${z(x+y)}$`,true)};
+  const q=C[3]==='A'?'Um produto teve atraso. Qual é a probabilidade de ter vindo do fornecedor A?':'Um sócio escolhido ao acaso frequenta aulas de grupo. Qual é a probabilidade de ser mulher?';return{en:H`<p>${en0} ${q}</p>`,h:XS('1. Soma dos dois caminhos',H`$${z(p/100)}\cdot ${z(a/100)}+${z(1-p/100)}\cdot ${z(b/100)}=${z(x+y)}$`)+XS('2. Caminho pedido',H`$${z(p/100)}\cdot ${z(a/100)}=${z(x)}$`)+XS('Resultado',H`$P=\dfrac{${z(x)}}{${z(x+y)}}\approx ${dT(x/(x+y),3)}$`,true)}})}};
+W.exind={init(s){exAleat(s,[['v','São independentes?'],['c','Calcular'],['r','Repetições']],tp=>{const z=v=>dZ(v,4);
+  if(tp==='v'){const a=entre(2,8),b=entre(2,8),ok=rnd(2),i=ok?a*b:a*b+pick([-4,-2,2,4,5]),u=a*10+b*10-i;if(i<=0||i>=Math.min(a,b)*10||u>=100)return null;return{en:H`<p>$P(A)=${z(a/10)}$, $P(B)=${z(b/10)}$ e $P(A\cup B)=${z(u/100)}$. $A$ e $B$ são independentes?</p>`,h:XS('1. Interseção',H`$P(A\cap B)=${z(a/10)}+${z(b/10)}-${z(u/100)}=${z(i/100)}$`)+XS('2. Produto',H`$P(A)\cdot P(B)=${z(a/10)}\cdot ${z(b/10)}=${z(a*b/100)}$`)+XS('Resultado',ok?'Os valores são iguais: são independentes.':'Os valores são diferentes: não são independentes.',true)}}
+  if(tp==='c'){const a=entre(1,8),b=entre(1,8);if(a===b)return null;return{en:H`<p>$A$ e $B$ são independentes, com $P(A)=${z(a/10)}$ e $P(B)=${z(b/10)}$. Calcule $P(A\cap B)$, $P(A\cup B)$ e $P(A\mid B)$.</p>`,h:XS('1. Interseção',H`$P(A\cap B)=${z(a/10)}\cdot ${z(b/10)}=${z(a*b/100)}$`)+XS('2. Reunião',H`$P(A\cup B)=${z(a/10)}+${z(b/10)}-${z(a*b/100)}=${z((10*a+10*b-a*b)/100)}$`)+XS('Resultado',H`São independentes, logo $P(A\mid B)=P(A)=${z(a/10)}$.`,true)}}
+  const p=entre(1,9),n=entre(2,4),t=rnd(3),P_=p/10,q=1-P_,z5=v=>{const e=Math.abs(v*1e4-Math.round(v*1e4))<1e-7;return(e?'=':H`\approx`)+dZ(v,4)};const C=pick(['Uma máquina automática falha','Um jogador marca o penálti','Um comboio chega à hora certa']),w={'Uma máquina automática falha':['falhar','utilizações'],'Um jogador marca o penálti':['marcar','penáltis'],'Um comboio chega à hora certa':['chegar à hora certa','viagens']}[C];
+  const L=t===0?[H`${w[0]} em todas`,H`$${z(P_)}^{${n}}${z5(P_**n)}$`,'Multiplicam-se as probabilidades.']:t===1?[H`${w[0]} em pelo menos uma`,H`$1-${z(q)}^{${n}}${z5(1-q**n)}$`,H`O contrário é nunca ${w[0]}: $${z(q)}^{${n}}$.`]:[H`${w[0]} exatamente uma vez`,H`$${n}\cdot ${z(P_)}\cdot ${z(q)}${n>2?'^{'+(n-1)+'}':''}${z5(n*P_*q**(n-1))}$`,H`Pode ser em qualquer uma das $${n}$: há $${n}$ casos.`];const pn=w[1]==='penáltis';return{en:H`<p>${C} com probabilidade $${z(P_)}$. Em $${n}$ ${w[1]} independentes, qual é a probabilidade de ${pn?L[0].replace('todas','todos').replace('uma',t===1?'um':'uma'):L[0]}?</p>`,h:XS('1. Ideia',L[2])+XS('Resultado',L[1],true)}})}};
+W.teste={init(s){const o=$('[data-out=leit]',s);cursores(s,[['d','Doentes na população (%)',.5,30,.5,1]],v=>{const N=10000,D=Math.round(N*v.d/100),S_=N-D,a=D*.95,b=S_*.04,m=x=>{const r=Math.round(x*10)/10;return Number.isInteger(r)?String(r).replace(/\B(?=(\d{3})+$)/g,r>=1e4?'\\,':''):dT(r,1)};setTeX(o,'<table class="tab"><tr><th></th><th>Positivo</th><th>Negativo</th><th>Total</th></tr><tr><th>Doentes</th><td><b class="c-rx">$'+m(a)+'$</b></td><td>$'+m(D-a)+'$</td><td>$'+m(D)+'$</td></tr><tr><th>Saudáveis</th><td>$'+m(b)+'$</td><td>$'+m(S_-b)+'$</td><td>$'+m(S_)+'$</td></tr><tr><th>Total</th><td><b class="c-lr">$'+m(a+b)+'$</b></td><td>$'+m(N-a-b)+H`$</td><td>$10\,000$</td></tr></table><p>$P(\text{doente}\mid\text{positivo})=\dfrac{${m(a)}}{${m(a+b)}}\approx ${dT(a/(a+b),2)}$</p>`)})}};
+MCQS.cd=[
+  [H`$P(A)=0{,}8$ e $P(A\cap B)=0{,}2$. Então $P(B\mid A)=$`,'$0{,}25$',['$0{,}16$','$4$','$0{,}6$'],H`$\frac{0{,}2}{0{,}8}=0{,}25$.`],
+  [H`«Dos funcionários que têm filhos, $30\%$ trabalham em casa.» Esta percentagem é…`,H`$P(\text{casa}\mid\text{filhos})$`,[H`$P(\text{filhos}\mid\text{casa})$`,H`$P(\text{casa}\cap\text{filhos})$`,H`$P(\text{casa})$`],H`A percentagem é calculada só entre os que têm filhos: é o que se sabe à partida.`],
+  [H`$A$ e $B$ são independentes, $P(A)=0{,}5$ e $P(B)=0{,}6$. $P(A\cap B)=$`,'$0{,}3$',['$1{,}1$','$0{,}1$','$0$'],H`$0{,}5\cdot0{,}6=0{,}3$.`],
+  [H`$A$ e $B$ são incompatíveis e têm probabilidade positiva. Então…`,'não são independentes',['são independentes','são contrários',H`$P(A\mid B)=P(A)$`],H`$P(A\cap B)=0$, mas $P(A)\cdot P(B)>0$.`],
+  [H`Numa caixa há $5$ chocolates, $2$ com avelã. Tiram-se dois. A probabilidade de os dois terem avelã é…`,H`$\frac25\cdot\frac14$`,[H`$\frac25\cdot\frac25$`,H`$\frac25+\frac14$`,H`$\frac25\cdot\frac24$`],H`Depois do primeiro, restam $4$ chocolates e só $1$ com avelã.`],
+  [H`Se $P(A\mid B)=0{,}7$, então $P(\ol A\mid B)=$`,'$0{,}3$',['$0{,}7$',H`não se pode saber sem $P(B)$`,'$-0{,}7$'],H`$1-0{,}7=0{,}3$. A condição $B$ não muda.`]];
+capaCenas({init:v=>v,n:2,leg:k=>['Ao longo de um caminho, multiplica-se','Os caminhos que servem somam-se'][k],dur:900,
+  draw(v,k,u){arvP(v,[['B','3/5',[['B','2/4'],['P','2/4']]],['P','2/5',[['B','3/4'],['P','1/4']]]],{hl:k===0?[[0,0]]:u<.5?[[0,1]]:[[0,1],[1,0]],fim:(i,j)=>[['6/20','6/20'],['6/20','2/20']][i][j]})}});
+
+start();
+</script>
+</body>
+</html>

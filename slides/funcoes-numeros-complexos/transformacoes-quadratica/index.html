@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: translações, dilatações e reflexões de gráficos, função quadrática e inequações do 2.º grau. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>3. Transformações de gráficos e função quadrática · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Funções e Números Complexos</p>
+      <h1>Transformações de gráficos e função quadrática</h1>
+      <p class="lead">Deslocar, esticar e refletir um gráfico conhecido. Todas as parábolas se obtêm assim a partir de uma só.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-tra"><span><b>Transformações do gráfico</b><span class="small muted">Translações, dilatações, contrações e reflexões.</span></span></li>
+      <li data-go="sec-qua"><span><b>Função quadrática</b><span class="small muted">Concavidade, zeros, vértice e forma \(a(x-h)^2+k\).</span></span></li>
+      <li data-go="sec-ine"><span><b>Inequações do 2.º grau</b><span class="small muted">Método em três passos e casos especiais.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Receita máxima e demonstração da fórmula do vértice.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../funcoes/index.html#sec-zer">Zeros e sinal de uma função</a>, <a href="../../geometria-trigonometria/sistemas-posicao-relativa/index.html#formula-resolvente">fórmula resolvente</a> e <a href="../../geometria-trigonometria/circunferencia-regioes/index.html#quadrado-binomio">quadrado do binómio</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: TRANSFORMAÇÕES DO GRÁFICO -->
+<section class="slide secao" data-id="sec-tra" data-title="Transformações do gráfico" data-sec="Transformações do gráfico">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 5</p>
+      <h1>Transformações do gráfico</h1>
+      <p class="lead">A partir do gráfico de uma função obtêm-se os gráficos de muitas outras.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="translacoes" data-title="Translações verticais e horizontais" data-sec="Transformações do gráfico">
+<div class="wrap">
+  <h2>Translações verticais e horizontais</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Translação vertical</span>
+<p>O gráfico de \(f(x)+\rx k\) obtém-se do gráfico de \(f\) deslocando-o \(\rx k\) unidades na vertical:</p>
+<ul>
+<li>para <b>cima</b>, se \(\rx k\gt 0\);</li>
+<li>para <b>baixo</b>, se \(\rx k\lt 0\).</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Translação horizontal</span>
+<p>O gráfico de \(f(x-\az h)\) obtém-se do gráfico de \(f\) deslocando-o \(\az h\) unidades na horizontal:</p>
+<ul>
+<li>para a <b>direita</b>, se \(\az h\gt 0\);</li>
+<li>para a <b>esquerda</b>, se \(\az h\lt 0\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Em \(f(x-3)\) o gráfico desloca-se para a <b>direita</b>, apesar do sinal \(-\). Em \(f(x+3)=f(x-(-3))\) desloca-se para a esquerda.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="gtra" style="--grh:46vh" role="img" aria-label="Gráfico de x ao quadrado e duas translações"></svg>
+<div class="box ex step"><span class="k">A partir de \(f(x)=x^2\)</span>
+<ul>
+<li>\(g(x)=x^2+2\): duas unidades para cima.</li>
+<li>\(h(x)=(x-3)^2\): três unidades para a direita. O vértice passa de \((0,0)\) para \((3,0)\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dilatacoes" data-title="Dilatações, contrações e reflexões" data-sec="Transformações do gráfico">
+<div class="wrap">
+  <h2>Dilatações, contrações e reflexões</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Na vertical: \(\vd a f(x)\)</span>
+<p>As ordenadas são multiplicadas por \(\vd a\):</p>
+<ul>
+<li>\(\vd a\gt 1\): o gráfico estica (dilatação);</li>
+<li>\(0\lt \vd a\lt 1\): o gráfico encolhe (contração).</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Na horizontal: \(f(\vd bx)\), com \(\vd b\gt 0\)</span>
+<p>As abcissas são <b>divididas</b> por \(\vd b\):</p>
+<ul>
+<li>\(\vd b\gt 1\): contração; \(\;0\lt \vd b\lt 1\): dilatação.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Reflexões</span>
+<ul>
+<li>\(-f(x)\): reflexão em relação ao eixo \(Ox\).</li>
+<li>\(f(-x)\): reflexão em relação ao eixo \(Oy\).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gdil" style="--grh:42vh" role="img" aria-label="Gráfico de uma função e das suas transformações"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ex step"><span class="k">Exemplo com um ponto</span>
+<p>Se \((\az4,\lr2)\) pertence ao gráfico de \(f\), então:</p>
+<ul>
+<li>\((4,6)\) pertence ao gráfico de \(3f(x)\);</li>
+<li>\((2,2)\) pertence ao gráfico de \(f(2x)\), porque \(f(2\cdot2)=2\);</li>
+<li>\((4,-2)\) pertence ao gráfico de \(-f(x)\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="transformacoes-explorar" data-title="Explorar: transformações de um gráfico" data-sec="Transformações do gráfico" data-w="traexp">
+<div class="wrap">
+  <h2>Explorar: transformações de um gráfico</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 380" style="--grh:52vh" role="img" aria-label="Gráfico de uma função e da transformada, com cursores"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>A função de partida está a cinzento e a transformada a verde-azulado. Mude um cursor de cada vez.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tra" data-title="Exercício aleatório: identificar a transformação" data-sec="Transformações do gráfico" data-w="banco" data-set="tra">
+<div class="wrap">
+  <h2>Exercício aleatório: identificar a transformação</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span>
+<ol>
+<li>O que está <b>fora</b> de \(f\) atua na vertical, com o sinal que se vê.</li>
+<li>O que está <b>junto do \(x\)</b> atua na horizontal, ao contrário do que parece.</li>
+</ol>
+</div>
+<svg class="gr" viewBox="0 0 460 340" data-q style="--grh:40vh" role="img" aria-label="Gráfico de f a cinzento e da função transformada a verde-azulado"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: FUNÇÃO QUADRÁTICA -->
+<section class="slide secao" data-id="sec-qua" data-title="Função quadrática" data-sec="Função quadrática">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 5</p>
+      <h1>Função quadrática</h1>
+      <p class="lead">O gráfico é uma parábola. Três informações bastam para o desenhar: a concavidade, os zeros e o vértice.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="quadratica" data-title="Função quadrática" data-sec="Função quadrática">
+<div class="wrap">
+  <h2>Função quadrática</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(f(x)=\vd ax^2+bx+c\), com \(\vd a\ne0\). O domínio é \(\R\) e o gráfico é uma <b>parábola</b>.</p>
+</div>
+<div class="box prop step"><span class="k">Concavidade</span>
+<ul>
+<li>\(\vd a\gt 0\): voltada para <b>cima</b>. O vértice é o mínimo.</li>
+<li>\(\vd a\lt 0\): voltada para <b>baixo</b>. O vértice é o máximo.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Zeros</span>
+<p>São as soluções de \(ax^2+bx+c=0\):</p>
+\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\]
+<p>Com \(\Delta=b^2-4ac\): dois zeros se \(\Delta\gt 0\), um se \(\Delta=0\), nenhum se \(\Delta\lt 0\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 330" data-fig="gqua" style="--grh:40vh" role="img" aria-label="Parábola com os zeros, o vértice e o eixo de simetria"></svg>
+<div class="box prop step"><span class="k">Vértice \(V(\az h,\rx k)\)</span>
+\[\az h=-\frac b{2a}\qquad \rx k=f(\az h)\]
+<p>A reta \(x=\az h\) é o <b>eixo de simetria</b>. Se há dois zeros, \(\az h\) é o ponto médio entre eles.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quadratica-exemplo" data-title="Exemplo: estudar uma função quadrática" data-sec="Função quadrática">
+<div class="wrap">
+  <h2>Exemplo: estudar uma função quadrática</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere \(f(x)=-2x^2+4x+6\). Determine a concavidade, os zeros, o vértice, o contradomínio e a monotonia.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: concavidade</span>
+<p class="step">\(a=-2\lt 0\): voltada para baixo.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: zeros</span>
+<p class="step">\(-2x^2+4x+6=0\iff x^2-2x-3=0\)</p>
+<p class="step">\(x=\dfrac{2\pm\sqrt{4+12}}2=\dfrac{2\pm4}2\iff x=-1\;\lor\;x=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: vértice</span>
+<p class="step">\(h=-\dfrac{4}{2\cdot(-2)}=1\;\) e \(\;k=f(1)=-2+4+6=8\)</p>
+<p class="step">\(V(1,8)\) e o eixo de simetria é \(x=1\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gquaex" style="--grh:36vh" role="img" aria-label="Gráfico da função do exemplo"></svg>
+<div class="box ex step"><span class="k">Passo 4: conclusões</span>
+<p class="step">\(CD_f=\,]-\infty,8]\). O máximo absoluto é \(8\), em \(x=1\).</p>
+<p class="step">Crescente em \(]-\infty,1]\) e decrescente em \([1,+\infty[\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="forma-vertice" data-title="Exemplo: escrever na forma a(x-h)²+k" data-sec="Função quadrática">
+<div class="wrap">
+  <h2>Exemplo: escrever na forma \(a(x-h)^2+k\)</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Forma com o vértice à vista</span>
+<p>Toda a função quadrática se pode escrever na forma</p>
+\[f(x)=\vd a(x-\az h)^2+\rx k\]
+<p>O gráfico é o de \(\vd ax^2\) depois de uma translação que leva o vértice de \((0,0)\) para \((\az h,\rx k)\).</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva \(f(x)=x^2-6x+11\) nesta forma e indique o vértice.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução: completar o quadrado</span>
+<p class="step">Metade do coeficiente de \(x\): \(\;\frac{-6}2=-3\)</p>
+<p class="step">\(x^2-6x=(x-3)^2-9\), porque \((x-3)^2=x^2-6x+9\)</p>
+<p class="step">\(f(x)=(x-3)^2-9+11=(x-\az3)^2+\rx2\)</p>
+<p class="step">Vértice: \(V(\az3,\rx2)\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva \(g(x)=2x^2+8x+3\) na mesma forma.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução com \(a\ne1\)</span>
+<p class="step">Pôr \(2\) em evidência nos termos com \(x\): \(\;g(x)=2(x^2+4x)+3\)</p>
+<p class="step">\(x^2+4x=(x+2)^2-4\)</p>
+<p class="step">\(g(x)=2\big[(x+2)^2-4\big]+3=2(x+2)^2-5\)</p>
+<p class="step">Vértice: \(V(\az{-2},\rx{-5})\)</p>
+</div>
+<div class="box ideia step"><span class="k">Verificação</span>
+<p>Com a fórmula: \(h=-\dfrac8{2\cdot2}=-2\) e \(g(-2)=8-16+3=-5\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-qua" data-title="Exercício aleatório: função quadrática" data-sec="Função quadrática" data-w="exqua">
+<div class="wrap">
+  <h2>Exercício aleatório: função quadrática</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Um esboço do gráfico ajuda a confirmar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: INEQUAÇÕES DO 2.º GRAU -->
+<section class="slide secao" data-id="sec-ine" data-title="Inequações do 2.º grau" data-sec="Inequações do 2.º grau">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 5</p>
+      <h1>Inequações do 2.º grau</h1>
+      <p class="lead">Resolver uma inequação do 2.º grau é ler o sinal de uma parábola.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="inequacoes" data-title="Exemplo: inequação do 2.º grau" data-sec="Inequações do 2.º grau">
+<div class="wrap">
+  <h2>Exemplo: inequação do 2.º grau</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Passar tudo para um membro: \(ax^2+bx+c\) comparado com \(0\).</li>
+<li>Determinar os zeros.</li>
+<li>Esboçar a parábola e ler o intervalo pedido.</li>
+</ol>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva a inequação \(x^2\ge2x+8\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(x^2-2x-8\ge0\)</p>
+<p class="step">\(x=\dfrac{2\pm\sqrt{4+32}}2=\dfrac{2\pm6}2\iff x=-2\;\lor\;x=4\)</p>
+<p class="step">\(a=1\gt 0\): a parábola está acima do eixo <b>fora</b> do intervalo dos zeros.</p>
+<p class="step">\(S=\,]-\infty,-2]\cup[4,+\infty[\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="gine" style="--grh:38vh" role="img" aria-label="Parábola com a parte não negativa destacada"></svg>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\(x^2\gt 9\) <b>não</b> é equivalente a \(x\gt 3\). Também \(x=-5\) verifica \(x^2\gt 9\). A resposta certa é \(x\lt -3\;\lor\;x\gt 3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="sinal-parabola" data-title="Quadro-resumo: sinal da função quadrática" data-sec="Inequações do 2.º grau">
+<div class="wrap">
+  <h2>Quadro-resumo: sinal da função quadrática</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Regra do sinal</span>
+<p>\(f(x)=ax^2+bx+c\) tem o sinal de \(\vd a\), <b>exceto</b> entre os zeros, quando há dois.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:11em></div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gsin" style="--grh:44vh" role="img" aria-label="Parábola do caso escolhido, com a parte positiva a verde e a negativa a vermelho"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ine" data-title="Exercício aleatório: inequações do 2.º grau" data-sec="Inequações do 2.º grau" data-w="exine">
+<div class="wrap">
+  <h2>Exercício aleatório: inequações do 2.º grau</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Determine os zeros e esboce a parábola.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-qua" data-title="Perguntas rápidas: transformações e quadráticas" data-sec="Inequações do 2.º grau" data-w="mcq" data-set="tq">
+<div class="wrap">
+  <h2>Perguntas rápidas: transformações e quadráticas</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz \(f(x)+4\) ao gráfico de \(f\)?</div></div><div class="fc-b"><div>Desloca-o \(4\) unidades para cima.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz \(f(x-2)\) ao gráfico de \(f\)?</div></div><div class="fc-b"><div>Desloca-o \(2\) unidades para a direita.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz \(f(x+5)\) ao gráfico de \(f\)?</div></div><div class="fc-b"><div>Desloca-o \(5\) unidades para a esquerda.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz \(-f(x)\) ao gráfico de \(f\)?</div></div><div class="fc-b"><div>Reflexão em relação ao eixo \(Ox\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz \(3f(x)\) ao gráfico de \(f\)?</div></div><div class="fc-b"><div>Multiplica as ordenadas por \(3\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição há para \(a\) em \(ax^2+bx+c\)?</div></div><div class="fc-b"><div>\(a\ne0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que indica \(a\lt 0\) numa parábola?</div></div><div class="fc-b"><div>Concavidade voltada para baixo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a abcissa do vértice?</div></div><div class="fc-b"><div>\(h=-\dfrac b{2a}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o vértice de \(2(x-1)^2+7\)?</div></div><div class="fc-b"><div>\((1,7)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece se \(\Delta\lt 0\)?</div></div><div class="fc-b"><div>Não há zeros. O sinal é sempre o de \(a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Com \(a\gt 0\) e dois zeros, onde é negativa?</div></div><div class="fc-b"><div>Entre os zeros.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a solução de \(x^2\lt 16\)?</div></div><div class="fc-b"><div>\(]-4,4[\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Translações</h3><div class="small">\(f(x)+k\): vertical. \(f(x-h)\): horizontal, para a direita se \(h\gt 0\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Dilatações e reflexões</h3><div class="small">\(af(x)\): ordenadas vezes \(a\). \(-f(x)\): reflexão em \(Ox\). \(f(-x)\): reflexão em \(Oy\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Parábola</h3><div class="small">\(a\gt 0\): para cima. \(a\lt 0\): para baixo. Zeros pela fórmula resolvente.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Vértice</h3><div class="small">\(h=-\frac b{2a}\) e \(k=f(h)\). Eixo de simetria: \(x=h\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Forma \(a(x-h)^2+k\)</h3><div class="small">O vértice lê-se logo: \(V(h,k)\). Obtém-se completando o quadrado.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Inequações</h3><div class="small">Tudo para um membro, zeros, esboço da parábola e leitura do sinal.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Transformações</span>
+<p>Descreva como se obtém o gráfico de \(g(x)=(x+4)^2-1\) a partir do gráfico de \(f(x)=x^2\).</p>
+</div>
+<div class="box erro"><span class="k">2. Estudo completo</span>
+<p>Determine os zeros, o vértice e o contradomínio de \(f(x)=x^2-4x-5\).</p>
+</div>
+<div class="box erro"><span class="k">3. Completar o quadrado</span>
+<p>Escreva \(f(x)=x^2+10x+18\) na forma \((x-h)^2+k\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Inequações</span>
+<p>Resolva \(x^2-7x+10\lt 0\) e \(x^2+3x\ge0\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(4\) unidades para a esquerda e \(1\) para baixo.</li>
+<li>Zeros: \(-1\) e \(5\). \(V(2,-9)\). \(CD_f=[-9,+\infty[\).</li>
+<li>\((x+5)^2-25+18=(x+5)^2-7\)</li>
+<li>Zeros \(2\) e \(5\): \(S=\,]2,5[\). Zeros \(-3\) e \(0\): \(S=\,]-\infty,-3]\cup[0,+\infty[\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Pontos transformados</span>
+<p>O ponto \((6,-2)\) pertence ao gráfico de \(f\). Indique um ponto do gráfico de \(f(x-1)+3\), de \(f(2x)\) e de \(-4f(x)\).</p>
+</div>
+<div class="box erro"><span class="k">6. Expressão a partir do vértice</span>
+<p>Uma parábola tem vértice \((2,-3)\) e passa em \((0,5)\). Determine a expressão da função.</p>
+</div>
+<div class="box erro"><span class="k">7. Sem zeros</span>
+<p>Resolva \(x^2-2x+5\gt 0\) e \(x^2-2x+5\le0\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Domínio</span>
+<p>Determine o domínio de \(f(x)=\sqrt{9-x^2}\).</p>
+</div>
+<div class="box erro"><span class="k">9. Parâmetro</span>
+<p>Para que valores de \(k\) é que \(f(x)=x^2+kx+4\) não tem zeros?</p>
+</div>
+<div class="box erro"><span class="k">10. Vedação</span>
+<p>Com \(40\) m de rede quer-se vedar um terreno retangular. Que medidas dão a maior área?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\((7,1)\); \(\;(3,-2)\); \(\;(6,8)\).</li>
+<li>\(f(x)=a(x-2)^2-3\) e \(f(0)=4a-3=5\), logo \(a=2\): \(\;f(x)=2(x-2)^2-3\).</li>
+<li>\(\Delta=4-20=-16\lt 0\) e \(a\gt 0\): a função é sempre positiva. \(S=\R\) no primeiro caso e \(S=\varnothing\) no segundo.</li>
+<li>\(9-x^2\ge0\), com zeros \(-3\) e \(3\) e concavidade para baixo: \(D_f=[-3,3]\).</li>
+<li>\(\Delta=k^2-16\lt 0\iff k\in\,]-4,4[\).</li>
+<li>Lados \(x\) e \(20-x\). Área \(A(x)=20x-x^2\), com máximo em \(x=10\): um quadrado de \(10\) m de lado, com \(100\) m\(^2\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o preço que dá a maior receita e a demonstração da fórmula do vértice.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-receita" data-title="Aplicação: o preço que dá a maior receita" data-sec="Explorar em casa" data-w="receita">
+<div class="wrap">
+  <h2>Aplicação: o preço que dá a maior receita</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um ginásio tem \(200\) sócios que pagam \(30\) € por mês. Um estudo indica que, por cada euro de aumento, saem \(5\) sócios. Que preço dá a maior receita mensal?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 330" style="--grh:42vh" role="img" aria-label="Receita em função do aumento de preço"></svg>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4.5em></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Função</span>
+<p class="step">Com um aumento de \(x\) euros: preço \(30+x\) e \(200-5x\) sócios.</p>
+<p class="step">\(R(x)=(30+x)(200-5x)=-5x^2+50x+6000\)</p>
+</div>
+<div class="box ex step"><span class="k">Máximo</span>
+<p class="step">\(h=-\dfrac{50}{2\cdot(-5)}=5\;\) e \(\;R(5)=35\cdot175=6125\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>A maior receita é \(6125\) €, com o preço de \(35\) €. A partir daí, a saída de sócios pesa mais do que o aumento.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-vertice" data-title="Demonstração: coordenadas do vértice" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: coordenadas do vértice</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Mostrar que a parábola de \(f(x)=ax^2+bx+c\) tem vértice de abcissa \(h=-\dfrac b{2a}\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: pôr \(a\) em evidência</span>
+\[f(x)=a\left(x^2+\frac bax\right)+c\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: completar o quadrado</span>
+<p>Metade de \(\frac ba\) é \(\frac b{2a}\):</p>
+\[x^2+\frac bax=\left(x+\frac b{2a}\right)^2-\frac{b^2}{4a^2}\]
+</div>
+<div class="box ex step"><span class="k">Passo 3: substituir</span>
+\[f(x)=a\left(x+\frac b{2a}\right)^2-\frac{b^2}{4a}+c\]
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: comparar com \(a(x-h)^2+k\)</span>
+\[h=-\frac b{2a}\qquad k=c-\frac{b^2}{4a}\]
+</div>
+<div class="box ideia step"><span class="k">Porque é um extremo</span>
+<p>Um quadrado nunca é negativo. Se \(a\gt 0\), \(f(x)=a(x-h)^2+k\ge k\), e só há igualdade quando \(x=h\). Se \(a\lt 0\), \(f(x)\le k\).</p>
+</div>
+<div class="box nota step"><span class="k">Na prática</span>
+<p>Não é preciso decorar a fórmula de \(k\): basta calcular \(f(h)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+FIGS.gtra=s=>{const P=Graf(s,{x:[-3.6,6.4],y:[-1.4,7.4]}),f=x=>x*x;P.fn(f,K.cz,null,null,2.6);P.fn(x=>x*x+2,K.rx,null,null,3);P.fn(x=>(x-3)**2,K.az,null,null,3);const g=gStep(P.dyn);P.arrow?0:0;P.seg([0,0],[0,2],L_('rx',2.4,'5 4'));P.seg([0,0],[3,0],L_('az',2.4,'5 4'));P.dot([0,0],K.cz,5);P.dot([0,2],K.rx,6);P.dot([3,0],K.az,6);P.txt([-2.45,6],'f',K.cz,8,0);P.txt([-1.6,4.56],'g',K.rx,8,-26);P.txt([5.2,4.84],'h',K.az,12,0)};
+FIGS.gdil=s=>{const P=Graf(s,{x:[-7.4,9.4],y:[-6.4,7.4],tx:2,ty:2}),f=x=>x<0?NaN:Math.sqrt(x),D={v:[x=>3*f(x),K.tq,'3f(x)',[4,6],0],h:[x=>f(2*x),K.tq,'f(2x)',[2,2],0],x:[x=>-f(x),K.tq,'−f(x)',[4,-2],0],y:[x=>f(-x),K.tq,'f(−x)',[-4,2],null]},d=k=>{P.clear();const q=D[k];P.fn(f,K.cz,0,null,2.8);P.fn(q[0],q[1],k==='y'?null:0,k==='y'?0:null,3.2);P.seg([4,2],q[3],L_('cz',1.5,'4 4'));P.dot([4,2],K.cz,6);P.dot(q[3],K.lr,6.5);P.txt([8,f(8)],'f(x)',K.cz,-14,k==='h'?26:-10);const e=k==='y'?-6.4:k==='v'?2.2:k==='h'?6.4:6.4;P.txt([e,q[0](e)],q[2],K.tq,k==='v'?-52:-6,k==='x'?28:-12)};
+  segBtns($('[data-out=tseg]',s.closest('.slide')),[['v','$3f(x)$'],['h','$f(2x)$'],['x','$-f(x)$'],['y','$f(-x)$']],d,'v');d('v')};
+const par=(P,a,h,k,cor,w)=>P.fn(x=>a*(x-h)**2+k,cor||K.tq,null,null,w||3);
+FIGS.gqua=s=>{const P=Graf(s,{x:[-2.6,6.6],y:[-4.6,5]});P.seg([2,-4.6],[2,5],L_('az',1.8,'6 5'));par(P,.8,2,-3.2);P.dot([0,0],K.ink,6);P.dot([4,0],K.ink,6);P.dot([2,-3.2],K.rx,7);P.txt([2,-3.2],'V(h, k)',K.rx,12,16);P.txt([2,3.6],'x = h',K.az,8,0);P.txt([4,0],'zeros',K.ink,14,20,null,'')};
+FIGS.gquaex=s=>{const P=Graf(s,{x:[-3.4,5.4],y:[-3.4,9.4],ty:2});par(P,-2,1,8);P.seg([1,0],[1,8],L_('az',1.6,'5 4'));P.seg([0,8],[1,8],L_('rx',1.6,'5 4'));P.dot([-1,0],K.ink,6);P.dot([3,0],K.ink,6);P.dot([1,8],K.rx,7);P.txt([1,8],'V(1, 8)',K.rx,14,0)};
+FIGS.gine=s=>{const P=Graf(s,{x:[-5.4,7.4],y:[-10.4,9.4],ty:2}),f=x=>x*x-2*x-8;P.fn(f,K.cz,-2,4,2.6);P.fn(f,K.vd,null,-2,3.4);P.fn(f,K.vd,4,null,3.4);P.seg([-5.4,0],[-2,0],L_('vd',6)+';opacity:.45');P.seg([4,0],[7.2,0],L_('vd',6)+';opacity:.45');P.dot([-2,0],K.vd,6);P.dot([4,0],K.vd,6)};
+FIGS.gsin=s=>{const P=Graf(s,{x:[-4.4,6.4],y:[-5.2,5.6],semNum:true}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl);let k='2p';const D={'2p':[1,2],'1p':[1,1],'0p':[1,0],'2n':[-1,2],'1n':[-1,1],'0n':[-1,0]};
+  const d=x=>{k=x;P.clear();const [a,n]=D[k],h=1,q=n===2?-3:n===1?0:1.6,f=x=>a*(.75*(x-h)**2+q),z=n===2?2:0,p=a>0?K.vd:K.vm,m=a>0?K.vm:K.vd;if(n===2){P.fn(f,p,null,h-z,3.4);P.fn(f,m,h-z,h+z,3.4);P.fn(f,p,h+z,null,3.4);P.dot([h-z,0],K.ink,6);P.dot([h+z,0],K.ink,6);P.txt([h-z,0],'x₁',K.ink,-24,a>0?-8:22);P.txt([h+z,0],'x₂',K.ink,8,a>0?-8:22)}else{P.fn(f,p,null,null,3.4);if(n===1){P.dot([h,0],K.ink,6);P.txt([h,0],'x₁',K.ink,8,a>0?22:-8)}}
+    const S1=a>0?'+':'-',S2=a>0?'-':'+',nm=a>0?'positiva':'negativa',nn=a>0?'negativa':'positiva',T1=n===2?tabSinal(['-\\infty','','x_1','','x_2','','+\\infty'],[['$f(x)$',['',S1,'0',S2,'0',S1,'']]]):n===1?tabSinal(['-\\infty','','x_1','','+\\infty'],[['$f(x)$',['',S1,'0',S1,'']]]):tabSinal(['-\\infty','','+\\infty'],[['$f(x)$',['',S1,'']]]);
+    setTeX(o,BX('ex',H`$a${a>0?'>':'<'}0\;$ e $\;\Delta ${n===2?'>':n===1?'=':'<'}0$`,T1+'<p>'+(n===2?`Entre os zeros é ${nn}. Fora deles é ${nm}.`:n===1?`É ${nm}, exceto no zero.`:`É sempre ${nm}.`)+'</p>'))};
+  segBtns($('[data-out=tseg]',sl),[['2p',H`$a>0,\;\Delta>0$`],['1p',H`$a>0,\;\Delta=0$`],['0p',H`$a>0,\;\Delta<0$`],['2n',H`$a<0,\;\Delta>0$`],['1n',H`$a<0,\;\Delta=0$`],['0n',H`$a<0,\;\Delta<0$`]],d,'2p');d('2p')};
+W.traexp={init(s){const P=Graf($('svg.gr',s),{x:[-7,7.4],y:[-5.4,6.4]}),o=$('[data-out=leit]',s),D={q:[x=>x*x,'x^2',null],r:[x=>x<0?NaN:Math.sqrt(x),H`\sqrt x`,0],c:[x=>x**3,'x^3',null]};let k='q',C;
+  const d=()=>{if(!C)return;const {a,h,k:t}=C.v,[f,,x0]=D[k],hs=xm(h),B=k==='q'?(h?`(${hs})^2`:'x^2'):k==='c'?(h?`(${hs})^3`:'x^3'):H`\sqrt{${hs}}`,A=a===1?'':a===-1?'-':String(a).replace('.','{,}');P.clear();P.fn(f,K.cz,x0,null,2.2);if(a)P.fn(x=>a*f(x-h)+t,K.tq,x0===0?h:null,null,3.2);P.dot([0,0],K.cz,5);P.dot([h,t],K.rx,6.5);
+    const L=[];if(h)L.push(`${Math.abs(h)} para a ${h>0?'direita':'esquerda'}`);if(t)L.push(`${Math.abs(t)} para ${t>0?'cima':'baixo'}`);if(a<0)L.unshift('reflexão em relação a $Ox$');if(Math.abs(a)!==1)L.splice(a<0?1:0,0,`ordenadas multiplicadas por $${String(Math.abs(a)).replace('.','{,}')}$`);
+    setTeX(o,BX('def','Função transformada',H`<p>$g(x)=${A}${B}${sg(t)}$</p><p>${L.length?L[0][0].toUpperCase()+L.join(', ').slice(1)+'.':'Sem transformação.'}</p>`))};
+  segBtns($('[data-out=tseg]',s),[['q','$x^2$'],['r',H`$\sqrt x$`],['c','$x^3$']],x=>{k=x;d()},'q');C=cursores(s,[['a','$a$ (fator vertical)',-3,3,.5,1],['h','$h$ (horizontal)',-4,4,1,2],['k','$k$ (vertical)',-4,4,1,-1]],d);d()}};
+BANCOS.tra={gen(){const N=[[-3,-1],[-1,2],[1,-1],[3,1]],f0=fSuave(N),f=x=>x<-3||x>3?NaN:f0(x),t=rnd(4),h=nz(-2,2),k=nz(-2,2);const op=[[H`$f(x-${h>0?h:'('+h+')'})$`.replace(/-\((-\d)\)/,(m,a)=>'+'+a.slice(1)),x=>f(x-h)],[H`$f(x)${sg(k)}$`,x=>f(x)+k],[H`$-f(x)$`,x=>-f(x)],[H`$2f(x)$`,x=>2*f(x)]][t],nm=(a,b)=>H`$f(x${sg(-a)})${sg(b)}$`;const all=t===0?[nm(-h,0),H`$f(x)${sg(h)}$`,H`$f(x)${sg(-h)}$`]:t===1?[H`$f(x)${sg(-k)}$`,H`$f(x${sg(k)})$`,H`$f(x${sg(-k)})$`]:t===2?[H`$f(-x)$`,'$2f(x)$','$f(x)-1$']:[H`$f(2x)$`,'$-f(x)$','$f(x)+2$'];
+  return{q:'A verde-azulado está o gráfico de uma função obtida a partir de $f$ (a cinzento). Qual é a sua expressão?',ok:op[0],maus:all,exp:t===0?`O gráfico deslocou-se ${Math.abs(h)} ${Math.abs(h)===1?'unidade':'unidades'} para a ${h>0?'direita':'esquerda'}.`:t===1?`O gráfico deslocou-se ${Math.abs(k)} ${Math.abs(k)===1?'unidade':'unidades'} para ${k>0?'cima':'baixo'}.`:t===2?'O gráfico foi refletido em relação ao eixo $Ox$: as ordenadas trocaram de sinal.':'As ordenadas foram multiplicadas por $2$ e os zeros são os mesmos.',fig:g=>{const P=Graf(g,{x:[-6.2,6.4],y:[-4.4,4.8]});P.fn(f,K.cz,-3,3,2.8);const a=t===0?-3+h:-3,b=t===0?3+h:3;P.fn(op[1],K.tq,a,b,3.2);[[N[0],0],[N[3],0]].forEach(([p])=>P.dot(p,K.cz,4.5));[a,b].forEach(x=>P.dot([x,op[1](x)],K.tq,4.5))}}}};
+W.exqua={init(s){exAleat(s,[['e','Estudo da função'],['v','Forma com vértice'],['x','Encontrar a expressão']],tp=>{const h=entre(-4,4),a=pick([1,1,-1,2,-2]);
+  if(tp==='v'){const k=entre(-7,7);if(!h)return null;const b=-2*a*h,c=a*h*h+k,m=xmp(h)+'^2';return{en:H`<p>Escreva na forma $a(x-h)^2+k$ e indique o vértice:</p>$$f(x)=${polyT([a,b,c],'x')}$$`,h:(a===1?'':XS('1. Pôr em evidência',H`$f(x)=${co(a)}(${polyT([1,b/a,0],'x')})${sg(c)}$`))+XS('2. Completar o quadrado',H`$${polyT([1,b/a,0],'x')}=${m}-${h*h}$`)+XS('3. Substituir',a===1?H`$f(x)=${m}-${h*h}${sg(c)}$`:H`$f(x)=${co(a)}\big[${m}-${h*h}\big]${sg(c)}=${co(a)}${m}${sg(-a*h*h)}${sg(c)}$`)+XS('Resultado',H`$f(x)=${co(a)}${m}${sg(k)}\;$ e $\;V(${h},${k})$`,true)}}
+  if(tp==='x'){const k=entre(-6,6),x=h+nz(-3,3),y=a*(x-h)**2+k;return{en:H`<p>Uma parábola tem vértice $V(${h},${k})$ e passa no ponto $(${x},${y})$. Determine a expressão da função.</p>`,h:XS('1. Usar o vértice',H`$f(x)=a${xmp(h)}^2${sg(k)}$`)+XS('2. Usar o ponto',H`$f(${x})=${y}\iff a\cdot ${ppT(x-h)}^2${sg(k)}=${y}\iff ${co((x-h)**2)}a=${y-k}\iff a=${a}$`)+XS('Resultado',H`$f(x)=${co(a)}${xmp(h)}^2${sg(k)}$`,true)}}
+  const d=entre(1,4),r=h-d,t=h+d,b=-a*(r+t),c=a*r*t,k=-a*d*d;return{en:H`<p>Determine os zeros, o vértice, o contradomínio e a monotonia de</p>$$f(x)=${polyT([a,b,c],'x')}$$`,h:XS('1. Zeros',H`$${polyT([a,b,c],'x')}=0\iff x=${r}\;\lor\;x=${t}$`)+XS('2. Vértice',H`$h=${H`-\dfrac{${b}}{2\cdot ${ppT(a)}}`}=${h}\;$ e $\;k=f(${h})=${k}$: $\;V(${h},${k})$`)+XS('3. Contradomínio',H`$a=${a}${a>0?'>':'<'}0$: concavidade voltada para ${a>0?'cima':'baixo'}. $\;CD_f=${a>0?intT(k,Infinity,true,false):intT(-Infinity,k,false,true)}$`)+XS('Resultado',H`${a>0?'Decrescente':'Crescente'} em $${intT(-Infinity,h,false,true)}$ e ${a>0?'crescente':'decrescente'} em $${intT(h,Infinity,true,false)}$.`,true)}})}};
+W.exine={init(s){exAleat(s,[['d','Dois zeros'],['f','Zeros fracionários'],['e','Casos especiais']],tp=>{const op=pick(['<','>',H`\le`,H`\ge`]),ab=op.length>1;let a,b,c;
+  if(tp==='d'){const r=entre(-6,5),t=r+entre(1,7);a=pick([1,1,-1,-2]);b=-a*(r+t);c=a*r*t}else if(tp==='f'){const d=pick([2,3]),n=nz(-5,5),t=nz(-3,3);if(n%d===0)return null;a=d;b=-(n+d*t);c=n*t}else{a=pick([1,-1,2]);if(rnd(2)){const r=nz(-4,4);b=-2*a*r;c=a*r*r}else{b=entre(-4,4);c=(a>0?1:-1)*entre(4,9);if(b*b-4*a*c>=0)return null}}
+  const e=eq2(a,b,c),mv=tp!=='e'&&rnd(2)&&b,L=mv?polyT([a,0,c],'x'):polyT([a,b,c],'x'),Rr=mv?polyT([-b,0],'x'):'0',gt=op==='>'||op===H`\ge`,out=a>0===gt,I=H`-\infty`;let sol,why;
+  if(e.num===2){const [p,q]=e.R.map(qT),A=ab?'[':']',B=ab?']':'[';sol=out?H`\left]-\infty,${p}\right ${B}\cup\left ${ab?'[':']'}${q},+\infty\right[`:H`\left ${A}${p},${q}\right ${B}`;why=`A função é ${gt?'positiva':'negativa'} ${out?'fora do intervalo dos zeros':'entre os zeros'}.`}
+  else if(e.num===1){const p=qT(e.R[0]),z=a>0===gt;sol=z?(ab?H`\R`:H`\R\setminus\{${p}\}`):(ab?H`\{${p}\}`:H`\varnothing`);why=`A função é ${a>0?'positiva':'negativa'}, exceto no zero.`}
+  else{sol=a>0===gt?H`\R`:H`\varnothing`;why=`Não há zeros: a função é sempre ${a>0?'positiva':'negativa'}.`}
+  return{en:H`<p>Resolva a inequação</p>$$${L}${op} ${Rr}$$`,h:(mv?XS('1. Tudo num membro',H`$${polyT([a,b,c],'x')}${op} 0$`):'')+XS((mv?2:1)+'. Zeros',H`$\Delta=${ppT(b)}^2-4\cdot ${ppT(a)}\cdot ${ppT(c)}=${e.D}$${e.D<0?': não há zeros.':H`<br>$${e.sol}$`}`)+XS((mv?3:2)+'. Sinal',H`$a=${a}${a>0?'>':'<'}0$: concavidade voltada para ${a>0?'cima':'baixo'}.<br>${why}`)+XS('Resultado',H`$S=${sol}$`,true)}})}};
+MCQS.tq=[
+  [H`O gráfico de $f(x+2)$ obtém-se do gráfico de $f$ com uma translação de…`,'$2$ unidades para a esquerda',['$2$ unidades para a direita','$2$ unidades para cima','$2$ unidades para baixo'],H`$f(x+2)=f(x-(-2))$: $h=-2$.`],
+  [H`O vértice da parábola de $f(x)=3(x+1)^2-4$ é…`,'$(-1,-4)$',['$(1,-4)$','$(-1,4)$','$(3,-4)$'],H`$x+1=x-(-1)$, logo $h=-1$ e $k=-4$.`],
+  [H`O contradomínio de $f(x)=-x^2+5$ é…`,H`$]-\infty,5]$`,[H`$[5,+\infty[$`,H`$\R$`,H`$]-\infty,5[$`],H`A concavidade é voltada para baixo e o máximo é $5$, em $x=0$.`],
+  [H`O conjunto-solução de $x^2>4$ é…`,H`$]-\infty,-2[\cup]2,+\infty[$`,[H`$]2,+\infty[$`,H`$]-2,2[$`,H`$[2,+\infty[$`],H`Também há soluções negativas: $(-3)^2=9>4$.`],
+  [H`A parábola de $f(x)=2x^2-12x+1$ tem eixo de simetria…`,'$x=3$',['$x=-3$','$x=6$','$y=3$'],H`$h=-\dfrac{-12}{2\cdot2}=3$.`],
+  [H`Se $a>0$ e $\Delta<0$, a função $ax^2+bx+c$ é…`,'sempre positiva',['sempre negativa','positiva fora dos zeros','negativa entre os zeros'],H`Não tem zeros e a concavidade é voltada para cima.`]];
+W.receita={init(s){const P=Graf($('svg.gr',s),{x:[-1.8,16.5],y:[5560,6230],tx:2,ty:100,lx:' ',ly:'€'}),o=$('[data-out=leit]',s),R=x=>-5*x*x+50*x+6000;cursores(s,[['x','Aumento (€)',0,15,1,2]],({x})=>{P.clear();P.fn(R,K.tq,0,16,3);P.seg([x,5560],[x,R(x)],L_('az',1.6,'5 4'));P.seg([0,R(x)],[x,R(x)],L_('lr',1.6,'5 4'));P.dot([x,R(x)],x===5?K.vd:K.lr,7);setTeX(o,BX(x===5?'def':'nota','Receita mensal',H`<p>Preço $${30+x}$ €, $${200-5*x}$ sócios: $\;R(${x})=${30+x}\cdot ${200-5*x}=${R(x)}$ €</p>`))})}};
+capaCenas({init:v=>Graf(v,{x:[-5,5.6],y:[-2.6,5.6],semNum:true}),n:4,leg:k=>['Translação para a direita','Translação para cima','Dilatação na vertical','Reflexão em relação a Ox'][k],dur:1400,
+  draw(P,k,u){P.clear();const f=x=>.45*x*x,A=[[1,0,0],[1,2,0],[1,2,1.4],[2.2,2,1.4]][k],B=[[1,2,0],[1,2,1.4],[2.2,2,1.4],[-1,0,3.4]][k],q=A.map((v,i)=>v+(B[i]-v)*u);P.fn(f,K.cz,null,null,2);P.fn(x=>q[0]*f(x-q[1])+q[2],K.tq,null,null,3.4);P.dot([q[1],q[2]],K.rx,7)}});
+
+start();
+</script>
+</body>
+</html>

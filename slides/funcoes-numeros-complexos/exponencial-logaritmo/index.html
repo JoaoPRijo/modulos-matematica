@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: função exponencial, logaritmos, regras operatórias, equações e inequações, modelos de crescimento. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>6. Função exponencial e função logarítmica · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="6">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 6 · Funções e Números Complexos</p>
+      <h1>Função exponencial e função logarítmica</h1>
+      <p class="lead">Juros, populações e medicamentos no sangue: grandezas que mudam sempre na mesma percentagem. O logaritmo responde à pergunta «quanto tempo?».</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-exp"><span><b>Função exponencial</b><span class="small muted">Regras das potências, gráfico e propriedades.</span></span></li>
+      <li data-go="sec-log"><span><b>Logaritmo</b><span class="small muted">Definição, cálculo e função logarítmica.</span></span></li>
+      <li data-go="sec-reg"><span><b>Regras operatórias</b><span class="small muted">Produto, quociente, potência e mudança de base.</span></span></li>
+      <li data-go="sec-eql"><span><b>Equações e inequações com logaritmos</b><span class="small muted">Domínio, equações, inequações e equações exponenciais sem base comum.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Decaimento, escalas de pH, sismos e som, demonstração da regra do produto.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../composta-inversa/index.html#sec-inv">Função inversa</a>, <a href="../transformacoes-quadratica/index.html#sec-ine">inequações do 2.º grau</a> e <a href="../../sucessoes-combinatoria-probabilidade/limites-sucessoes/index.html#neper">número de Neper</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.1: FUNÇÃO EXPONENCIAL -->
+<section class="slide secao" data-id="sec-exp" data-title="Função exponencial" data-sec="Função exponencial">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.1</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 1 de 6</p>
+      <h1>Função exponencial</h1>
+      <p class="lead">A variável está no expoente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exponencial" data-title="Função exponencial de base a" data-sec="Função exponencial">
+<div class="wrap">
+  <h2>Função exponencial de base \(a\)</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Regras das potências (\(a,b\gt 0\))</span>
+<ul>
+<li>\(a^x\cdot a^y=a^{x+y}\qquad\dfrac{a^x}{a^y}=a^{x-y}\)</li>
+<li>\((a^x)^y=a^{xy}\qquad a^x\cdot b^x=(ab)^x\)</li>
+<li>\(a^0=1\qquad a^{-x}=\dfrac1{a^x}\)</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Função exponencial</span>
+<p>\(f(x)=a^x\), com \(a\gt 0\) e \(a\ne1\).</p>
+</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(D_f=\R\) e \(CD_f=\R^+=\,]0,+\infty[\): \(a^x\) é <b>sempre positivo</b>.</li>
+<li>O gráfico passa em \((0,1)\), porque \(a^0=1\).</li>
+<li>Se \(a\gt 1\), é estritamente <b>crescente</b>. Se \(0\lt a\lt 1\), é estritamente <b>decrescente</b>.</li>
+<li>É injetiva: \(a^x=a^y\iff x=y\).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gexp" style="--grh:44vh" role="img" aria-label="Gráficos de 2 elevado a x e de um meio elevado a x"></svg>
+<div class="box ideia step"><span class="k">Eixo \(Ox\)</span>
+<p>O gráfico aproxima-se do eixo \(Ox\) de um dos lados, mas nunca lhe toca. Diz-se que a reta \(y=0\) é uma <b>assíntota horizontal</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exponencial-explorar" data-title="Explorar: a base da exponencial" data-sec="Função exponencial" data-w="expexp">
+<div class="wrap">
+  <h2>Explorar: a base da exponencial</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 350" style="--grh:50vh" role="img" aria-label="Gráfico da função exponencial com base variável"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Mude a base \(a\) e o valor de \(x\). Repare na monotonia e no ponto comum a todos os gráficos.</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6.5em></div>
+<div class="box def"><span class="k">Base \(e\)</span>
+<p>A base mais usada é o número \(e\approx2{,}718\), <a href="../../sucessoes-combinatoria-probabilidade/limites-sucessoes/index.html#neper">já conhecido das sucessões</a>. A função \(f(x)=e^x\) tem as propriedades do caso \(a\gt 1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-exponencial" data-title="Exemplo: equações e inequações exponenciais" data-sec="Função exponencial">
+<div class="wrap">
+  <h2>Exemplo: equações e inequações exponenciais</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Ideia</span>
+<p>Escrever os dois membros como potências da <b>mesma base</b> e comparar os expoentes.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(9^x=27\) e \(4^x-3\cdot2^x-4=0\).</p>
+</div>
+<div class="box ex step"><span class="k">Mesma base</span>
+<p class="step">\(9^x=27\iff(3^2)^x=3^3\iff3^{2x}=3^3\)</p>
+<p class="step">\(2x=3\iff x=\dfrac32\)</p>
+</div>
+<div class="box ex step"><span class="k">Mudança de variável</span>
+<p class="step">\(4^x=(2^x)^2\). Com \(y=2^x\): \(\;y^2-3y-4=0\)</p>
+<p class="step">\(y=-1\;\lor\;y=4\)</p>
+<p class="step">\(2^x=-1\) é impossível. \(2^x=4\iff x=2\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(3^{2x-1}\le27\) e \(\left(\dfrac12\right)^x\gt 8\).</p>
+</div>
+<div class="box ex step"><span class="k">Base maior do que 1</span>
+<p>A função é crescente: a desigualdade <b>mantém-se</b>.</p>
+<p class="step">\(3^{2x-1}\le3^3\iff2x-1\le3\iff x\le2\)</p>
+</div>
+<div class="box ex step"><span class="k">Base entre 0 e 1</span>
+<p>A função é decrescente: a desigualdade <b>muda de sentido</b>.</p>
+<p class="step">\(\left(\dfrac12\right)^x\gt \left(\dfrac12\right)^{-3}\iff x\lt -3\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\(2^x\cdot2^3=2^{x+3}\), e não \(4^{x+3}\) nem \(2^{3x}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-exp" data-title="Exercício aleatório: equações e inequações exponenciais" data-sec="Função exponencial" data-w="exexp">
+<div class="wrap">
+  <h2>Exercício aleatório: equações e inequações exponenciais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Procure uma base comum.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.2: LOGARITMO -->
+<section class="slide secao" data-id="sec-log" data-title="Logaritmo" data-sec="Logaritmo">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.2</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 2 de 6</p>
+      <h1>Logaritmo</h1>
+      <p class="lead">O expoente que falta: a que número se eleva \(a\) para obter \(x\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="logaritmo" data-title="Logaritmo de um número" data-sec="Logaritmo">
+<div class="wrap">
+  <h2>Logaritmo de um número</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>\(2^3=8\). A que número se eleva \(2\) para obter \(8\)? A \(3\). Diz-se que \(3\) é o logaritmo de \(8\) na base \(2\).</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>Com \(a\gt 0\), \(a\ne1\) e \(x\gt 0\):</p>
+\[\log_a\az x=\lr y\iff a^{\lr y}=\az x\]
+</div>
+<div class="box def step"><span class="k">Casos com nome próprio</span>
+<ul>
+<li>\(\log x=\log_{10}x\): logaritmo <b>decimal</b>.</li>
+<li>\(\ln x=\log_ex\): logaritmo <b>neperiano</b>.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Consequências</span>
+<p>\(\log_a1=0\qquad\log_aa=1\qquad\log_a(a^x)=x\qquad a^{\log_ax}=x\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Calcular pela definição</span>
+<p class="step">\(\log_2\az8=\lr3\), porque \(2^{\lr3}=8\)</p>
+<p class="step">\(\log_3\az{\dfrac19}=\lr{-2}\), porque \(3^{\lr{-2}}=\dfrac19\)</p>
+<p class="step">\(\log\az{1000}=\lr3\), porque \(10^{\lr3}=1000\)</p>
+<p class="step">\(\log_9\az3=\lr{\dfrac12}\), porque \(9^{\lr{\frac12}}=\sqrt9=3\)</p>
+<p class="step">\(\ln\az{e^5}=\lr5\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Só há logaritmos de números <b>positivos</b>: \(a^y\) nunca é \(0\) nem negativo. Mas o resultado do logaritmo pode ser negativo ou zero.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-log" data-title="Exercício aleatório: calcular logaritmos" data-sec="Logaritmo" data-w="exlog">
+<div class="wrap">
+  <h2>Exercício aleatório: calcular logaritmos</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="enun" data-out="enun" style="min-height:4em"></div>
+      <div class="resp" data-out="campos"></div>
+      <div class="ctrl"><button class="btn primary" data-act="ver">Verificar</button><button class="btn" data-act="sol">Ver resolução</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+      <div class="fb" data-out="fb"></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como fazer</span>
+<p>Escreva a pergunta como potência: \(\log_ax\) é o expoente a que se eleva \(a\) para obter \(x\).</p>
+</div>
+<div class="box prop"><span class="k">Potências úteis</span>
+<ul>
+<li>\(a^{-n}=\frac1{a^n}\)</li>
+<li>\(a^{\frac1n}=\sqrt[n]a\)</li>
+</ul>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="funcao-log" data-title="Função logarítmica" data-sec="Logaritmo">
+<div class="wrap">
+  <h2>Função logarítmica</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(g(x)=\log_ax\) é a <b>função inversa</b> de \(f(x)=a^x\).</p>
+</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(D_g=\R^+=\,]0,+\infty[\;\) e \(\;CD_g=\R\)</li>
+<li>O único zero é \(1\): o gráfico passa em \((1,0)\).</li>
+<li>Se \(a\gt 1\), é estritamente <b>crescente</b>. Se \(0\lt a\lt 1\), é estritamente <b>decrescente</b>.</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine o domínio de \(h(x)=\ln(6-2x)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(6-2x\gt 0\iff x\lt 3\), logo \(D_h=\,]-\infty,3[\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 400 400" data-fig="glog" style="--grh:52vh" role="img" aria-label="Gráficos da exponencial e do logaritmo, simétricos em relação à reta y = x"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.3: REGRAS OPERATÓRIAS -->
+<section class="slide secao" data-id="sec-reg" data-title="Regras operatórias" data-sec="Regras operatórias">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.3</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 3 de 6</p>
+      <h1>Regras operatórias</h1>
+      <p class="lead">Os logaritmos transformam produtos em somas e potências em produtos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="regras-log" data-title="Regras dos logaritmos" data-sec="Regras operatórias">
+<div class="wrap">
+  <h2>Regras dos logaritmos</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regras, com \(x,y\gt 0\)</span>
+\[\log_a(xy)=\log_ax+\log_ay\]
+\[\log_a\frac xy=\log_ax-\log_ay\]
+\[\log_a(x^p)=p\,\log_ax\]
+</div>
+<div class="box teo step"><span class="k">Mudança de base</span>
+\[\log_ax=\frac{\log_bx}{\log_ba}=\frac{\ln x}{\ln a}\]
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>\(\ln(a+b)\) <b>não</b> é \(\ln a+\ln b\).</li>
+<li>\(\dfrac{\ln a}{\ln b}\) <b>não</b> é \(\ln a-\ln b\).</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\log_240-\log_25\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\log_2\dfrac{40}5=\log_28=3\)</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva \(2\ln x+\ln3-\ln y\) como um só logaritmo.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\ln(x^2)+\ln3-\ln y=\ln(3x^2)-\ln y=\ln\dfrac{3x^2}y\)</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\log_27\) com a calculadora.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\log_27=\dfrac{\ln7}{\ln2}\approx\dfrac{1{,}946}{0{,}693}\approx2{,}81\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-reg" data-title="Exercício aleatório: regras dos logaritmos" data-sec="Regras operatórias" data-w="exreg">
+<div class="wrap">
+  <h2>Exercício aleatório: regras dos logaritmos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Transforme primeiro os coeficientes em expoentes.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.4: EQUAÇÕES E INEQUAÇÕES COM LOGARITMOS -->
+<section class="slide secao" data-id="sec-eql" data-title="Equações e inequações com logaritmos" data-sec="Equações e inequações com logaritmos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.4</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 4 de 6</p>
+      <h1>Equações e inequações com logaritmos</h1>
+      <p class="lead">Antes de resolver, vê-se para que valores de \(x\) existem os logaritmos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-log" data-title="Exemplo: equações e inequações com logaritmos" data-sec="Equações e inequações com logaritmos">
+<div class="wrap">
+  <h2>Exemplo: equações e inequações com logaritmos</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva \(\log_2(x-1)+\log_2(x+1)=3\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: domínio</span>
+<p class="step">\(x-1\gt 0\;\land\;x+1\gt 0\iff x\gt 1\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: um só logaritmo</span>
+<p class="step">\(\log_2\big((x-1)(x+1)\big)=3\iff x^2-1=2^3\)</p>
+<p class="step">\(x^2=9\iff x=-3\;\lor\;x=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: comparar com o domínio</span>
+<p class="step">\(-3\) não verifica \(x\gt 1\). \(\;S=\{3\}\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(\log_3(x-2)\le2\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Domínio: \(x-2\gt 0\iff x\gt 2\)</p>
+<p class="step">\(\log_3(x-2)\le\log_3(3^2)\iff x-2\le9\iff x\le11\)</p>
+<p class="step">\(S=\,]2,11]\)</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(5\cdot2^x=35\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(2^x=7\iff x=\log_27=\dfrac{\ln7}{\ln2}\approx2{,}81\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Esquecer o domínio: a condição do logaritmo faz parte da resposta.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-eql" data-title="Exercício aleatório: equações e inequações com logaritmos" data-sec="Equações e inequações com logaritmos" data-w="exeql">
+<div class="wrap">
+  <h2>Exercício aleatório: equações e inequações com logaritmos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pelo domínio.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="modelo-duplicar" data-title="Aplicação: quanto tempo demora um capital a duplicar" data-sec="Equações e inequações com logaritmos" data-w="dupl">
+<div class="wrap">
+  <h2>Aplicação: quanto tempo demora um capital a duplicar</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um capital de \(1000\) € é aplicado a uma taxa anual fixa, com juros compostos. Ao fim de quantos anos duplica?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 320" style="--grh:42vh" role="img" aria-label="Capital ao longo dos anos e momento em que duplica"></svg>
+<div data-out="ctl"></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Modelo</span>
+<p>Com a taxa \(r\), cada ano multiplica o capital por \(1+r\):</p>
+\[C(t)=1000\,(1+r)^t\]
+</div>
+<div class="box ex step"><span class="k">Tempo de duplicação</span>
+<p class="step">\(1000(1+r)^t=2000\iff(1+r)^t=2\)</p>
+<p class="step">\(t=\log_{1+r}2=\dfrac{\ln2}{\ln(1+r)}\)</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+<div class="box ideia step"><span class="k">O capital inicial não conta</span>
+<p>O tempo de duplicação depende só da taxa: é o mesmo para \(1000\) € ou para \(50\,000\) €.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-log" data-title="Perguntas rápidas: exponenciais e logaritmos" data-sec="Equações e inequações com logaritmos" data-w="mcq" data-set="el">
+<div class="wrap">
+  <h2>Perguntas rápidas: exponenciais e logaritmos</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.5</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o contradomínio de \(a^x\)?</div></div><div class="fc-b"><div>\(\R^+=\,]0,+\infty[\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em que ponto passam todos os gráficos de \(a^x\)?</div></div><div class="fc-b"><div>\((0,1)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(a^x\) é decrescente?</div></div><div class="fc-b"><div>Quando \(0\lt a\lt 1\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa \(\log_ax=y\)?</div></div><div class="fc-b"><div>\(a^y=x\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a base de \(\ln\)?</div></div><div class="fc-b"><div>O número \(e\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\log_a1\)?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o domínio de \(\log_ax\)?</div></div><div class="fc-b"><div>\(\R^+\): só números positivos.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(\log_a(xy)\)?</div></div><div class="fc-b"><div>\(\log_ax+\log_ay\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(\log_a(x^p)\)?</div></div><div class="fc-b"><div>\(p\log_ax\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(\log_ax\) com \(\ln\)?</div></div><div class="fc-b"><div>\(\dfrac{\ln x}{\ln a}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\ln(a+b)\) é igual a \(\ln a+\ln b\)?</div></div><div class="fc-b"><div>Não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz primeiro numa equação com logaritmos?</div></div><div class="fc-b"><div>Determinar o domínio.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Exponencial</h3><div class="small">\(a^x\gt 0\), passa em \((0,1)\). Crescente se \(a\gt 1\), decrescente se \(0\lt a\lt 1\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Equações exponenciais</h3><div class="small">Mesma base e comparar expoentes, ou mudança de variável \(y=a^x\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Logaritmo</h3><div class="small">\(\log_ax=y\iff a^y=x\). Só existe para \(x\gt 0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Função logarítmica</h3><div class="small">Inversa da exponencial. Passa em \((1,0)\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Regras</h3><div class="small">Produto: soma. Quociente: diferença. Potência: o expoente passa a fator.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Equações com logaritmos</h3><div class="small">Domínio, um só logaritmo, resolver, comparar com o domínio.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Equações exponenciais</span>
+<p>Resolva \(8^x=32\) e \(5^{x^2-3x}=1\).</p>
+</div>
+<div class="box erro"><span class="k">2. Calcular logaritmos</span>
+<p>Calcule \(\log_5125\), \(\log_4\frac1{16}\), \(\ln\sqrt e\) e \(\log0{,}01\).</p>
+</div>
+<div class="box erro"><span class="k">3. Regras</span>
+<p>Escreva \(3\ln x-\ln(x+1)\) como um só logaritmo e calcule \(\log_64+\log_69\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Equação com logaritmos</span>
+<p>Resolva \(\ln(2x-1)=\ln(x+4)\) e \(\log_2x+\log_2(x-2)=3\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(2^{3x}=2^5\iff x=\frac53\); \(\;x^2-3x=0\iff x=0\;\lor\;x=3\)</li>
+<li>\(3\); \(\;-2\); \(\;\frac12\); \(\;-2\)</li>
+<li>\(\ln\frac{x^3}{x+1}\); \(\;\log_636=2\)</li>
+<li>\(x=5\) (verifica \(2x-1\gt 0\)). Domínio \(x\gt 2\) e \(x^2-2x-8=0\): \(x=4\), porque \(-2\) não pertence ao domínio.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Inequações</span>
+<p>Resolva \(2^{x+3}\gt \frac14\) e \(\left(\frac13\right)^{x}\ge9\).</p>
+</div>
+<div class="box erro"><span class="k">6. Mudança de variável</span>
+<p>Resolva \(e^{2x}-5e^x+6=0\).</p>
+</div>
+<div class="box erro"><span class="k">7. Domínio</span>
+<p>Determine o domínio de \(f(x)=\ln(x^2-4)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Função inversa</span>
+<p>Determine a função inversa de \(f(x)=3+\ln(x-1)\).</p>
+</div>
+<div class="box erro"><span class="k">9. Inequação com logaritmos</span>
+<p>Resolva \(\ln(x+5)\lt 0\).</p>
+</div>
+<div class="box erro"><span class="k">10. População</span>
+<p>Uma vila tem \(8000\) habitantes e perde \(3\%\) por ano. Ao fim de quantos anos terá menos de \(6000\)?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(x+3\gt -2\iff x\gt -5\); \(\;\left(\frac13\right)^x\ge\left(\frac13\right)^{-2}\iff x\le-2\)</li>
+<li>\(y=e^x\): \(\;y=2\;\lor\;y=3\), logo \(x=\ln2\;\lor\;x=\ln3\).</li>
+<li>\(x^2-4\gt 0\): \(\;D_f=\,]-\infty,-2[\,\cup\,]2,+\infty[\)</li>
+<li>\(y-3=\ln(x-1)\iff x=1+e^{y-3}\), logo \(f^{-1}(x)=1+e^{x-3}\), com domínio \(\R\).</li>
+<li>Domínio \(x\gt -5\) e \(x+5\lt 1\iff x\lt -4\): \(\;S=\,]-5,-4[\)</li>
+<li>\(8000\cdot0{,}97^t\lt 6000\iff0{,}97^t\lt 0{,}75\), logo \(t\gt \frac{\ln0{,}75}{\ln0{,}97}\approx9{,}44\). Ao fim de \(10\) anos.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.6</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: um medicamento no sangue, as escalas logarítmicas e a demonstração da regra do produto.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-medicamento" data-title="Aplicação: um medicamento no sangue" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: um medicamento no sangue</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Depois de uma toma, há \(400\) mg de um medicamento no sangue. A cada hora, o organismo elimina \(20\%\) da quantidade existente. Quanto resta ao fim de \(5\) horas? Quando é que restam menos de \(50\) mg?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Modelo</span>
+<p class="step">Eliminar \(20\%\) é ficar com \(80\%\): multiplica-se por \(0{,}8\) em cada hora.</p>
+<p class="step">\(Q(t)=400\cdot0{,}8^t\)</p>
+</div>
+<div class="box ex step"><span class="k">Ao fim de \(5\) horas</span>
+<p class="step">\(Q(5)=400\cdot0{,}8^5\approx131\) mg</p>
+</div>
+<div class="box ex step"><span class="k">Menos de \(50\) mg</span>
+<p class="step">\(400\cdot0{,}8^t\lt 50\iff0{,}8^t\lt 0{,}125\)</p>
+<p class="step">\(t\,\ln0{,}8\lt \ln0{,}125\iff t\gt \dfrac{\ln0{,}125}{\ln0{,}8}\approx9{,}3\)</p>
+<p class="step">Ao fim de cerca de \(9\) h \(20\) min.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="gmed" style="--grh:42vh" role="img" aria-label="Quantidade de medicamento em função do tempo"></svg>
+<div class="box ideia step"><span class="k">Atenção ao sinal</span>
+<p>\(\ln0{,}8\) é <b>negativo</b>, porque \(0{,}8\lt 1\). Ao dividir por ele, a desigualdade muda de sentido.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-escalas" data-title="Aplicação: escalas logarítmicas" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: escalas logarítmicas</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Algumas escalas usam logaritmos porque as grandezas variam muito. O que significa aumentar uma unidade na escala?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Acidez: pH</span>
+<p class="step">\(\text{pH}=-\log c\), em que \(c\) é a concentração de iões H\(^+\) (mol/L).</p>
+<p class="step">Com \(c=10^{-3}\), \(\text{pH}=3\). Com \(c=10^{-7}\), \(\text{pH}=7\).</p>
+<p class="step">Menos uma unidade de pH corresponde a uma concentração \(10\) vezes maior.</p>
+</div>
+<div class="box ex step"><span class="k">Sismos</span>
+<p class="step">Na escala de Richter, a magnitude é \(M=\log\dfrac A{A_0}\), em que \(A\) é a amplitude registada e \(A_0\) uma amplitude de referência.</p>
+<p class="step">\(M=6\) tem amplitude \(\dfrac{10^6}{10^4}=100\) vezes a de \(M=4\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Som: decibéis</span>
+<p class="step">\(L=10\log\dfrac I{I_0}\), em que \(I\) é a intensidade do som e \(I_0\) a mais fraca que se ouve.</p>
+<p class="step">Se a intensidade duplica: \(10\log\dfrac{2I}{I_0}=10\log2+10\log\dfrac I{I_0}\approx L+3\)</p>
+<p class="step">Duas máquinas iguais a \(70\) dB dão \(73\) dB, e não \(140\).</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Numa escala logarítmica, somar na escala corresponde a <b>multiplicar</b> a grandeza.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-produto" data-title="Demonstração: logaritmo do produto" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: logaritmo do produto</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Mostrar que \(\log_a(xy)=\log_ax+\log_ay\), com \(x,y\gt 0\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: dar nomes</span>
+<p class="step">\(\az u=\log_ax\), ou seja, \(a^{\az u}=x\)</p>
+<p class="step">\(\lr v=\log_ay\), ou seja, \(a^{\lr v}=y\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: multiplicar</span>
+<p class="step">\(xy=a^{\az u}\cdot a^{\lr v}=a^{\az u+\lr v}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: voltar ao logaritmo</span>
+<p class="step">\(\log_a(xy)=\az u+\lr v=\log_ax+\log_ay\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>É a regra das potências \(a^u\cdot a^v=a^{u+v}\) lida nos expoentes. As regras do quociente e da potência mostram-se da mesma maneira.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+FIGS.gexp=s=>{const P=Graf(s,{x:[-4.4,4.6],y:[-.9,8.4]});P.fn(x=>2**x,K.tq,null,null,3.2);P.fn(x=>.5**x,K.lr,null,null,3.2);P.dot([0,1],K.ink,6);P.txt([2.7,6.5],'2ˣ',K.tq,14,-6);P.txt([-2.7,6.5],'(1/2)ˣ',K.lr,-66,-6);P.txt([0,1],'(0, 1)',K.ink,24,5,null,'')};
+FIGS.glog=s=>{const P=Graf(s,{x:[-3.4,6.6],y:[-3.4,6.6]});P.seg([-3.4,-3.4],[6.6,6.6],L_('cz',1.6,'6 5'));P.fn(x=>2**x,K.tq,null,null,3.2);P.path(Array.from({length:200},(_,i)=>{const y=-3.4+i*.031;return[2**y,y]}),L_('lr',3.2));P.dot([0,1],K.tq,6);P.dot([1,0],K.lr,6);P.dot([2,4],K.tq,5);P.dot([4,2],K.lr,5);P.seg([2,4],[4,2],L_('cz',1.4,'4 4'));P.txt([2.3,4.9],'2ˣ',K.tq,-28,0);P.txt([4.6,2.2],'log₂ x',K.lr,8,24);P.txt([5.4,5.4],'y = x',K.cz,8,16,null,'')};
+W.expexp={init(s){const P=Graf($('svg.gr',s),{x:[-4.4,4.6],y:[-.9,8.4]}),o=$('[data-out=leit]',s);cursores(s,[['a','$a$',.2,4,.1,1.5],['x','$x$',-4,4,.5,2]],({a,x})=>{a=Math.round(a*10)/10;const f=t=>a**t,y=f(x);P.clear();P.fn(f,Math.abs(a-1)<1e-9?K.cz:K.tq,null,null,3.2);P.dot([0,1],K.ink,6);if(y<8.4){P.seg([x,0],[x,y],L_('az',1.8,'5 4'));P.seg([0,y],[x,y],L_('lr',1.8,'5 4'));P.dot([x,y],K.lr,6.5)}const A=dZ(a,1),r=Math.abs(y*100-Math.round(y*100))<1e-7;setTeX(o,BX('def',H`$f(x)=${A}^x$`,H`<p>$f(\az{${dZ(x,1)}})${r?'=':H`\approx `}\lr{${y>=.01?dZ(y,2):dZ(y,4)}}$</p><p>${Math.abs(a-1)<1e-9?'$a=1$: a função é constante. Por isso, $1$ não pode ser base.':a>1?'$a>1$: a função é estritamente crescente.':'$0<a<1$: a função é estritamente decrescente.'}</p>`))},{a:v=>String(Math.round(v*10)/10).replace('.',','),x:v=>String(v).replace('.',',').replace('-','−')})}};
+FIGS.gmed=s=>{const P=Graf(s,{x:[-1.6,14.6],y:[-38,440],tx:2,ty:100,lx:'h',ly:'mg'}),f=t=>400*.8**t,t0=Math.log(.125)/Math.log(.8);P.fn(f,K.tq,0,null,3.2);P.seg([0,50],[14.4,50],L_('vm',1.6,'6 4'));P.ler([5,f(5)]);P.dot([0,400],K.tq,5.5);P.dot([5,f(5)],K.lr,6);P.seg([t0,0],[t0,50],L_('vd',2));P.dot([t0,50],K.vd,6);P.txt([t0,50],'50 mg',K.vm,34,-10,null,'')};
+const BS=(b,e)=>H`${b}^{${e}}`,pw=(b,e)=>e===1?String(b):H`${b}^{${e}}`,lin=(a,b)=>polyT([a,b],'x');
+W.exexp={init(s){exAleat(s,[['b','Mesma base'],['m','Mudança de variável'],['i','Inequação']],tp=>{const b=pick([2,3,5]);
+  if(tp==='b'){const p=entre(1,b===2?4:2),q=entre(1,b===2?5:b===3?4:3),k=entre(-4,4),neg=rnd(3)===0,A=b**p,Bv=b**q;if(p===q&&!k)return null;const x=Q((neg?-q:q)-p*k,p);return{en:H`<p>Resolva a equação</p>$$${A}^{${xmp(-k).replace(/[()]/g,'')}}=${neg?H`\frac1{${Bv}}`:Bv}$$`,h:XS('1. Mesma base',H`$${A}=${pw(b,p)}\;$ e $\;${neg?H`\frac1{${Bv}}`:Bv}=${pw(b,neg?-q:q)}$`)+XS('2. Comparar expoentes',H`$${b}^{${p===1?lin(1,k):lin(p,p*k)}}=${pw(b,neg?-q:q)}\iff ${p===1?lin(1,k):lin(p,p*k)}=${neg?-q:q}$`)+XS('Resultado',H`$x=${qT(x)}$`,true)}}
+  if(tp==='m'){const u=entre(0,3),v=rnd(2)?entre(0,3):null,y1=b**u,y2=v===null?-entre(1,5):b**v;if(y1===y2||y1>30||y2>30)return null;const S=y1+y2,p=y1*y2;const Y=[y1,y2].sort((a,c)=>a-c),X=(v===null?[u]:[u,v]).sort((a,c)=>a-c);return{en:H`<p>Resolva a equação</p>$$${b*b}^x${S?(S>0?'-':'+')+(Math.abs(S)===1?'':Math.abs(S)+H`\cdot `)+b+'^x':''}${sg(p)}=0$$`,h:XS('1. Mudança de variável',H`$${b*b}^x=(${b}^x)^2$. Com $y=${b}^x$: $\;${polyT([1,-S,p],'y')}=0$`)+XS('2. Resolver em y',H`$y=${Y[0]}\;\lor\;y=${Y[1]}$`)+XS('3. Voltar a x',(v===null?H`$${b}^x=${y2}$ é impossível, porque $${b}^x>0$.<br>$${b}^x=${y1}\iff x=${u}$`:X.map(e=>H`$${b}^x=${b**e}\iff x=${e}$`).join('<br>')))+XS('Resultado',H`$${X.map(e=>'x='+e).join(H`\;\lor\;`)}$`,true)}}
+  const fr=rnd(2),op=pick(['<','>',H`\le`,H`\ge`]),inv={'<':'>','>':'<','\\le':'\\ge','\\ge':'\\le'},a=pick([1,1,2,-1]),k=entre(-4,4),q=nz(-4,4),Bv=b**Math.abs(q);if(Bv>130)return null;const base=fr?H`\left(\frac1{${b}}\right)`:String(b),e=fr?-q:q,x=Q(e-k,a),op1=fr?inv[op]:op,op2=a<0?inv[op1]:op1;return{en:H`<p>Resolva a inequação</p>$$${base}^{${lin(a,k)}}${op} ${q>0?Bv:H`\frac1{${Bv}}`}$$`,h:XS('1. Mesma base',H`$${q>0?Bv:H`\frac1{${Bv}}`}=${base}^{${e}}$`)+XS('2. Comparar expoentes',H`${fr?'A base está entre $0$ e $1$: a desigualdade muda de sentido.':'A base é maior do que $1$: a desigualdade mantém-se.'}<br>$${lin(a,k)}${op1} ${e}$`)+XS('Resultado',H`$x${op2} ${qT(x)}$`,true)}})}};
+W.exlog={init(s){exResp(s,()=>{const L=[];while(L.length<3){const b=pick([2,2,3,3,4,5,6,10,10,'e']),t=rnd(4);let x,v,why;if(b==='e'){const n=pick([2,3,-1,-2,.5,0]);x=n===.5?H`\ln\sqrt e`:n===0?H`\ln1`:n<0?H`\ln\frac1{${n===-1?'e':'e^'+(-n)}}`:H`\ln(e^{${n}})`;v=n;why=n===.5?H`e^{\frac12}=\sqrt e`:H`e^{${n}}=${n===0?1:n<0?H`\frac1{${n===-1?'e':'e^'+(-n)}}`:'e^'+n}`}else{const lb=b===10?H`\log`:H`\log_{${b}}`,mx={2:6,3:4,4:3,5:3,6:2,10:4}[b];if(t<2){const n=entre(1,mx);x=lb+' '+b**n;v=n;why=H`${b}^${n}=${b**n}`}else if(t===2){const n=entre(1,Math.min(3,mx));x=lb+H`\frac1{${b**n}}`;v=-n;why=H`${b}^{-${n}}=\frac1{${b**n}}`}else{if(b===10){x=H`\log\sqrt{10}`;v=.5;why=H`10^{\frac12}=\sqrt{10}`}else{const n=pick([2,3]);x=H`\log_{${b**n}}${b}`;v=1/n;why=H`${b**n}^{\frac1${n}}=\sqrt ${n===3?'[3]':''}{${b**n}}=${b}`}}}if(!L.some(l=>l[0]===x))L.push([x,v,why])}
+  return{en:'<p>Calcule os logaritmos.</p>',campos:L.map(l=>['$'+l[0]+'=$',l[1]]),tol:.006,sol:L.map(l=>H`<p>$${l[0]}=${Number.isInteger(l[1])?l[1]:l[1]===.5?H`\frac12`:H`\frac13`}$, porque $${l[2]}$</p>`).join('')}})}};
+W.exreg={init(s){exAleat(s,[['c','Calcular'],['u','Um só logaritmo'],['v','Valores dados']],tp=>{
+  if(tp==='c'){const b=pick([2,3,5,6,10]),n=entre(1,b===2?5:b===3?3:2),V=b**n,lb=b===10?H`\log`:H`\log_{${b}}`;if(rnd(2)){const D=[];for(let d=2;d<V;d++)if(V%d===0&&![2,3,4].map(e=>b**e).concat([b]).includes(d))D.push(d);if(!D.length)return null;const d=pick(D);return{en:H`<p>Calcule $${lb} ${d}+${lb} ${V/d}$.</p>`,h:XS('1. Soma: logaritmo do produto',H`$${lb}(${d}\cdot ${V/d})=${lb} ${V}$`)+XS('Resultado',H`$${lb} ${V}=${n}$, porque $${b}^${n}=${V}$`,true)}}
+    const k=pick([3,5,6,7,11].filter(x=>x!==b));return{en:H`<p>Calcule $${lb} ${V*k}-${lb} ${k}$.</p>`,h:XS('1. Diferença: logaritmo do quociente',H`$${lb}\frac{${V*k}}{${k}}=${lb} ${V}$`)+XS('Resultado',H`$${lb} ${V}=${n}$, porque $${b}^${n}=${V}$`,true)}}
+  if(tp==='u'){const p=entre(2,3),q=entre(2,3),k=pick([2,3,5,7]),t=rnd(3);const P1=['x^'+p,'y',String(k)];return t===0?{en:H`<p>Escreva como um só logaritmo ($x,y>0$):</p>$$${p}\ln x+\ln ${' '+k}-\ln y$$`,h:XS('1. Coeficiente em expoente',H`$${p}\ln x=\ln(x^${p})$`)+XS('2. Produto e quociente',H`$\ln(x^${p})+\ln ${' '+k}=\ln(${k}x^${p})$`)+XS('Resultado',H`$\ln\frac{${k}x^${p}}{y}$`,true)}:t===1?{en:H`<p>Escreva como um só logaritmo ($x,y>0$):</p>$$${p}\ln x-${q}\ln y$$`,h:XS('1. Coeficientes em expoentes',H`$\ln(x^${p})-\ln(y^${q})$`)+XS('Resultado',H`$\ln\frac{x^${p}}{y^${q}}$`,true)}:{en:H`<p>Escreva como um só logaritmo ($x>0$):</p>$$\frac12\ln x+${q}\ln ${' '+k}$$`,h:XS('1. Coeficientes em expoentes',H`$\ln(x^{\frac12})+\ln(${k}^${q})=\ln\sqrt x+\ln ${' '+k**q}$`)+XS('Resultado',H`$\ln(${k**q}\sqrt x)$`,true)}}
+  const p=entre(0,3),q=entre(0,3);if(p+q<2)return null;const fr=rnd(3)===0&&p&&q,N=fr?null:2**p*3**q,ar=fr?H`\frac{${2**p}}{${3**q}}`:' '+N,ex=H`${p?(p===1?'2':'2^'+p):''}${p&&q?H`\cdot `:''}${q?(q===1?'3':'3^'+q):''}`,r=lcT([p,fr?-q:q],['a','b']);return{en:H`<p>Sabendo que $\ln2=a$ e $\ln3=b$, escreva $\ln ${ar}$ em função de $a$ e de $b$.</p>`,h:XS('1. Decompor',fr?H`$\ln\frac{${2**p}}{${3**q}}=\ln(${p===1?2:'2^'+p})-\ln(${q===1?3:'3^'+q})$`:H`$${N}=${ex}$`)+XS('2. Aplicar as regras',H`$\ln ${ar}=${lcT([p,fr?-q:q],[H`\ln2`,H`\ln3`])}$`)+XS('Resultado',H`$\ln ${ar}=${r}$`,true)}})}};
+W.exeql={init(s){exAleat(s,[['s','Uma equação'],['d','Soma de logaritmos'],['i','Inequação'],['e','Exponencial']],tp=>{const b=pick([2,2,3,5]);
+  if(tp==='s'){const n=entre(0,b===2?4:2),a=pick([1,2,3,-1]),k=nz(-7,7),x=Q(b**n-k,a);return{en:H`<p>Resolva $\log_${b}(${lin(a,k)})=${n}$.</p>`,h:XS('1. Domínio',H`$${lin(a,k)}>0\iff x${a>0?'>':'<'}${qT(Q(-k,a))}$`)+XS('2. Definição de logaritmo',H`$${lin(a,k)}=${b}^${n}=${b**n}$`)+XS('Resultado',H`$x=${qT(x)}$, que pertence ao domínio.`,true)}}
+  if(tp==='d'){const n=entre(1,b===2?4:2),V=b**n,D=[];for(let d=1;d*d<V;d++)if(V%d===0)D.push(d);if(!D.length)return null;const d=pick(D),e=V/d,m=entre(-3,3),x=d-m,k=e-x;/* (x+m)(x+k)=V com x+m=d, x+k=e */if(m===k||(!m&&!k))return null;const o=-(m+k)-x,mn=Math.max(-m,-k);if(o===x)return null;const L=(z)=>z?`(${lin(1,z)})`:' x',P=z=>z?`(${lin(1,z)})`:'x';const eq=polyT([1,m+k,m*k-V],'x');return{en:H`<p>Resolva $\log_${b}${L(m)}+\log_${b}${L(k)}=${n}$.</p>`,h:XS('1. Domínio',H`$${lin(1,m)}>0\;\land\;${lin(1,k)}>0\iff x>${mn}$`)+XS('2. Um só logaritmo',H`$${m?P(m)+P(k):'x'+P(k)}=${b}^${n}=${V}\iff ${eq}=0$`)+XS('3. Resolver',H`$x=${Math.min(o,x)}\;\lor\;x=${Math.max(o,x)}$`)+XS('Resultado',H`Só $${x}$ pertence ao domínio: $S=\{${x}\}$.`,true)}}
+  if(tp==='e'){const k=pick([2,3,5,6,7,10,12]),m=pick([1,2,3,4]),c=pick([2,3,5,'e']);if(c===k||(c===2&&[8,4].includes(k)))return null;return{en:H`<p>Resolva $${m>1?m+(c==='e'?'':H`\cdot `):''}${c}^x=${m*k}$ e indique um valor aproximado às centésimas.</p>`,h:(m>1?XS('1. Isolar a potência',H`$${c}^x=${k}$`):'')+XS((m>1?'2':'1')+'. Aplicar o logaritmo',c==='e'?H`$x=\ln ${' '+k}$`:H`$x=\log_${c}${k}=\frac{\ln ${k}}{\ln ${c}}$`)+XS('Resultado',H`$x\approx ${dT(Math.log(k)/(c==='e'?1:Math.log(c)),2)}$`,true)}}
+  const op=pick(['<','>',H`\le`,H`\ge`]),n=entre(0,b===2?4:2),k=nz(-6,6),V=b**n,men=op==='<'||op===H`\le`,z=V-k,ab=op.length>1;return{en:H`<p>Resolva $\log_${b}(${lin(1,k)})${op} ${n}$.</p>`,h:XS('1. Domínio',H`$${lin(1,k)}>0\iff x>${-k}$`)+XS('2. Escrever o número como logaritmo',H`$${n}=\log_${b}${V}$ e a base é maior do que $1$:<br>$${lin(1,k)}${op} ${V}\iff x${op} ${z}$`)+XS('Resultado',men?H`$x>${-k}\;\land\;x${op} ${z}$: $\;S=${intT(-k,z,false,ab)}$`:H`$x>${-k}\;\land\;x${op} ${z}$: $\;S=${intT(z,Infinity,ab,false)}$`,true)}})}};
+W.dupl={init(s){const P=Graf($('svg.gr',s),{x:[-3.4,40],y:[-260,3300],tx:5,ty:500,lx:'anos',ly:'€'}),o=$('[data-out=leit]',s);cursores(s,[['r','Taxa anual (%)',2,10,.5,4]],({r})=>{const q=1+r/100,f=t=>1000*q**t,t=Math.log(2)/Math.log(q);P.clear();P.fn(f,K.tq,0,null,3.2);P.seg([0,2000],[t,2000],L_('lr',1.8,'5 4'));P.seg([t,0],[t,2000],L_('az',1.8,'5 4'));P.dot([0,1000],K.tq,5);P.dot([t,2000],K.lr,7);setTeX(o,BX('def','Com esta taxa',H`<p>$t=\dfrac{\ln2}{\ln ${dZ(q,3)}}\approx ${dT(t,1)}$ anos</p>`))},{r:x=>String(x).replace('.',',')+' %'})}};
+MCQS.el=[
+  [H`$\log_381$ é igual a…`,'$4$',['$27$','$3$','$9$'],H`$3^4=81$.`],
+  [H`Qual destas igualdades é verdadeira para $a,b>0$?`,H`$\ln(ab)=\ln a+\ln b$`,[H`$\ln(a+b)=\ln a+\ln b$`,H`$\ln(ab)=\ln a\cdot\ln b$`,H`$\ln\frac ab=\frac{\ln a}{\ln b}$`],H`O logaritmo do produto é a soma dos logaritmos.`],
+  [H`A solução de $\left(\frac12\right)^x<4$ é…`,'$x>-2$',['$x<-2$','$x<2$','$x>2$'],H`$4=\left(\frac12\right)^{-2}$ e a base está entre $0$ e $1$: a desigualdade muda de sentido.`],
+  [H`O domínio de $f(x)=\log(3-x)$ é…`,H`$]-\infty,3[$`,[H`$]3,+\infty[$`,H`$]-\infty,3]$`,H`$]0,+\infty[$`],H`$3-x>0\iff x<3$.`],
+  [H`A equação $e^x=-3$…`,'não tem soluções',[H`tem solução $x=-\ln3$`,H`tem solução $x=\ln(-3)$`,'tem solução $x=0$'],H`$e^x$ é sempre positivo.`],
+  [H`Uma quantidade que cresce $5\%$ por ano é descrita por…`,H`$Q_0\cdot1{,}05^t$`,[H`$Q_0\cdot0{,}05^t$`,H`$Q_0\cdot5^t$`,H`$Q_0+1{,}05t$`],H`Aumentar $5\%$ é multiplicar por $1{,}05$ em cada ano.`]];
+capaCenas({init:v=>Graf(v,{x:[-3.6,6.2],y:[-2.6,5.6],semNum:true}),n:3,leg:k=>['Crescimento exponencial','Decrescimento exponencial','Logaritmo'][k],dur:1500,
+  draw(P,k,u){P.clear();const f=[x=>1.6**x,x=>.6**x][k];if(k<2){P.fn(f,k?K.lr:K.tq,-3.6,-3.6+9.8*Math.max(.02,u),3.6);P.dot([0,1],K.ink,6)}else{P.fn(x=>x<=.02?NaN:Math.log(x)/Math.log(1.6),K.rx,.05,.05+6.1*Math.max(.02,u),3.6);P.dot([1,0],K.ink,6)}}});
+
+start();
+</script>
+</body>
+</html>

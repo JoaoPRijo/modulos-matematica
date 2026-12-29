@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: argumento, forma trigonométrica, fórmula de Euler, multiplicação e divisão e fórmula de De Moivre. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>8. Números complexos: forma trigonométrica · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="8">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 8 · Funções e Números Complexos</p>
+      <h1>Números complexos: forma trigonométrica</h1>
+      <p class="lead">Uma distância e um ângulo também localizam um ponto. Escrita assim, a multiplicação de complexos passa a ser uma rotação com ampliação.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-arg"><span><b>Forma trigonométrica</b><span class="small muted">Argumento, forma trigonométrica e fórmula de Euler.</span></span></li>
+      <li data-go="sec-mul"><span><b>Multiplicação, divisão e potências</b><span class="small muted">Produto, quociente, conjugado, simétrico e fórmula de De Moivre.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Raízes de índice \(n\), regiões do plano, rodar figuras e uma demonstração.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../complexos-algebrica/index.html#sec-pla">Plano complexo, conjugado e módulo</a>, <a href="../../geometria-trigonometria/trigonometria/index.html#exatos-tabela">valores exatos do seno e do cosseno</a> e <a href="../../geometria-trigonometria/trigonometria/index.html#circ-trig">circunferência trigonométrica</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.1: FORMA TRIGONOMÉTRICA -->
+<section class="slide secao" data-id="sec-arg" data-title="Forma trigonométrica" data-sec="Forma trigonométrica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.1</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 1 de 4</p>
+      <h1>Forma trigonométrica</h1>
+      <p class="lead">Em vez das coordenadas, usam-se a distância à origem e o ângulo com o eixo real.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="forma-trig" data-title="Módulo, argumento e forma trigonométrica" data-sec="Forma trigonométrica">
+<div class="wrap">
+  <h2>Módulo, argumento e forma trigonométrica</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Argumento</span>
+<p>Com \(z\ne0\) e afixo \(P\), um <b>argumento</b> de \(z\) é um ângulo \(\vd\theta\) de lado origem no semieixo real positivo e lado extremidade \(OP\). Dois argumentos do mesmo número diferem num múltiplo de \(2\pi\).</p>
+</div>
+<div class="box teo step"><span class="k">Forma trigonométrica</span>
+<p>Com \(\rx\rho=|z|\), tem-se \(\az a=\rx\rho\cos\vd\theta\) e \(\lr b=\rx\rho\sin\vd\theta\), logo</p>
+\[z=\rx\rho\,(\cos\vd\theta+i\sin\vd\theta)\]
+</div>
+<div class="box def step"><span class="k">Fórmula de Euler</span>
+<p>Escreve-se \(e^{i\theta}=\cos\theta+i\sin\theta\), o que dá a forma abreviada</p>
+\[z=\rx\rho\,e^{i\vd\theta}\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Na forma trigonométrica, \(\rho\) é positivo e o sinal entre \(\cos\) e \(i\sin\) é \(+\). \(2(\cos\theta-i\sin\theta)\) e \(-2(\cos\theta+i\sin\theta)\) <b>não</b> estão na forma trigonométrica.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="ftrig" style="--plw:50vh" role="img" aria-label="Número complexo com o módulo, o argumento, a parte real e a parte imaginária"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="forma-explorar" data-title="Explorar: módulo e argumento" data-sec="Forma trigonométrica" data-w="polexp">
+<div class="wrap">
+  <h2>Explorar: módulo e argumento</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:50vh" role="img" aria-label="Número complexo com módulo e argumento variáveis"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Mude o módulo \(\rx\rho\) e o argumento \(\vd\theta\) e compare as três formas de escrever \(z\).</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:9em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="passar-trig" data-title="Exemplo: passar para a forma trigonométrica" data-sec="Forma trigonométrica">
+<div class="wrap">
+  <h2>Exemplo: passar para a forma trigonométrica</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Escreva \(z=-1+\sqrt3\,i\) na forma trigonométrica.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: módulo e quadrante</span>
+<p class="step">\(\rho=\sqrt{(-1)^2+(\sqrt3)^2}=\sqrt4=2\)</p>
+<p class="step">\(a=-1\lt 0\) e \(b=\sqrt3\gt 0\): o afixo está no 2.º quadrante.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: argumento</span>
+<p class="step">\(\cos\theta=\dfrac a\rho=-\dfrac12\;\) e \(\;\sin\theta=\dfrac b\rho=\dfrac{\sqrt3}2\)</p>
+<p class="step">\(\theta=\pi-\dfrac\pi3=\dfrac{2\pi}3\)</p>
+</div>
+<div class="box ex step"><span class="k">Resultado</span>
+<p class="step">\(z=2\left(\cos\dfrac{2\pi}3+i\sin\dfrac{2\pi}3\right)=2e^{i\frac{2\pi}3}\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="passar" style="--plw:30vh" role="img" aria-label="Afixo de menos um mais raiz de três i no segundo quadrante"></svg>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Usar só \(\tan\theta=\dfrac ba=-\sqrt3\) e responder \(-\dfrac\pi3\), que é um ângulo do 4.º quadrante. Veja sempre o <b>quadrante</b> do afixo.</p>
+</div>
+<div class="box nota step"><span class="k">Ao contrário</span>
+<p>\(4e^{i\frac{5\pi}6}=4\left(-\dfrac{\sqrt3}2+\dfrac12i\right)=-2\sqrt3+2i\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pas" data-title="Exercício aleatório: mudar de forma" data-sec="Forma trigonométrica" data-w="expas">
+<div class="wrap">
+  <h2>Exercício aleatório: mudar de forma</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Esboce o afixo antes de escolher o argumento.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.2: MULTIPLICAÇÃO, DIVISÃO E POTÊNCIAS -->
+<section class="slide secao" data-id="sec-mul" data-title="Multiplicação, divisão e potências" data-sec="Multiplicação, divisão e potências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.2</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 2 de 4</p>
+      <h1>Multiplicação, divisão e potências</h1>
+      <p class="lead">Na forma trigonométrica, os módulos multiplicam-se e os argumentos somam-se.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="mult-trig" data-title="Multiplicação e divisão na forma trigonométrica" data-sec="Multiplicação, divisão e potências">
+<div class="wrap">
+  <h2>Multiplicação e divisão na forma trigonométrica</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Com \(z=\rho_1e^{i\theta_1}\) e \(w=\rho_2e^{i\theta_2}\)</span>
+\[z\cdot w=\rho_1\rho_2\,e^{i(\theta_1+\theta_2)}\]
+\[\frac zw=\frac{\rho_1}{\rho_2}\,e^{i(\theta_1-\theta_2)}\quad(w\ne0)\]
+</div>
+<div class="box prop step"><span class="k">Conjugado e simétrico</span>
+<ul>
+<li>\(\overline z=\rho\,e^{-i\theta}\)</li>
+<li>\(-z=\rho\,e^{i(\theta+\pi)}\)</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(z=6e^{i\frac{3\pi}4}\) e \(w=2e^{i\frac\pi4}\):</p>
+<p class="step">\(z\cdot w=12e^{i\left(\frac{3\pi}4+\frac\pi4\right)}=12e^{i\pi}=-12\)</p>
+<p class="step">\(\dfrac zw=3e^{i\left(\frac{3\pi}4-\frac\pi4\right)}=3e^{i\frac\pi2}=3i\)</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" data-fig="mult" style="--plw:44vh" role="img" aria-label="Os afixos de z, de w e do produto"></svg></div>
+<div data-out="ctl"></div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>Multiplicar por \(w\) <b>roda</b> o afixo de \(z\) um ângulo \(\theta_2\) e multiplica a distância à origem por \(\rho_2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="de-moivre" data-title="Exemplo: potências com a fórmula de De Moivre" data-sec="Multiplicação, divisão e potências">
+<div class="wrap">
+  <h2>Exemplo: potências com a fórmula de De Moivre</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Fórmula de De Moivre</span>
+\[\left(\rho\,e^{i\theta}\right)^n=\rho^n\,e^{in\theta}\qquad(n\in\N)\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \((1+i)^{10}\) na forma algébrica.</p>
+</div>
+<div class="box ideia step"><span class="k">Porque ajuda</span>
+<p>Na forma algébrica seriam necessários nove produtos. Na forma trigonométrica basta uma potência e uma multiplicação.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 1: forma trigonométrica</span>
+<p class="step">\(\rho=\sqrt{1+1}=\sqrt2\;\) e \(\;\theta=\dfrac\pi4\) (1.º quadrante)</p>
+<p class="step">\(1+i=\sqrt2\,e^{i\frac\pi4}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: potência</span>
+<p class="step">\((1+i)^{10}=(\sqrt2)^{10}e^{i\frac{10\pi}4}=2^5e^{i\frac{5\pi}2}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: reduzir o argumento</span>
+<p class="step">\(\dfrac{5\pi}2=2\pi+\dfrac\pi2\)</p>
+<p class="step">\(32e^{i\frac\pi2}=32i\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mul" data-title="Exercício aleatório: produto, quociente e potência" data-sec="Multiplicação, divisão e potências" data-w="exmul">
+<div class="wrap">
+  <h2>Exercício aleatório: produto, quociente e potência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Reduza o argumento a um valor entre \(0\) e \(2\pi\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-ct" data-title="Perguntas rápidas: forma trigonométrica" data-sec="Multiplicação, divisão e potências" data-w="mcq" data-set="ct">
+<div class="wrap">
+  <h2>Perguntas rápidas: forma trigonométrica</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.3: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.3</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 3 de 4</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(\rho\) em \(\rho e^{i\theta}\)?</div></div><div class="fc-b"><div>O módulo: a distância do afixo à origem.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(e^{i\theta}\)?</div></div><div class="fc-b"><div>\(\cos\theta+i\sin\theta\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(e^{i\pi}\)?</div></div><div class="fc-b"><div>\(-1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é um argumento de \(5i\)?</div></div><div class="fc-b"><div>\(\dfrac\pi2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é um argumento de \(-3\)?</div></div><div class="fc-b"><div>\(\pi\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz antes de escolher o argumento?</div></div><div class="fc-b"><div>Ver em que quadrante está o afixo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece aos módulos num produto?</div></div><div class="fc-b"><div>Multiplicam-se.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece aos argumentos num produto?</div></div><div class="fc-b"><div>Somam-se.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(z=\rho e^{i\theta}\), qual é o conjugado?</div></div><div class="fc-b"><div>\(\rho e^{-i\theta}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a fórmula de De Moivre?</div></div><div class="fc-b"><div>\((\rho e^{i\theta})^n=\rho^ne^{in\theta}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(z=\rho e^{i\theta}\), qual é o simétrico?</div></div><div class="fc-b"><div>\(\rho e^{i(\theta+\pi)}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\left(2e^{i\frac\pi6}\right)^3\)?</div></div><div class="fc-b"><div>\(8e^{i\frac\pi2}=8i\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Forma trigonométrica</h3><div class="small">\(z=\rho(\cos\theta+i\sin\theta)=\rho e^{i\theta}\), com \(\rho=|z|\gt 0\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Argumento</h3><div class="small">\(\cos\theta=\frac a\rho\) e \(\sin\theta=\frac b\rho\). Ver sempre o quadrante.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Produto e quociente</h3><div class="small">Módulos: multiplicam-se ou dividem-se. Argumentos: somam-se ou subtraem-se.</div></div>
+<div class="card" style="--c:var(--green)"><h3>De Moivre</h3><div class="small">\((\rho e^{i\theta})^n=\rho^ne^{in\theta}\)</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Conjugado e simétrico</h3><div class="small">\(\overline z=\rho e^{-i\theta}\) e \(-z=\rho e^{i(\theta+\pi)}\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Interpretação</h3><div class="small">Multiplicar por \(\rho e^{i\theta}\) roda o afixo um ângulo \(\theta\) e multiplica por \(\rho\) a distância à origem.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Passar para a forma trigonométrica</span>
+<p>Escreva \(z=2-2i\) e \(w=-5\) na forma trigonométrica.</p>
+</div>
+<div class="box erro"><span class="k">2. Passar para a forma algébrica</span>
+<p>Escreva \(6e^{i\frac{2\pi}3}\) na forma algébrica.</p>
+</div>
+<div class="box erro"><span class="k">3. Produto e quociente</span>
+<p>Com \(z=4e^{i\frac{5\pi}6}\) e \(w=2e^{i\frac\pi3}\), calcule \(z\cdot w\) e \(\frac zw\) na forma algébrica.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Potência</span>
+<p>Calcule \((\sqrt3+i)^6\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(z=2\sqrt2\,e^{i\frac{7\pi}4}\); \(\;w=5e^{i\pi}\)</li>
+<li>\(6\left(-\frac12+\frac{\sqrt3}2i\right)=-3+3\sqrt3\,i\)</li>
+<li>\(8e^{i\frac{7\pi}6}=-4\sqrt3-4i\); \(\;2e^{i\frac\pi2}=2i\)</li>
+<li>\(\sqrt3+i=2e^{i\frac\pi6}\): \(\;2^6e^{i\pi}=-64\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Não está na forma trigonométrica</span>
+<p>Escreva \(z=3\left(\cos\frac\pi5-i\sin\frac\pi5\right)\) na forma trigonométrica.</p>
+</div>
+<div class="box erro"><span class="k">6. Conjugado e simétrico</span>
+<p>Com \(z=2e^{i\frac\pi7}\), escreva \(\overline z\), \(-z\) e \(\frac1z\) na forma trigonométrica.</p>
+</div>
+<div class="box erro"><span class="k">7. Potência real</span>
+<p>Qual é o menor natural \(n\ge1\) para o qual \((1+\sqrt3\,i)^n\) é um número real?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Rotação</span>
+<p>O afixo de \(z=3+i\) roda \(90^\circ\) em torno da origem no sentido positivo. Que número tem como afixo o novo ponto?</p>
+</div>
+<div class="box erro"><span class="k">9. Quociente e potência</span>
+<p>Com \(z=\sqrt3+i\) e \(w=1+i\), calcule \(\frac{z^3}{w^2}\) na forma algébrica.</p>
+</div>
+<div class="box erro"><span class="k">10. Descobrir um número</span>
+<p>O número \(z\) tem módulo \(4\) e argumento \(\frac{3\pi}4\). Escreva \(z\) e \(z^2\) na forma algébrica.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\cos\left(-\frac\pi5\right)=\cos\frac\pi5\) e \(\sin\left(-\frac\pi5\right)=-\sin\frac\pi5\), logo \(z=3e^{-i\frac\pi5}=3e^{i\frac{9\pi}5}\).</li>
+<li>\(\overline z=2e^{-i\frac\pi7}\); \(\;-z=2e^{i\frac{8\pi}7}\); \(\;\frac1z=\frac12e^{-i\frac\pi7}\)</li>
+<li>\(1+\sqrt3\,i=2e^{i\frac\pi3}\) e \(\frac{n\pi}3\) tem de ser múltiplo de \(\pi\): \(\;n=3\), e \((1+\sqrt3\,i)^3=-8\).</li>
+<li>Multiplica-se por \(i=e^{i\frac\pi2}\): \(\;i(3+i)=-1+3i\).</li>
+<li>\(z^3=\left(2e^{i\frac\pi6}\right)^3=8e^{i\frac\pi2}\) e \(w^2=\left(\sqrt2\,e^{i\frac\pi4}\right)^2=2e^{i\frac\pi2}\): \(\;\frac{z^3}{w^2}=4e^{i0}=4\).</li>
+<li>\(z=4\left(-\frac{\sqrt2}2+\frac{\sqrt2}2i\right)=-2\sqrt2+2\sqrt2\,i\); \(\;z^2=16e^{i\frac{3\pi}2}=-16i\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.4: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.4</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 4 de 4</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: resolver \(z^n=w\), desenhar condições em \(\C\), rodar uma figura com um produto e saber porque se somam os argumentos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="raizes-c" data-title="Raízes de índice n de um número complexo" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Raízes de índice \(n\) de um número complexo</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Raízes de índice \(n\) de \(w=\rho\,e^{i\theta}\)</span>
+<p>A equação \(z^n=w\), com \(w\ne0\), tem \(n\) soluções:</p>
+\[z_k=\sqrt[n]\rho\;e^{i\frac{\theta+2k\pi}n},\quad k=0,1,\ldots,n-1\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(z^3=8i\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(8i=8e^{i\frac\pi2}\), logo \(z_k=2e^{i\left(\frac\pi6+\frac{2k\pi}3\right)}\)</p>
+<p class="step">\(z_0=2e^{i\frac\pi6}=\sqrt3+i\)</p>
+<p class="step">\(z_1=2e^{i\frac{5\pi}6}=-\sqrt3+i\)</p>
+<p class="step">\(z_2=2e^{i\frac{3\pi}2}=-2i\)</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" data-fig="raizes" style="--plw:44vh" role="img" aria-label="Raízes de índice n sobre uma circunferência"></svg></div>
+<div data-out="ctl"></div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>Os afixos dividem a circunferência de raio \(\sqrt[n]\rho\) em \(n\) arcos iguais. Para \(n\ge3\), são os vértices de um polígono regular.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="regioes" data-title="Regiões do plano definidas por condições em C" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Regiões do plano definidas por condições em \(\C\)</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Traduzir a condição</span>
+<p>Com \(z=x+yi\) e \(z_0=a+bi\):</p>
+<ul>
+<li>\(|z-z_0|=r\): circunferência de centro \((a,b)\) e raio \(r\).</li>
+<li>\(|z-z_0|\le r\): círculo.</li>
+<li>\(|z-z_1|=|z-z_2|\): mediatriz do segmento de reta.</li>
+<li>\(\Re(z)\ge c\) e \(\Im(z)\ge c\): semiplanos.</li>
+<li>\(\alpha\le\Arg(z)\le\beta\): região entre duas semirretas com origem em \(O\).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">\(\Arg(z)\)</span>
+<p>É o <b>argumento principal</b>: o argumento de \(z\) que pertence ao intervalo \(]-\pi,\pi]\).</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="regc" style="--plw:46vh" role="img" aria-label="Região do plano definida pela condição escolhida"></svg>
+<div class="seg" data-out="tseg"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-reg" data-title="Exercício aleatório: identificar a condição" data-sec="Explorar em casa" data-w="banco" data-set="reg">
+<div class="wrap">
+  <h2>Exercício aleatório: identificar a condição</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span>
+<ol>
+<li>\(|z-z_0|\) é a distância de \(z\) ao ponto de afixo \(z_0\).</li>
+<li>Uma linha tracejada indica que a fronteira <b>não</b> pertence à região.</li>
+</ol>
+</div>
+<svg class="pl" viewBox="0 0 400 400" data-q style="--plw:46vh" role="img" aria-label="Região do plano da pergunta"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-rodar" data-title="Aplicação: rodar uma figura" data-sec="Explorar em casa" data-w="rodar">
+<div class="wrap">
+  <h2>Aplicação: rodar uma figura</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um programa de desenho guarda os vértices de uma figura como números complexos. Que cálculo deve fazer para rodar a figura um ângulo \(\theta\) em torno da origem e a ampliar?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:46vh" role="img" aria-label="Uma figura e a sua imagem depois de rodada e ampliada"></svg></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Cálculo</span>
+<p class="step">Multiplicar cada vértice por \(w=\rx\rho\,e^{i\vd\theta}\).</p>
+<p class="step">O vértice \(1+2i\), com \(\theta=90^\circ\) e \(\rho=1\), passa para \(i(1+2i)=-2+i\).</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Um só produto por vértice faz as duas transformações ao mesmo tempo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-produto" data-title="Demonstração: produto na forma trigonométrica" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: produto na forma trigonométrica</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Mostrar que os módulos se multiplicam e os argumentos se somam.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: multiplicar</span>
+<p>Com \(z=\rho_1(\cos\alpha+i\sin\alpha)\) e \(w=\rho_2(\cos\beta+i\sin\beta)\):</p>
+<p class="step">\(zw=\rho_1\rho_2(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: distributiva e \(i^2=-1\)</span>
+<p class="step">Parte real: \(\cos\alpha\cos\beta-\sin\alpha\sin\beta\)</p>
+<p class="step">Parte imaginária: \(\sin\alpha\cos\beta+\cos\alpha\sin\beta\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: fórmulas da soma</span>
+<p>São as <a href="../../geometria-trigonometria/trigonometria/index.html#formulas-soma">fórmulas do cosseno e do seno da soma</a>:</p>
+<p class="step">Parte real: \(\cos(\alpha+\beta)\)</p>
+<p class="step">Parte imaginária: \(\sin(\alpha+\beta)\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+\[zw=\rho_1\rho_2\big(\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big)\]
+<p>A fórmula de De Moivre obtém-se repetindo este produto.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const RD=Math.PI/180,PO=(r,g)=>[r*Math.cos(g*RD),r*Math.sin(g*RD)],n360=g=>((g%360)+360)%360;
+/* número de módulo "bonito" e argumento g (múltiplo de 30 ou 45): devolve módulo e forma algébrica exata */
+const S3=k=>(k===1?'':k)+H`\sqrt3`,S2=k=>(k===1?'':k)+H`\sqrt2`;
+const NZ=(k,g)=>{g=n360(g);const sc=Math.sign(Math.round(Math.cos(g*RD)*1e6)),ss=Math.sign(Math.round(Math.sin(g*RD)*1e6)),r=ref1(g);let rt,rv,a,b;if(r===0||r===90){rt=String(k);rv=k;a=r===0?String(k):'0';b=r===90?String(k):'0'}else if(r===45){rt=S2(k);rv=k*Math.SQRT2;a=b=String(k)}else{rt=String(2*k);rv=2*k;[a,b]=r===30?[S3(k),String(k)]:[String(k),S3(k)]}
+  const im=b==='0'?'':(b==='1'?'':b+(b.includes('sqrt')?H`\,`:''))+'i',re=a==='0'?'':(sc<0?'-':'')+a;return{g,rt,rv,re:(sc<0?'-':'')+a,im:(ss<0?'-':'')+b,alg:re+(im?(ss<0?'-':(re?'+':''))+im:''),q:(sc>0?(ss>0?1:4):(ss>0?2:3)),eixo:r===0||r===90,sc,ss}};
+const eu=(rt,g)=>(rt==='1'?'':rt+(rt.includes('sqrt')?H`\,`:''))+(g===0?(rt==='1'?'e^{i0}':'e^{i0}'):H`e^{i${g===180?H`\pi`:rT(g)}}`),angP=(P,g,r,lab)=>{const a=[];for(let i=0;i<=40;i++)a.push(PO(r,g*i/40));P.path(a,L_('vd',2.6));if(lab){const q=PO(r*1.35,g/2);P.txt(q,lab,K.vd,-6,6)}};
+FIGS.ftrig=s=>{const P=Plano(s,[-1.4,4.6,-1.4,4.6],{semNum:true});eixosC(P);const p=[3.2,2.6];P.seg([0,0],[p[0],0],L_('az',4));P.seg([p[0],0],p,L_('lr',4));P.arrow([0,0],p,K.rx,3.2);P.dot(p,K.rx,6);P.right([p[0],0],[-1,0],[0,1]);angP(P,Math.atan2(2.6,3.2)/RD,1,'θ');P.txt([1.6,0],'a = ρ cos θ',K.az,-38,24);P.txt([3.2,1.3],'b = ρ sin θ',K.lr,8,6);P.txt([1.5,1.3],'ρ',K.rx,-18,-6);P.txt(p,'P',K.rx,8,-8)};
+FIGS.passar=s=>{const P=Plano(s,[-2.8,2.4,-1.6,3.2]),p=[-1,Math.sqrt(3)];eixosC(P);P.seg([-1,0],p,L_('lr',3.2));P.seg([0,0],[-1,0],L_('az',3.4));P.arrow([0,0],p,K.rx,3);P.dot(p,K.rx,6);angP(P,120,.55);P.txt([.45,.55],'2π/3',K.vd,0,0);P.txt(p,'z',K.rx,-20,-6);P.txt([-.5,.87],'2',K.rx,-22,0)};
+W.polexp={init(s){const P=Plano($('svg.pl',s),[-4.6,4.6,-4.6,4.6]),o=$('[data-out=leit]',s);eixosC(P);cursores(s,[['r',H`$\rho$`,1,4,1,3],['g',H`$\theta$`,0,345,15,135]],({r,g})=>{const p=PO(r,g);P.clear();P.circ([0,0],r,L_('cz',1.3,'5 5'));P.seg([0,0],[p[0],0],L_('az',4));P.seg([p[0],0],p,L_('lr',4));P.arrow([0,0],p,K.rx,3.2);P.dot(p,K.rx,6.5);if(g)angP(P,g,.7);const c=trigT('cos',g),t=trigT('sin',g),R=r===1?'':r;setTeX(o,BX('def','Três formas do mesmo número',H`<p>$z=\rx{${r}}\left(\cos\vd{${rT(g)}}+i\sin\vd{${rT(g)}}\right)$</p><p>$z=\rx{${R}}e^{i${rT(g)}}$</p><p>$z${c!=null&&t!=null&&!/undefined/.test(c+t)?H`\approx `:H`\approx `}\az{${dZ(p[0],2)}}${p[1]<-1e-9?'-':'+'}\lr{${dZ(Math.abs(p[1]),2)}}\,i$</p>`))},{g:g=>g+'°'})}};
+FIGS.mult=s=>{const P=Plano(s,[-6.6,6.6,-6.6,6.6],{semNum:true}),sl=s.closest('.slide');eixosC(P);cursores(sl,[['a',H`$\theta_1$`,0,180,15,30],['b',H`$\theta_2$`,0,180,15,75],['r',H`$\rho_2$`,.5,2,.5,1.5]],({a,b,r})=>{P.clear();const z=PO(3,a),w=PO(r,b),q=PO(3*r,a+b);P.arrow([0,0],z,K.az,3);P.arrow([0,0],w,K.lr,3);P.arrow([0,0],q,K.rx,3.2);[[z,K.az,'z'],[w,K.lr,'w'],[q,K.rx,'zw']].forEach(([p,c,t])=>{P.dot(p,c,6);const u=Math.hypot(...p);P.txt(p,t,c,p[0]/u*16-6,-p[1]/u*16+5)});const A=[];for(let i=0;i<=40;i++)A.push(PO(2.2,a+b*i/40));if(b)P.path(A,L_('vd',2.6))},{a:g=>g+'°',b:g=>g+'°',r:x=>String(x).replace('.',',')})};
+FIGS.raizes=s=>{const P=Plano(s,[-3.2,3.2,-3.2,3.2],{semNum:true}),sl=s.closest('.slide');eixosC(P);cursores(sl,[['n','$n$',2,8,1,3],['g','Argumento de $w$',0,345,15,90]],({n,g})=>{P.clear();P.circ([0,0],2,L_('cz',1.6,'5 5'));const V=Array.from({length:n},(_,k)=>PO(2,(g+360*k)/n));if(n>2)P.path(V.concat([V[0]]),'fill:'+K.rx+';fill-opacity:.08;stroke:'+K.rx+';stroke-width:1.8');V.forEach((p,k)=>{P.arrow([0,0],p,K.rx,2.2);P.dot(p,K.rx,6);P.txt(p,'z'+'₀₁₂₃₄₅₆₇'[k],K.rx,p[0]*9-8,-p[1]*9+5)})},{g:g=>g+'°'})};
+const RG={c:[H`$|z-(1+i)|=2$`,'Circunferência de centro $(1,1)$ e raio $2$.',P=>{P.circ([1,1],2,L_('rx',3.2));P.dot([1,1],K.ink,5)}],d:[H`$|z-(1+i)|<2$`,'Interior do círculo de centro $(1,1)$ e raio $2$. A circunferência não pertence.',P=>{P.circ([1,1],2,'fill:'+K.rx+';fill-opacity:.16;'+L_('rx',2.4,'6 5').replace('fill:none',''));P.dot([1,1],K.ink,5)}],m:[H`$|z-2|=|z+2i|$`,'Mediatriz do segmento de extremos $(2,0)$ e $(0,-2)$: a reta $y=-x$.',P=>{P.reta(-1,0,L_('rx',3.2));P.seg([2,0],[0,-2],L_('cz',1.6,'5 4'));P.dot([2,0],K.ink,5);P.dot([0,-2],K.ink,5)}],s:[H`$\Re(z)\ge1$`,'Semiplano à direita da reta $x=1$, com a reta incluída.',P=>{const X=P.X,Y=P.Y;P.path([[1,-9],[9,-9],[9,9],[1,9]],'fill:'+K.rx+';fill-opacity:.16;stroke:none',null,true);P.vert(1,L_('rx',3))}],a:[H`$\frac\pi6\le\Arg(z)\le\frac\pi2$`,'Pontos entre as semirretas que fazem $30^\\circ$ e $90^\\circ$ com o semieixo real positivo.',P=>{const p=PO(12,30);P.path([[0,0],p,[12,12],[0,12]],'fill:'+K.rx+';fill-opacity:.16;stroke:none',null,true);P.seg([0,0],p,L_('rx',3));P.seg([0,0],[0,9],L_('rx',3));P.oco([0,0],K.rx,5)}]};
+FIGS.regc=s=>{const P=Plano(s,[-4.4,4.4,-4.4,4.4]),sl=s.closest('.slide'),o=$('[data-out=leit]',sl);if(!P.oco)P.oco=(p,c,r)=>S('circle',{cx:P.X(p[0]),cy:P.Y(p[1]),r:r||5,style:'fill:var(--surface);stroke:'+c+';stroke-width:2.4'},P.dyn);eixosC(P);const d=k=>{P.clear();RG[k][2](P);setTeX(o,BX('def',RG[k][0],'<p>'+RG[k][1]+'</p>'))};segBtns($('[data-out=tseg]',sl),Object.keys(RG).map(k=>[k,RG[k][0]]),d,'c');d('c')};
+BANCOS.reg={gen(){const a=entre(-2,2),b=entre(-2,2),r=entre(1,2),t=rnd(4),z0=zT(a,b),dif=(x,y)=>x===0&&y===0?'|z|':`|z-(${zT(x,y)})|`;if(!a&&!b)return null;
+  if(t<2){const op=t?H`\le`:'<';return{q:'Que condição define a região a roxo?',ok:H`$${dif(a,b)}${op} ${r}$`,maus:[H`$${dif(a,b)}${t?'<':H`\le`} ${r}$`,H`$${dif(-a,-b)}${op} ${r}$`,H`$${dif(a,b)}${t?H`\ge`:'>'} ${r}$`,H`$${dif(b,a)}${op} ${r}$`],exp:H`Centro $(${a},${b})$, raio $${r}$, interior, com a fronteira ${t?'incluída':'excluída'}.`,fig:g=>{const P=Plano(g,[-4.4,4.4,-4.4,4.4]);eixosC(P);P.circ([a,b],r,'fill:'+K.rx+';fill-opacity:.16;stroke:'+K.rx+';stroke-width:2.6'+(t?'':';stroke-dasharray:6 5'));P.dot([a,b],K.ink,4.5)}}}
+  const c=nz(-3,3),re=rnd(2),ge=rnd(2),st_=t===2,f=re?H`\Re(z)`:H`\Im(z)`,f2=re?H`\Im(z)`:H`\Re(z)`,o=(g,e)=>g?(e?H`\ge`:'>'):(e?H`\le`:'<');return{q:'Que condição define a região a roxo?',ok:H`$${f}${o(ge,st_)} ${c}$`,maus:[H`$${f}${o(!ge,st_)} ${c}$`,H`$${f}${o(ge,!st_)} ${c}$`,H`$${f2}${o(ge,st_)} ${c}$`,H`$|z|${o(ge,st_)} ${Math.abs(c)}$`],exp:H`A fronteira é a reta $${re?'x':'y'}=${c}$, ${st_?'incluída':'excluída'}. ${re?'A parte real é a abcissa.':'A parte imaginária é a ordenada.'}`,fig:g=>{const P=Plano(g,[-4.4,4.4,-4.4,4.4]);eixosC(P);const e=ge?9:-9,Q4=re?[[c,-9],[e,-9],[e,9],[c,9]]:[[-9,c],[-9,e],[9,e],[9,c]];P.path(Q4,'fill:'+K.rx+';fill-opacity:.16;stroke:none',null,true);const s=L_('rx',2.8,st_?'':'6 5');re?P.vert(c,s):P.seg([-9,c],[9,c],s)}}}};
+const QN=['','1.º','2.º','3.º','4.º'],A30=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+W.expas={init(s){exAleat(s,[['t','Para a trigonométrica'],['a','Para a algébrica']],tp=>{const z=NZ(entre(1,4),pick(A30));
+  if(tp==='t'){return{en:H`<p>Escreva $z=${z.alg}$ na forma trigonométrica.</p>`,h:XS('1. Módulo',z.eixo?H`O afixo está num eixo: $\rho=${z.rt}$`:H`$\rho=\sqrt{${ppT2(z.re)}^2+${ppT2(z.im)}^2}=${z.rt}$`)+XS('2. Posição do afixo',z.eixo?H`${z.sc?'Eixo real':'Eixo imaginário'}, lado ${z.sc+z.ss>0?'positivo':'negativo'}.`:H`$a${z.sc>0?'>':'<'}0$ e $b${z.ss>0?'>':'<'}0$: ${QN[z.q]} quadrante.`)+XS('3. Argumento',H`$\cos\theta=${trigT('cos',z.g)}\;$ e $\;\sin\theta=${trigT('sin',z.g)}$, logo $\theta=${rT(z.g)}$`)+XS('Resultado',H`$z=${eu(z.rt,z.g)}$`,true)}}
+  return{en:H`<p>Escreva $z=${eu(z.rt,z.g)}$ na forma algébrica.</p>`,h:XS('1. Valores exatos',H`$\cos ${rT(z.g).startsWith('\\')?'':' '}${rT(z.g)}=${trigT('cos',z.g)}\;$ e $\;\sin ${rT(z.g).startsWith('\\')?'':' '}${rT(z.g)}=${trigT('sin',z.g)}$`)+XS('2. Substituir',H`$z=${z.rt}\left(${trigT('cos',z.g)}+${trigT('sin',z.g).startsWith('-')?'('+trigT('sin',z.g)+')':trigT('sin',z.g)}\,i\right)$`)+XS('Resultado',H`$z=${z.alg}$`,true)}})}};
+const ppT2=t=>t.startsWith('-')||t.includes('sqrt')?`(${t})`:t;
+const red=(g)=>{const m=n360(g);return m===g?'':H`<br>$${rT(g)}=${rT(m)}${g>0?'+':'-'}${Math.abs(g-m)/360===1?'':Math.abs(g-m)/360+H`\cdot `}2\pi$`};
+W.exmul={init(s){exAleat(s,[['m','Produto'],['d','Quociente'],['p','Potência']],tp=>{
+  if(tp==='p'){const z=NZ(entre(1,2),pick([30,45,60,120,135,150,210,225,240,300,315,330])),n=entre(3,8),r45=ref1(z.g)===45;if(z.rv**n>5000)return null;const k=Math.round(z.rv*z.rv),g=z.g*n,m=n360(g);/* |z|^n */let rn,rt;if(r45){const t2=k**Math.floor(n/2);if(n%2){const c=z.rv**n/Math.SQRT2;rn=Math.round(c);rt=S2(rn)}else{rn=t2;rt=String(t2)}}else{rn=Math.round(z.rv**n);rt=String(rn)}
+    /* forma algébrica final */let alg;const rf=ref1(m);if(rf===0||rf===90)alg=rt===String(rn)?NZ(rn,m).alg:null;else if(rf===45)alg=rt!==String(rn)?NZ(rn,m).alg:null;else alg=rn%2===0?NZ(rn/2,m).alg:null;if(!alg)return null;
+    return{en:H`<p>Calcule $(${z.alg})^{${n}}$ na forma algébrica.</p>`,h:XS('1. Forma trigonométrica',H`$${z.alg}=${eu(z.rt,z.g)}$`)+XS('2. De Moivre',H`Módulo: $${/^\d+$/.test(z.rt)?z.rt:'('+z.rt+')'}^{${n}}=${rt}$. Argumento: $${n}\cdot ${rT(z.g)}=${rT(g)}$${red(g)}`)+XS('Resultado',H`$${eu(rt,m)}=${alg}$`,true)}}
+  const r1=entre(2,8),r2=entre(2,5),a=pick(A30),b=pick(A30),d=tp==='d',g=d?a-b:a+b,m=n360(g);if(m%30&&m%45)return null;const R=d?Q(r1,r2):Q(r1*r2);let alg='';if(R.d===1){const rf=ref1(m);if(rf%90===0)alg='='+NZ(R.n,m).alg;else if(rf!==45&&R.n%2===0)alg='='+NZ(R.n/2,m).alg}
+  return{en:H`<p>Com $z=${eu(String(r1),a)}$ e $w=${eu(String(r2),b)}$, calcule $${d?H`\dfrac zw`:H`z\cdot w`}$.</p>`,h:XS('1. Módulo',d?H`$${r1}:${r2}=${qT(R)}$`:H`$${r1}\cdot ${r2}=${R.n}$`)+XS('2. Argumento',H`$${rT(a)}${d?'-':'+'}${rT(b)}=${rT(g)}$${red(g)}`)+XS('Resultado',H`$${d?H`\dfrac zw`:H`z\cdot w`}=${eu(qT(R),m)}${alg}$`,true)}})}};
+W.rodar={init(s){const P=Plano($('svg.pl',s),[-5.4,5.4,-5.4,5.4]),o=$('[data-out=leit]',s),V=[[1,0],[3,0],[3,1],[2,1],[2,2],[1,2]];eixosC(P);cursores(s,[['g',H`$\theta$`,0,360,15,90],['r',H`$\rho$`,.5,1.5,.25,1]],({g,r})=>{const w=PO(r,g),mu=p=>[p[0]*w[0]-p[1]*w[1],p[0]*w[1]+p[1]*w[0]],U=V.map(mu);P.clear();P.path(V.concat([V[0]]),'fill:'+K.cz+';fill-opacity:.15;'+L_('cz',2).replace('fill:none',''));P.path(U.concat([U[0]]),'fill:'+K.rx+';fill-opacity:.2;stroke:'+K.rx+';stroke-width:2.8');P.dot([1,2],K.ink,5);P.dot(U[5],K.lr,6.5);P.seg([0,0],[1,2],L_('cz',1.4,'4 4'));P.seg([0,0],U[5],L_('lr',1.6,'4 4'));const q=U[5];setTeX(o,BX('def',H`$w=${dZ(r,2)==='1'?'':dZ(r,2)}e^{i${rT(g)}}$`,H`<p>$(1+2i)\cdot w\approx ${dZ(q[0],2)}${q[1]<-1e-9?'-':'+'}${dZ(Math.abs(q[1]),2)}\,i$</p>`))},{g:g=>g+'°',r:x=>String(x).replace('.',',')})}};
+MCQS.ct=[
+  [H`Um argumento de $z=-1-i$ é…`,H`$\dfrac{5\pi}4$`,[H`$\dfrac\pi4$`,H`$\dfrac{3\pi}4$`,H`$\dfrac{7\pi}4$`],H`O afixo está no 3.º quadrante: $\pi+\frac\pi4$.`],
+  [H`$e^{i\frac{3\pi}2}$ é igual a…`,'$-i$',['$i$','$-1$','$1$'],H`$\cos\frac{3\pi}2=0$ e $\sin\frac{3\pi}2=-1$.`],
+  [H`Se $z=2e^{i\frac\pi3}$ e $w=3e^{i\frac\pi6}$, então $z\cdot w$ é…`,H`$6e^{i\frac\pi2}$`,[H`$5e^{i\frac\pi2}$`,H`$6e^{i\frac{\pi^2}{18}}$`,H`$6e^{i\frac\pi6}$`],H`Os módulos multiplicam-se e os argumentos somam-se.`],
+  [H`O conjugado de $4e^{i\frac\pi5}$ é…`,H`$4e^{-i\frac\pi5}$`,[H`$-4e^{i\frac\pi5}$`,H`$4e^{i\frac{6\pi}5}$`,H`$\frac14e^{-i\frac\pi5}$`],H`O conjugado tem o mesmo módulo e o argumento simétrico.`],
+  [H`$\left(2e^{i\frac\pi8}\right)^4$ é igual a…`,'$16i$',['$8i$','$16$',H`$16e^{i\frac\pi8}$`],H`$2^4e^{i\frac{4\pi}8}=16e^{i\frac\pi2}=16i$.`],
+  [H`Qual destes números está escrito na forma trigonométrica?`,H`$2\left(\cos\frac\pi7+i\sin\frac\pi7\right)$`,[H`$-2\left(\cos\frac\pi7+i\sin\frac\pi7\right)$`,H`$2\left(\cos\frac\pi7-i\sin\frac\pi7\right)$`,H`$2\left(\sin\frac\pi7+i\cos\frac\pi7\right)$`],H`O módulo é positivo, aparece $\cos$ na parte real e o sinal é $+$.`]];
+capaCenas({init:v=>{const P=Plano(v,[-4.6,4.6,-4.6,4.6],{semNum:true});eixosC(P);return P},n:6,leg:k=>'n = '+(k+1)+': cada produto roda e amplia',dur:900,
+  draw(P,k,u){P.clear();const q=1.2,g=35;for(let j=0;j<=k;j++){const t=j<k?1:u,m=j===0?1:0,r0=1.3*q**(j-(j?1:0)),e=j===0?0:j-1+t,p=PO(1.3*q**(j===0?0:e),g*(1+(j===0?0:e)));P.arrow([0,0],p,j===k?K.rx:K.cz,j===k?3.4:2);P.dot(p,j===k?K.rx:K.cz,j===k?7:5)}}});
+
+start();
+</script>
+</body>
+</html>

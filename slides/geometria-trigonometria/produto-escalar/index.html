@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: inclinação de uma reta, produto escalar, ângulo de dois vetores, perpendicularidade e reta tangente a uma circunferência. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>7. Produto escalar · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="7">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 7 · Geometria e Trigonometria</p>
+      <h1>Produto escalar</h1>
+      <p class="lead">Uma operação entre vetores que dá um número. Com ela medem-se ângulos e verifica-se se duas direções são perpendiculares.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-inc"><span><b>Inclinação de uma reta</b><span class="small muted">Relação entre o declive e a inclinação.</span></span></li>
+      <li data-go="sec-pe"><span><b>Produto escalar</b><span class="small muted">Definição com coordenadas, relação com o ângulo e propriedades.</span></span></li>
+      <li data-go="sec-perp"><span><b>Vetores e retas perpendiculares</b><span class="small muted">Condição de perpendicularidade e declives de retas perpendiculares.</span></span></li>
+      <li data-go="sec-tg"><span><b>Reta tangente a uma circunferência</b><span class="small muted">Equação da reta tangente num ponto da circunferência.</span></span></li>
+      <li data-go="sec-pe3"><span><b>Produto escalar no espaço</b><span class="small muted">Produto escalar, ângulo e vetores perpendiculares no espaço.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Ângulo de duas retas, trabalho de uma força e demonstração.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../vetores-retas/index.html#sec-coord">coordenadas e norma de um vetor</a>, <a href="../vetores-retas/index.html#vetor-diretor">vetor diretor de uma reta</a> e <a href="../trigonometria/index.html#sec-circ">cosseno e tangente de qualquer ângulo</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.1: INCLINAÇÃO DE UMA RETA -->
+<section class="slide secao" data-id="sec-inc" data-title="Inclinação de uma reta" data-sec="Inclinação de uma reta">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.1</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 1 de 7</p>
+      <h1>Inclinação de uma reta</h1>
+      <p class="lead">O declive de uma reta é a tangente do ângulo que ela faz com o eixo \(Ox\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="inclinacao" data-title="Inclinação de uma reta" data-sec="Inclinação de uma reta">
+<div class="wrap">
+  <h2>Inclinação de uma reta</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A <b>inclinação</b> de uma reta é o ângulo \(\alpha\) que ela forma com o semieixo positivo \(Ox\), medido no sentido positivo. Temos \(0^\circ\le\alpha\lt 180^\circ\).</p>
+</div>
+<div class="box teo step"><span class="k">Declive e inclinação</span>
+<p>Se a reta não é vertical, o seu declive é</p>
+\[\vd{m}=\tan\rx{\alpha}\]
+</div>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>Quando \(x\) aumenta \(1\), \(y\) aumenta \(\vd{m}\). No triângulo retângulo formado, o cateto oposto a \(\rx{\alpha}\) é \(\vd{m}\) e o adjacente é \(1\): \(\;\tan\rx{\alpha}=\dfrac{\vd{m}}{1}\).</p>
+</div>
+<div class="box prop step"><span class="k">Sinal</span>
+<ul>
+<li>\(\vd{m}\gt 0\): inclinação <b>aguda</b> (entre \(0^\circ\) e \(90^\circ\)).</li>
+<li>\(\vd{m}\lt 0\): inclinação <b>obtusa</b> (entre \(90^\circ\) e \(180^\circ\)).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="incl" style="--plw:56vh" role="img" aria-label="Uma reta com a inclinação alfa e o triângulo de catetos 1 e m"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inclinacao-exemplo" data-title="Exemplo: da equação para a inclinação e ao contrário" data-sec="Inclinação de uma reta">
+<div class="wrap">
+  <h2>Exemplo: da equação para a inclinação e ao contrário</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a inclinação das retas:</p>
+<ol class="al">
+<li>\(y=\sqrt3\,x+1\)</li>
+<li>\(y=-x+2\)</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">a) \(\tan\alpha=\sqrt3\) e \(\alpha\) é agudo, logo \(\alpha=60^\circ\).</p>
+<p class="step">b) \(\tan\alpha=-1\) e \(\alpha\) é obtuso. Como \(\tan45^\circ=1\), temos \(\alpha=180^\circ-45^\circ=135^\circ\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva a equação da reta com inclinação \(30^\circ\) que passa em \((0,-2)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(m=\tan30^\circ=\dfrac{\sqrt3}{3}\), logo \(y=\dfrac{\sqrt3}{3}x-2\).</p>
+</div>
+<div class="box nota step"><span class="k">Quando o ângulo não é conhecido</span>
+<p>A tecla \(\tan^{-1}\) da calculadora dá um ângulo com a tangente indicada. Se o resultado for negativo, soma-se \(180^\circ\). Por exemplo, para \(m=-2\) a calculadora dá \(-63{,}4^\circ\) e a inclinação é \(116{,}6^\circ\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.2: PRODUTO ESCALAR -->
+<section class="slide secao" data-id="sec-pe" data-title="Produto escalar" data-sec="Produto escalar">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.2</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 2 de 7</p>
+      <h1>Produto escalar</h1>
+      <p class="lead">Dois vetores, um número. O sinal desse número diz se o ângulo entre eles é agudo, reto ou obtuso.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-def" data-title="Produto escalar de dois vetores" data-sec="Produto escalar">
+<div class="wrap">
+  <h2>Produto escalar de dois vetores</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>O <b>produto escalar</b> (ou produto interno) de \(\vec u(u_1,u_2)\) e \(\vec v(v_1,v_2)\) é o <b>número</b></p>
+\[\vec u\cdot\vec v=\az{u_1v_1}+\lr{u_2v_2}\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(\vec u(\az{3},\lr{-2})\) e \(\vec v(\az{4},\lr{5})\):</p>
+<p class="step">\(\vec u\cdot\vec v=\az{3\cdot4}+\lr{(-2)\cdot5}=12-10=2\)</p>
+</div>
+<div class="box teo step"><span class="k">Relação com o ângulo</span>
+<p>Se \(\rx{\theta}\) é o ângulo dos dois vetores não nulos (\(0^\circ\le\theta\le180^\circ\)):</p>
+\[\vec u\cdot\vec v=\norm{\vec u}\cdot\norm{\vec v}\cdot\cos\rx{\theta}\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O resultado é um número, não é um vetor. Somam-se os dois produtos: \((12,-10)\) está errado.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="pesc" style="--plw:54vh" role="img" aria-label="Dois vetores com a mesma origem e o ângulo teta entre eles"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-explorar" data-title="Explorar: produto escalar e ângulo" data-sec="Produto escalar" data-w="pexp">
+<div class="wrap">
+  <h2>Explorar: produto escalar e ângulo</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Dois vetores com origem no mesmo ponto, que se podem arrastar"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Arraste as extremidades de \(\az{\vec u}\) e \(\lr{\vec v}\). Observe o sinal do produto escalar e o ângulo.</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:10em></div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Procure posições em que o produto escalar seja \(0\). Que ângulo formam os vetores?</li>
+<li>O que acontece quando os vetores têm a mesma direção e sentidos contrários?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-prop" data-title="Sinal e propriedades do produto escalar" data-sec="Produto escalar">
+<div class="wrap">
+  <h2>Sinal e propriedades do produto escalar</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Sinal e ângulo</span>
+<p>Para vetores não nulos, o sinal de \(\vec u\cdot\vec v\) é o sinal de \(\cos\theta\):</p>
+<ul>
+<li>\(\vec u\cdot\vec v\gt 0\): ângulo <b>agudo</b> (ou nulo);</li>
+<li>\(\vec u\cdot\vec v=0\): ângulo <b>reto</b>;</li>
+<li>\(\vec u\cdot\vec v\lt 0\): ângulo <b>obtuso</b> (ou raso).</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Quadrado da norma</span>
+\[\vec u\cdot\vec u=u_1^2+u_2^2=\norm{\vec u}^2\]
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(\vec u\cdot\vec v=\vec v\cdot\vec u\)</li>
+<li>\(\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w\)</li>
+<li>\((k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)\)</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Sabe-se que \(\norm{\vec u}=4\), \(\norm{\vec v}=3\) e que o ângulo dos dois vetores é \(120^\circ\). Calcule \(\vec u\cdot\vec v\) e \(\vec u\cdot(\vec u+2\vec v)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\vec u\cdot\vec v=4\cdot3\cdot\cos120^\circ=12\cdot\left(-\frac12\right)=-6\)</p>
+<p class="step">\(\vec u\cdot(\vec u+2\vec v)=\norm{\vec u}^2+2\,\vec u\cdot\vec v=16-12=4\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="angulo-vetores" data-title="Exemplo: ângulo de dois vetores" data-sec="Produto escalar">
+<div class="wrap">
+  <h2>Exemplo: ângulo de dois vetores</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine o ângulo dos vetores \(\vec u(2,1)\) e \(\vec v(1,3)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box teo step"><span class="k">Fórmula</span>
+<p>Isolando o cosseno em \(\vec u\cdot\vec v=\norm{\vec u}\,\norm{\vec v}\cos\theta\):</p>
+\[\cos\theta=\frac{\vec u\cdot\vec v}{\norm{\vec u}\cdot\norm{\vec v}}\]
+</div>
+<div class="box ex step"><span class="k">Passo 1: produto escalar e normas</span>
+<p class="step">\(\vec u\cdot\vec v=2\cdot1+1\cdot3=5\)</p>
+<p class="step">\(\norm{\vec u}=\sqrt{4+1}=\sqrt5\;\) e \(\;\norm{\vec v}=\sqrt{1+9}=\sqrt{10}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: calcular o cosseno</span>
+\[\cos\theta=\frac{5}{\sqrt5\cdot\sqrt{10}}=\frac{5}{\sqrt{50}}=\frac{5}{5\sqrt2}=\frac{\sqrt2}{2}\]
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>O ângulo entre \(0^\circ\) e \(180^\circ\) com esse cosseno é \(\theta=45^\circ\).</p>
+</div>
+<div class="box nota step"><span class="k">Com a calculadora</span>
+<p>Se o cosseno não for um valor conhecido, a tecla \(\cos^{-1}\) dá o ângulo entre \(0^\circ\) e \(180^\circ\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pe" data-title="Exercício aleatório: produto escalar e ângulo" data-sec="Produto escalar" data-w="expe">
+<div class="wrap">
+  <h2>Exercício aleatório: produto escalar e ângulo</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Produto escalar primeiro, normas depois.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.3: VETORES E RETAS PERPENDICULARES -->
+<section class="slide secao" data-id="sec-perp" data-title="Vetores e retas perpendiculares" data-sec="Vetores e retas perpendiculares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.3</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 3 de 7</p>
+      <h1>Vetores e retas perpendiculares</h1>
+      <p class="lead">O produto escalar igual a zero é o teste da perpendicularidade.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perpendiculares" data-title="Perpendicularidade no plano" data-sec="Vetores e retas perpendiculares">
+<div class="wrap">
+  <h2>Perpendicularidade no plano</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Vetores perpendiculares</span>
+<p>Dois vetores não nulos são <b>perpendiculares</b> quando</p>
+\[\vec u\cdot\vec v=0\]
+</div>
+<div class="box ideia step"><span class="k">Obter um vetor perpendicular</span>
+<p>Trocam-se as coordenadas e muda-se o sinal de uma delas: \((a,b)\) é perpendicular a \((-b,a)\), porque \(a\cdot(-b)+b\cdot a=0\).</p>
+</div>
+<div class="box teo step"><span class="k">Retas perpendiculares</span>
+<p>Duas retas com declives \(m\) e \(m'\) são perpendiculares quando</p>
+\[m\cdot m'=-1,\quad\text{ou seja,}\quad m'=-\frac1m\]
+</div>
+<div class="box ex step"><span class="k">Justificação</span>
+<p>Os vetores diretores são \((1,m)\) e \((1,m')\):</p>
+<p class="step">\((1,m)\cdot(1,m')=1+m\,m'=0\iff m\,m'=-1\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="perp" style="--plw:54vh" role="img" aria-label="Duas retas perpendiculares com declives 2 e menos um meio"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perp-exemplo" data-title="Exemplo: reta perpendicular a uma reta dada" data-sec="Vetores e retas perpendiculares">
+<div class="wrap">
+  <h2>Exemplo: reta perpendicular a uma reta dada</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a equação reduzida da reta \(s\) que passa em \(P(4,1)\) e é perpendicular à reta \(r:\;y=2x+1\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: declive de \(s\)</span>
+<p>O declive de \(r\) é \(2\). O de \(s\) é o simétrico do inverso:</p>
+\[m_s=-\frac12\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: ordenada na origem</span>
+<p class="step">\(y=-\frac12x+b\) e \(P(4,1)\) pertence a \(s\):</p>
+<p class="step">\(1=-\frac12\cdot4+b\iff b=3\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>A equação da reta \(s\) é \(y=-\dfrac12x+3\).</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Usar só o simétrico (\(-2\)) ou só o inverso (\(\frac12\)). São precisos os <b>dois</b>.</li>
+<li>Uma reta vertical não tem declive. A reta perpendicular a \(x=3\) é horizontal: \(y=b\).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">Outra maneira</span>
+<p>Com \(P'(x,y)\) um ponto de \(s\) e \((1,2)\) um vetor diretor de \(r\): \((x-4,\;y-1)\cdot(1,2)=0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-perp" data-title="Exercício aleatório: retas perpendiculares e paralelas" data-sec="Vetores e retas perpendiculares" data-w="experp">
+<div class="wrap">
+  <h2>Exercício aleatório: retas perpendiculares e paralelas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Paralela: mesmo declive. Perpendicular: simétrico do inverso.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.4: RETA TANGENTE A UMA CIRCUNFERÊNCIA -->
+<section class="slide secao" data-id="sec-tg" data-title="Reta tangente a uma circunferência" data-sec="Reta tangente a uma circunferência">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.4</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 4 de 7</p>
+      <h1>Reta tangente a uma circunferência</h1>
+      <p class="lead">A tangente é perpendicular ao raio no ponto de tangência.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="tangente" data-title="Reta tangente a uma circunferência num ponto" data-sec="Reta tangente a uma circunferência">
+<div class="wrap">
+  <h2>Reta tangente a uma circunferência num ponto</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Propriedade</span>
+<p>A reta <b>tangente</b> a uma circunferência de centro \(C\) num ponto \(A\) é <b>perpendicular ao raio</b> \([AC]\).</p>
+</div>
+<div class="box teo step"><span class="k">Condição</span>
+<p>Um ponto \(P(x,y)\) pertence à tangente em \(A\) quando</p>
+\[\ve{AP}\cdot\ve{AC}=0\]
+</div>
+<div class="box nota step"><span class="k">Passos</span>
+<ol>
+<li>Escrever \(C\) e verificar que \(A\) pertence à circunferência.</li>
+<li>Calcular \(\ve{AC}=C-A\) e escrever \(\ve{AP}=(x-a_1,\;y-a_2)\).</li>
+<li>Igualar o produto escalar a \(0\) e simplificar.</li>
+</ol>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="tang" style="--plw:54vh" role="img" aria-label="Circunferência de centro C, com a reta tangente no ponto A e um ponto P da tangente"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tangente-exemplo" data-title="Exemplo: equação da reta tangente" data-sec="Reta tangente a uma circunferência">
+<div class="wrap">
+  <h2>Exemplo: equação da reta tangente</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a equação reduzida da reta tangente à circunferência \((x-1)^2+(y-2)^2=25\) no ponto \(A(4,6)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: centro e ponto</span>
+<p class="step">O centro é \(C(1,2)\).</p>
+<p class="step">\(A\) pertence à circunferência: \((4-1)^2+(6-2)^2=9+16=25\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: vetores</span>
+<p class="step">\(\ve{AC}=C-A=(-3,-4)\)</p>
+<p class="step">\(\ve{AP}=P-A=(x-4,\;y-6)\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: produto escalar igual a \(0\)</span>
+<p class="step">\((x-4)\cdot(-3)+(y-6)\cdot(-4)=0\)</p>
+<p class="step">\(-3x+12-4y+24=0\)</p>
+<p class="step">\(-4y=3x-36\iff y=-\dfrac34x+9\)</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<ul>
+<li>Passa em \(A\): \(-\frac34\cdot4+9=6\).</li>
+<li>O declive de \(AC\) é \(\frac{6-2}{4-1}=\frac43\) e \(\frac43\cdot\left(-\frac34\right)=-1\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tang" data-title="Exercício aleatório: reta tangente a uma circunferência" data-sec="Reta tangente a uma circunferência" data-w="extang">
+<div class="wrap">
+  <h2>Exercício aleatório: reta tangente a uma circunferência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece por ler o centro da circunferência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.5: PRODUTO ESCALAR NO ESPAÇO -->
+<section class="slide secao" data-id="sec-pe3" data-title="Produto escalar no espaço" data-sec="Produto escalar no espaço">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.5</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 5 de 7</p>
+      <h1>Produto escalar no espaço</h1>
+      <p class="lead">A mesma operação, com mais uma parcela.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-espaco" data-title="Produto escalar no espaço" data-sec="Produto escalar no espaço">
+<div class="wrap">
+  <h2>Produto escalar no espaço</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Definição e propriedades</span>
+<p>Com \(\vec u(u_1,u_2,u_3)\) e \(\vec v(v_1,v_2,v_3)\):</p>
+\[\vec u\cdot\vec v=\az{u_1v_1}+\lr{u_2v_2}+\vd{u_3v_3}\]
+<p>A relação com o ângulo e as propriedades são as mesmas do plano. Em particular, \(\vec u\perp\vec v\iff\vec u\cdot\vec v=0\).</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule o ângulo dos vetores \(\vec u(1,-2,2)\) e \(\vec v(3,0,4)\), arredondado às décimas de grau.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\vec u\cdot\vec v=3+0+8=11\)</p>
+<p class="step">\(\norm{\vec u}=\sqrt{1+4+4}=3\) e \(\norm{\vec v}=\sqrt{9+0+16}=5\)</p>
+<p class="step">\(\cos\theta=\dfrac{11}{3\cdot5}=\dfrac{11}{15}\), logo \(\theta\approx42{,}8^\circ\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine \(m\) de forma que \(\vec u(2,m,-1)\) e \(\vec v(3,-1,4)\) sejam perpendiculares.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\vec u\cdot\vec v=0\)</p>
+<p class="step">\(6-m-4=0\iff m=2\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>No espaço não há declives. A condição \(m\cdot m'=-1\) só existe no plano. O produto escalar serve nos dois casos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pe3" data-title="Exercício aleatório: produto escalar no espaço" data-sec="Produto escalar no espaço" data-w="expe3">
+<div class="wrap">
+  <h2>Exercício aleatório: produto escalar no espaço</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Os cálculos são iguais aos do plano, com três parcelas.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-pe" data-title="Perguntas rápidas: produto escalar" data-sec="Produto escalar no espaço" data-w="mcq" data-set="pe">
+<div class="wrap">
+  <h2>Perguntas rápidas: produto escalar</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.6</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que relação há entre declive e inclinação?</div></div><div class="fc-b"><div>\(m=\tan\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que inclinação tem uma reta de declive \(1\)?</div></div><div class="fc-b"><div>\(45^\circ\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(\vec u\cdot\vec v\) com coordenadas?</div></div><div class="fc-b"><div>\(u_1v_1+u_2v_2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O produto escalar é um número ou um vetor?</div></div><div class="fc-b"><div>Um número.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se relaciona o produto escalar com o ângulo?</div></div><div class="fc-b"><div>\(\vec u\cdot\vec v=\norm{\vec u}\,\norm{\vec v}\cos\theta\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa \(\vec u\cdot\vec v\lt 0\)?</div></div><div class="fc-b"><div>O ângulo dos vetores é obtuso (ou raso).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que dois vetores não nulos são perpendiculares?</div></div><div class="fc-b"><div>Quando \(\vec u\cdot\vec v=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\vec u\cdot\vec u\)?</div></div><div class="fc-b"><div>\(\norm{\vec u}^2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que declive tem uma reta perpendicular a \(y=3x\)?</div></div><div class="fc-b"><div>\(-\dfrac13\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Indique um vetor perpendicular a \((2,5)\).</div></div><div class="fc-b"><div>\((-5,2)\), por exemplo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que a inclinação de uma reta é obtusa?</div></div><div class="fc-b"><div>Quando o declive é negativo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição define a tangente em \(A\) a uma circunferência de centro \(C\)?</div></div><div class="fc-b"><div>\(\ve{AP}\cdot\ve{AC}=0\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Inclinação</h3><div class="small">\(m=\tan\alpha\), com \(0^\circ\le\alpha\lt 180^\circ\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Produto escalar</h3><div class="small">\(\vec u\cdot\vec v=u_1v_1+u_2v_2\). No espaço soma-se \(u_3v_3\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Ângulo</h3><div class="small">\[\cos\theta=\frac{\vec u\cdot\vec v}{\norm{\vec u}\cdot\norm{\vec v}}\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Perpendicularidade</h3><div class="small">\(\vec u\cdot\vec v=0\). Para retas do plano, \(m\cdot m'=-1\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Sinal</h3><div class="small">Positivo: ângulo agudo. Zero: reto. Negativo: obtuso.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Reta tangente</h3><div class="small">\(\ve{AP}\cdot\ve{AC}=0\), com \(C\) o centro e \(A\) o ponto de tangência.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Produto escalar e ângulo</span>
+<p>Com \(\vec u(1,-3)\) e \(\vec v(2,-1)\), calcule \(\vec u\cdot\vec v\) e o ângulo dos dois vetores.</p>
+</div>
+<div class="box erro"><span class="k">2. Reta perpendicular</span>
+<p>Determine a equação reduzida da reta que passa em \(P(-3,2)\) e é perpendicular a \(y=\frac32x-1\).</p>
+</div>
+<div class="box erro"><span class="k">3. Vetores perpendiculares</span>
+<p>Determine \(k\) de forma que os vetores \(\vec u(k,3)\) e \(\vec v(2,-4)\) sejam perpendiculares.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Reta tangente</span>
+<p>Determine a equação reduzida da reta tangente à circunferência \(x^2+(y+1)^2=5\) no ponto \(A(2,0)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(\vec u\cdot\vec v=5\), \(\cos\theta=\frac{5}{\sqrt{10}\cdot\sqrt5}=\frac{\sqrt2}{2}\), \(\theta=45^\circ\)</li>
+<li>\(m=-\frac23\): \(\;y=-\frac23x\)</li>
+<li>\(\vec u\cdot\vec v=2k-12=0\iff k=6\)</li>
+<li>\(\ve{AC}=(-2,-1)\): \(\;-2(x-2)-y=0\iff y=-2x+4\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Triângulo retângulo</span>
+<p>Mostre que o triângulo de vértices \(A(1,1)\), \(B(5,3)\) e \(C(-1,5)\) é retângulo em \(A\).</p>
+</div>
+<div class="box erro"><span class="k">6. Descobrir \(k\)</span>
+<p>Determine \(k\) de forma que as retas \(y=kx+1\) e \(4x-2y=3\) sejam perpendiculares.</p>
+</div>
+<div class="box erro"><span class="k">7. Sem coordenadas</span>
+<p>\(\norm{\vec u}=2\), \(\norm{\vec v}=5\) e o ângulo dos vetores é \(60^\circ\). Calcule \(\norm{\vec u+\vec v}^2\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Inclinação</span>
+<p>Determine a inclinação da reta que passa em \(A(1,4)\) e \(B(4,1)\).</p>
+</div>
+<div class="box erro"><span class="k">9. Mediatriz com o produto escalar</span>
+<p>Usando o produto escalar, determine a equação reduzida da mediatriz de \([AB]\), com \(A(-2,1)\) e \(B(4,3)\).</p>
+</div>
+<div class="box erro"><span class="k">10. No espaço</span>
+<p>Verifique se o triângulo de vértices \(A(1,0,2)\), \(B(3,1,0)\) e \(C(2,2,4)\) é retângulo em \(A\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\ve{AB}=(4,2)\) e \(\ve{AC}=(-2,4)\). \(\ve{AB}\cdot\ve{AC}=-8+8=0\), logo o ângulo em \(A\) é reto.</li>
+<li>A segunda reta é \(y=2x-\frac32\). É preciso \(2k=-1\), logo \(k=-\frac12\).</li>
+<li>\(\norm{\vec u+\vec v}^2=(\vec u+\vec v)\cdot(\vec u+\vec v)=\norm{\vec u}^2+2\,\vec u\cdot\vec v+\norm{\vec v}^2\). Como \(\vec u\cdot\vec v=2\cdot5\cdot\frac12=5\), obtém-se \(4+10+25=39\).</li>
+<li>\(m=\frac{1-4}{4-1}=-1\), logo a inclinação é \(135^\circ\).</li>
+<li>\(M(1,2)\) e \(\ve{AB}=(6,2)\). De \(\ve{MP}\cdot\ve{AB}=0\): \(\;6(x-1)+2(y-2)=0\iff y=-3x+5\).</li>
+<li>\(\ve{AB}=(2,1,-2)\) e \(\ve{AC}=(1,2,2)\). O produto escalar é \(2+2-4=0\), logo o triângulo é retângulo em \(A\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.7</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o ângulo de duas retas, o trabalho de uma força e a justificação da relação entre o produto escalar e o ângulo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="angulo-retas" data-title="Ângulo de duas retas" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Ângulo de duas retas</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>O <b>ângulo de duas retas</b> é o menor dos ângulos que elas formam: está sempre entre \(0^\circ\) e \(90^\circ\).</p>
+</div>
+<div class="box teo step"><span class="k">Fórmula</span>
+<p>Se \(\vec r\) e \(\vec s\) são vetores diretores das duas retas:</p>
+\[\cos\theta=\frac{|\vec r\cdot\vec s|}{\norm{\vec r}\cdot\norm{\vec s}}\]
+<p>O valor absoluto garante que o cosseno não é negativo e, por isso, que o ângulo não é obtuso.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Retas \(r:\;y=2x+1\) e \(s:\;y=-3x+4\), com \(\vec r(1,2)\) e \(\vec s(1,-3)\):</p>
+<p class="step">\(\cos\theta=\dfrac{|1\cdot1+2\cdot(-3)|}{\sqrt5\cdot\sqrt{10}}=\dfrac{|-5|}{\sqrt{50}}=\dfrac{\sqrt2}{2}\)</p>
+<p class="step">O ângulo das duas retas é \(45^\circ\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="angr" style="--plw:54vh" role="img" aria-label="Duas retas concorrentes e o menor ângulo entre elas"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-angr" data-title="Exercício aleatório: ângulo de duas retas" data-sec="Explorar em casa" data-w="exangr">
+<div class="wrap">
+  <h2>Exercício aleatório: ângulo de duas retas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">De \(y=mx+b\) tira-se o vetor diretor \((1,m)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-trabalho" data-title="Aplicação: trabalho de uma força" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: trabalho de uma força</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma pessoa puxa uma mala com rodas com uma força de \(50\) N, aplicada segundo um ângulo de \(60^\circ\) com o chão, ao longo de \(200\) m. O trabalho da força é o produto escalar da força pelo deslocamento. Calcule-o e compare com o caso de um ângulo de \(30^\circ\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Com \(60^\circ\)</span>
+<p class="step">\(W=\vec F\cdot\vec d=\norm{\vec F}\cdot\norm{\vec d}\cdot\cos60^\circ\)</p>
+<p class="step">\(\phantom{W}=50\cdot200\cdot\dfrac12=5000\) joules</p>
+</div>
+<div class="box ex step"><span class="k">Com \(30^\circ\)</span>
+<p class="step">\(W=50\cdot200\cdot\dfrac{\sqrt3}{2}\approx8660\) joules</p>
+</div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>Só conta a parte da força que aponta na direção do movimento, \(\norm{\vec F}\cos\theta\). Uma força perpendicular ao deslocamento tem produto escalar \(0\): não realiza trabalho.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 420 300" data-fig="mala" style="--grh:44vh" role="img" aria-label="Uma força inclinada sobre uma mala que se desloca na horizontal"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-angulo" data-title="Demonstração: produto escalar e ângulo" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: produto escalar e ângulo</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Justificar que \(u_1v_1+u_2v_2=\norm{\vec u}\,\norm{\vec v}\cos\theta\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever os vetores com o seno e o cosseno</span>
+<p>Se \(\vec u\) faz um ângulo \(a\) com o semieixo positivo \(Ox\) e \(\vec v\) faz um ângulo \(b\):</p>
+<p class="step">\(\vec u=(\norm{\vec u}\cos a,\;\norm{\vec u}\sin a)\)</p>
+<p class="step">\(\vec v=(\norm{\vec v}\cos b,\;\norm{\vec v}\sin b)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: calcular com as coordenadas</span>
+<p class="step">\(u_1v_1+u_2v_2=\norm{\vec u}\,\norm{\vec v}(\cos a\cos b+\sin a\sin b)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: <a href="../trigonometria/index.html#formulas-soma">cosseno da diferença</a></span>
+<p>O parêntese é \(\cos(a-b)\), e \(a-b\) é o ângulo \(\theta\) dos dois vetores (ou o simétrico, que tem o mesmo cosseno):</p>
+<p class="step">\(u_1v_1+u_2v_2=\norm{\vec u}\,\norm{\vec v}\cos\theta\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="demoang" style="--plw:52vh" role="img" aria-label="Os vetores u e v e os ângulos a e b que fazem com o eixo Ox"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const setaV=(P,x,y,l,c,par)=>{T(par||P.dyn,x,y,l,'m',{style:'fill:'+K[c]+';font-size:21px'});S('path',{d:'M'+x+' '+(y-14)+'h10m-3.5 -3l3.5 3l-3.5 3',style:'fill:none;stroke:'+K[c]+';stroke-width:1.4'},par||P.dyn)};
+const arco=(P,c,a,b,r,cor,par)=>{const q=[];for(let i=0;i<=30;i++){const t=(a+(b-a)*i/30);q.push([c[0]+r/P.U*Math.cos(t),c[1]+r/P.U*Math.sin(t)])}P.path(q,L_(cor,2),par)};
+const YV=(r,b)=>r[0]===0?null:0;
+FIGS.incl=s=>{const P=Plano(s,[-3,5,-2,6]);P.reta(1.5,1,LT);const c=[-2/3,0],a=Math.atan(1.5);arco(P,c,0,a,40,'rx');P.txt(c,'α',K.rx,44,-14);const g=gStep(P.dyn);P.seg([1,2.5],[2,2.5],L_('az',3),g);P.seg([2,2.5],[2,4],L_('vd',3),g);P.txt([1.5,2.5],'1',K.az,-4,20,g);P.txt([2,3.2],'m',K.vd,8,6,g);arco(P,[1,2.5],0,a,22,'rx',g)};
+FIGS.pesc=s=>{const P=Plano(s,[-2,6,-3,5]),u=[3,-2],v=[4,4];P.arrow([0,0],u,K.az,3.6,'');P.arrow([0,0],v,K.lr,3.6,'');setaV(P,P.X(3)+8,P.Y(-2)+8,'u','az');setaV(P,P.X(4)+4,P.Y(4)+2,'v','lr');P.arc(Math.atan2(-2,3),Math.PI/4,38,K.rx);P.txt([0,0],'θ',K.rx,48,-2)};
+W.pexp={init(s){const P=Plano($('svg.pl',s),[-5,5,-5,5]),o=$('[data-out=leit]',s);let u=[3,1],v=[1,3];
+  function d(){P.clear();const O=[0,0],p=iDot(u,v),c=p>0?'vd':p<0?'vm':'rx',a=Math.atan2(u[1],u[0]),b=Math.atan2(v[1],v[0]);let D=b-a;while(D>Math.PI)D-=2*Math.PI;while(D<=-Math.PI)D+=2*Math.PI;if(iDot(u,u)&&iDot(v,v))D>=0?P.arc(a,a+D,36,K[c]):P.arc(a+D,a,36,K[c]);if(p===0&&iDot(u,u)&&iDot(v,v))P.right(O,u,v,K.rx);P.arrow(O,u,K.az,3.6,'');P.arrow(O,v,K.lr,3.6,'');[[u,'u','az'],[v,'v','lr']].forEach(([q,l,k])=>{const L=Math.hypot(...q)||1;setaV(P,P.X(q[0])+q[0]/L*20-6,P.Y(q[1])-q[1]/L*20+8,l,k)});P.handle(u);P.handle(v);
+    const nu=iDot(u,u),nv=iDot(v,v);if(!nu||!nv){setTeX(o,BX('def','Vetor nulo','<p>Um dos vetores é nulo: o produto escalar é $0$ e não há ângulo.</p>'));return}const A=angInfo(Q(p),Q(nu),Q(nv));
+    setTeX(o,BX('def','Produto escalar',H`<p>$\vec u\cdot\vec v=${cor2(0,u[0])}\cdot ${cor2(0,v[0])}+${cor2(1,u[1])}\cdot ${cor2(1,v[1])}=${p}$</p><p>$\cos\theta=\dfrac{${p}}{\sqrt{${nu}}\cdot\sqrt{${nv}}}$, $\;\theta ${A.exact?'=':''}${degT(A)}$</p><p>O ângulo é <b class="c-${c}">${p>0?(A.deg<.01?'nulo: mesma direção e sentido':'agudo'):p===0?'reto: os vetores são perpendiculares':Math.abs(A.deg-180)<.01?'raso: sentidos contrários':'obtuso'}</b>.</p>`))}
+  const R=q=>q.map(x=>Math.round(clamp(x,-4,4)));dragPts(P,[{get:()=>u,set:q=>{u=R(q)}},{get:()=>v,set:q=>{v=R(q)}}],d);d()}};
+const angH=(p,nu,nv,ab)=>{const A=angInfo(Q(ab?Math.abs(p):p),Q(nu),Q(nv));const r=Math.sqrt(nu*nv);return[A.exact?trigT('cos',A.deg):Number.isInteger(r)?qT(Q(ab?Math.abs(p):p,r)):H`\frac{${ab?Math.abs(p):p}}{\sqrt{${nu*nv}}}`,A]};
+W.expe={init(s){exAleat(s,[['p','Produto escalar'],['a','Ângulo'],['n','A partir das normas']],tp=>{
+  if(tp==='n'){const a=entre(2,8),b=entre(2,8),g=pick([30,45,60,120,135,150]),c=trigT('cos',g),v=a*b*trigV('cos',g),rs={30:H`${a*b/2===(a*b/2|0)?a*b/2:H`\frac{${a*b}}{2}`}\sqrt3`,45:H`${a*b/2===(a*b/2|0)?a*b/2:H`\frac{${a*b}}{2}`}\sqrt2`,60:qT(Q(a*b,2))}[g>90?180-g:g].replace(/^1\\/,'\\');return{en:H`<p>Calcule $\vec u\cdot\vec v$, sabendo que $\norm{\vec u}=${a}$, $\norm{\vec v}=${b}$ e que o ângulo dos dois vetores é $${g}^\circ$.</p>`,h:XS('1. Relação com o ângulo',H`$\vec u\cdot\vec v=\norm{\vec u}\cdot\norm{\vec v}\cdot\cos\theta=${a}\cdot ${b}\cdot\cos ${g}^\circ$`)+XS('2. Valor do cosseno',H`$\cos ${g}^\circ=${c}$`)+XS('Resultado',H`$\vec u\cdot\vec v=${v<0?'-':''}${rs}${g%60?H`\approx ${dT(v,1)}`:''}$`,true)}}
+  let u,v;if(tp==='a'){const L=[[[2,1],[1,3]],[[3,1],[1,2]],[[1,2],[-3,1]],[[1,0],[-2,2]],[[3,-1],[2,1]],[[2,3],[-5,1]],[[4,1],[3,5]],[[1,-3],[2,-1]],[[1,1],[3,0]],[[-2,1],[1,-3]],[[3,2],[1,5]]];[u,v]=pick(L).map(x=>x.slice());const k=pick([1,1,2,-1]);if(rnd(2)){u=[u[1],u[0]];v=[v[1],v[0]]}u=u.map(x=>x*k);v=v.map(x=>x*pick([1])*k)}else{u=[entre(-7,7),entre(-7,7)];v=[entre(-7,7),entre(-7,7)];if(!u.some(x=>x)||!v.some(x=>x))return null}
+  const p=iDot(u,v),nu=iDot(u,u),nv=iDot(v,v);const pas=XS('1. Produto escalar',H`$\vec u\cdot\vec v=${cor2(0,u[0])}\cdot ${cor2(0,v[0])}+${cor2(1,u[1])}\cdot ${cor2(1,v[1])}=${u[0]*v[0]}${sg(u[1]*v[1])||'+0'}=${p}$`);
+  if(tp==='p')return{en:H`<p>Calcule $\vec u\cdot\vec v$ e diga se o ângulo dos vetores é agudo, reto ou obtuso:</p>$$\vec u${pcT(u)}\qquad\vec v${pcT(v)}$$`,h:pas+XS('Resultado',isPar(u,v)?H`$\vec u\cdot\vec v=${p}$. Os vetores são colineares: o ângulo é ${p>0?'nulo':'raso'}.`:H`$\vec u\cdot\vec v=${p}$: o ângulo é ${p>0?'agudo':p<0?'obtuso':'reto'}.`,true)};
+  const[c,A]=angH(p,nu,nv);return{en:H`<p>Determine o ângulo dos vetores</p>$$\vec u${pcT(u)}\qquad\vec v${pcT(v)}$$`,h:pas+XS('2. Normas',H`$\norm{\vec u}=\sqrt{${sqSumT(u)}}=${rootT(Q(nu))}$<br>$\norm{\vec v}=\sqrt{${sqSumT(v)}}=${rootT(Q(nv))}$`)+XS('3. Cosseno',H`$$\cos\theta=\frac{${p}}{\sqrt{${nu}}\cdot\sqrt{${nv}}}=${c}$$`)+XS('Resultado',H`$\theta ${A.exact?'=':''}${degT(A)}$`,true)}})}};
+FIGS.perp=s=>{const P=Plano(s,[-4,5,-3,6]);P.reta(2,1,L_('az',2.8));P.reta(-.5,3,L_('lr',2.8));P.right([.8,2.6],[1,2],[2,-1],K.ink);P.arrow([.8,2.6],[1.8,4.6],K.az,4,'');P.arrow([.8,2.6],[2.8,1.6],K.lr,4,'');P.txt([1.8,4.6],'(1, 2)',K.az,10,4);P.txt([2.8,1.6],'(2, −1)',K.lr,-34,30)};
+W.experp={init(s){exAleat(s,[['e','Perpendicular'],['a','Paralela'],['c','Classificar']],tp=>{const m=Q(nz(-4,4),pick([1,1,2,3])),b=entre(-6,6);
+  if(tp==='c'){const t=rnd(3),m2=t===0?m:t===1?qn(qdiv(Q(1),m)):Q(nz(-4,4),pick([1,2]));if(t===2&&(qeq(m,m2)||qeq(qmul(m,m2),Q(-1))))return null;const b2=b+nz(-4,4),p=qmul(m,m2);return{en:H`<p>As retas são paralelas, perpendiculares ou nem uma coisa nem outra?</p>$$r:\;y=${retaT(m,b)}\qquad s:\;y=${retaT(m2,b2)}$$`,h:XS('1. Comparar os declives',H`$m_r=${qT(m)}\;$ e $\;m_s=${qT(m2)}$`)+XS('2. Calcular o produto',H`$m_r\cdot m_s=${qT(p)}$`)+XS('Resultado',t===0?'Os declives são iguais e as ordenadas na origem são diferentes: são estritamente paralelas.':t===1?'O produto dos declives é $-1$: são perpendiculares.':'Os declives não são iguais e o produto não é $-1$: são concorrentes, mas não perpendiculares.',true)}}
+  const m2=tp==='e'?qn(qdiv(Q(1),m)):m,b2=entre(-6,6),x=m2.d*nz(-3,3),y=m2.n*x/m2.d+b2;if(Math.abs(y)>12||tp==='a'&&b2===b)return null;return{en:H`<p>Determine a equação reduzida da reta que passa em $P${pcT([x,y])}$ e é ${tp==='e'?'perpendicular':'paralela'} a</p>$$y=${retaT(m,b)}$$`,h:XS('1. Declive',tp==='e'?H`O declive da reta dada é $${qT(m)}$. O da perpendicular é o simétrico do inverso: $${qT(m2)}$.`:H`O declive é o mesmo: $${qT(m2)}$.`)+XS('2. Ordenada na origem',H`$${y}=${ppT(m2)}\cdot ${ppT(x)}+b\iff b=${b2}$`)+XS('Resultado',H`$$y=${retaT(m2,b2)}$$`,true)}})}};
+FIGS.angr=s=>{const P=Plano(s,[-3,5,-2,6]);P.reta(2,1,L_('az',2.8));P.reta(-3,4,L_('lr',2.8));const c=[.6,2.2];arco(P,c,Math.atan(2),Math.PI-Math.atan(3),40,'rx');P.txt([.6,2.2],'45°',K.rx,-16,-48);P.txt([1.9,4.8],'r',K.az,10,8);P.txt([-.1,4.3],'s',K.lr,-20,0);P.dot(c,K.ink,4)};
+W.exangr={init(s){exAleat(s,null,()=>{const L=[[[1,2],[1,-3]],[[1,3],[2,1]],[[3,1],[2,-1]],[[1,1],[1,0]],[[4,1],[5,-3]],[[1,4],[3,-1]],[[2,3],[1,-2]],[[1,5],[3,2]],[[1,-1],[2,3]],[[5,2],[2,-5]]];let[u,v]=pick(L).map(x=>x.slice());if(rnd(2)){u=[u[0],-u[1]];v=[v[0],-v[1]]}const mk=w=>retaT(Q(w[1],w[0]),entre(-4,4)),p=iDot(u,v),nu=iDot(u,u),nv=iDot(v,v),[c,A]=angH(p,nu,nv,true),dv=(w,n)=>H`$\vec ${n}(1,${qT(Q(w[1],w[0]))})${w[0]>1?H`$, ou $${pT(w)}`:''}$`;
+  return{en:H`<p>Determine o ângulo das retas</p>$$r:\;y=${mk(u)}\qquad s:\;y=${mk(v)}$$`,h:XS('1. Vetores diretores',dv(u,'r')+' e '+dv(v,'s'))+XS('2. Produto escalar e normas',H`$${pT(u)}\cdot ${pT(v)}=${p}$<br>As normas são $${rootT(Q(nu))}$ e $${rootT(Q(nv))}$.`)+XS('3. Cosseno',H`$$\cos\theta=\frac{|${p}|}{\sqrt{${nu}}\cdot\sqrt{${nv}}}=${c}$$`)+XS('Resultado',H`O ângulo das duas retas é $${A.exact?'':''}${degT(A)}$.${p===0?' São perpendiculares.':''}`,true)}})}};
+FIGS.tang=s=>{const P=Plano(s,[-5,9,-4,10],{semNum:true}),C=[1,2],A=[4,6];P.circ(C,5,L_('tq',2.6));P.reta(-.75,9,L_('lr',2.8));P.arrow(A,C,K.az,3.4,'');P.right(A,[-3,-4],[-4,3],K.ink);const g=gStep(P.dyn);P.arrow(A,[0,9],K.rx,3.4,'',g);P.pt([0,9],'P',K.rx,-6,-12,g);P.pt(C,'C',K.ink,-22,14);P.pt(A,'A',K.ink,8,-8)};
+W.extang={init(s){exAleat(s,null,()=>{const C=[entre(-4,4),entre(-4,4)],d=pick([[3,4],[4,3],[1,2],[2,1],[1,3],[3,1],[2,2],[1,1],[4,2],[2,4],[1,4]]).map(x=>x*pick([1,-1])),A=[C[0]+d[0],C[1]+d[1]],n=iDot(d,d),w=[-d[0],-d[1]],m=Q(-d[0],d[1]),b=qsub(Q(A[1]),qmul(m,Q(A[0]))),k=-(w[0]*A[0]+w[1]*A[1]);if(b.d>1&&Math.random()<.7)return null;
+  return{en:H`<p>Determine a equação reduzida da reta tangente à circunferência no ponto $A${pcT(A)}$:</p>$$${xmp(C[0])}^2+${xmp(C[1],'y')}^2=${n}$$`,h:XS('1. Centro e vetores',H`$C${pT(C)}$<br>$\ve{AC}=C-A=${pcT(w)}$<br>$\ve{AP}=(${xm(A[0])},\;${xm(A[1],'y')})$`)+XS('2. Produto escalar igual a 0',H`$${ppT(w[0])}\cdot ${xmp(A[0])}+${ppT(w[1])}\cdot ${xmp(A[1],'y')}=0$<br>$${lcT([w[0],w[1],k],['x','y',''])}=0$`)+XS('3. Isolar y',H`$${co(w[1])}y=${lcT([-w[0],-k],['x',''])}\iff y=${retaT(m,b)}$`)+XS('Resultado',H`$$y=${retaT(m,b)}$$<span class="small">Verificação em $A$: $${ppT(m)}\cdot ${ppT(A[0])}${sg(b)}=${A[1]}$</span>`,true)}})}};
+W.expe3={init(s){exAleat(s,[['a','Ângulo'],['m','Perpendicularidade'],['t','Triângulo']],tp=>{const V=()=>[entre(-4,4),entre(-4,4),entre(-4,4)];
+  if(tp==='a'){const u=pick([[1,2,2],[2,-1,2],[2,3,6],[0,3,4],[1,0,1],[1,1,0],[2,2,1],[1,-1,0]]).slice(),v=pick([[2,1,-2],[3,0,4],[0,1,1],[-2,2,1],[1,4,8],[1,0,-1],[6,2,3]]).slice();const p=iDot(u,v),nu=iDot(u,u),nv=iDot(v,v);if(isPar(u,v))return null;const[c,A]=angH(p,nu,nv);return{en:H`<p>Determine o ângulo dos vetores</p>$$\vec u${pcT(u)}\quad\vec v${pcT(v)}$$`,h:XS('1. Produto escalar',H`$\vec u\cdot\vec v=${prodSumT(u,v)}=${p}$`)+XS('2. Normas',H`$\norm{\vec u}=${rootT(Q(nu))}\;$ e $\;\norm{\vec v}=${rootT(Q(nv))}$`)+XS('3. Cosseno',H`$$\cos\theta=\frac{${p}}{\sqrt{${nu}}\cdot\sqrt{${nv}}}=${c}$$`)+XS('Resultado',H`$\theta ${A.exact?'=':''}${degT(A)}$${p===0?': os vetores são perpendiculares.':''}`,true)}}
+  if(tp==='m'){const u=V(),v=V(),i=rnd(3);if(!v[i])return null;const r=[0,1,2].filter(j=>j!==i).reduce((t,j)=>t+u[j]*v[j],0);if(r%v[i]||Math.abs(r/v[i])>9||!r)return null;const m=-r/v[i],L=u.map((x,j)=>j===i?'m':x);u[i]=m;return{en:H`<p>Determine $m$ de forma que os vetores sejam perpendiculares:</p>$$\vec u(${L.join(',')})\quad\vec v${pT(v)}$$`,h:XS('1. Condição',H`$\vec u\cdot\vec v=0$<br>$${L.map((x,j)=>(j===i?'m':ppT(x))+H`\cdot ${ppT(v[j])}`).join('+')}=0$`)+XS('2. Resolver',H`$${lcT([v[i],r],['m',''])}=0\iff m=${m}$`)+XS('Resultado',H`$m=${m}$`,true)}}
+  const A=V(),t=rnd(2);let p=V(),q=V();if(t){const L=pick([[[1,2,2],[2,1,-2]],[[2,1,0],[-1,2,3]],[[1,1,1],[2,-1,-1]],[[3,0,1],[1,2,-3]],[[1,-1,2],[4,2,-1]]]);[p,q]=L}if(isPar(p,q)||!p.some(x=>x)||!q.some(x=>x))return null;const B=A.map((x,i)=>x+p[i]),C=A.map((x,i)=>x+q[i]),k=iDot(p,q);return{en:H`<p>O triângulo de vértices $A${pT(A)}$, $B${pT(B)}$ e $C${pT(C)}$ é retângulo em $A$?</p>`,h:XS('1. Vetores com origem em A',H`$\ve{AB}=${pT(p)}\;$ e $\;\ve{AC}=${pT(q)}$`)+XS('2. Produto escalar',H`$\ve{AB}\cdot\ve{AC}=${prodSumT(p,q)}=${k}$`)+XS('Resultado',k===0?'O produto escalar é $0$: o ângulo em $A$ é reto e o triângulo é retângulo em $A$.':H`O produto escalar não é $0$: o ângulo em $A$ é ${k>0?'agudo':'obtuso'}, e o triângulo não é retângulo em $A$.`,true)}})}};
+MCQS.pe=[
+  [H`$(2,-3)\cdot(4,1)$ é igual a…`,'$5$',['$(8,-3)$','$11$','$-10$'],H`$2\cdot4+(-3)\cdot1=8-3=5$. O resultado é um número.`],
+  [H`Uma reta tem inclinação $120^\circ$. O seu declive é…`,H`$-\sqrt3$`,[H`$\sqrt3$`,H`$-\frac12$`,H`$-\frac{\sqrt3}{3}$`],H`$\tan120^\circ=-\tan60^\circ=-\sqrt3$.`],
+  [H`O declive de uma reta perpendicular a $y=-\frac23x+1$ é…`,H`$\frac32$`,[H`$\frac23$`,H`$-\frac32$`,H`$-\frac23$`],H`É o simétrico do inverso: $-\frac23\cdot\frac32=-1$.`],
+  [H`Qual destes vetores é perpendicular a $(3,-4)$?`,'$(4,3)$',['$(-3,4)$','$(4,-3)$','$(3,4)$'],H`$3\cdot4+(-4)\cdot3=0$.`],
+  [H`$\vec u\cdot\vec v=-5$. O ângulo dos vetores é…`,'obtuso ou raso',['agudo','reto','nulo'],H`O produto escalar tem o sinal de $\cos\theta$. Se é negativo, o ângulo é maior do que $90^\circ$.`],
+  [H`A tangente em $A$ a uma circunferência de centro $C$ é perpendicular…`,'à reta $AC$',['ao eixo $Ox$','ao vetor $\\ve{OA}$','a todas as cordas'],H`A tangente é perpendicular ao raio no ponto de tangência.`]];
+FIGS.mala=s=>{const g=S('g',{},s),L=(a,b,c,d,k,w)=>S('line',{x1:a,y1:b,x2:c,y2:d,style:L_(k,w)},g);S('line',{x1:10,y1:250,x2:410,y2:250,style:'stroke:var(--muted);stroke-width:1.4'},g);S('rect',{x:60,y:170,width:84,height:66,rx:8,style:'fill:var(--teal);fill-opacity:.14;stroke:var(--teal);stroke-width:2.2'},g);[80,124].forEach(x=>S('circle',{cx:x,cy:243,r:7,style:'fill:var(--ink)'},g));
+  const st=(x1,y1,x2,y2,c)=>{const d=Math.hypot(x2-x1,y2-y1),u=[(x2-x1)/d,(y2-y1)/d];L(x1,y1,x2-u[0]*9,y2-u[1]*9,c,4);arrowAt(S('path',{d:AH,style:'fill:'+K[c]},g),x2,y2,Math.atan2(u[1],u[0])*180/Math.PI)};const x=144,y=182,r=140;st(x,y,x+r*.5,y-r*.866,'lr');st(x,y,x+230,y,'az');S('line',{x1:x+r*.5,y1:y-r*.866,x2:x+r*.5,y2:y,style:L_('cz',1.6,'5 4')},g);L(x,y+6,x+r*.5,y+6,'vd',4.5);S('path',{d:'M'+(x+34)+' '+y+'A34 34 0 0 0 '+(x+17)+' '+(y-29.4),style:L_('rx',2)},g);T(g,x+38,y-14,'60°','',{style:'fill:'+K.rx+';font-size:16px;font-weight:600'});T(g,x+r*.5+8,y-r*.866+4,'força','',{style:'fill:'+K.lr+';font-size:16px;font-weight:600'});T(g,x+150,y-10,'deslocamento','',{style:'fill:'+K.az+';font-size:16px;font-weight:600'});T(g,x+6,y+28,'parte útil','',{style:'fill:'+K.vd+';font-size:15px;font-weight:600'})};
+FIGS.demoang=s=>{const P=Plano(s,[-1,6,-1,6],{semNum:true}),u=[2,4.4],v=[4.8,1.8];P.arrow([0,0],u,K.az,3.6,'');P.arrow([0,0],v,K.lr,3.6,'');setaV(P,P.X(2)+10,P.Y(4.4)+4,'u','az');setaV(P,P.X(4.8)+4,P.Y(1.8)-4,'v','lr');P.arc(0,Math.atan2(1.8,4.8),92,K.lr);P.txt([0,0],'b',K.lr,98,-16);P.arc(0,Math.atan2(4.4,2),46,K.az);P.txt([0,0],'a',K.az,50,-26)};
+capaCenas({init:v=>Plano(v,[-5,5,-5,5],{semNum:true}),n:3,
+  leg:k=>[H`Ângulo agudo: $\vec u\cdot\vec v>0$`,H`Ângulo reto: $\vec u\cdot\vec v=0$`,H`Ângulo obtuso: $\vec u\cdot\vec v<0$`][k],dur:1300,
+  draw(P,k,u){P.clear();const A=[130,40,90],a=(A[k]+([40,90,130][k]-A[k])*(k===0?u:u))*Math.PI/180,b=20*Math.PI/180,U=[4*Math.cos(b),4*Math.sin(b)],g=b+a,V=[3.6*Math.cos(g),3.6*Math.sin(g)],c=k===0?'vd':k===1?'rx':'vm';P.arc(b,g,40,K[c]);P.arrow([0,0],U,K.az,4,'');P.arrow([0,0],V,K.lr,4,'');setaV(P,P.X(U[0])+6,P.Y(U[1])+4,'u','az');setaV(P,P.X(V[0])-6,P.Y(V[1])-14,'v','lr')}});
+
+start();
+</script>
+</body>
+</html>

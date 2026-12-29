@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: sistemas de duas equações, posição relativa de retas, fórmula resolvente e interseção de uma reta com uma circunferência. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>3. Sistemas e posição relativa de retas · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Geometria e Trigonometria</p>
+      <h1>Sistemas e posição relativa de retas</h1>
+      <p class="lead">Encontrar os pontos em que duas retas se cruzam e os pontos em que uma reta corta uma circunferência.</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-sis"><span><b>Sistemas de duas equações</b><span class="small muted">Solução de um sistema e método de substituição.</span></span></li>
+      <li data-go="sec-pos"><span><b>Posição relativa de duas retas</b><span class="small muted">Retas concorrentes, paralelas e coincidentes.</span></span></li>
+      <li data-go="sec-eq2"><span><b>Equações do 2.º grau</b><span class="small muted">Fórmula resolvente e número de soluções.</span></span></li>
+      <li data-go="sec-int"><span><b>Interseção de uma reta com uma circunferência</b><span class="small muted">Dois pontos, um ponto ou nenhum.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Ponto de equilíbrio de um negócio e demonstração da fórmula resolvente.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#sec-reta">equação reduzida da reta</a>, <a href="../circunferencia-regioes/index.html#sec-circ">equação da circunferência</a> e <a href="../circunferencia-regioes/index.html#quadrado-binomio">quadrado da soma</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: SISTEMAS DE DUAS EQUAÇÕES -->
+<section class="slide secao" data-id="sec-sis" data-title="Sistemas de duas equações" data-sec="Sistemas de duas equações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 6</p>
+      <h1>Sistemas de duas equações</h1>
+      <p class="lead">Duas condições sobre os mesmos dois números. A solução tem de respeitar as duas ao mesmo tempo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sistema" data-title="Sistema de duas equações com duas incógnitas" data-sec="Sistemas de duas equações">
+<div class="wrap">
+  <h2>Sistema de duas equações com duas incógnitas</h2>
+<div class="cols mid">
+<div>
+<div class="box ideia"><span class="k">Situação</span>
+<p>Num museu, dois bilhetes de adulto e um de criança custam \(31\) €. Um bilhete de adulto e três de criança custam \(33\) €. Quanto custa cada bilhete?</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>Com \(x\) o preço do bilhete de adulto e \(y\) o de criança, as duas condições formam um <b>sistema</b>:</p>
+\[\begin{cases}\az{2x+y=31}\\\lr{x+3y=33}\end{cases}\]
+<p>Uma <b>solução</b> é um par \((x,y)\) que verifica as <b>duas</b> equações.</p>
+</div>
+<div class="box ex step"><span class="k">Verificar uma solução</span>
+<p>O par \((12,7)\) é solução:</p>
+<p class="step">\(\az{2\cdot12+7=31}\) e \(\lr{12+3\cdot7=33}\)</p>
+<p class="step">O par \((10,11)\) não é: \(\az{2\cdot10+11=31}\), mas \(\lr{10+3\cdot11=43\neq33}\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 420 340" data-fig="museu" style="--grh:54vh" role="img" aria-label="As duas retas do sistema, que se cruzam no ponto (12, 7)"></svg>
+<div class="box nota step"><span class="k">Interpretação geométrica</span>
+<p>Cada equação representa uma reta. A solução é o <b>ponto de interseção</b> das duas retas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="substituicao" data-title="Exemplo: método de substituição" data-sec="Sistemas de duas equações">
+<div class="wrap">
+  <h2>Exemplo: método de substituição</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva o sistema \(\begin{cases}x+2y=4\\3x-y=5\end{cases}\)</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: isolar uma incógnita</span>
+<p>Escolhemos a mais fácil de isolar, o \(x\) da primeira equação:</p>
+\[\az{x=4-2y}\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: substituir na outra equação</span>
+<p class="step">\(3(\az{4-2y})-y=5\)</p>
+<p class="step">\(12-6y-y=5\)</p>
+<p class="step">\(-7y=-7\iff\lr{y=1}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: calcular a outra incógnita</span>
+\[x=4-2\cdot\lr{1}=2\]
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>A solução do sistema é o par \((2,1)\).</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>Nas equações iniciais: \(2+2\cdot1=4\) e \(3\cdot2-1=5\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Ao substituir, use <b>parênteses</b>: o \(3\) multiplica os dois termos de \(4-2y\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-sis" data-title="Exercício aleatório: resolver um sistema" data-sec="Sistemas de duas equações" data-w="exsis">
+<div class="wrap">
+  <h2>Exercício aleatório: resolver um sistema</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Isole primeiro a incógnita que tem coeficiente \(1\) ou \(-1\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: POSIÇÃO RELATIVA DE DUAS RETAS -->
+<section class="slide secao" data-id="sec-pos" data-title="Posição relativa de duas retas" data-sec="Posição relativa de duas retas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 6</p>
+      <h1>Posição relativa de duas retas</h1>
+      <p class="lead">Duas retas do plano podem ter um ponto em comum, nenhum ou todos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="posicoes" data-title="Posições relativas de duas retas no plano" data-sec="Posição relativa de duas retas">
+<div class="wrap">
+  <h2>Posições relativas de duas retas no plano</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Retas concorrentes</span>
+<p>Têm <b>um</b> ponto comum. Os declives são <b>diferentes</b>. O sistema tem uma só solução.</p>
+</div>
+<div class="box def step"><span class="k">Retas estritamente paralelas</span>
+<p><b>Não</b> têm pontos comuns. Têm o <b>mesmo declive</b> e ordenadas na origem <b>diferentes</b>. O sistema não tem solução: é <b>impossível</b>.</p>
+</div>
+<div class="box def step"><span class="k">Retas coincidentes</span>
+<p>São a <b>mesma reta</b>, escrita de duas maneiras. O declive e a ordenada na origem são <b>iguais</b>. O sistema tem uma infinidade de soluções: é <b>indeterminado</b>.</p>
+</div>
+</div>
+<div>
+<div class="cols3" style="gap:.6em"><div><svg class="pl" viewBox="0 0 400 400" data-fig="posA" role="img" aria-label="Duas retas concorrentes"></svg><p class="small muted centro">concorrentes</p></div><div><svg class="pl" viewBox="0 0 400 400" data-fig="posB" role="img" aria-label="Duas retas paralelas"></svg><p class="small muted centro">paralelas</p></div><div><svg class="pl" viewBox="0 0 400 400" data-fig="posC" role="img" aria-label="Duas retas coincidentes"></svg><p class="small muted centro">coincidentes</p></div></div>
+<div class="box nota step"><span class="k">Como classificar</span>
+<p>Escreva as duas equações na forma reduzida, \(y=\vd{m}x+\rx{b}\), e compare primeiro os declives e depois as ordenadas na origem.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="posicao-exemplo" data-title="Exemplo: posição relativa de duas retas" data-sec="Posição relativa de duas retas">
+<div class="wrap">
+  <h2>Exemplo: posição relativa de duas retas</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Indique a posição relativa das retas \(r:\;2x+y=5\) e \(s:\;6x+3y=-3\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: equações reduzidas</span>
+<p class="step">\(r\): \(\;y=\vd{-2}x+\rx{5}\)</p>
+<p class="step">\(s\): \(\;3y=-6x-3\iff y=\vd{-2}x\rx{-1}\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: comparar</span>
+<p>Os declives são iguais (\(\vd{-2}\)) e as ordenadas na origem são diferentes (\(\rx{5}\) e \(\rx{-1}\)). As retas são <b>estritamente paralelas</b>.</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">O que acontece no sistema</span>
+<p>Se tentarmos resolver o sistema por substituição, com \(y=-2x+5\):</p>
+<p class="step">\(6x+3(-2x+5)=-3\)</p>
+<p class="step">\(6x-6x+15=-3\)</p>
+<p class="step">\(0x=-18\)</p>
+<p class="step">Nenhum número multiplicado por \(0\) dá \(-18\). O sistema é impossível.</p>
+</div>
+<div class="box nota step"><span class="k">Quando aparece \(0x=0\)</span>
+<p>Todos os valores de \(x\) servem. O sistema é indeterminado e as retas são coincidentes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="posicao-explorar" data-title="Explorar: posição relativa de duas retas" data-sec="Posição relativa de duas retas" data-w="posexp">
+<div class="wrap">
+  <h2>Explorar: posição relativa de duas retas</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:56vh" role="img" aria-label="Uma reta fixa e uma reta que muda com os cursores"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6.5em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>A reta azul é fixa: \(\az{y=\frac12x+1}\). Os cursores mudam o declive \(m\) e a ordenada na origem \(b\) da reta laranja.</p>
+</div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Torne as retas paralelas. Que cursor teve de acertar?</li>
+<li>Agora torne-as coincidentes.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-pos" data-title="Exercício aleatório: posição relativa" data-sec="Posição relativa de duas retas" data-w="banco" data-set="pos">
+<div class="wrap">
+  <h2>Exercício aleatório: posição relativa</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:5em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Escreva cada equação na forma \(y=mx+b\).</li>
+<li>Declives diferentes: concorrentes.</li>
+<li>Declives iguais: compare as ordenadas na origem.</li>
+</ol>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: EQUAÇÕES DO 2.º GRAU -->
+<section class="slide secao" data-id="sec-eq2" data-title="Equações do 2.º grau" data-sec="Equações do 2.º grau">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 6</p>
+      <h1>Equações do 2.º grau</h1>
+      <p class="lead">Para cortar uma circunferência com uma reta é preciso resolver uma equação com \(x^2\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="formula-resolvente" data-title="Fórmula resolvente" data-sec="Equações do 2.º grau">
+<div class="wrap">
+  <h2>Fórmula resolvente</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Equação do 2.º grau</span>
+<p>É uma equação que se pode escrever na forma</p>
+\[\az{a}x^2+\lr{b}x+\vd{c}=0,\qquad \az{a}\neq0\]
+</div>
+<div class="box teo step"><span class="k">Fórmula resolvente</span>
+\[x=\frac{-\lr{b}\pm\sqrt{\lr{b}^2-4\az{a}\vd{c}}}{2\az{a}}\]
+<p>O símbolo \(\pm\) indica dois cálculos: um com \(+\) e outro com \(-\).</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Número de soluções</span>
+<p>O número \(\Delta=\lr{b}^2-4\az{a}\vd{c}\), que está dentro da raiz, chama-se <b>binómio discriminante</b>:</p>
+<ul>
+<li>\(\Delta\gt 0\): <b>duas</b> soluções;</li>
+<li>\(\Delta=0\): <b>uma</b> solução;</li>
+<li>\(\Delta\lt 0\): <b>nenhuma</b> solução real, porque não há raiz quadrada de um número negativo.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Antes de aplicar a fórmula, passe tudo para o primeiro membro, de forma a ter \(0\) no segundo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq2-exemplo" data-title="Exemplo: resolver uma equação do 2.º grau" data-sec="Equações do 2.º grau">
+<div class="wrap">
+  <h2>Exemplo: resolver uma equação do 2.º grau</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva a equação \(2x^2-7x=-3\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: escrever na forma \(ax^2+bx+c=0\)</span>
+\[2x^2-7x+3=0\]
+<p>com \(\az{a=2}\), \(\lr{b=-7}\) e \(\vd{c=3}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar a fórmula</span>
+\[x=\frac{7\pm\sqrt{(-7)^2-4\cdot2\cdot3}}{2\cdot2}=\frac{7\pm\sqrt{25}}{4}\]
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: as duas soluções</span>
+<p class="step">Com \(-\): \(\;x=\dfrac{7-5}{4}=\dfrac{2}{4}=\dfrac12\)</p>
+<p class="step">Com \(+\): \(\;x=\dfrac{7+5}{4}=\dfrac{12}{4}=3\)</p>
+<p class="step">Logo \(x=\dfrac12\;\lor\;x=3\).</p>
+</div>
+<div class="box nota step"><span class="k">Equações que dispensam a fórmula</span>
+<ul>
+<li>Sem o termo em \(x\): \(\;x^2-9=0\iff x^2=9\iff x=-3\;\lor\;x=3\)</li>
+<li>Sem o termo independente: \(\;x^2-5x=0\iff x(x-5)=0\iff x=0\;\lor\;x=5\)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-eq2" data-title="Exercício aleatório: equações do 2.º grau" data-sec="Equações do 2.º grau" data-w="exeq2">
+<div class="wrap">
+  <h2>Exercício aleatório: equações do 2.º grau</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece por identificar \(a\), \(b\) e \(c\), com os sinais.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: INTERSEÇÃO DE UMA RETA COM UMA CIRCUNFERÊNCIA -->
+<section class="slide secao" data-id="sec-int" data-title="Interseção de uma reta com uma circunferência" data-sec="Interseção de uma reta com uma circunferência">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 6</p>
+      <h1>Interseção de uma reta com uma circunferência</h1>
+      <p class="lead">Substituindo a equação da reta na da circunferência obtém-se uma equação do 2.º grau.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-circ" data-title="Posição de uma reta em relação a uma circunferência" data-sec="Interseção de uma reta com uma circunferência">
+<div class="wrap">
+  <h2>Posição de uma reta em relação a uma circunferência</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Três casos</span>
+<ul>
+<li><b class="c-vd">Secante</b>: corta a circunferência em <b>dois</b> pontos (\(\Delta\gt 0\)).</li>
+<li><b class="c-lr">Tangente</b>: toca a circunferência em <b>um</b> só ponto (\(\Delta=0\)).</li>
+<li><b class="c-vm">Exterior</b>: <b>não</b> tem pontos comuns com ela (\(\Delta\lt 0\)).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">Passos</span>
+<ol>
+<li>Substituir o \(y\) (ou o \(x\)) da reta na equação da circunferência.</li>
+<li>Simplificar até obter uma equação do 2.º grau.</li>
+<li>Resolver a equação.</li>
+<li>Calcular a outra coordenada na equação da <b>reta</b>.</li>
+</ol>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="tres-casos" style="--plw:56vh" role="img" aria-label="Uma circunferência com uma reta secante, uma tangente e uma exterior"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="intersecao-exemplo" data-title="Exemplo: pontos de interseção" data-sec="Interseção de uma reta com uma circunferência">
+<div class="wrap">
+  <h2>Exemplo: pontos de interseção</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine os pontos de interseção da circunferência \(x^2+y^2=25\) com a reta \(y=x+1\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: substituir \(y\) por \(x+1\)</span>
+<p class="step">\(x^2+(x+1)^2=25\)</p>
+<p class="step">\(x^2+x^2+2x+1=25\)</p>
+<p class="step">\(2x^2+2x-24=0\)</p>
+<p class="step">\(x^2+x-12=0\;\) (dividindo por \(2\))</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: resolver</span>
+\[x=\frac{-1\pm\sqrt{1+48}}{2}=\frac{-1\pm7}{2}\]
+<p class="step">\(x=-4\;\lor\;x=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: calcular as ordenadas com \(y=x+1\)</span>
+<p class="step">\(x=-4\): \(\;y=-3\). \(\qquad x=3\): \(\;y=4\).</p>
+<p class="step">Os pontos são \((-4,-3)\) e \((3,4)\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="inters" style="--plw:54vh" role="img" aria-label="A circunferência de raio 5 e a reta y = x + 1"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="intersecao-explorar" data-title="Explorar: número de pontos de interseção" data-sec="Interseção de uma reta com uma circunferência" data-w="intexp">
+<div class="wrap">
+  <h2>Explorar: número de pontos de interseção</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:56vh" role="img" aria-label="Circunferência fixa e reta que sobe e desce com o cursor"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:10em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>A circunferência é \(x^2+y^2=8\) e a reta é \(y=x+b\). Mova o cursor \(b\) e compare o sinal de \(\Delta\) com o desenho.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-int" data-title="Exercício aleatório: reta e circunferência" data-sec="Interseção de uma reta com uma circunferência" data-w="exint">
+<div class="wrap">
+  <h2>Exercício aleatório: reta e circunferência</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">No fim, calcule \(y\) na equação da reta.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-int" data-title="Perguntas rápidas: sistemas e interseções" data-sec="Interseção de uma reta com uma circunferência" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: sistemas e interseções</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma solução de um sistema de duas equações?</div></div><div class="fc-b"><div>Um par \((x,y)\) que verifica as duas equações.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa geometricamente a solução?</div></div><div class="fc-b"><div>O ponto de interseção das duas retas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o primeiro passo do método de substituição?</div></div><div class="fc-b"><div>Isolar uma incógnita numa das equações.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que duas retas são concorrentes?</div></div><div class="fc-b"><div>Quando têm declives diferentes.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que duas retas são coincidentes?</div></div><div class="fc-b"><div>Quando têm o mesmo declive e a mesma ordenada na origem.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa obter \(0x=5\) num sistema?</div></div><div class="fc-b"><div>O sistema é impossível: as retas são estritamente paralelas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a fórmula resolvente?</div></div><div class="fc-b"><div>\(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o binómio discriminante?</div></div><div class="fc-b"><div>\(\Delta=b^2-4ac\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas soluções reais há se \(\Delta\lt 0\)?</div></div><div class="fc-b"><div>Nenhuma.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Resolva \(x^2=16\).</div></div><div class="fc-b"><div>\(x=-4\;\lor\;x=4\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma reta tangente a uma circunferência?</div></div><div class="fc-b"><div>Uma reta que tem um só ponto comum com ela.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que sinal tem \(\Delta\) se a reta é secante?</div></div><div class="fc-b"><div>Positivo: há dois pontos de interseção.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Sistemas</h3><div class="small">Isolar uma incógnita, substituir na outra equação, resolver e voltar atrás para obter a outra incógnita.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Posição relativa</h3><div class="small">Declives diferentes: concorrentes. Mesmo \(m\) e \(b\) diferentes: paralelas. Mesmo \(m\) e mesmo \(b\): coincidentes.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Fórmula resolvente</h3><div class="small">\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Discriminante</h3><div class="small">\(\Delta=b^2-4ac\). Se \(\Delta\gt 0\) há duas soluções, se \(\Delta=0\) há uma, se \(\Delta\lt 0\) não há soluções reais.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Reta e circunferência</h3><div class="small">Substituir a reta na circunferência e resolver a equação do 2.º grau.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Secante, tangente, exterior</h3><div class="small">Dois pontos, um ponto ou nenhum ponto em comum.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Sistemas</span>
+<p>Resolva os sistemas:</p>
+<ol class="al">
+<li>\(\begin{cases}x-3y=1\\2x+y=9\end{cases}\)</li>
+<li>\(\begin{cases}2x+y=1\\3x+2y=4\end{cases}\)</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">2. Posição relativa</span>
+<p>Indique a posição relativa das retas:</p>
+<ol class="al">
+<li>\(x-2y=4\;\) e \(\;y=\frac12x+3\)</li>
+<li>\(3x-y=2\;\) e \(\;6x-2y=4\)</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">3. Equações do 2.º grau</span>
+<p>Resolva: a) \(x^2-2x-15=0\); b) \(3x^2+x-2=0\); c) \(x^2+4=0\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Reta e circunferência</span>
+<p>Determine os pontos de interseção da circunferência \(x^2+y^2=10\) com a reta \(y=x+2\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \((4,1)\); b) \((-2,5)\)</li>
+<li>a) estritamente paralelas (\(m=\frac12\), \(b=-2\) e \(b=3\)); b) coincidentes (as duas são \(y=3x-2\))</li>
+<li>a) \(x=-3\;\lor\;x=5\); b) \(x=-1\;\lor\;x=\frac23\); c) impossível em \(\R\)</li>
+<li>\(x^2+2x-3=0\), logo \((-3,-1)\) e \((1,3)\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Interseção com os eixos</span>
+<p>Determine os pontos em que a circunferência \((x-2)^2+(y-1)^2=5\) corta os eixos coordenados.</p>
+</div>
+<div class="box erro"><span class="k">6. Reta tangente</span>
+<p>Mostre que a reta \(y=-x+2\) é tangente à circunferência \(x^2+y^2=2\) e indique o ponto de tangência.</p>
+</div>
+<div class="box erro"><span class="k">7. Parâmetro</span>
+<p>Determine \(k\) de forma que as retas \(y=(k-1)x+2\) e \(6x-2y=5\) sejam paralelas.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Contexto</span>
+<p>Uma empresa comprou \(20\) licenças de <i>software</i>, umas a \(30\) € e outras a \(45\) €, e gastou \(720\) €. Quantas licenças comprou de cada tipo?</p>
+</div>
+<div class="box erro"><span class="k">9. Circunferência fora da origem</span>
+<p>Determine os pontos de interseção da circunferência \((x-1)^2+(y+2)^2=8\) com a reta \(y=x-3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Eixo \(Ox\) (\(y=0\)): \((x-2)^2+1=5\iff(x-2)^2=4\iff x=0\;\lor\;x=4\). Eixo \(Oy\) (\(x=0\)): \(4+(y-1)^2=5\iff y=0\;\lor\;y=2\). Os pontos são \((0,0)\), \((4,0)\) e \((0,2)\).</li>
+<li>\(x^2+(-x+2)^2=2\iff2x^2-4x+2=0\), ou seja, \(x^2-2x+1=0\). Como \(\Delta=4-4=0\), há um só ponto comum: \(x=1\) e \(y=1\), ou seja, \((1,1)\).</li>
+<li>A segunda reta é \(y=3x-\frac52\). É preciso \(k-1=3\), logo \(k=4\).</li>
+<li>\(\begin{cases}x+y=20\\30x+45y=720\end{cases}\) De \(x=20-y\) vem \(600-30y+45y=720\iff15y=120\iff y=8\). São \(12\) licenças a \(30\) € e \(8\) a \(45\) €.</li>
+<li>\((x-1)^2+(x-3+2)^2=8\iff2(x-1)^2=8\). Então \((x-1)^2=4\), ou seja, \(x=-1\;\lor\;x=3\). Os pontos são \((-1,-4)\) e \((3,0)\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.6</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: um problema de custos e receitas e a origem da fórmula resolvente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-equilibrio" data-title="Aplicação: ponto de equilíbrio de um negócio" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: ponto de equilíbrio de um negócio</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma pequena empresa tem custos fixos de \(1200\) € por mês e gasta \(8\) € por cada peça que produz. Vende cada peça a \(20\) €. Quantas peças tem de vender para não ter prejuízo?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever as duas equações</span>
+<p>Com \(x\) o número de peças e \(y\) o valor em euros:</p>
+\[\lr{\text{Custo: }y=8x+1200}\qquad\az{\text{Receita: }y=20x}\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: resolver o sistema</span>
+<p class="step">\(20x=8x+1200\iff12x=1200\iff x=100\)</p>
+<p class="step">\(y=20\cdot100=2000\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>Com \(100\) peças, a receita é igual ao custo (\(2000\) €). A este ponto chama-se <b>ponto de equilíbrio</b>. A partir daí, cada peça dá \(12\) € de lucro.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 340" data-fig="equil" style="--grh:52vh" role="img" aria-label="As retas do custo e da receita, que se cruzam no ponto (100, 2000)"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-resolvente" data-title="Demonstração: fórmula resolvente" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: fórmula resolvente</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Obter a fórmula resolvente a partir de \(ax^2+bx+c=0\), com \(a\neq0\), <a href="../circunferencia-regioes/index.html#quadrado-regra">completando o quadrado</a>.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: dividir por \(a\)</span>
+\[x^2+\frac bax=-\frac ca\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: completar o quadrado</span>
+<p>Metade de \(\frac ba\) é \(\frac{b}{2a}\):</p>
+\[\left(x+\frac{b}{2a}\right)^2-\frac{b^2}{4a^2}=-\frac ca\]
+</div>
+<div class="box ex step"><span class="k">Passo 3: isolar o quadrado</span>
+\[\left(x+\frac{b}{2a}\right)^2=\frac{b^2}{4a^2}-\frac{4ac}{4a^2}=\frac{b^2-4ac}{4a^2}\]
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: aplicar a raiz quadrada</span>
+<p>Se \(b^2-4ac\ge0\):</p>
+\[x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}\]
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\]
+</div>
+<div class="box nota step"><span class="k">O caso \(\Delta\lt 0\)</span>
+<p>No passo 3 ficaria um quadrado igual a um número negativo, o que é impossível em \(\R\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const eqC=(a,b,r2)=>xmp(a,'x')+'^2+'+xmp(b,'y')+'^2='+r2,XY=['x','y'];
+FIGS.museu=s=>{const P=Graf(s,{x:[-2.4,20],y:[-2.4,16],tx:4,ty:4});P.fn(x=>31-2*x,K.az,0,20);P.fn(x=>(33-x)/3,K.lr,0,20);const g=gStep(P.dyn);P.ler([12,7],g);P.dot([12,7],K.ink,5.5,g);P.txt([12,7],'(12, 7)',K.ink,8,-10,g);P.txt([9,13],'2x + y = 31',K.az,8,-2);P.txt([1,10.7],'x + 3y = 33',K.lr,2,-12)};
+FIGS.posA=s=>{const P=PlaneB(s,[-4,4,-4,4]);P.line([1,1],L_('az',5));P.line([1,-1.6],L_('lr',5),null,[1,1]);P.dot([1,1],K.ink,10)};
+FIGS.posB=s=>{const P=PlaneB(s,[-4,4,-4,4]);P.line([1,.8],L_('az',5),null,[0,1.4]);P.line([1,.8],L_('lr',5),null,[0,-1.2])};
+FIGS.posC=s=>{const P=PlaneB(s,[-4,4,-4,4]);P.line([1,.8],L_('az',9));P.line([1,.8],L_('lr',4,'14 12'))};
+W.exsis={init(s){exAleat(s,[['s','Isolar x ou y'],['c','Problema']],tp=>{
+  if(tp==='c'){const C=pick([['uma peça de fruta','um iogurte','peças de fruta','iogurtes',[1,3]],['um café','um bolo','cafés','bolos',[1,4]],['uma caneta','um caderno','canetas','cadernos',[2,6]]]),x=entre(C[4][0],C[4][1]),y=entre(C[4][0],C[4][1]+1);if(x===y)return null;const p=entre(2,4),q=entre(2,5),r=entre(3,6),t1=x+p*y,t2=q*x+r*y;if(r===q*p)return null;
+    return{en:H`<p>Numa compra, ${C[0]} e $${p}$ ${C[3]} custam $${t1}$ €. Noutra, $${q}$ ${C[2]} e $${r}$ ${C[3]} custam $${t2}$ €. Quanto custa cada artigo?</p>`,
+      h:XS('1. Escrever o sistema',H`Com $x$ o preço de ${C[0]} e $y$ o de ${C[1]}:$$${sisT([[1,p,t1],[q,r,t2]],XY)}$$`)+XS('2. Isolar x e substituir',H`$x=${t1}-${p}y$<br>$${q}(${t1}-${p}y)+${r}y=${t2}$<br>$${q*t1}-${q*p}y+${r}y=${t2}$`)+XS('3. Resolver',H`$${co(r-q*p)}y=${t2-q*t1}\iff y=${y}$<br>$x=${t1}-${p}\cdot ${y}=${x}$`)+XS('Resultado',H`${C[0][0].toUpperCase()+C[0].slice(1)} custa $${x}$ € e ${C[1]} custa $${y}$ €.`,true)}}
+  const v=rnd(2),g=pick([1,1,-1]),b=nz(-4,4),X=entre(-5,5),Y=entre(-5,5),p=nz(-4,4),q=nz(-4,4),V=v?Y:X,U=v?X:Y,c=g*V+b*U,r=p*V+q*U,D=q-p*g*b;if(D===0||Math.abs(p)===1&&Math.abs(q)===1)return null;const L=XY[v],M=XY[1-v];
+  const E=(a,b2,c2)=>v?[b2,a,c2]:[a,b2,c2],iso=lcT([g*c,-g*b],['',M])||'0',S2=lcT([p*g*c,-p*g*b,q],['',M,M]);
+  return{en:H`<p>Resolva o sistema</p>$$${sisT([E(g,b,c),E(p,q,r)],XY)}$$`,
+    h:XS('1. Isolar '+L+' na primeira equação',H`$$\az{${L}=${iso}}$$`)
+     +XS('2. Substituir na segunda equação',H`$${v?(q===1?'':q===-1?'-':q)+M+(p>0?'+':'-')+(Math.abs(p)===1?'':Math.abs(p))+'(\\az{'+iso+'})':(p===1?'':p===-1?'-':p)+'(\\az{'+iso+'})'+st(q,M)}=${r}$<br>$${S2}=${r}$`)
+     +XS('3. Resolver em ordem a '+M,H`$${co(D)}${M}=${r-p*g*c}\iff\lr{${M}=${U}}$`)
+     +XS('4. Calcular '+L,H`$${L}=${lcT([g*c],[''])}${-g*b>0?'+':'-'}${Math.abs(b)===1?'':Math.abs(b)+'\\cdot'}${ppT(U)}=${V}$`)
+     +XS('Resultado',H`A solução é o par $(x,y)=(${X},${Y})$.`,true)}})}};
+W.posexp={init(s){const P=Plano($('svg.pl',s),[-5,5,-5,5]),o=$('[data-out=leit]',s);cursores(s,[['m','$m$',-2,2,.5,-1],['b','$b$',-4,4,1,3]],({m,b})=>{P.clear();P.reta(.5,1,L_('az',m===.5&&b===1?6:2.8));P.reta(m,b,L_('lr',2.8));const M=Q(Math.round(2*m),2);let t;
+  if(m!==.5){const x=qdiv(Q(b-1),qsub(Q(1,2),M)),y=qadd(qmul(M,x),Q(b)),p=[qv(x),qv(y)];P.dot(p,K.ink,5);t=H`<b>Concorrentes.</b> Os declives são diferentes. O ponto comum é $${pT([x,y])}$${Math.abs(p[0])>5||Math.abs(p[1])>5?', fora do desenho':''}.`}
+  else t=b===1?'<b>Coincidentes.</b> O declive e a ordenada na origem são iguais.':'<b>Estritamente paralelas.</b> Os declives são iguais e as ordenadas na origem são diferentes.';
+  setTeX(o,H`<p style="margin:.2em 0">$\az{y=\frac12x+1}\qquad\lr{y=${retaT(M,b)}}$</p><p style="margin:.2em 0">${t}</p>`)})}};
+BANCOS.pos={gen(){const O=['Concorrentes','Estritamente paralelas','Coincidentes'],t=rnd(3),m=nz(-4,4),b=entre(-5,5),k=pick([2,3,-2]),n=t===0?m+pick([1,-1,2]):m,c=t===2?b:b+nz(-4,4);if(t===0&&n===0)return null;const g=H`$${lcT([-k*n,k],XY)}=${k*c}$`,r=H`$y=${retaT(m,b)}$`;
+  return{q:H`Qual é a posição relativa das retas ${r} e ${g}?`,ok:O[t],maus:O.filter((x,i)=>i!==t),n:3,ordem:O,exp:H`A segunda reta é $y=${retaT(n,c)}$. ${t===0?H`Os declives, $${m}$ e $${n}$, são diferentes.`:t===1?H`O declive é o mesmo, $${m}$, mas as ordenadas na origem são diferentes: $${b}$ e $${c}$.`:'É a mesma equação reduzida.'}`}}};
+W.exeq2={init(s){exAleat(s,[['i','Soluções inteiras'],['f','Soluções fracionárias'],['q','Qualquer caso']],tp=>{let a=1,b,c;if(tp==='i'){const r=entre(-7,7),t=entre(-7,7);if(r===t||!r||!t||r===-t)return null;b=-(r+t);c=r*t}else if(tp==='f'){const d=pick([2,3]),n=nz(-5,5),t=nz(-4,4);if(n%d===0)return null;a=d;b=-(n+d*t);c=n*t;if(!b)return null}else{const t=rnd(3);if(t===0){const r=nz(-6,6);b=-2*r;c=r*r}else if(t===1){a=entre(1,3);b=nz(-4,4);c=entre(2,7);if(b*b-4*a*c>=0)return null}else{b=nz(-8,8);c=nz(-6,6);const D=b*b-4*c;if(D<=0||sqrtParts(D)[1]===1)return null}}
+  const e=eq2(a,b,c);return{en:H`<p>Resolva a equação</p>$$${e.eq}$$`,
+    h:XS('1. Identificar os coeficientes',H`$\az{a=${a}}$, $\lr{b=${b}}$ e $\vd{c=${c}}$`)
+     +XS('2. Calcular o discriminante',H`$\Delta=${ppT(b)}^2-4\cdot ${a}\cdot ${ppT(c)}=${b*b}${sg(-4*a*c)}=${e.D}$`)
+     +(e.D<0?XS('Resultado',H`Como $\Delta<0$, a equação não tem soluções reais.`,true):XS('3. Aplicar a fórmula',H`$$x=${e.meio}$$`)+XS('Resultado',e.R?H`$$${e.sol}$$`:H`$$x=${H`\frac{${-b}-\sqrt{${e.D}}}{${2*a}}`}\;\lor\;x=${H`\frac{${-b}+\sqrt{${e.D}}}{${2*a}}`}$$<span class="small">$x\approx ${dT((-b-Math.sqrt(e.D))/2/a,2)}\;$ ou $\;x\approx ${dT((-b+Math.sqrt(e.D))/2/a,2)}$</span>`,true))}})}};
+FIGS['tres-casos']=s=>{const P=Plano(s,[-5,5,-5,5],{semNum:true}),q=Math.SQRT2;P.circ([0,0],3);P.reta(1,1,L_('vd',2.6));P.reta(1,-3*q,L_('lr',2.6));P.reta(1,6.2,L_('vm',2.6));const a=[(-1+Math.sqrt(17))/2,(1+Math.sqrt(17))/2],b=[(-1-Math.sqrt(17))/2,(1-Math.sqrt(17))/2];P.dot(a,K.vd,5);P.dot(b,K.vd,5);P.dot([3*q/2,-3*q/2],K.lr,5)};
+FIGS.inters=s=>{const P=Plano(s,[-7,7,-7,7]);P.circ([0,0],5,L_('az',2.8));P.reta(1,1,L_('lr',2.8));const g=gStep(P.dyn);P.pt([3,4],'(3, 4)',K.ink,-6,-14,g);P.pt([-4,-3],'(−4, −3)',K.ink,-44,26,g)};
+W.intexp={init(s){const P=Plano($('svg.pl',s),[-6,6,-6,6]),o=$('[data-out=leit]',s);cursores(s,[['b','$b$',-6,6,1,1]],({b})=>{P.clear();P.circ([0,0],Math.sqrt(8),L_('az',2.8));const e=eq2(2,2*b,b*b-8),c=e.D>0?'vd':e.D===0?'lr':'vm';P.reta(1,b,L_(c,2.8));if(e.D>=0){const r=Math.sqrt(e.D);[(-2*b-r)/4,(-2*b+r)/4].forEach(x=>P.dot([x,x+b],K.ink,5))}
+  setTeX(o,H`<p style="margin:.2em 0">Substituindo $y=${retaT(1,b)}$: $\;${b===0?'x^2+x^2':H`x^2+(${retaT(1,b)})^2`}=8$</p><p style="margin:.2em 0">$${e.eq}$</p><p style="margin:.2em 0">$\Delta=${ppT(2*b)}^2-4\cdot2\cdot ${ppT(b*b-8)}=${e.D}$</p><p style="margin:.2em 0"><b class="c-${c}">${e.D>0?'Secante: dois pontos comuns.':e.D===0?H`Tangente: um ponto comum, $${pT([Q(-b,2),Q(b,2)])}$.`:'Exterior: nenhum ponto comum.'}</b></p>`)})}};
+W.exint={init(s){exAleat(s,[['c','Centro na origem'],['g','Centro qualquer']],tp=>{const [A,B]=tp==='c'?[0,0]:[entre(-3,3),entre(-3,3)];if(tp==='g'&&!A&&!B)return null;const r2=pick([2,5,8,10,13,17,18,20,25]),m=nz(-2,2),k=entre(-6,6),a=1+m*m,b=-2*A+2*m*(k-B),c=A*A+(k-B)**2-r2;const e=eq2(a,b,c);if(e.D>0&&(!e.R||e.R.some(x=>x.d>1)))return null;if(e.D<0&&Math.random()<.8)return null;const g=gcd(gcd(a,b),c),L=retaT(m,k),f=eq2(a/g,b/g,c/g),kb=k-B;
+  return{en:H`<p>Determine os pontos de interseção da circunferência com a reta:</p>$$${eqC(A,B,r2)}\qquad y=${L}$$`,
+    h:XS('1. Substituir y',H`$${xmp(A)}^2+(${B?L+sg(-B):L})^2=${r2}$${B&&k?H`<br>$${xmp(A)}^2+(${retaT(m,kb)})^2=${r2}$`:''}`)
+     +XS('2. Desenvolver e simplificar',H`$${lcT([1,-2*A,A*A],['x^2','x',''])}+${lcT([m*m,2*m*kb,kb*kb],['x^2','x',''])}=${r2}$<br>$${e.eq}$${g>1?H`<br>$${f.eq}$ (dividindo por $${g}$)`:''}`)
+     +XS('3. Resolver a equação',H`$\Delta=${f.D}$${f.D<0?H`: não há soluções reais.`:H`<br>$${f.sol}$`}`)
+     +XS('Resultado',e.D<0?'A reta é exterior à circunferência: não há pontos de interseção.':H`Com $y=${L}$: ${e.R.map(x=>'$'+pT([x,qadd(qmul(Q(m),x),Q(k))])+'$').join(' e ')}.${e.D===0?' A reta é tangente à circunferência.':''}`,true)}})}};
+MCQS.geral=[
+  [H`Qual destes pares é solução do sistema $\begin{cases}x+y=5\\x-y=1\end{cases}$?`,'$(3,2)$',['$(2,3)$','$(4,1)$','$(5,1)$'],H`$3+2=5$ e $3-2=1$. O par $(2,3)$ só verifica a primeira equação.`],
+  [H`As retas $y=2x+1$ e $y=2x-4$ são…`,'estritamente paralelas',['concorrentes','coincidentes','perpendiculares'],H`Têm o mesmo declive e ordenadas na origem diferentes.`],
+  [H`Ao resolver um sistema obteve-se $0x=0$. O sistema é…`,'indeterminado',['impossível','possível, com solução $x=0$','possível, com solução $(0,0)$'],H`Todos os valores de $x$ servem: as duas equações representam a mesma reta.`],
+  [H`As soluções de $x^2-6x+8=0$ são…`,'$2$ e $4$',['$-2$ e $-4$','$-2$ e $4$','$6$ e $8$'],H`$x=\frac{6\pm\sqrt{36-32}}{2}=\frac{6\pm2}{2}$.`],
+  [H`Quantas soluções reais tem $x^2+2x+5=0$?`,'Nenhuma',['Uma','Duas','Infinitas'],H`$\Delta=4-20=-16<0$.`],
+  [H`Uma reta e uma circunferência levam a uma equação com $\Delta=0$. A reta é…`,'tangente',['secante','exterior','paralela'],H`Uma só solução significa um só ponto comum.`]];
+FIGS.equil=s=>{const P=Graf(s,{x:[-26,182],y:[-300,3600],tx:50,ty:1000});P.fn(x=>8*x+1200,K.lr,0,182);P.fn(x=>20*x,K.az,0,182);P.ler([100,2000]);P.dot([100,2000],K.ink,5);P.txt([150,8*150+1200],'custo',K.lr,-2,20);P.txt([150,3000],'receita',K.az,-62,-2)};
+capaCenas({init:v=>Plano(v,[-6,6,-6,6],{passo:2}),n:3,
+  leg:k=>[H`Duas retas concorrentes têm um ponto em comum.`,H`Uma reta pode cortar uma circunferência em dois pontos…`,H`… ou tocar-lhe num só ponto.`][k],
+  draw(P,k,u){P.clear();if(k===0){P.reta(.5,1,L_('az',3));const m=2-3*u;P.reta(m,4,L_('lr',3));const x=3/(.5-m);if(Math.abs(.5-m)>.02)P.dot([x,.5*x+1],K.ink,6);return}
+    P.circ([0,0],4,L_('az',3));const q=4*Math.SQRT2,b=k===1?-8+9*u:1+(q-1)*u;P.reta(1,b,L_('lr',3));const D=32-b*b;if(D>-.02){const r=Math.sqrt(Math.max(0,D));[(-b-r)/2,(-b+r)/2].forEach(x=>P.dot([x,x+b],K.ink,6))}}});
+
+start();
+</script>
+</body>
+</html>

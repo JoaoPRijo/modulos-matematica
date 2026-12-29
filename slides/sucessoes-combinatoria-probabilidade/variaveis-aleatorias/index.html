@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: variáveis aleatórias discretas, função massa de probabilidade, valor médio e desvio padrão. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>7. Variáveis aleatórias discretas · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="7">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 7 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Variáveis aleatórias discretas</h1>
+      <p class="lead">Quanto se espera ganhar, em média, num jogo ou num seguro? E quanto podem variar os resultados?</p>
+      <p class="date">João Rijo · Iscte</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-med"><span><b>Média de uma tabela de frequências</b><span class="small muted">Média com frequências relativas.</span></span></li>
+      <li data-go="sec-va"><span><b>Variáveis aleatórias discretas</b><span class="small muted">Variável aleatória e função massa de probabilidade.</span></span></li>
+      <li data-go="sec-vm"><span><b>Valor médio</b><span class="small muted">Cálculo e interpretação.</span></span></li>
+      <li data-go="sec-dp"><span><b>Desvio padrão</b><span class="small muted">Medida da dispersão em torno do valor médio.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">O preço de um seguro e a roleta.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../sucessoes/index.html#sec-som">Somatórios</a>, <a href="../probabilidade/index.html#laplace">regra de Laplace</a> e <a href="../probabilidade-condicionada/index.html#sec-arv">árvores de probabilidade</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.1: MÉDIA DE UMA TABELA DE FREQUÊNCIAS -->
+<section class="slide secao" data-id="sec-med" data-title="Média de uma tabela de frequências" data-sec="Média de uma tabela de frequências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.1</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 1 de 6</p>
+      <h1>Média de uma tabela de frequências</h1>
+      <p class="lead">Uma forma de calcular a média que serve de modelo para o resto do tema.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="media-freq" data-title="Média com frequências relativas" data-sec="Média de uma tabela de frequências">
+<div class="wrap">
+  <h2>Média com frequências relativas</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Perguntou-se a \(20\) pessoas quantos cafés bebem por dia. Calcule a média.</p>
+</div>
+<div class="box ex step"><span class="k">Com as frequências absolutas</span>
+<p class="step">\(\dfrac{0\cdot4+1\cdot6+2\cdot8+3\cdot2}{20}=\dfrac{28}{20}=1{,}4\)</p>
+</div>
+<div class="box ex step"><span class="k">Com as frequências relativas</span>
+<p>Dividir tudo por \(20\) é o mesmo que usar as frequências relativas:</p>
+<p class="step">\(\az0\cdot\lr{0{,}2}+\az1\cdot\lr{0{,}3}+\az2\cdot\lr{0{,}4}+\az3\cdot\lr{0{,}1}=1{,}4\)</p>
+</div>
+</div>
+<div>
+<table class="tab"><tr><th class="hz">Cafés por dia</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>Pessoas</th><td>4</td><td>6</td><td>8</td><td>2</td></tr><tr><th class="hl">Frequência relativa</th><td>0,2</td><td>0,3</td><td>0,4</td><td>0,1</td></tr></table>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>A média é a soma de cada <b>valor</b> multiplicado pela sua <b>frequência relativa</b>. Vamos usar a mesma ideia com probabilidades.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.2: VARIÁVEIS ALEATÓRIAS DISCRETAS -->
+<section class="slide secao" data-id="sec-va" data-title="Variáveis aleatórias discretas" data-sec="Variáveis aleatórias discretas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.2</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 2 de 6</p>
+      <h1>Variáveis aleatórias discretas</h1>
+      <p class="lead">A cada resultado de uma experiência aleatória associa-se um número.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="variavel-aleatoria" data-title="Variável aleatória" data-sec="Variáveis aleatórias discretas">
+<div class="wrap">
+  <h2>Variável aleatória</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Uma <b>variável aleatória</b> \(X\) associa um número a cada resultado de uma experiência aleatória. É <b>discreta</b> quando os seus valores se podem listar.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Lançam-se duas moedas. \(X\): «número de coroas».</p>
+<p class="step">\(E=\{\text{CaCa},\,\text{CaCo},\,\text{CoCa},\,\text{CoCo}\}\)</p>
+<p class="step">\(X\) pode tomar os valores \(\az0\), \(\az1\) e \(\az2\).</p>
+<p class="step">\(P(X=\az0)=\lr{\frac14}\), \(\;P(X=\az1)=\lr{\frac24}\), \(\;P(X=\az2)=\lr{\frac14}\)</p>
+</div>
+<div class="box def step"><span class="k">Função massa de probabilidade</span>
+<p>É a função que a cada valor \(\az{x_i}\) faz corresponder a sua probabilidade \(\lr{p_i}=P(X=\az{x_i})\). Apresenta-se numa tabela ou num gráfico.</p>
+</div>
+</div>
+<div>
+<table class="tab"><tr><th class="hz">\(x_i\)</th><td>0</td><td>1</td><td>2</td></tr><tr><th class="hl">\(p_i\)</th><td>\(\frac14\)</td><td>\(\frac12\)</td><td>\(\frac14\)</td></tr></table>
+<svg class="gr" viewBox="0 0 440 280" data-fig="fmp1" style="--grh:32vh" role="img" aria-label="Gráfico de barras finas com as probabilidades 0,25, 0,5 e 0,25"></svg>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>\(0\le p_i\le1\)</li>
+<li>A soma de todas as probabilidades é \(1\): \(\;\sum_ip_i=1\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="fmp-exemplo" data-title="Exemplo: completar uma tabela" data-sec="Variáveis aleatórias discretas">
+<div class="wrap">
+  <h2>Exemplo: completar uma tabela</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A variável \(X\) é o número de avarias de uma máquina por semana. Determine \(k\) e calcule \(P(X\ge2)\).</p>
+<table class="tab"><tr><th class="hz">\(x_i\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th class="hl">\(p_i\)</th><td>0,5</td><td>\(2k\)</td><td>0,15</td><td>\(k-0{,}1\)</td></tr></table>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">A soma das probabilidades é \(1\):</p>
+<p class="step">\(0{,}5+2k+0{,}15+k-0{,}1=1\iff3k=0{,}45\iff k=0{,}15\)</p>
+<p class="step">\(P(X\ge2)=0{,}15+0{,}05=0{,}2\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Um saco tem \(3\) bolas brancas e \(2\) pretas. Tiram-se \(2\) ao mesmo tempo. \(X\): «número de bolas brancas». Construa a tabela.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>Casos possíveis: \(\nC52=10\).</p>
+<p class="step">\(P(X=0)=\dfrac{\nC22}{10}=\dfrac1{10}\)</p>
+<p class="step">\(P(X=1)=\dfrac{3\cdot2}{10}=\dfrac6{10}\)</p>
+<p class="step">\(P(X=2)=\dfrac{\nC32}{10}=\dfrac3{10}\)</p>
+<p class="step">Verificação: \(\dfrac{1+6+3}{10}=1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-va" data-title="Exercício aleatório: função massa de probabilidade" data-sec="Variáveis aleatórias discretas" data-w="exva">
+<div class="wrap">
+  <h2>Exercício aleatório: função massa de probabilidade</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">No fim, verifique se as probabilidades somam \(1\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.3: VALOR MÉDIO -->
+<section class="slide secao" data-id="sec-vm" data-title="Valor médio" data-sec="Valor médio">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.3</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 3 de 6</p>
+      <h1>Valor médio</h1>
+      <p class="lead">O resultado que se espera, em média, se a experiência for repetida muitas vezes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="valor-medio" data-title="Valor médio de uma variável aleatória" data-sec="Valor médio">
+<div class="wrap">
+  <h2>Valor médio de uma variável aleatória</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>O <b>valor médio</b> de \(X\) é a soma de cada valor multiplicado pela sua probabilidade:</p>
+\[\rx\mu=\sum_i\az{x_i}\,\lr{p_i}=\az{x_1}\lr{p_1}+\az{x_2}\lr{p_2}+\dots+\az{x_n}\lr{p_n}\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Num jogo, lança-se um dado. Ganha-se \(5\) € se sair \(6\), ganha-se \(1\) € se sair \(4\) ou \(5\), e perde-se \(2\) € nos outros casos. O jogo é vantajoso para o jogador?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>\(X\): «ganho em euros». Os valores são \(5\), \(1\) e \(-2\):</p>
+<p class="step">\(\mu=5\cdot\dfrac16+1\cdot\dfrac26+(-2)\cdot\dfrac36=\dfrac{5+2-6}6=\dfrac16\)</p>
+<p class="step">Em média, ganham-se cerca de \(0{,}17\) € por jogada: é vantajoso.</p>
+</div>
+</div>
+<div>
+<table class="tab"><tr><th class="hz">\(x_i\)</th><td>5</td><td>1</td><td>−2</td></tr><tr><th class="hl">\(p_i\)</th><td>\(\frac16\)</td><td>\(\frac26\)</td><td>\(\frac36\)</td></tr></table>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>O valor médio não é o resultado mais provável, nem tem de ser um valor possível: ninguém ganha \(0{,}17\) € numa jogada. É a média ao fim de <b>muitas</b> jogadas.</p>
+</div>
+<div class="box nota step"><span class="k">Notação</span>
+<p>Também se escreve \(E(X)\) em vez de \(\mu\). Um jogo é <b>justo</b> quando \(\mu=0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="simulador" data-title="Explorar: média de muitas jogadas" data-sec="Valor médio" data-w="simul">
+<div class="wrap">
+  <h2>Explorar: média de muitas jogadas</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 320" style="--grh:46vh" role="img" aria-label="Média dos ganhos à medida que o número de jogadas aumenta"></svg></div>
+<div class="btns"><button class="btn primary" data-act="jogar" type="button">Jogar 500 vezes</button></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Simula-se o jogo do diapositivo anterior \(500\) vezes. A linha mostra a média dos ganhos até cada jogada. A reta tracejada é o valor médio, \(\mu=\frac16\).</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Conclusão</span>
+<p>No início, a média varia muito. Com muitas jogadas, aproxima-se do valor médio.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-vm" data-title="Exercício aleatório: valor médio" data-sec="Valor médio" data-w="exvm">
+<div class="wrap">
+  <h2>Exercício aleatório: valor médio</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Multiplique cada valor pela sua probabilidade e some.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.4: DESVIO PADRÃO -->
+<section class="slide secao" data-id="sec-dp" data-title="Desvio padrão" data-sec="Desvio padrão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.4</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 4 de 6</p>
+      <h1>Desvio padrão</h1>
+      <p class="lead">Duas variáveis podem ter o mesmo valor médio e comportamentos muito diferentes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="desvio-padrao" data-title="Desvio padrão" data-sec="Desvio padrão">
+<div class="wrap">
+  <h2>Desvio padrão</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Situação</span>
+<p>Dois investimentos têm o mesmo ganho médio, \(\mu=100\) €:</p>
+<ul>
+<li>A: ganha-se \(90\) € ou \(110\) €, com probabilidade \(\frac12\) cada;</li>
+<li>B: perde-se \(300\) € ou ganha-se \(500\) €, com probabilidade \(\frac12\) cada.</li>
+</ul>
+<p>O segundo é muito mais arriscado. O valor médio não chega para os distinguir.</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>O <b>desvio padrão</b> mede a dispersão dos valores em torno do valor médio:</p>
+\[\vd\sigma=\sqrt{\sum_i(\az{x_i}-\rx\mu)^2\,\lr{p_i}}\]
+</div>
+<div class="box ex step"><span class="k">Nos dois investimentos</span>
+<p class="step">A: \(\sigma=\sqrt{(-10)^2\cdot\frac12+10^2\cdot\frac12}=\sqrt{100}=10\)</p>
+<p class="step">B: \(\sigma=\sqrt{(-400)^2\cdot\frac12+400^2\cdot\frac12}=400\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 300" data-fig="disp" style="--grh:40vh" role="img" aria-label="Dois gráficos com o mesmo valor médio e dispersões diferentes"></svg>
+<div class="box ideia step"><span class="k">Leitura</span>
+<p>Desvio padrão <b>pequeno</b>: valores perto da média. Desvio padrão <b>grande</b>: valores afastados da média.</p>
+</div>
+<div class="box nota step"><span class="k">Porque se eleva ao quadrado</span>
+<p>Para que os desvios negativos não anulem os positivos. A raiz no fim devolve a unidade inicial (euros).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="desvio-exemplo" data-title="Exemplo: valor médio e desvio padrão" data-sec="Desvio padrão">
+<div class="wrap">
+  <h2>Exemplo: valor médio e desvio padrão</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>\(X\) é o número de reclamações recebidas por dia numa loja. Calcule o valor médio e o desvio padrão.</p>
+<table class="tab"><tr><th class="hz">\(x_i\)</th><td>0</td><td>1</td><td>2</td><td>4</td></tr><tr><th class="hl">\(p_i\)</th><td>0,3</td><td>0,4</td><td>0,2</td><td>0,1</td></tr></table>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: valor médio</span>
+<p class="step">\(\mu=0\cdot0{,}3+1\cdot0{,}4+2\cdot0{,}2+4\cdot0{,}1\)</p>
+<p class="step">\(\mu=0+0{,}4+0{,}4+0{,}4=1{,}2\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: desvios ao quadrado</span>
+<p class="step">\((0-1{,}2)^2=1{,}44\)</p>
+<p class="step">\((1-1{,}2)^2=0{,}04\)</p>
+<p class="step">\((2-1{,}2)^2=0{,}64\)</p>
+<p class="step">\((4-1{,}2)^2=7{,}84\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: multiplicar pelas probabilidades e somar</span>
+<p class="step">\(1{,}44\cdot0{,}3+0{,}04\cdot0{,}4+0{,}64\cdot0{,}2+7{,}84\cdot0{,}1\)</p>
+<p class="step">\(=0{,}432+0{,}016+0{,}128+0{,}784=1{,}36\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 4: raiz quadrada</span>
+<p class="step">\(\sigma=\sqrt{1{,}36}\approx1{,}17\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Esquecer a raiz quadrada no fim.</li>
+<li>Multiplicar pela probabilidade antes de elevar ao quadrado.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-dp" data-title="Exercício aleatório: valor médio e desvio padrão" data-sec="Desvio padrão" data-w="exdp">
+<div class="wrap">
+  <h2>Exercício aleatório: valor médio e desvio padrão</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Quatro passos: média, desvios ao quadrado, soma com as probabilidades e raiz.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-va" data-title="Perguntas rápidas: variáveis aleatórias" data-sec="Desvio padrão" data-w="mcq" data-set="va">
+<div class="wrap">
+  <h2>Perguntas rápidas: variáveis aleatórias</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.5</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma variável aleatória?</div></div><div class="fc-b"><div>Uma função que associa um número a cada resultado de uma experiência aleatória.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a função massa de probabilidade?</div></div><div class="fc-b"><div>A que dá a probabilidade de cada valor: \(p_i=P(X=x_i)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto somam todas as probabilidades?</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o valor médio?</div></div><div class="fc-b"><div>\(\mu=\sum_ix_i\,p_i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O valor médio tem de ser um valor possível de \(X\)?</div></div><div class="fc-b"><div>Não. É a média ao fim de muitas repetições.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que um jogo é justo?</div></div><div class="fc-b"><div>Quando o valor médio do ganho é \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que mede o desvio padrão?</div></div><div class="fc-b"><div>A dispersão dos valores em torno do valor médio.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o desvio padrão?</div></div><div class="fc-b"><div>\(\sigma=\sqrt{\sum_i(x_i-\mu)^2p_i}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa \(\sigma=0\)?</div></div><div class="fc-b"><div>\(X\) toma sempre o mesmo valor.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O desvio padrão pode ser negativo?</div></div><div class="fc-b"><div>Não: é uma raiz quadrada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em que unidades vem o desvio padrão?</div></div><div class="fc-b"><div>Nas mesmas de \(X\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(P(X\ge2)\)?</div></div><div class="fc-b"><div>Somando as probabilidades dos valores maiores ou iguais a \(2\).</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Variável aleatória</h3><div class="small">Associa um número a cada resultado. Os seus valores são \(x_1,x_2,\dots,x_n\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Função massa</h3><div class="small">\(p_i=P(X=x_i)\), com \(0\le p_i\le1\) e soma igual a \(1\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Valor médio</h3><div class="small">\[\mu=\sum_ix_i\,p_i\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Desvio padrão</h3><div class="small">\[\sigma=\sqrt{\sum_i(x_i-\mu)^2\,p_i}\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Interpretação de \(\mu\)</h3><div class="small">Média dos resultados ao fim de muitas repetições.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Interpretação de \(\sigma\)</h3><div class="small">Pequeno: valores perto da média. Grande: valores dispersos.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Completar a tabela</span>
+<p>\(X\) toma os valores \(1,2,3,4\) com probabilidades \(0{,}1\); \(0{,}4\); \(a\); \(0{,}2\). Determine \(a\) e \(P(X\gt 2)\).</p>
+</div>
+<div class="box erro"><span class="k">2. Valor médio</span>
+<p>Calcule o valor médio da variável do exercício 1.</p>
+</div>
+<div class="box erro"><span class="k">3. Um jogo</span>
+<p>Paga-se \(2\) € para jogar. Tira-se uma carta de um baralho de \(52\). Recebem-se \(20\) € se sair um ás. Qual é o ganho médio do jogador?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Desvio padrão</span>
+<p>\(X\) toma os valores \(2\) e \(8\), com probabilidades \(\frac13\) e \(\frac23\). Calcule \(\mu\) e \(\sigma\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(a=0{,}3\) e \(P(X\gt 2)=0{,}3+0{,}2=0{,}5\)</li>
+<li>\(0{,}1+0{,}8+0{,}9+0{,}8=2{,}6\)</li>
+<li>Ganho \(18\) € com \(\frac1{13}\) e \(-2\) € com \(\frac{12}{13}\): \(\mu=\frac{18-24}{13}=-\frac6{13}\approx-0{,}46\) €</li>
+<li>\(\mu=\frac23+\frac{16}3=6\); \(\;\sigma=\sqrt{16\cdot\frac13+4\cdot\frac23}=\sqrt8=2\sqrt2\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Três moedas</span>
+<p>Lançam-se três moedas. \(X\): «número de coroas». Construa a tabela e calcule o valor médio.</p>
+</div>
+<div class="box erro"><span class="k">6. Jogo justo</span>
+<p>Num jogo ganham-se \(a\) € com probabilidade \(\frac14\) e perdem-se \(3\) € com probabilidade \(\frac34\). Para que valor de \(a\) é justo?</p>
+</div>
+<div class="box erro"><span class="k">7. Sem reposição</span>
+<p>De uma caixa com \(4\) pilhas boas e \(2\) gastas tiram-se \(2\). \(X\): «número de pilhas gastas». Construa a tabela e calcule \(\mu\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Dado</span>
+<p>Lança-se um dado equilibrado. \(X\): «número saído». Calcule \(\mu\).</p>
+</div>
+<div class="box erro"><span class="k">9. Dispersão</span>
+<p>Calcule o desvio padrão da variável do exercício 5.</p>
+</div>
+<div class="box erro"><span class="k">10. Descobrir as probabilidades</span>
+<p>\(X\) toma os valores \(0\), \(1\) e \(2\), com \(P(X=0)=0{,}2\) e \(\mu=1{,}1\). Determine \(P(X=1)\) e \(P(X=2)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Valores \(0,1,2,3\) com probabilidades \(\frac18,\frac38,\frac38,\frac18\). \(\;\mu=\frac{0+3+6+3}8=\frac32\).</li>
+<li>\(\frac a4-\frac94=0\iff a=9\).</li>
+<li>\(P(X=0)=\frac{\nC42}{\nC62}=\frac6{15}\), \(P(X=1)=\frac{4\cdot2}{15}=\frac8{15}\), \(P(X=2)=\frac1{15}\). \(\;\mu=\frac{8+2}{15}=\frac23\).</li>
+<li>\(\frac{1+2+3+4+5+6}6=3{,}5\).</li>
+<li>\(\frac94\cdot\frac18+\frac14\cdot\frac38+\frac14\cdot\frac38+\frac94\cdot\frac18=\frac{24}{32}=\frac34,\) logo \(\sigma=\frac{\sqrt3}2\approx0{,}87\).</li>
+<li>\(p+q=0{,}8\) e \(p+2q=1{,}1\): \(\;q=P(X=2)=0{,}3\) e \(p=P(X=1)=0{,}5\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.6</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: como uma seguradora decide o preço de um seguro e porque a banca ganha sempre na roleta.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-seguro" data-title="Aplicação: o preço de um seguro" data-sec="Explorar em casa" data-w="seguro">
+<div class="wrap">
+  <h2>Aplicação: o preço de um seguro</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma seguradora segura telemóveis no valor de \(600\) €. Num ano, \(4\%\) são roubados ou ficam destruídos (paga \(600\) €) e \(10\%\) têm uma avaria (paga \(150\) €). Que preço deve cobrar para ter, em média, lucro?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: despesa média por cliente</span>
+<p class="step">\(\mu=600\cdot0{,}04+150\cdot0{,}10+0\cdot0{,}86\)</p>
+<p class="step">\(\mu=24+15=39\) €</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: conclusão</span>
+<p>O preço tem de ser superior a \(39\) €. Com \(55\) € por ano, o lucro médio é de \(16\) € por cliente.</p>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Mude o preço e o número de clientes e observe o lucro esperado.</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Porque são precisos muitos clientes</span>
+<p>Com um só cliente, o resultado é imprevisível. Com milhares, a despesa por cliente fica muito perto do valor médio.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="roleta" data-title="Aplicação: porque a banca ganha sempre na roleta" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: porque a banca ganha sempre na roleta</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A roleta tem \(37\) números, de \(0\) a \(36\). Numa aposta de \(1\) € num número, recebem-se \(35\) € de lucro se sair esse número. Qual é o ganho médio do jogador?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Ganha \(35\) € com probabilidade \(\dfrac1{37}\) e perde \(1\) € com probabilidade \(\dfrac{36}{37}\).</p>
+<p class="step">\(\mu=35\cdot\dfrac1{37}-1\cdot\dfrac{36}{37}=-\dfrac1{37}\approx-0{,}027\) €</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>E numa aposta de \(1\) € em vermelho (\(18\) números), em que o lucro é \(1\) €?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\mu=1\cdot\dfrac{18}{37}-1\cdot\dfrac{19}{37}=-\dfrac1{37}\approx-0{,}027\) €</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>O valor médio é o mesmo nas duas apostas: perdem-se, em média, \(2{,}7\) cêntimos por euro apostado. O que muda é o desvio padrão: apostar num só número é muito mais arriscado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const fat=n=>n<2?1:n*fat(n-1),nC=(n,p)=>{if(p<0||p>n)return 0;let r=1;for(let i=0;i<p;i++)r=r*(n-i)/(i+1);return Math.round(r)};
+const tabV=(X,P)=>'<table class="tab"><tr><th class="hz">$x_i$</th>'+X.map(x=>'<td>$'+x+'$</td>').join('')+'</tr><tr><th class="hl">$p_i$</th>'+P.map(p=>'<td>$'+p+'$</td>').join('')+'</tr></table>';
+const barras=(P,X,p,cor,mu)=>{X.forEach((x,i)=>{P.seg([x,0],[x,p[i]],'stroke:'+cor+';stroke-width:7;stroke-linecap:butt');P.dot([x,p[i]],cor,6)});if(mu!=null){P.seg([mu,0],[mu,P.box[3]],L_('rx',2,'6 5'));P.txt([mu,P.box[3]],'μ',K.rx,8,24)}};
+FIGS.fmp1=s=>{const P=Graf(s,{x:[-.7,2.9],y:[-.09,.66],tx:1,ty:.25,fy:()=>'',lx:'xᵢ',ly:'pᵢ'});barras(P,[0,1,2],[.25,.5,.25],K.lr);[[0,.25,'1/4'],[1,.5,'1/2'],[2,.25,'1/4']].forEach(([x,y,l])=>P.txt([x,y],l,K.lr,12,-6,null,''))};
+FIGS.disp=s=>{s.innerHTML='';[['A',[90,110],'σ = 10',76],['B',[-300,500],'σ = 400',212]].forEach(([l,X,t,y])=>{const g=S('g',{},s),x=v=>50+(v+400)/1000*350;S('line',{x1:22,y1:y,x2:424,y2:y,class:'ax0'},g);[-300,-100,100,300,500].forEach(v=>{S('line',{x1:x(v),y1:y-4,x2:x(v),y2:y+4,class:'ax0'},g);T(g,x(v),y+19,String(v).replace('-','−'),'tk',{'text-anchor':'middle'})});X.forEach(v=>S('circle',{cx:x(v),cy:y,r:8,style:'fill:'+K.lr},g));S('line',{x1:x(100),y1:y-34,x2:x(100),y2:y+4,style:L_('rx',2.4)},g);T(g,x(100),y-40,'μ = 100','',{'text-anchor':'middle',style:'font-size:14px;font-weight:600;fill:'+K.rx});T(g,24,y-36,l,'',{style:'font-size:18px;font-weight:700;fill:var(--ink)'});T(g,424,y-36,t,'',{'text-anchor':'end',style:'font-size:16px;font-weight:600;fill:'+K.vd})})};
+W.exva={init(s){exAleat(s,[['k','Descobrir k'],['b','Construir a tabela']],tp=>{
+  if(tp==='k'){const k=entre(2,8),a=entre(1,2),b=entre(1,3),c=entre(1,8);const p1=a*k,p2=b*k,r=100-p1-p2-c*5;if(r<5||a===b)return null;const X=[0,1,2,3].map(x=>x+rnd(2)*0),v=[p1,p2,c*5,r];const z=x=>dZ(x/100,2);return{en:H`<p>Determine $k$ e calcule $P(X\le1)$:</p>`+tabV(X,[co(a)+'k',co(b)+'k',z(v[2]),z(v[3])]),h:XS('1. Soma igual a 1',H`$${co(a)}k+${co(b)}k+${z(v[2])}+${z(v[3])}=1$`)+XS('2. Resolver',H`$${a+b}k=${z(p1+p2)}\iff k=${z(k)}$`)+XS('Resultado',H`$P(X\le1)=${z(p1)}+${z(p2)}=${z(p1+p2)}$`,true)}}
+  const t=rnd(3);if(t===0){const a=entre(2,5),b=entre(2,5),N=nC(a+b,2),v=[nC(b,2),a*b,nC(a,2)];return{en:H`<p>Um saco tem $${a}$ bolas azuis e $${b}$ vermelhas. Tiram-se $2$ ao mesmo tempo. $X$: «número de bolas azuis». Construa a tabela.</p>`,h:XS('1. Casos possíveis',H`$\nC{${a+b}}2=${N}$`)+XS('2. Casos favoráveis',H`$X=0$: $\nC{${b}}2=${v[0]}$<br>$X=1$: $${a}\cdot ${b}=${v[1]}$<br>$X=2$: $\nC{${a}}2=${v[2]}$`)+XS('Resultado',tabV([0,1,2],v.map(x=>qT(Q(x,N)))),true)}}
+  if(t===1){const n=3,q=pick([.2,.3,.4,.6,.7,.8,.9]),z=x=>dZ(x,4),P=[0,1,2,3].map(k=>nC(n,k)*q**k*(1-q)**(n-k));return{en:H`<p>Uma pessoa acerta no alvo com probabilidade $${z(q)}$. Faz $3$ tentativas independentes. $X$: «número de acertos». Construa a tabela.</p>`,h:XS('1. Nenhum e todos',H`$P(X=0)=${z(1-q)}^3=${z(P[0])}$<br>$P(X=3)=${z(q)}^3=${z(P[3])}$`)+XS('2. Um e dois acertos',H`$P(X=1)=3\cdot ${z(q)}\cdot ${z(1-q)}^2=${z(P[1])}$<br>$P(X=2)=3\cdot ${z(q)}^2\cdot ${z(1-q)}=${z(P[2])}$`)+XS('Resultado',tabV([0,1,2,3],P.map(z)),true)}}
+  const c={};for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const d=Math.abs(i-j);c[d]=(c[d]||0)+1}return{en:H`<p>Lançam-se dois dados. $X$: «diferença entre o maior e o menor número saído» ($0$ se forem iguais). Construa a tabela.</p>`,h:XS('1. Casos possíveis','$36$')+XS('2. Casos favoráveis',Object.keys(c).map(k=>H`$X=${k}$: $${c[k]}$`).join(', '))+XS('Resultado',tabV([0,1,2,3,4,5],[0,1,2,3,4,5].map(k=>qT(Q(c[k],36)))),true)}})}};
+const varr=()=>{const n=entre(3,4),X=[];let x=entre(-2,2);for(let i=0;i<n;i++){X.push(x);x+=entre(1,3)}let r=10-n;const P=X.map(()=>1);while(r-->0)P[rnd(n)]++;return{X,P}};
+W.exvm={init(s){exAleat(s,[['t','Tabela'],['j','Jogo'],['q','Descobrir um valor']],tp=>{const z=x=>dZ(x,4);
+  if(tp==='t'){const{X,P}=varr(),m=X.reduce((t,x,i)=>t+x*P[i],0)/10;return{en:H`<p>Calcule o valor médio da variável $X$:</p>`+tabV(X,P.map(p=>z(p/10))),h:XS('1. Multiplicar e somar',H`$\mu=${X.map((x,i)=>(i?ppT(x):x)+H`\cdot ${z(P[i]/10)}`).join('+')}$`)+XS('2. Calcular',H`$${X.map((x,i)=>{const v=x*P[i]/10;return i&&v<0?'('+z(v)+')':z(v)}).join('+')}$`)+XS('Resultado',H`$\mu=${z(m)}$`,true)}}
+  if(tp==='j'){const f=entre(1,2),pr=entre(4,12),c=entre(1,4),m=Q(f*(pr-c)-(6-f)*c,6),t=f===1?'sair $6$':'sair $5$ ou $6$';return{en:H`<p>Paga-se $${c}$ € para lançar um dado. Recebem-se $${pr}$ € se ${t}, e nada nos outros casos. Qual é o ganho médio do jogador?</p>`,h:XS('1. Valores do ganho',H`Se ${t}: $${pr}-${c}=${pr-c}$ €. Caso contrário: $-${c}$ €.`)+XS('2. Valor médio',H`$\mu=${pr-c}\cdot\dfrac{${f}}6+(-${c})\cdot\dfrac{${6-f}}6=\dfrac{${f*(pr-c)}-${(6-f)*c}}6$`)+XS('Resultado',H`$\mu=${qT(m)}${m.d===1?'':H`\approx ${dT(m.n/m.d,2)}`}$ €. ${m.n>0?'O jogo é vantajoso para o jogador.':m.n===0?'O jogo é justo.':'O jogo é desvantajoso para o jogador.'}`,true)}}
+  const{X,P}=varr(),i=X.length-1,m=X.reduce((t,x,k)=>t+x*P[k],0)/10,r=X.reduce((t,x,k)=>k<i?t+x*P[k]:t,0)/10;return{en:H`<p>O valor médio de $X$ é $${z(m)}$. Determine $a$:</p>`+tabV(X.map((x,k)=>k===i?'a':x),P.map(p=>z(p/10))),h:XS('1. Escrever o valor médio',H`$${X.map((x,k)=>(k===i?'a':k?ppT(x):x)+H`\cdot ${z(P[k]/10)}`).join('+')}=${z(m)}$`)+XS('2. Resolver',H`$${z(r)}+${z(P[i]/10)}\,a=${z(m)}\iff ${z(P[i]/10)}\,a=${z(m-r)}$`)+XS('Resultado',H`$a=${X[i]}$`,true)}})}};
+W.exdp={init(s){exAleat(s,null,()=>{const{X,P}=varr(),z=x=>dZ(x,4),m=X.reduce((t,x,i)=>t+x*P[i],0)/10,v=X.reduce((t,x,i)=>t+(x-m)**2*P[i],0)/10,q=Math.sqrt(v),ex=Math.abs(q*100-Math.round(q*100))<1e-7;if(X.length>3&&rnd(2))return null;return{en:H`<p>Calcule o valor médio e o desvio padrão da variável $X$:</p>`+tabV(X,P.map(p=>z(p/10))),h:XS('1. Valor médio',H`$\mu=${X.map((x,i)=>(i?ppT(x):x)+H`\cdot ${z(P[i]/10)}`).join('+')}=${z(m)}$`)+XS('2. Desvios ao quadrado',X.map(x=>H`$(${x}-${m<0?'('+z(m)+')':z(m)})^2=${z((x-m)**2)}$`).join('<br>'))+XS('3. Multiplicar pelas probabilidades e somar',H`$${X.map((x,i)=>z((x-m)**2)+H`\cdot ${z(P[i]/10)}`).join('+')}=${z(v)}$`)+XS('Resultado',H`$\sigma=\sqrt{${z(v)}}${ex?'=':H`\approx`}${ex?z(q):dT(q,2)}$`,true)}})}};
+W.simul={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);function j(){svg.innerHTML='';const P=Graf(svg,{x:[-42,530],y:[-2.4,3.2],tx:100,ty:1,lx:' ',ly:'€'});P.hl(1/6,K.rx);let t=0;const L=[],M={};for(let i=1;i<=500;i++){const d=1+rnd(6);t+=d===6?5:d>3?1:-2;L.push([i,t/i]);if([10,100,500].includes(i))M[i]=t/i}P.path(L,L_('tq',2.2));setTeX(o,BX('def','Média dos ganhos',H`<p>Ao fim de $10$ jogadas: $${dT(M[10],2)}$ €</p><p>Ao fim de $100$ jogadas: $${dT(M[100],2)}$ €</p><p>Ao fim de $500$ jogadas: $${dT(M[500],2)}$ €</p>`))}$('[data-act=jogar]',s).addEventListener('click',j);j()}};
+W.seguro={init(s){const o=$('[data-out=leit]',s),m=v=>String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,Math.abs(v)>=1e4?'\\,':'');cursores(s,[['p','Preço (€)',20,90,5,55],['n','Número de clientes',100,10000,100,2000]],v=>{const l=v.p-39;setTeX(o,BX('def','Resultado',H`<p>Resultado médio por cliente: $${v.p}-39=${l}$ €</p><p>Resultado esperado: $${v.n}\cdot ${ppT(l)}=${l<0?'-':''}${m(l*v.n)}$ € por ano</p><p>${l>0?'A seguradora tem, em média, lucro.':l<0?'A seguradora tem, em média, prejuízo.':'A seguradora não ganha nem perde, em média.'}</p>`))},{n:x=>String(x)})}};
+MCQS.va=[
+  [H`Uma variável toma os valores $1,2,3$ com probabilidades $0{,}2$; $0{,}5$; $p$. Então $p=$`,'$0{,}3$',['$0{,}7$','$1$','$0{,}1$'],H`A soma das probabilidades é $1$.`],
+  [H`O valor médio de $X$, com $P(X=0)=0{,}6$ e $P(X=10)=0{,}4$, é…`,'$4$',['$5$','$10$','$0$'],H`$0\cdot0{,}6+10\cdot0{,}4=4$. Não é a média simples de $0$ e $10$.`],
+  [H`Num jogo, $\mu=-0{,}5$ €. Isto significa que o jogador…`,'perde, em média, $0{,}50$ € por jogada',['perde $0{,}50$ € em cada jogada','perde metade das jogadas','nunca ganha'],H`O valor médio descreve o que acontece ao fim de muitas jogadas.`],
+  [H`Duas variáveis têm o mesmo valor médio. A que tem maior desvio padrão…`,'tem valores mais afastados da média',['tem valores maiores','tem mais valores possíveis','é mais provável'],H`O desvio padrão mede a dispersão em torno do valor médio.`],
+  [H`$X$ toma os valores $1$ e $5$, com probabilidade $\frac12$ cada. O desvio padrão é…`,'$2$',['$4$','$3$',H`$\sqrt2$`],H`$\mu=3$ e $\sigma=\sqrt{4\cdot\frac12+4\cdot\frac12}=2$.`],
+  [H`Lançam-se duas moedas e $X$ é o número de coroas. $P(X\ge1)=$`,H`$\frac34$`,[H`$\frac12$`,H`$\frac14$`,'$1$'],H`$\frac24+\frac14=\frac34$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.9,7.4],y:[-.07,.52],tx:1,ty:.1,lx:' ',ly:'pᵢ',semNum:true}),n:2,leg:k=>['Valores perto do valor médio','Valores mais dispersos'][k],dur:1400,
+  draw(P,k,u){P.clear();const F=[[.02,.08,.2,.4,.2,.08,.02],[.18,.16,.12,.08,.12,.16,.18]],A=F[1-k],B=F[k],p=A.map((a,i)=>a+(B[i]-a)*u);barras(P,[0,1,2,3,4,5,6],p,K.lr,3)}});
+
+start();
+</script>
+</body>
+</html>
