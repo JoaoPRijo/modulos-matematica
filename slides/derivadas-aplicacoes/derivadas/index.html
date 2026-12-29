@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: taxa média de variação, derivada num ponto, reta tangente, função derivada e regras de derivação, incluindo a derivada da função composta. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>5. Derivadas · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="5">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 5 · Derivadas de Funções e Aplicações</p>
+      <h1>Derivadas</h1>
+      <p class="lead">A derivada mede a rapidez com que uma função varia num instante. No gráfico, é o declive da reta tangente.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-der"><span><b>Taxa de variação e derivada</b><span class="small muted">Taxa média de variação, derivada num ponto e reta tangente.</span></span></li>
+      <li data-go="sec-reg"><span><b>Função derivada e regras de derivação</b><span class="small muted">Soma, produto, quociente e potência.</span></span></li>
+      <li data-go="sec-comp"><span><b>Derivada da função composta</b><span class="small muted">Regra da cadeia e tabela de derivadas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Custo marginal e demonstração da regra do produto.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../limites/index.html#ind-ponto">Indeterminação \(\frac00\)</a>, <a href="../../geometria-trigonometria/pontos-retas/index.html#sec-reta">declive e equação da reta</a> e <a href="../../funcoes-numeros-complexos/composta-inversa/index.html#composta">função composta</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.1: TAXA DE VARIAÇÃO E DERIVADA -->
+<section class="slide secao" data-id="sec-der" data-title="Taxa de variação e derivada" data-sec="Taxa de variação e derivada">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.1</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 1 de 5</p>
+      <h1>Taxa de variação e derivada</h1>
+      <p class="lead">Da rapidez média num intervalo à rapidez num instante.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="tmv" data-title="Taxa média de variação" data-sec="Taxa de variação e derivada">
+<div class="wrap">
+  <h2>Taxa média de variação</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A <b>taxa média de variação</b> de \(f\) entre \(a\) e \(b\) é</p>
+\[\frac{f(b)-f(a)}{b-a}\]
+<p>É o <b>declive</b> da reta que passa por \((a,f(a))\) e \((b,f(b))\), chamada reta <b>secante</b>.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Num arranque, um carro percorre \(s(t)=t^2\) metros em \(t\) segundos. Qual é a velocidade média entre \(t=2\) e \(t=4\)?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{s(4)-s(2)}{4-2}=\dfrac{16-4}2=6\) m/s</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>E qual é a velocidade no instante \(t=2\)?</p>
+</div>
+<div class="box ex step"><span class="k">Ideia: encurtar o intervalo</span>
+<p class="step">Entre \(2\) e \(2+h\):</p>
+<div class="step">\[\frac{(2+h)^2-2^2}h=\frac{4h+h^2}h=4+h\]</div>
+<p class="step"><table class="tab"><tr><th>\(h\)</th><td>\(2\)</td><td>\(1\)</td><td>\(0{,}1\)</td><td>\(0{,}01\)</td></tr><tr><th>Velocidade média</th><td>\(6\)</td><td>\(5\)</td><td>\(4{,}1\)</td><td>\(4{,}01\)</td></tr></table></p>
+<p class="step">Quando \(h\to0\), a velocidade média tende para \(4\) m/s. É a velocidade no instante \(t=2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="derivada-ponto" data-title="Derivada de uma função num ponto" data-sec="Taxa de variação e derivada" data-w="secante">
+<div class="wrap">
+  <h2>Derivada de uma função num ponto</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A <b>derivada</b> de \(f\) em \(a\) é o limite, quando é um número real,</p>
+\[f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\]
+<p>Com \(x=a+h\), escreve-se também</p>
+\[f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\]
+<p>Quando \(f'(a)\) existe, \(f\) é <b>diferenciável</b> em \(a\).</p>
+</div>
+<div class="box prop step"><span class="k">Interpretação geométrica</span>
+<p>\(f'(a)\) é o <b>declive da reta tangente</b> ao gráfico no ponto \((a,f(a))\).</p>
+</div>
+<div class="box prop step"><span class="k">Interpretação como taxa</span>
+<p>\(f'(a)\) é a <b>taxa instantânea de variação</b> de \(f\) em \(a\). Se \(f\) é a posição, é a velocidade.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:42vh" role="img" aria-label="Reta secante que se aproxima da reta tangente"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4.6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tangente" data-title="Exemplo: reta tangente a um gráfico" data-sec="Taxa de variação e derivada">
+<div class="wrap">
+  <h2>Exemplo: reta tangente a um gráfico</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Equação da reta tangente em \(x=a\)</span>
+\[y=f(a)+f'(a)(x-a)\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine, pela definição, \(f'(3)\), com \(f(x)=x^2-4x\), e escreva a equação da reta tangente ao gráfico em \(x=3\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: calcular \(f(3)\)</span>
+<p class="step">\(f(3)=9-12=-3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: limite</span>
+<div class="step">\[\begin{aligned}f'(3)&=\lim_{x\to3}\frac{x^2-4x-(-3)}{x-3}\\&=\lim_{x\to3}\frac{(x-3)(x-1)}{x-3}\\&=\lim_{x\to3}(x-1)=2\end{aligned}\]</div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gtan" style="--grh:40vh" role="img" aria-label="Parábola e reta tangente em x igual a 3"></svg>
+<div class="box ex step"><span class="k">Passo 3: equação da tangente</span>
+<p class="step">\(y=-3+2(x-3)\iff y=2x-9\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Trocar \(f(a)\) com \(f'(a)\). \(f(3)=-3\) é a <b>ordenada</b> do ponto. \(f'(3)=2\) é o <b>declive</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laterais-der" data-title="Derivadas laterais e continuidade" data-sec="Taxa de variação e derivada">
+<div class="wrap">
+  <h2>Derivadas laterais e continuidade</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Derivadas laterais</span>
+\[f'(a^-)=\lim_{x\to a^-}\frac{f(x)-f(a)}{x-a}\qquad f'(a^+)=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}\]
+<p>\(f\) é diferenciável em \(a\) se as duas existirem e forem <b>iguais</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(f(x)=|x|\) em \(0\)</span>
+<p class="step">\(f'(0^-)=\lim_{x\to0^-}\dfrac{-x}x=-1\;\) e \(\;f'(0^+)=\lim_{x\to0^+}\dfrac xx=1\)</p>
+<p class="step">São diferentes: \(f\) não é diferenciável em \(0\). O gráfico tem um bico e não há reta tangente.</p>
+</div>
+<div class="box teo step"><span class="k">Diferenciável implica contínua</span>
+<p>Se \(f\) é diferenciável em \(a\), então \(f\) é contínua em \(a\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 330" data-fig="gbico" style="--grh:38vh" role="img" aria-label="Gráfico do módulo de x com um bico na origem"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>O recíproco é <b>falso</b>: \(|x|\) é contínua em \(0\) e não é diferenciável em \(0\). Uma função que não é contínua em \(a\) não tem derivada em \(a\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.2: FUNÇÃO DERIVADA E REGRAS DE DERIVAÇÃO -->
+<section class="slide secao" data-id="sec-reg" data-title="Função derivada e regras de derivação" data-sec="Função derivada e regras de derivação">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.2</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 2 de 5</p>
+      <h1>Função derivada e regras de derivação</h1>
+      <p class="lead">Regras para calcular derivadas sem usar o limite.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="derivada-funcao" data-title="Função derivada" data-sec="Função derivada e regras de derivação" data-w="fder">
+<div class="wrap">
+  <h2>Função derivada</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A <b>função derivada</b>, \(f'\), faz corresponder a cada \(x\) a derivada de \(f\) em \(x\):</p>
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h\]
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(f(x)=x^2\)</span>
+<div class="step">\[\begin{aligned}f'(x)&=\lim_{h\to0}\frac{(x+h)^2-x^2}h\\&=\lim_{h\to0}\frac{2xh+h^2}h=2x\end{aligned}\]</div>
+</div>
+<div class="box prop step"><span class="k">Primeiras derivadas</span>
+\[(c)'=0\qquad(x)'=1\qquad(x^n)'=n\,x^{n-1}\ \ (n\in\N)\]
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:44vh" role="img" aria-label="Função e reta tangente; declive registado como ponto da derivada"></svg></div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="regras" data-title="Regras de derivação" data-sec="Função derivada e regras de derivação">
+<div class="wrap">
+  <h2>Regras de derivação</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regras</span>
+\[\begin{aligned}(u+v)'&=u'+v'\\[.4em](k\,u)'&=k\,u'\qquad(k\in\R)\\[.4em](u\cdot v)'&=u'\,v+u\,v'\\[.4em]\left(\frac uv\right)'&=\frac{u'\,v-u\,v'}{v^2}\end{aligned}\]
+</div>
+<div class="box ex step"><span class="k">Soma e constante</span>
+<p class="step">\((5x^3-4x^2+7x-2)'=15x^2-8x+7\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Produto: \(\left((x^2+1)(3x-2)\right)'\)</span>
+<p class="step">\(u=x^2+1\), \(u'=2x\), \(v=3x-2\), \(v'=3\)</p>
+<div class="step">\[2x(3x-2)+(x^2+1)\cdot3=9x^2-4x+3\]</div>
+</div>
+<div class="box ex step"><span class="k">Quociente: \(\left(\dfrac{2x+1}{x-3}\right)'\)</span>
+<p class="step">\(u=2x+1\), \(u'=2\), \(v=x-3\), \(v'=1\)</p>
+<div class="step">\[\frac{2(x-3)-(2x+1)\cdot1}{(x-3)^2}=\frac{-7}{(x-3)^2}\]</div>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\((u\cdot v)'\) <b>não</b> é \(u'\cdot v'\). Com \(u=v=x\): \((x^2)'=2x\), mas \(x'\cdot x'=1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-regras" data-title="Exercício aleatório: regras de derivação" data-sec="Função derivada e regras de derivação" data-w="exreg">
+<div class="wrap">
+  <h2>Exercício aleatório: regras de derivação</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Identifique \(u\) e \(v\) e escreva \(u'\) e \(v'\) antes de aplicar a regra.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias" data-title="Potências de expoente racional" data-sec="Função derivada e regras de derivação">
+<div class="wrap">
+  <h2>Potências de expoente racional</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Potência de expoente racional</span>
+\[(x^r)'=r\,x^{r-1}\qquad(r\in\Q)\]
+</div>
+<div class="box ex step"><span class="k">Raiz quadrada</span>
+<p class="step">\(\left(\sqrt x\right)'=\left(x^{\frac12}\right)'=\dfrac12x^{-\frac12}=\dfrac1{2\sqrt x}\)</p>
+</div>
+<div class="box ex step"><span class="k">Inverso</span>
+<p class="step">\(\left(\dfrac1x\right)'=(x^{-1})'=-x^{-2}=-\dfrac1{x^2}\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Derive \(f(x)=\sqrt[3]{x^2}+\dfrac4{x^3}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(f(x)=x^{\frac23}+4x^{-3}\)</p>
+<p class="step">\(f'(x)=\dfrac23x^{-\frac13}-12x^{-4}\)</p>
+<p class="step">\(f'(x)=\dfrac2{3\sqrt[3]x}-\dfrac{12}{x^4}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conselho</span>
+<p>Escreva raízes e frações do tipo \(\frac k{x^n}\) como potências <b>antes</b> de derivar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.3: DERIVADA DA FUNÇÃO COMPOSTA -->
+<section class="slide secao" data-id="sec-comp" data-title="Derivada da função composta" data-sec="Derivada da função composta">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.3</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 3 de 5</p>
+      <h1>Derivada da função composta</h1>
+      <p class="lead">Uma função dentro de outra: deriva-se de fora para dentro.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cadeia" data-title="Derivada da função composta" data-sec="Derivada da função composta">
+<div class="wrap">
+  <h2>Derivada da função composta</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Derivada da composta</span>
+\[(f\circ g)'(x)=f'(g(x))\cdot g'(x)\]
+<p>Deriva-se a função de fora, mantendo a de dentro, e multiplica-se pela derivada da função <b>de dentro</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(\left((3x+1)^5\right)'\)</span>
+<p class="step">De fora: \(u^5\), com derivada \(5u^4\). De dentro: \(u=3x+1\), com \(u'=3\).</p>
+<p class="step">\(\left((3x+1)^5\right)'=5(3x+1)^4\cdot3=15(3x+1)^4\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: \(\left(\sqrt{x^2+9}\right)'\)</span>
+<p class="step">\(u=x^2+9\), com \(u'=2x\)</p>
+<p class="step">\(\left(\sqrt u\right)'=\dfrac{u'}{2\sqrt u}=\dfrac{2x}{2\sqrt{x^2+9}}=\dfrac x{\sqrt{x^2+9}}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Esquecer o fator \(u'\): \(\left((3x+1)^5\right)'\) <b>não</b> é \(5(3x+1)^4\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tabela-derivadas" data-title="Quadro-resumo: tabela de derivadas" data-sec="Derivada da função composta">
+<div class="wrap">
+  <h2>Quadro-resumo: tabela de derivadas</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Potências, exponenciais e logaritmos</span>
+<table class="tab"><tr><th>Função</th><th>Derivada</th></tr><tr><td>\(u^r\)</td><td>\(r\,u^{r-1}\,u'\)</td></tr><tr><td>\(\sqrt u\)</td><td>\(\dfrac{u'}{2\sqrt u}\)</td></tr><tr><td>\(e^u\)</td><td>\(u'\,e^u\)</td></tr><tr><td>\(a^u\)</td><td>\(u'\,a^u\ln a\)</td></tr><tr><td>\(\ln u\)</td><td>\(\dfrac{u'}u\)</td></tr><tr><td>\(\log_au\)</td><td>\(\dfrac{u'}{u\ln a}\)</td></tr></table>
+</div>
+</div>
+<div>
+<div class="box prop"><span class="k">Funções trigonométricas</span>
+<table class="tab"><tr><th>Função</th><th>Derivada</th></tr><tr><td>\(\sin u\)</td><td>\(u'\cos u\)</td></tr><tr><td>\(\cos u\)</td><td>\(-u'\sin u\)</td></tr><tr><td>\(\tan u\)</td><td>\(\dfrac{u'}{\cos^2u}\)</td></tr></table>
+</div>
+<div class="box nota step"><span class="k">Como usar a tabela</span>
+<p>\(u\) é uma função de \(x\). Quando \(u=x\), tem-se \(u'=1\): \((e^x)'=e^x\), \(\;(\ln x)'=\frac1x\), \(\;(\sin x)'=\cos x\).</p>
+</div>
+<div class="box ideia step"><span class="k">Curiosidade</span>
+<p>\(e^x\) é igual à sua derivada: em cada ponto, o declive do gráfico é igual à ordenada.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tabela-exemplos" data-title="Exemplo: usar a tabela de derivadas" data-sec="Derivada da função composta">
+<div class="wrap">
+  <h2>Exemplo: usar a tabela de derivadas</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Derive as funções:</p>
+<ol class="al">
+<li>\(f(x)=e^{x^2-3x}\)</li>
+<li>\(g(x)=\ln(x^2+1)\)</li>
+<li>\(h(x)=\sin(2x)-3\cos x\)</li>
+<li>\(i(x)=x^2\,e^{-x}\)</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">a) Exponencial</span>
+<p class="step">\(u=x^2-3x\), \(u'=2x-3\)</p>
+<p class="step">\(f'(x)=(2x-3)\,e^{x^2-3x}\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Logaritmo</span>
+<p class="step">\(u=x^2+1\), \(u'=2x\)</p>
+<p class="step">\(g'(x)=\dfrac{2x}{x^2+1}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">c) Trigonométricas</span>
+<p class="step">\(\left(\sin(2x)\right)'=2\cos(2x)\;\) e \(\;(\cos x)'=-\sin x\)</p>
+<p class="step">\(h'(x)=2\cos(2x)+3\sin x\)</p>
+</div>
+<div class="box ex step"><span class="k">d) Produto e composta</span>
+<p class="step">\((x^2)'=2x\;\) e \(\;(e^{-x})'=-e^{-x}\)</p>
+<p class="step">\(i'(x)=2x\,e^{-x}+x^2\cdot(-e^{-x})\)</p>
+<p class="step">\(i'(x)=(2x-x^2)\,e^{-x}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Pôr em evidência</span>
+<p>A exponencial nunca se anula. Pô-la em evidência ajuda a estudar o sinal da derivada, no <a href="../monotonia-extremos/index.html">tema da monotonia</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-comp" data-title="Exercício aleatório: derivada da composta" data-sec="Derivada da função composta" data-w="excomp">
+<div class="wrap">
+  <h2>Exercício aleatório: derivada da composta</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Pergunte primeiro: qual é a função de dentro, \(u\)?</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tan" data-title="Exercício aleatório: reta tangente" data-sec="Derivada da função composta" data-w="extan">
+<div class="wrap">
+  <h2>Exercício aleatório: reta tangente</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">São precisos dois números: \(f(a)\) e \(f'(a)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-der" data-title="Perguntas rápidas: derivadas" data-sec="Derivada da função composta" data-w="mcq" data-set="dv">
+<div class="wrap">
+  <h2>Perguntas rápidas: derivadas</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.4</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Taxa média de variação entre \(a\) e \(b\)</div></div><div class="fc-b"><div>\(\dfrac{f(b)-f(a)}{b-a}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Definição de \(f'(a)\)</div></div><div class="fc-b"><div>\(\lim_{x\to a}\dfrac{f(x)-f(a)}{x-a}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(f'(a)\) no gráfico?</div></div><div class="fc-b"><div>O declive da reta tangente em \(x=a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Equação da reta tangente em \(x=a\)</div></div><div class="fc-b"><div>\(y=f(a)+f'(a)(x-a)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((x^r)'\)</div></div><div class="fc-b"><div>\(r\,x^{r-1}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((u\cdot v)'\)</div></div><div class="fc-b"><div>\(u'v+uv'\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\left(\dfrac uv\right)'\)</div></div><div class="fc-b"><div>\(\dfrac{u'v-uv'}{v^2}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((f\circ g)'(x)\)</div></div><div class="fc-b"><div>\(f'(g(x))\cdot g'(x)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((e^u)'\)</div></div><div class="fc-b"><div>\(u'\,e^u\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\ln u)'\)</div></div><div class="fc-b"><div>\(\dfrac{u'}u\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\cos u)'\)</div></div><div class="fc-b"><div>\(-u'\sin u\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Contínua em \(a\) implica diferenciável em \(a\)?</div></div><div class="fc-b"><div>Não. O recíproco é que é verdadeiro.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Derivada num ponto</h3><div class="small">\(f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\): taxa instantânea de variação.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Reta tangente</h3><div class="small">\(y=f(a)+f'(a)(x-a)\), com declive \(f'(a)\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Produto</h3><div class="small">\((uv)'=u'v+uv'\)</div></div>
+<div class="card" style="--c:var(--green)"><h3>Quociente</h3><div class="small">\(\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\)</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Composta</h3><div class="small">Derivar a de fora e multiplicar pela derivada da de dentro.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Tabela</h3><div class="small">\((e^u)'=u'e^u\), \(\;(\ln u)'=\frac{u'}u\), \(\;(\sin u)'=u'\cos u\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Pela definição</span>
+<p>Calcule \(f'(2)\) pela definição, com \(f(x)=x^2+3x\).</p>
+</div>
+<div class="box erro"><span class="k">2. Regras</span>
+<p>Derive: a) \(4x^3-\frac{x^2}2+6\); b) \((2x-1)(x^2+3)\); c) \(\frac{x}{x^2+1}\).</p>
+</div>
+<div class="box erro"><span class="k">3. Composta</span>
+<p>Derive: a) \((x^2-5)^4\); b) \(e^{3x+1}\); c) \(\ln(4x-1)\); d) \(\cos(x^2)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Reta tangente</span>
+<p>Escreva a equação da reta tangente ao gráfico de \(f(x)=x^3-2x\) em \(x=1\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(f(2)=10\) e \(\lim_{x\to2}\frac{(x-2)(x+5)}{x-2}=7\).</li>
+<li>a) \(12x^2-x\); b) \(6x^2-2x+6\); c) \(\frac{1-x^2}{(x^2+1)^2}\).</li>
+<li>a) \(8x(x^2-5)^3\); b) \(3e^{3x+1}\); c) \(\frac4{4x-1}\); d) \(-2x\sin(x^2)\).</li>
+<li>\(f(1)=-1\) e \(f'(1)=1\): \(\;y=-1+(x-1)=x-2\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Velocidade</span>
+<p>\(s(t)=20t-5t^2\) é a altura, em metros, de uma bola ao fim de \(t\) segundos. Calcule a velocidade média entre \(0\) e \(2\) e a velocidade em \(t=1\).</p>
+</div>
+<div class="box erro"><span class="k">6. Expoentes racionais</span>
+<p>Derive \(f(x)=6\sqrt x-\dfrac2x\) e calcule \(f'(1)\).</p>
+</div>
+<div class="box erro"><span class="k">7. Produto e exponencial</span>
+<p>Derive \(f(x)=(x^2-3)\,e^{2x}\) e escreva o resultado como produto.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Tangente horizontal</span>
+<p>Determine os pontos do gráfico de \(f(x)=x^3-12x\) em que a reta tangente é horizontal.</p>
+</div>
+<div class="box erro"><span class="k">9. Função por ramos</span>
+<p>\(f(x)=\begin{cases}x^2&\text{se }x\le1\\2x-1&\text{se }x\gt 1\end{cases}\) é diferenciável em \(1\)?</p>
+</div>
+<div class="box erro"><span class="k">10. Trigonometria</span>
+<p>Derive \(f(x)=\sin^2x+\cos^2x\) e explique o resultado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Média: \(\frac{s(2)-s(0)}2=\frac{20}2=10\) m/s. \(s'(t)=20-10t\), logo \(s'(1)=10\) m/s.</li>
+<li>\(f'(x)=\frac3{\sqrt x}+\frac2{x^2}\;\) e \(\;f'(1)=5\).</li>
+<li>\(2xe^{2x}+(x^2-3)\cdot2e^{2x}=2(x^2+x-3)\,e^{2x}\)</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="8">
+<li>\(3x^2-12=0\iff x=\pm2\): \(\;(2,-16)\) e \((-2,16)\).</li>
+<li>É. \(f(1)=1\); \(f'(1^-)=\lim_{x\to1^-}(x+1)=2\) e \(f'(1^+)=\lim_{x\to1^+}\frac{2x-2}{x-1}=2\). Logo, \(f'(1)=2\).</li>
+<li>\(2\sin x\cos x-2\cos x\sin x=0\). A função é constante: \(\sin^2x+\cos^2x=1\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.5</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o custo de produzir mais uma unidade e a demonstração da regra do produto.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-marginal" data-title="Aplicação: custo de produzir mais uma unidade" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: custo de produzir mais uma unidade</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O custo, em euros, de produzir \(x\) unidades é \(C(x)=0{,}02x^2+5x+300\). Quanto custa, aproximadamente, produzir mais uma unidade quando já se produzem \(100\)?</p>
+</div>
+<div class="box ex step"><span class="k">Com a derivada</span>
+<p class="step">\(C'(x)=0{,}04x+5\)</p>
+<p class="step">\(C'(100)=4+5=9\): cerca de \(9\) € por unidade.</p>
+</div>
+<div class="box ex step"><span class="k">Valor exato</span>
+<p class="step">\(C(101)-C(100)=1009{,}02-1000=9{,}02\) €</p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Justificação</span>
+<p>Com \(h=1\), a taxa média \(\dfrac{C(101)-C(100)}1\) é uma aproximação de \(C'(100)\). Em economia, \(C'(x)\) chama-se <b>custo marginal</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Comparar níveis de produção</span>
+<p class="step">\(C'(200)=13\) €: quando se produzem \(200\) unidades, uma unidade a mais custa mais.</p>
+</div>
+<div class="box ideia step"><span class="k">Utilidade</span>
+<p>Se o preço de venda for superior ao custo marginal, compensa produzir mais uma unidade.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demonstracao-produto" data-title="Demonstração: regra do produto" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: regra do produto</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regra</span>
+<p>Se \(u\) e \(v\) são diferenciáveis em \(x\), então \((u\,v)'=u'\,v+u\,v'\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: escrever a definição</span>
+<div class="step">\[\lim_{h\to0}\frac{u(x+h)v(x+h)-u(x)v(x)}h\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 2: somar e subtrair \(u(x)v(x+h)\)</span>
+<div class="step">\[\lim_{h\to0}\left(\frac{u(x+h)-u(x)}h\,v(x+h)+u(x)\,\frac{v(x+h)-v(x)}h\right)\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: calcular os limites</span>
+<p class="step">\(\dfrac{u(x+h)-u(x)}h\to u'(x)\;\) e \(\;\dfrac{v(x+h)-v(x)}h\to v'(x)\)</p>
+<p class="step">\(v(x+h)\to v(x)\), porque \(v\) é diferenciável e, por isso, contínua.</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p class="step">\((u\,v)'(x)=u'(x)\,v(x)+u(x)\,v'(x)\)</p>
+</div>
+<div class="box ideia step"><span class="k">Imagem</span>
+<p>Num retângulo de lados \(u\) e \(v\), um pequeno aumento dos dois lados acrescenta duas faixas: uma de área \(v\cdot\Delta u\) e outra de área \(u\cdot\Delta v\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const TG=(P,f,a,m,cor,w)=>P.seg([a-40,f(a)-40*m],[a+40,f(a)+40*m],L_(cor||'vd',w||2.4)),lin=(a,b)=>polyT([a,b],'x');
+W.secante={init(s){const P=Graf($('svg.gr',s),{x:[-1.4,5.4],y:[-1.2,6.8]}),o=$('[data-out=leit]',s),f=x=>.25*x*x+.5,a=1.6;cursores(s,[['h','Distância $h$',-24,24,1,22]],({h})=>{const e=h/10;P.clear();P.fn(f,K.tq,null,null,3.2);if(h){const m=(f(a+e)-f(a))/e;TG(P,f,a,m,'lr');P.dot([a+e,f(a+e)],K.lr,6.5);P.seg([a,f(a)],[a+e,f(a)],L_('cz',1.5,'4 4'));P.seg([a+e,f(a)],[a+e,f(a+e)],L_('cz',1.5,'4 4'))}else TG(P,f,a,.5*a,'vd',3);P.dot([a,f(a)],K.az,6.5);P.txt([a,f(a)],'(a, f(a))',K.az,-66,-8);const m=h?(f(a+e)-f(a))/e:.8;setTeX(o,BX(h?'def':'teo',h?'Reta secante':'Reta tangente',h?H`<p>$\dfrac{f(a+h)-f(a)}h=${dZ(m,3)}$</p>`:H`<p>No limite, $f'(a)=\vd{0{,}8}$.</p>`))},{h:v=>dT(v/10,1)})}};
+FIGS.gtan=s=>{const P=Graf(s,{x:[-1.6,6.4],y:[-6.4,6.4],ty:2}),f=x=>x*x-4*x;P.fn(f,K.tq,null,null,3.2);TG(P,f,3,2);P.dot([3,-3],K.az,6.5);P.txt([3,-3],'(3, −3)',K.az,12,14);P.txt([4.6,.2],'y = 2x − 9',K.vd,10,26)};
+FIGS.gbico=s=>{const P=Graf(s,{x:[-3.4,3.4],y:[-1.4,3.8]}),sl=s.closest('.slide'),d=k=>{P.clear();if(k==='b'){P.fn(x=>Math.abs(x),K.tq,null,null,3.4);P.dot([0,0],K.vm,7);P.txt([-3,3],'declive −1',K.az,20,-6);P.txt([1.5,2.7],'declive 1',K.lr,-30,-8)}else if(k==='s'){P.fn(x=>.4*x+1,K.tq,null,.5,3.4);P.fn(x=>.4*x+2,K.tq,.5,null,3.4);P.dot([.5,1.2],K.vm,7);P.oco([.5,2.2],K.vm,6.5)}else{const f=x=>.3*x*x+.4;P.fn(f,K.tq,null,null,3.4);TG(P,f,1,.6);P.dot([1,f(1)],K.vd,7)}};segBtns($('[data-out=tseg]',sl),[['b','bico'],['s','salto'],['d','diferenciável']],d,'b');d('b')};
+W.fder={init(s){const P=Graf($('svg.gr',s),{x:[-3.4,3.4],y:[-4.4,5.4]}),o=$('[data-out=leit]',s),D={q:[x=>x*x,x=>2*x,'x^2','2x'],c:[x=>x**3/3-x,x=>x*x-1,H`\frac{x^3}3-x`,'x^2-1'],s:[x=>2*Math.sin(x),x=>2*Math.cos(x),H`2\sin x`,H`2\cos x`]};let k='q',C;const d=()=>{if(!C)return;const [f,g,t,tg]=D[k],a=C.v.a/4;P.clear();P.fn(f,K.tq,null,null,3.2);P.fn(g,K.lr,-3.4,a,3);TG(P,f,a,g(a));P.seg([a,f(a)],[a,g(a)],L_('cz',1.5,'4 4'));P.dot([a,f(a)],K.tq,6.5);P.dot([a,g(a)],K.lr,6.5);setTeX(o,H`<p style="margin:.2em 0">$\tq{f(x)=${t}}\;$ e $\;\lr{f'(x)=${tg}}$. O declive da tangente em $x=${dZ(a,2)}$ é $\lr{${dZ(Math.round(g(a)*100)/100,2)}}$.</p>`)};segBtns($('[data-out=tseg]',s),[['q','$x^2$'],['c',H`$\frac{x^3}3-x$`],['s',H`$2\sin x$`]],x=>{k=x;d()},'q');C=cursores(s,[['a','Objeto $x$',-12,12,1,4]],d,{a:v=>dZ(v/4,2)});d()}};
+const dP=c=>c.slice(0,-1).map((v,i)=>v*(c.length-1-i)),mulP=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r},addP=(a,b,s)=>{const n=Math.max(a.length,b.length),A=Array(n-a.length).fill(0).concat(a),B=Array(n-b.length).fill(0).concat(b);return A.map((x,i)=>x+(s||1)*B[i])},trimP=a=>{while(a.length>1&&!a[0])a=a.slice(1);return a},pt=c=>polyT(trimP(c),'x'),paP=c=>c.filter(x=>x).length>1||c.find(x=>x)<0?'('+pt(c)+')':pt(c),evP=(c,x)=>c.reduce((s,v)=>s*x+v,0),P0=n=>{const c=[nz(-5,5)];for(let i=0;i<n;i++)c.push(entre(-6,6));return c};
+W.exreg={init(s){exAleat(s,[['s','Soma'],['p','Produto'],['q','Quociente'],['e','Expoentes']],tp=>{
+  if(tp==='s'){const c=P0(entre(3,4));if(c.filter(x=>x).length<3)return null;return{en:H`<p>Derive $f(x)=${pt(c)}$.</p>`,h:XS('1. Derivar cada parcela',c.slice(0,-1).map((v,i)=>{const n=c.length-1-i;return v?H`$\left(${pt([v].concat(Array(n).fill(0)))}\right)'=${pt([v*n].concat(Array(n-1).fill(0)))}$`:''}).filter(Boolean).join('<br>'))+XS('Resultado',H`$f'(x)=${pt(dP(c))}$`,true)}}
+  if(tp==='e'){const a=nz(-6,6)*2,k=nz(-6,6),n=entre(1,4),b=entre(0,1)?nz(-5,5):0,D=H`${a<0?'-':''}\dfrac{${Math.abs(a/2)}}{\sqrt x}`,k2=-k*n;return{en:H`<p>Derive $f(x)=${co(a)}\sqrt x${k<0?'-':'+'}\dfrac{${Math.abs(k)}}{${n>1?'x^'+n:'x'}}${b?sg(b)[0]+co(Math.abs(b))+'x':''}$.</p>`,h:XS('1. Escrever como potências',H`$f(x)=${co(a)}x^{\frac12}${k<0?'-':'+'}${co(Math.abs(k))}x^{-${n}}${b?sg(b)[0]+co(Math.abs(b))+'x':''}$`)+XS('2. Derivar',H`$f'(x)=${co(a/2)}x^{-\frac12}${k2<0?'-':'+'}${co(Math.abs(k2))}x^{-${n+1}}${b?sg(b):''}$`)+XS('Resultado',H`$f'(x)=${D}${k2<0?'-':'+'}\dfrac{${Math.abs(k2)}}{x^${n+1}}${b?sg(b):''}$`,true)}}
+  if(tp==='p'){const u=rnd(2)?[nz(-3,3),0,nz(-5,5)]:[nz(-4,4),nz(-5,5)],v=rnd(2)?[1,0,nz(-4,4)]:[nz(-4,4),nz(-5,5)];if(u.length+v.length>5)return null;const du=dP(u),dv=dP(v),R=addP(mulP(du,v),mulP(u,dv));return{en:H`<p>Derive $f(x)=(${pt(u)})(${pt(v)})$.</p>`,h:XS('1. Identificar',H`$u=${pt(u)}$, $\;u'=${pt(du)}$<br>$v=${pt(v)}$, $\;v'=${pt(dv)}$`)+XS('2. Aplicar $u\'v+uv\'$',H`$f'(x)=${paP(du).replace(/^\((-[^+-]*)\)$/,'$1')}(${pt(v)})+(${pt(u)})\cdot ${paP(dv)}$`)+XS('Resultado',H`$f'(x)=${pt(R)}$`,true)}}
+  const v=rnd(3)?[1,nz(-5,5)]:[1,0,entre(1,5)],u=rnd(3)?[nz(-4,4),nz(-6,6)]:[1,0,nz(-5,5)];if(u.length+v.length>5)return null;const du=dP(u),dv=dP(v),R=trimP(addP(mulP(du,v),mulP(u,dv),-1));if(R.length===1&&!R[0])return null;return{en:H`<p>Derive $f(x)=\dfrac{${pt(u)}}{${pt(v)}}$.</p>`,h:XS('1. Identificar',H`$u=${pt(u)}$, $\;u'=${pt(du)}$<br>$v=${pt(v)}$, $\;v'=${pt(dv)}$`)+XS("2. Aplicar $\\frac{u'v-uv'}{v^2}$",H`$$f'(x)=\frac{${paP(du).replace(/^\((-[^+-]*)\)$/,'$1')}(${pt(v)})-(${pt(u)})\cdot ${paP(dv)}}{(${pt(v)})^2}$$`)+XS('Resultado',H`$$f'(x)=\frac{${pt(R)}}{(${pt(v)})^2}$$`,true)}})}};
+W.excomp={init(s){exAleat(s,[['p','Potência'],['e','Exponencial'],['l','Logaritmo'],['t','Trigonométricas'],['m','Produto']],tp=>{const g=rnd(2)?[nz(-5,5),nz(-6,6)]:[nz(-3,3),rnd(2)?nz(-5,5):0,entre(-6,6)],dg=dP(g),U=pt(g),G=x=>paP(x).replace(/^1$/,''),X1=XS('1. Função de dentro',H`$u=${U}$, $\;u'=${pt(dg)}$`),fac=(k,r)=>{const c=dg.map(x=>x*k),n=c.filter(x=>x).length;return(n>1?'('+pt(c)+')':pt(c)==='1'?'':pt(c)==='-1'?'-':pt(c))+r};
+  if(g.length===3&&g[1]===0&&g[2]===0)return null;
+  if(tp==='p'){const n=entre(3,7);if(rnd(3)===0){if(dg.some(x=>x%2))return null;const h=dg.map(x=>x/2);return{en:H`<p>Derive $f(x)=\sqrt{${U}}$.</p>`,h:X1+XS("2. Aplicar $\\frac{u'}{2\\sqrt u}$",H`$$f'(x)=\frac{${pt(dg)}}{2\sqrt{${U}}}$$`)+XS('Resultado',H`$$f'(x)=\frac{${pt(h)}}{\sqrt{${U}}}$$`,true)}}return{en:H`<p>Derive $f(x)=(${U})^${n}$.</p>`,h:X1+XS("2. Aplicar $n\\,u^{n-1}\\,u'$",H`$f'(x)=${n}(${U})^{${n-1}}\cdot ${paP(dg)}$`)+XS('Resultado',H`$f'(x)=${fac(n,'')||''}(${U})^{${n-1}}$`,true)}}
+  if(tp==='e')return{en:H`<p>Derive $f(x)=e^{${U}}$.</p>`,h:X1+XS("2. Aplicar $u'\\,e^u$",H`$f'(x)=${paP(dg).replace(/^\((-[^+-]*)\)$/,'$1')}\cdot e^{${U}}$`)+XS('Resultado',H`$f'(x)=${fac(1,'')}\,e^{${U}}$`,true)};
+  if(tp==='l')return{en:H`<p>Derive $f(x)=\ln(${U})$.</p>`,h:X1+XS("2. Aplicar $\\frac{u'}u$",H`$$f'(x)=\frac{u'}u$$`)+XS('Resultado',H`$$f'(x)=\frac{${pt(dg)}}{${U}}$$`,true)};
+  if(tp==='t'){const w=rnd(3),nm=[H`\sin`,H`\cos`,H`\tan`][w];return{en:H`<p>Derive $f(x)=${nm}(${U})$.</p>`,h:X1+XS('2. Regra',[H`$(\sin u)'=u'\cos u$`,H`$(\cos u)'=-u'\sin u$`,H`$(\tan u)'=\dfrac{u'}{\cos^2u}$`][w])+XS('Resultado',w===2?H`$$f'(x)=\frac{${pt(dg)}}{\cos^2(${U})}$$`:H`$f'(x)=${fac(w?-1:1,'')}${w?H`\sin`:H`\cos`}(${U})$`,true)}}
+  const k=nz(-3,3),a=nz(-5,5),R=[k,k*a+1];return{en:H`<p>Derive $f(x)=(${lin(1,a)})\,e^{${lin(k,0)}}$.</p>`,h:XS('1. Identificar',H`$u=${lin(1,a)}$, $\;u'=1$<br>$v=e^{${lin(k,0)}}$, $\;v'=${co(k)}e^{${lin(k,0)}}$`)+XS("2. Aplicar $u'v+uv'$",H`$f'(x)=e^{${lin(k,0)}}+(${lin(1,a)})\cdot ${k===1?'':k<0?'('+co(k):k}${k===1?'':H`\,`}e^{${lin(k,0)}}${k<0?')':''}$`)+XS('Resultado',H`$f'(x)=${R[1]?'('+lin(...R)+')':lin(...R)}\,e^{${lin(k,0)}}$`,true)}})}};
+W.extan={init(s){exAleat(s,[['p','Polinómio'],['e','Exponencial e logaritmo'],['i','Declive dado']],tp=>{
+  if(tp==='p'){const c=rnd(2)?[nz(-3,3),entre(-5,5),entre(-6,6)]:[1,entre(-3,3),entre(-5,5),entre(-5,5)],a=entre(-2,3),fa=evP(c,a),m=evP(dP(c),a);if(Math.abs(fa)>25||Math.abs(m)>25)return null;return{en:H`<p>Escreva a equação da reta tangente ao gráfico de $f(x)=${pt(c)}$ em $x=${a}$.</p>`,h:XS('1. Ponto',H`$f(${a})=${fa}$`)+XS('2. Declive',H`$f'(x)=${pt(dP(c))}\;$ e $\;f'(${a})=${m}$`)+XS('3. Equação',H`$y=${fa}${m<0?'-':'+'}${Math.abs(m)===1?'':Math.abs(m)}(${xm(a)})$`.replace(H`${m<0?'-':'+'}0(${xm(a)})`,''))+XS('Resultado',H`$y=${lin(m,fa-m*a)}$`,true)}}
+  if(tp==='e'){const k=nz(-4,4),b=entre(-5,5);if(rnd(2))return{en:H`<p>Escreva a equação da reta tangente ao gráfico de $f(x)=e^{${lin(k,0)}}${sg(b)}$ em $x=0$.</p>`,h:XS('1. Ponto',H`$f(0)=1${sg(b)}${b?'='+(1+b):''}$`)+XS('2. Declive',H`$f'(x)=${co(k)}e^{${lin(k,0)}}\;$ e $\;f'(0)=${k}$`)+XS('Resultado',H`$y=${lin(k,1+b)}$`,true)};return{en:H`<p>Escreva a equação da reta tangente ao gráfico de $f(x)=${co(k)}\ln x${sg(b)}$ em $x=1$.</p>`,h:XS('1. Ponto',H`$f(1)=${b}$, porque $\ln1=0$`)+XS('2. Declive',H`$f'(x)=${k<0?'-':''}\dfrac{${Math.abs(k)}}x\;$ e $\;f'(1)=${k}$`)+XS('3. Equação',H`$y=${b?b+(k<0?'-':'+'):k<0?'-':''}${Math.abs(k)===1?'':Math.abs(k)}(x-1)$`)+XS('Resultado',H`$y=${lin(k,b-k)}$`,true)}}
+  const p=nz(-2,2),q=entre(-6,6),r=entre(-6,6),x=entre(-4,4),m=2*p*x+q,y=p*x*x+q*x+r;if(Math.abs(y)>30)return null;return{en:H`<p>Determine o ponto do gráfico de $f(x)=${polyT([p,q,r],'x')}$ em que a reta tangente ${m?H`tem declive $${m}$`:'é horizontal'}.</p>`,h:XS('1. Derivada',H`$f'(x)=${lin(2*p,q)}$`)+XS('2. Resolver a equação',H`$${lin(2*p,q)}=${m}\iff x=${x}$`)+XS('3. Ordenada',H`$f(${x})=${y}$`)+XS('Resultado',H`Ponto $(${x},${y})$.`,true)}})}};
+MCQS.dv=[
+  [H`A derivada $f'(2)$ é…`,'o declive da reta tangente em $x=2$',['a ordenada do ponto de abcissa $2$','a taxa média de variação entre $0$ e $2$','o zero da reta tangente'],H`A ordenada é $f(2)$. A derivada é o declive da tangente.`],
+  [H`$(x^3\cdot e^x)'$ é igual a…`,H`$3x^2e^x+x^3e^x$`,[H`$3x^2e^x$`,H`$3x^2+e^x$`,H`$x^3e^x$`],H`$(uv)'=u'v+uv'$, com $u=x^3$ e $v=e^x$.`],
+  [H`$\left((2x+1)^4\right)'$ é igual a…`,H`$8(2x+1)^3$`,[H`$4(2x+1)^3$`,H`$2(2x+1)^3$`,H`$8(2x+1)^4$`],H`$4(2x+1)^3\cdot2$, porque a derivada de $2x+1$ é $2$.`],
+  [H`$\left(\ln(5x)\right)'$ é igual a…`,H`$\frac1x$`,[H`$\frac1{5x}$`,H`$\frac5x$`,H`$5\ln x$`],H`$\frac{u'}u=\frac5{5x}=\frac1x$.`],
+  [H`Se $f(1)=3$ e $f'(1)=-2$, a reta tangente em $x=1$ é…`,'$y=-2x+5$',['$y=3x-2$','$y=-2x+3$','$y=3x-5$'],H`$y=3-2(x-1)=-2x+5$.`],
+  [H`$f(x)=|x-4|$ em $x=4$ é…`,'contínua e não diferenciável',['diferenciável e não contínua','contínua e diferenciável','nem contínua nem diferenciável'],H`As derivadas laterais são $-1$ e $1$. O gráfico tem um bico.`]];
+capaCenas({init:v=>Graf(v,{x:[-.6,5.8],y:[-.6,4.8],semNum:true}),n:2,leg:k=>['A secante aproxima-se da tangente','O declive da tangente em cada ponto'][k],dur:2600,
+  draw(P,k,u){P.clear();const f=x=>2.2+1.5*Math.sin(.95*x-1),g=x=>1.425*Math.cos(.95*x-1);P.fn(f,K.tq,null,null,3.4);if(k===0){const a=1.3,h=2.4*(1-u)+.001,m=(f(a+h)-f(a))/h;TG(P,f,a,m,u>.97?'vd':'lr');P.dot([a+h,f(a+h)],K.lr,6.5);P.dot([a,f(a)],K.az,7)}else{const a=.4+4.8*u,m=g(a);TG(P,f,a,m,Math.abs(m)<.09?'rx':m>0?'vd':'vm');P.dot([a,f(a)],K.az,7)}}});
+
+start();
+</script>
+</body>
+</html>

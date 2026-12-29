@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: sinal da derivada e monotonia, extremos locais, problemas de otimização, segunda derivada, concavidades e pontos de inflexão. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>7. Monotonia, extremos e concavidades · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="7">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 7 · Derivadas de Funções e Aplicações</p>
+      <h1>Monotonia, extremos e concavidades</h1>
+      <p class="lead">O sinal da derivada diz onde a função cresce e onde decresce. Assim se encontra o maior lucro ou o menor custo.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-mon"><span><b>Monotonia e extremos</b><span class="small muted">Sinal da derivada, extremos locais e tabela de variação.</span></span></li>
+      <li data-go="sec-oti"><span><b>Problemas de otimização</b><span class="small muted">Do enunciado à função e da função ao extremo.</span></span></li>
+      <li data-go="sec-con"><span><b>Segunda derivada e concavidades</b><span class="small muted">Concavidade, pontos de inflexão e segunda derivada nos extremos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">O pico de um medicamento e uma demonstração.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../derivadas/index.html#tabela-derivadas">Regras de derivação</a>, <a href="../../funcoes-numeros-complexos/transformacoes-quadratica/index.html#inequacoes">inequações do 2.º grau</a> e <a href="../../funcoes-numeros-complexos/funcoes/index.html#monotonia">monotonia e extremos</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.1: MONOTONIA E EXTREMOS -->
+<section class="slide secao" data-id="sec-mon" data-title="Monotonia e extremos" data-sec="Monotonia e extremos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.1</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 1 de 5</p>
+      <h1>Monotonia e extremos</h1>
+      <p class="lead">A derivada é o declive: se é positiva, o gráfico sobe.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sinal-derivada" data-title="Sinal da derivada e monotonia" data-sec="Monotonia e extremos" data-w="sobe">
+<div class="wrap">
+  <h2>Sinal da derivada e monotonia</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Derivada e monotonia</span>
+<p>Seja \(f\) diferenciável em \(]a,b[\) e contínua em \([a,b]\).</p>
+<ul>
+<li>Se \(f'(x)\gt 0\) em \(]a,b[\), então \(f\) é <b>estritamente crescente</b> em \([a,b]\).</li>
+<li>Se \(f'(x)\lt 0\) em \(]a,b[\), então \(f\) é <b>estritamente decrescente</b> em \([a,b]\).</li>
+<li>Se \(f'(x)=0\) em \(]a,b[\), então \(f\) é constante em \([a,b]\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Leitura do gráfico</span>
+<p>\(f'(x)\) é o declive da reta tangente. Onde as tangentes sobem, a função cresce. Onde descem, decresce.</p>
+</div>
+<div class="box nota step"><span class="k">Consequência</span>
+<p>Para estudar a monotonia de \(f\), estuda-se o <b>sinal</b> de \(f'\).</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:42vh" role="img" aria-label="Gráfico de uma função com a reta tangente num ponto móvel"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="extremos-locais" data-title="Extremos locais" data-sec="Monotonia e extremos">
+<div class="wrap">
+  <h2>Extremos locais</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(f(a)\) é um <b>máximo local</b> se \(f(a)\ge f(x)\) para todos os \(x\in D_f\) próximos de \(a\). É um <b>mínimo local</b> se \(f(a)\le f(x)\). O número \(a\) chama-se maximizante ou minimizante.</p>
+</div>
+<div class="box teo step"><span class="k">Derivada num extremo</span>
+<p>Se \(f\) é diferenciável em \(a\), definida à volta de \(a\), e \(f(a)\) é um extremo local, então</p>
+\[f'(a)=0\]
+</div>
+<div class="box prop step"><span class="k">Como decidir</span>
+<p>Se \(f\) é contínua em \(a\) e \(f'\) <b>muda de sinal</b> em \(a\):</p>
+<ul>
+<li>de \(+\) para \(-\): máximo local;</li>
+<li>de \(-\) para \(+\): mínimo local.</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gext" style="--grh:40vh" role="img" aria-label="Gráficos com extremo, sem extremo e com extremo num bico"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Concluir que há extremo só porque \(f'(a)=0\). É preciso que \(f'\) <b>mude de sinal</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="variacao" data-title="Exemplo: tabela de variação" data-sec="Monotonia e extremos">
+<div class="wrap">
+  <h2>Exemplo: tabela de variação</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Estude a monotonia e os extremos de \(f(x)=x^3-3x^2-9x+5\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: derivar</span>
+<p class="step">\(f'(x)=3x^2-6x-9\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: zeros da derivada</span>
+<p class="step">\(3x^2-6x-9=0\iff x^2-2x-3=0\)</p>
+<p class="step">\(x=-1\lor x=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: tabela</span>
+<p>\(f'\) é uma parábola voltada para cima: é negativa entre os zeros.</p>
+<div data-out="tab1"></div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 330" data-fig="gcub" style="--grh:36vh" role="img" aria-label="Gráfico da função cúbica com o máximo e o mínimo locais"></svg>
+<div class="box ex step"><span class="k">Passo 4: conclusão</span>
+<ul>
+<li>Estritamente crescente em \(]-\infty,-1]\) e em \([3,+\infty[\); estritamente decrescente em \([-1,3]\).</li>
+<li>Máximo local \(f(-1)=10\), com maximizante \(-1\).</li>
+<li>Mínimo local \(f(3)=-22\), com minimizante \(3\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="variacao-dois" data-title="Exemplo: monotonia com exponencial e com fração" data-sec="Monotonia e extremos">
+<div class="wrap">
+  <h2>Exemplo: monotonia com exponencial e com fração</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Estude a monotonia e os extremos de \(f(x)=(x^2-3)\,e^x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(f'(x)=2x\,e^x+(x^2-3)\,e^x=(x^2+2x-3)\,e^x\)</p>
+<p class="step">\(e^x\gt 0\), por isso o sinal é o de \(x^2+2x-3=(x+3)(x-1)\).</p>
+<div data-out="tab2"></div>
+<p class="step">Máximo local \(\dfrac6{e^3}\), em \(-3\). Mínimo local \(-2e\), em \(1\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Estude a monotonia e os extremos de \(g(x)=\dfrac{x^2}{x-1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(g'(x)=\dfrac{2x(x-1)-x^2}{(x-1)^2}=\dfrac{x^2-2x}{(x-1)^2}\)</p>
+<p class="step">O denominador é positivo. O sinal é o de \(x(x-2)\).</p>
+<div data-out="tab3"></div>
+<p class="step">Máximo local \(0\), em \(0\). Mínimo local \(4\), em \(2\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Os pontos <b>fora do domínio</b> entram na tabela.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mon" data-title="Exercício aleatório: monotonia e extremos" data-sec="Monotonia e extremos" data-w="exmon">
+<div class="wrap">
+  <h2>Exercício aleatório: monotonia e extremos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Fatorize a derivada antes de estudar o sinal.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.2: PROBLEMAS DE OTIMIZAÇÃO -->
+<section class="slide secao" data-id="sec-oti" data-title="Problemas de otimização" data-sec="Problemas de otimização">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.2</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 2 de 5</p>
+      <h1>Problemas de otimização</h1>
+      <p class="lead">Encontrar a melhor solução: o maior lucro, a menor despesa, o maior volume.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="otimizacao" data-title="Exemplo: produção que dá o maior lucro" data-sec="Problemas de otimização">
+<div class="wrap">
+  <h2>Exemplo: produção que dá o maior lucro</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Passos</span>
+<ol>
+<li>Escolher a variável e indicar os valores possíveis.</li>
+<li>Escrever a grandeza a otimizar como função dessa variável.</li>
+<li>Derivar, encontrar os zeros e fazer a tabela de variação.</li>
+<li>Responder ao que foi perguntado.</li>
+</ol>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>O lucro mensal de uma empresa, em milhares de euros, é</p>
+\[L(x)=-x^3+12x^2+60x-200\qquad(0\le x\le15)\]
+<p>em que \(x\) é a produção, em toneladas. Que produção dá o maior lucro?</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Derivar</span>
+<p class="step">\(L'(x)=-3x^2+24x+60=-3(x^2-8x-20)\)</p>
+<p class="step">\(L'(x)=0\iff x=10\lor x=-2\). Só \(10\) pertence a \([0,15]\).</p>
+</div>
+<div class="box ex step"><span class="k">Tabela</span>
+<div data-out="tab4"></div>
+</div>
+<div class="box ex step"><span class="k">Resposta</span>
+<p class="step">\(L(10)=-1000+1200+600-200=600\)</p>
+<p class="step">O maior lucro é \(600\) mil euros, com \(10\) toneladas.</p>
+</div>
+<div class="box teo step"><span class="k">Num intervalo \([a,b]\)</span>
+<p>Uma função contínua em \([a,b]\) tem máximo e mínimo absolutos. Comparam-se os valores nos zeros da derivada e nos extremos do intervalo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="caixa" data-title="Exemplo: caixa com o maior volume" data-sec="Problemas de otimização" data-w="caixa">
+<div class="wrap">
+  <h2>Exemplo: caixa com o maior volume</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>De uma folha quadrada de cartão com \(30\) cm de lado cortam-se quatro quadrados de lado \(x\) nos cantos e dobram-se as abas, para fazer uma caixa sem tampa. Que valor de \(x\) dá o maior volume?</p>
+</div>
+<div class="box ex step"><span class="k">Função</span>
+<p class="step">Base: quadrado de lado \(30-2x\). Altura: \(x\).</p>
+<p class="step">\(V(x)=x(30-2x)^2\), com \(0\lt x\lt 15\)</p>
+</div>
+<div class="box ex step"><span class="k">Derivada</span>
+<div class="step">\[\begin{aligned}V'(x)&=(30-2x)^2+x\cdot2(30-2x)(-2)\\&=(30-2x)(30-6x)\end{aligned}\]</div>
+<p class="step">\(V'(x)=0\iff x=15\lor x=5\). Só \(5\) serve.</p>
+<p class="step">\(V'\) passa de \(+\) para \(-\) em \(5\): é um máximo.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 520 300" style="--grh:38vh" role="img" aria-label="Folha de cartão com os cortes e gráfico do volume"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+<div class="box ex step"><span class="k">Resposta</span>
+<p class="step">\(V(5)=5\times20^2=2000\) cm³, com cortes de \(5\) cm.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-oti" data-title="Exercício aleatório: problemas de otimização" data-sec="Problemas de otimização" data-w="exoti">
+<div class="wrap">
+  <h2>Exercício aleatório: problemas de otimização</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Confirme que a solução faz sentido no contexto.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.3: SEGUNDA DERIVADA E CONCAVIDADES -->
+<section class="slide secao" data-id="sec-con" data-title="Segunda derivada e concavidades" data-sec="Segunda derivada e concavidades">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.3</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 3 de 5</p>
+      <h1>Segunda derivada e concavidades</h1>
+      <p class="lead">A derivada da derivada diz para que lado o gráfico encurva.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="concavidade" data-title="Concavidade e segunda derivada" data-sec="Segunda derivada e concavidades" data-w="curva">
+<div class="wrap">
+  <h2>Concavidade e segunda derivada</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Segunda derivada</span>
+<p>\(f''\) é a derivada de \(f'\).</p>
+</div>
+<div class="box teo step"><span class="k">Sinal de \(f''\) e concavidade</span>
+<ul>
+<li>\(f''(x)\gt 0\) num intervalo: os declives aumentam e o gráfico tem a concavidade voltada para <b>cima</b>, \(\cup\).</li>
+<li>\(f''(x)\lt 0\) num intervalo: os declives diminuem e a concavidade é voltada para <b>baixo</b>, \(\cap\).</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Ponto de inflexão</span>
+<p>É um ponto do gráfico em que \(f\) é contínua e a <b>concavidade muda</b> de sentido.</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\(f''(a)=0\) não basta. Com \(f(x)=x^4\), \(f''(0)=0\), mas \(f''(x)=12x^2\) não muda de sinal: não há inflexão.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:42vh" role="img" aria-label="Gráfico com a reta tangente e a concavidade"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="concavidade-exemplo" data-title="Exemplo: concavidades e pontos de inflexão" data-sec="Segunda derivada e concavidades">
+<div class="wrap">
+  <h2>Exemplo: concavidades e pontos de inflexão</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Estude o sentido das concavidades e os pontos de inflexão do gráfico de \(f(x)=x^3-3x^2-9x+5\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(f'(x)=3x^2-6x-9\;\) e \(\;f''(x)=6x-6\)</p>
+<p class="step">\(f''(x)=0\iff x=1\)</p>
+<div data-out="tab5"></div>
+<p class="step">\(f(1)=1-3-9+5=-6\): o ponto de inflexão é \((1,-6)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Faça o mesmo para \(g(x)=x\,e^{-x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(g'(x)=e^{-x}-x\,e^{-x}=(1-x)\,e^{-x}\)</p>
+<p class="step">\(g''(x)=-e^{-x}-(1-x)\,e^{-x}=(x-2)\,e^{-x}\)</p>
+<p class="step">\(e^{-x}\gt 0\): o sinal é o de \(x-2\).</p>
+<div data-out="tab6"></div>
+<p class="step">\(g(2)=\dfrac2{e^2}\): o ponto de inflexão é \(\left(2,\dfrac2{e^2}\right)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="segunda-extremos" data-title="Segunda derivada e extremos" data-sec="Segunda derivada e concavidades">
+<div class="wrap">
+  <h2>Segunda derivada e extremos</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teste da segunda derivada</span>
+<p>Seja \(f'(a)=0\).</p>
+<ul>
+<li>Se \(f''(a)\lt 0\), então \(f(a)\) é um <b>máximo</b> local.</li>
+<li>Se \(f''(a)\gt 0\), então \(f(a)\) é um <b>mínimo</b> local.</li>
+<li>Se \(f''(a)=0\), nada se conclui: usa-se o sinal de \(f'\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(f(x)=x^3-3x^2-9x+5\)</span>
+<p class="step">Zeros de \(f'\): \(-1\) e \(3\). \(\;f''(x)=6x-6\)</p>
+<p class="step">\(f''(-1)=-12\lt 0\): \(\;f(-1)=10\) é um máximo local.</p>
+<p class="step">\(f''(3)=12\gt 0\): \(\;f(3)=-22\) é um mínimo local.</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Quadro-resumo</span>
+<table class="tab"><tr><th></th><th>\(f'\) ou \(f''\)</th><th>\(f\)</th></tr><tr><th>\(f'\)</th><td>\(+\)</td><td>crescente</td></tr><tr><th>\(f'\)</th><td>\(-\)</td><td>decrescente</td></tr><tr><th>\(f'\)</th><td>muda de sinal</td><td>extremo local</td></tr><tr><th>\(f''\)</th><td>\(+\)</td><td>concavidade para cima</td></tr><tr><th>\(f''\)</th><td>\(-\)</td><td>concavidade para baixo</td></tr><tr><th>\(f''\)</th><td>muda de sinal</td><td>ponto de inflexão</td></tr></table>
+</div>
+<div class="box ideia step"><span class="k">Imagem</span>
+<p>Num máximo, o gráfico tem a forma \(\cap\). Num mínimo, tem a forma \(\cup\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-conc" data-title="Exercício aleatório: concavidades e inflexões" data-sec="Segunda derivada e concavidades" data-w="exconc">
+<div class="wrap">
+  <h2>Exercício aleatório: concavidades e inflexões</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Derive duas vezes e estude o sinal de \(f''\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-mon" data-title="Perguntas rápidas: monotonia, extremos e concavidades" data-sec="Segunda derivada e concavidades" data-w="mcq" data-set="mo">
+<div class="wrap">
+  <h2>Perguntas rápidas: monotonia, extremos e concavidades</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.4</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(x)\gt 0\) num intervalo</div></div><div class="fc-b"><div>\(f\) é estritamente crescente nesse intervalo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(x)\lt 0\) num intervalo</div></div><div class="fc-b"><div>\(f\) é estritamente decrescente nesse intervalo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'\) muda de \(+\) para \(-\) em \(a\)</div></div><div class="fc-b"><div>\(f(a)\) é um máximo local.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'\) muda de \(-\) para \(+\) em \(a\)</div></div><div class="fc-b"><div>\(f(a)\) é um mínimo local.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(a)=0\) garante um extremo?</div></div><div class="fc-b"><div>Não. Por exemplo, \(x^3\) em \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Primeiro passo num problema de otimização</div></div><div class="fc-b"><div>Escolher a variável e os valores possíveis.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f''(x)\gt 0\) num intervalo</div></div><div class="fc-b"><div>Concavidade voltada para cima.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f''(x)\lt 0\) num intervalo</div></div><div class="fc-b"><div>Concavidade voltada para baixo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um ponto de inflexão?</div></div><div class="fc-b"><div>Um ponto em que a concavidade muda de sentido.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(a)=0\) e \(f''(a)\lt 0\)</div></div><div class="fc-b"><div>\(f(a)\) é um máximo local.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(a)=0\) e \(f''(a)\gt 0\)</div></div><div class="fc-b"><div>\(f(a)\) é um mínimo local.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f'(a)=0\) e \(f''(a)=0\)</div></div><div class="fc-b"><div>Nada se conclui. Estuda-se o sinal de \(f'\).</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Monotonia</h3><div class="small">\(f'\gt 0\): crescente. \(f'\lt 0\): decrescente.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Extremos</h3><div class="small">\(f'\) muda de sinal em \(a\). Não basta \(f'(a)=0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Otimização</h3><div class="small">Variável, função, derivada, tabela e resposta.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Num intervalo \([a,b]\)</h3><div class="small">Comparar os valores nos zeros de \(f'\) e em \(a\) e \(b\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Concavidade</h3><div class="small">\(f''\gt 0\): para cima. \(f''\lt 0\): para baixo.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Inflexão</h3><div class="small">\(f''\) muda de sinal em \(a\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Monotonia</span>
+<p>Estude a monotonia e os extremos de \(f(x)=x^3-12x+1\).</p>
+</div>
+<div class="box erro"><span class="k">2. Com exponencial</span>
+<p>Estude a monotonia e os extremos de \(f(x)=(x-2)\,e^x\).</p>
+</div>
+<div class="box erro"><span class="k">3. Concavidades</span>
+<p>Estude as concavidades e os pontos de inflexão do gráfico de \(f(x)=x^3-6x^2+4\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Otimização</span>
+<p>Com \(40\) m de rede, quer-se vedar um terreno retangular encostado a um muro, que fica sem rede. Que medidas dão a maior área?</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(f'(x)=3x^2-12\). Crescente em \(]-\infty,-2]\) e \([2,+\infty[\), decrescente em \([-2,2]\). Máximo \(17\), em \(-2\); mínimo \(-15\), em \(2\).</li>
+<li>\(f'(x)=(x-1)\,e^x\). Decrescente em \(]-\infty,1]\), crescente em \([1,+\infty[\). Mínimo \(-e\), em \(1\).</li>
+<li>\(f''(x)=6x-12\). Para baixo em \(]-\infty,2[\), para cima em \(]2,+\infty[\). Inflexão: \((2,-12)\).</li>
+<li>\(A(x)=x(40-2x)\), \(A'(x)=40-4x=0\iff x=10\): \(10\) m por \(20\) m, com \(200\) m².</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Fração</span>
+<p>Estude a monotonia e os extremos de \(f(x)=x+\dfrac9x\).</p>
+</div>
+<div class="box erro"><span class="k">6. Parâmetro</span>
+<p>Determine \(k\) para que \(f(x)=x^2+\dfrac kx\) tenha um extremo local em \(x=2\). É máximo ou mínimo?</p>
+</div>
+<div class="box erro"><span class="k">7. Logaritmo</span>
+<p>Mostre que \(f(x)=\dfrac{\ln x}x\) tem um máximo em \(x=e\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Embalagem</span>
+<p>Uma caixa sem tampa, de base quadrada, tem \(32\) dm³ de volume. Que medidas gastam menos material?</p>
+</div>
+<div class="box erro"><span class="k">9. Quarto grau</span>
+<p>Estude as concavidades do gráfico de \(f(x)=x^4-6x^2\).</p>
+</div>
+<div class="box erro"><span class="k">10. Ler o sinal</span>
+<p>\(f'(x)=(x-1)^2(x-4)\). Em que pontos tem \(f\) extremos locais?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(f'(x)=\frac{x^2-9}{x^2}\). Crescente em \(]-\infty,-3]\) e \([3,+\infty[\); decrescente em \([-3,0[\) e \(]0,3]\). Máximo \(-6\), em \(-3\); mínimo \(6\), em \(3\).</li>
+<li>\(f'(x)=2x-\frac k{x^2}\), \(f'(2)=0\iff k=16\). \(f''(x)=2+\frac{32}{x^3}\) e \(f''(2)=6\gt 0\): mínimo.</li>
+<li>\(f'(x)=\frac{1-\ln x}{x^2}\): positiva em \(]0,e[\) e negativa em \(]e,+\infty[\). O máximo é \(\frac1e\).</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="8">
+<li>Base \(x\), altura \(\frac{32}{x^2}\): \(S(x)=x^2+\frac{128}x\). \(S'(x)=2x-\frac{128}{x^2}=0\iff x=4\). Base de \(4\) dm, altura de \(2\) dm e \(48\) dm² de material.</li>
+<li>\(f''(x)=12x^2-12\). Para cima em \(]-\infty,-1[\) e \(]1,+\infty[\), para baixo em \(]-1,1[\). Inflexões: \((-1,-5)\) e \((1,-5)\).</li>
+<li>Só em \(x=4\), onde é mínimo. Em \(x=1\), \(f'\) anula-se, mas não muda de sinal.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 7.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">7.5</p>
+    <div>
+      <p class="kicker">Tema 7 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o pico de um medicamento no sangue e a razão de a derivada se anular num extremo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-pico" data-title="Aplicação: pico de um medicamento no sangue" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: pico de um medicamento no sangue</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A concentração de um medicamento no sangue, em mg/L, é \(c(t)=6t\,e^{-0{,}5t}\), com \(t\) em horas. Quando é máxima? Quando diminui mais depressa?</p>
+</div>
+<div class="box ex step"><span class="k">Máximo</span>
+<p class="step">\(c'(t)=6e^{-0{,}5t}-3t\,e^{-0{,}5t}=(6-3t)\,e^{-0{,}5t}\)</p>
+<p class="step">\(c'(t)=0\iff t=2\), e \(c'\) passa de \(+\) para \(-\).</p>
+<p class="step">\(c(2)=\dfrac{12}e\approx4{,}41\) mg/L</p>
+</div>
+<div class="box ex step"><span class="k">Diminuição mais rápida</span>
+<p class="step">\(c''(t)=(1{,}5t-6)\,e^{-0{,}5t}=0\iff t=4\)</p>
+<p class="step">\(c'\) tem um mínimo em \(t=4\): é aí que a concentração desce mais depressa.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 330" data-fig="pico" style="--grh:40vh" role="img" aria-label="Concentração do medicamento, com o máximo e o ponto de inflexão"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>O pico ocorre \(2\) horas depois da toma. O ponto de inflexão, às \(4\) horas, marca o momento em que a eliminação começa a abrandar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demonstracao-extremo" data-title="Demonstração: a derivada anula-se num extremo local" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: a derivada anula-se num extremo local</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Resultado</span>
+<p>Se \(f\) é diferenciável em \(a\), definida à volta de \(a\), e \(f(a)\) é um máximo local, então \(f'(a)=0\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: à esquerda</span>
+<p>Perto de \(a\), \(f(x)\le f(a)\), logo \(f(x)-f(a)\le0\). Se \(x\lt a\), então \(x-a\lt 0\) e</p>
+<div class="step">\[\frac{f(x)-f(a)}{x-a}\ge0\quad\text{e, no limite,}\quad f'(a)\ge0\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 2: à direita</span>
+<p>Se \(x\gt a\), então \(x-a\gt 0\) e</p>
+<div class="step">\[\frac{f(x)-f(a)}{x-a}\le0\quad\text{e, no limite,}\quad f'(a)\le0\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p class="step">\(f'(a)\ge0\;\) e \(\;f'(a)\le0\), portanto \(f'(a)=0\).</p>
+</div>
+<div class="box nota step"><span class="k">Mínimo local</span>
+<p>Para um mínimo, o raciocínio é o mesmo, com as desigualdades trocadas.</p>
+</div>
+<div class="box ideia step"><span class="k">Porque se pede que seja definida à volta de \(a\)</span>
+<p>Em \(f(x)=x\), com domínio \([0,1]\), o máximo é \(f(1)=1\) e a derivada não é \(0\). Nos <b>extremos do intervalo</b>, o resultado não se aplica.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const TG=(P,f,a,m,cor,w)=>P.seg([a-40,f(a)-40*m],[a+40,f(a)+40*m],L_(cor||'vd',w||2.4)),lin=(a,b)=>polyT([a,b],'x'),CU=H`$\vd\cup$`,CP=H`$\vm\cap$`,F0=x=>x**3-3*x*x-9*x+5;
+const SGC=(P,f,g,x0,x1)=>{let a=x0;const n=240,h=(x1-x0)/n;for(let i=1;i<=n;i++){const x=x0+i*h,s=Math.sign(g(x-h/2)),t=i<n?Math.sign(g(x+h/2)):0;if(s!==t){P.fn(f,s>0?K.vd:K.vm,a,x,3.6);a=x}}};
+W.sobe={init(s){const P=Graf($('svg.gr',s),{x:[-3.4,3.6],y:[-3.4,4.2]}),o=$('[data-out=leit]',s),f=x=>(x**3-x*x-4*x)/3+.9,g=x=>(3*x*x-2*x-4)/3;cursores(s,[['a','Mover o ponto',-52,58,1,-36]],({a})=>{const x=a/20,m=g(x);P.clear();P.fn(f,'var(--line)',null,null,2);SGC(P,f,g,-3.4,x);const z=Math.abs(m)<.09;TG(P,f,x,m,z?'rx':m>0?'vd':'vm');P.dot([x,f(x)],K.az,7);setTeX(o,BX('def','Declive da tangente',z?H`<p>$f'(x)\approx0$: a tangente é quase horizontal.</p>`:m>0?H`<p>$f'(x)\approx\vd{${dT(m,1)}}>0$: a função cresce.</p>`:H`<p>$f'(x)\approx\vm{${dT(m,1)}}<0$: a função decresce.</p>`))},{a:v=>dZ(v/20,2)})}};
+FIGS.gext=s=>{const P=Graf(s,{x:[-3.2,3.2],y:[-2.6,3.6]}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),D={m:['Extremos com derivada nula',H`$f'$ muda de sinal em $-1$ e em $1$: há um máximo e um mínimo locais.`,()=>{const f=x=>x**3/1.6-3*x/1.6+.4;P.fn(f,K.tq,null,null,3.2);[-1,1].forEach(a=>{P.seg([a-.9,f(a)],[a+.9,f(a)],L_('rx',2.4));P.dot([a,f(a)],a<0?K.vd:K.vm,6.5)})}],c:[H`$f(x)=x^3$ em $0$`,H`$f'(0)=0$, mas $f'(x)=3x^2$ não muda de sinal: não há extremo.`,()=>{P.fn(x=>x**3,K.tq,null,null,3.2);P.seg([-1.2,0],[1.2,0],L_('rx',3));P.dot([0,0],K.lr,6.5)}],b:[H`$f(x)=|x|-1$ em $0$`,H`Não existe $f'(0)$, mas $f'$ muda de sinal e $f$ é contínua: há um mínimo.`,()=>{P.fn(x=>Math.abs(x)-1,K.tq,null,null,3.2);P.dot([0,-1],K.vm,6.5)}]},d=k=>{P.clear();D[k][2]();setTeX(o,BX('def',D[k][0],'<p>'+D[k][1]+'</p>'))};segBtns($('[data-out=tseg]',sl),[['m','máximo e mínimo'],['c','$x^3$'],['b','$|x|-1$']],d,'m');d('m')};
+FIGS.gcub=s=>{const P=Graf(s,{x:[-4.4,6.4],y:[-29,17],tx:1,ty:5});SGC(P,F0,x=>3*x*x-6*x-9,-4.4,6.4);P.dot([-1,10],K.ink,6);P.dot([3,-22],K.ink,6);P.txt([-1,10],'(−1, 10)',K.ink,-62,-6);P.txt([3,-22],'(3, −22)',K.ink,-30,22)};
+const TB=(k,h)=>{const e=$('[data-out='+k+']');if(e)setTeX(e,h)};
+TB('tab1',tabSinal(['','-1','','3',''],[["$f'(x)$",['+','$0$','-','$0$','+']],['$f(x)$',['up','$10$','dn','$-22$','up']]]));
+TB('tab2',tabSinal(['','-3','','1',''],[["$f'(x)$",['+','$0$','-','$0$','+']],['$f(x)$',['up',H`$\frac6{e^3}$`,'dn','$-2e$','up']]]));
+TB('tab3',tabSinal(['','0','','1','','2',''],[["$g'(x)$",['+','$0$','-','nd','-','$0$','+']],['$g(x)$',['up','$0$','dn','nd','dn','$4$','up']]]));
+TB('tab4',tabSinal(['0','','10','','15'],[["$L'(x)$",['','+','$0$','-','']],['$L(x)$',['$-200$','up','$600$','dn','$25$']]]));
+TB('tab5',tabSinal(['','1',''],[["$f''(x)$",['-','$0$','+']],['$f(x)$',[CP,'$-6$',CU]]]));
+TB('tab6',tabSinal(['','2',''],[["$g''(x)$",['-','$0$','+']],['$g(x)$',[CP,H`$\frac2{e^2}$`,CU]]]));
+W.caixa={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),V=x=>x*(30-2*x)**2,g1=S('svg',{x:0,y:20,width:230,height:240,viewBox:'0 0 230 240'},svg),g2=S('svg',{x:236,y:0,width:284,height:300,viewBox:'0 0 284 300'},svg),P=Graf(g2,{x:[-1.6,16.4],y:[-260,2300],tx:5,ty:500,lx:'x',ly:'V'});cursores(s,[['x','Corte $x$, em cm',1,14,.5,2]],({x})=>{g1.innerHTML='';const u=7,X=n=>10+n*u,q=(a,b,w,h,st)=>S('rect',{x:X(a),y:X(b),width:w*u,height:h*u,style:st},g1),L=30-2*x;q(0,0,30,30,'fill:'+K.tq+';fill-opacity:.13;stroke:'+K.tq+';stroke-width:2');[[0,0],[30-x,0],[0,30-x],[30-x,30-x]].forEach(([a,b])=>q(a,b,x,x,'fill:'+K.cz+';fill-opacity:.35;stroke:'+K.cz+';stroke-width:1.5;stroke-dasharray:4 4'));q(x,x,L,L,'fill:'+K.tq+';fill-opacity:.25;stroke:'+K.tq+';stroke-width:1.5;stroke-dasharray:5 4');if(L>7)T(g1,X(15),X(15)+5,dZ(L,1).replace('{,}',',')+' cm','m',{'text-anchor':'middle',style:'font-size:15px;fill:'+K.ink});T(g1,X(30)+3,X(x/2)+5,'x','m',{style:'font-size:15px;fill:'+K.az});P.clear();P.fn(V,K.tq,0,15,3.2);P.ler([x,V(x)]);P.dot([x,V(x)],K.lr,6.5);setTeX(o,H`<p style="margin:.3em 0">$V(${dZ(x,1)})=${dZ(x,1)}\times ${dZ(L,1)}^2=${dZ(V(x),1)}$ cm³</p>`)})}};
+W.curva={init(s){const P=Graf($('svg.gr',s),{x:[-3.2,3.2],y:[-3.2,3.6]}),o=$('[data-out=leit]',s),f=x=>.22*x**3-.9*x+.3,g=x=>.66*x*x-.9,h=x=>1.32*x;cursores(s,[['a','Mover o ponto',-28,28,1,-18]],({a})=>{const x=a/10,c=h(x);P.clear();P.fn(f,'var(--line)',null,null,2);SGC(P,f,h,-3.2,3.2);TG(P,f,x,g(x),'az',2);P.dot([x,f(x)],K.az,7);if(!a)P.dot([0,f(0)],K.lr,8);setTeX(o,BX('def',a?(c>0?'Concavidade para cima':'Concavidade para baixo'):'Ponto de inflexão',a?(c>0?H`<p>$f''(x)\approx\vd{${dT(c,1)}}>0$. O gráfico está acima da tangente.</p>`:H`<p>$f''(x)\approx\vm{${dT(c,1)}}<0$. O gráfico está abaixo da tangente.</p>`):H`<p>$f''(x)=0$ e muda de sinal.</p>`))},{a:v=>dZ(v/10,1)})}};
+FIGS.pico=s=>{const P=Graf(s,{x:[-1,14.6],y:[-.6,5.4],tx:2,ty:1,lx:'h',ly:'mg/L'}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),f=t=>6*t*Math.exp(-.5*t),g=t=>(6-3*t)*Math.exp(-.5*t);cursores(sl,[['t','Horas',0,14,1,2]],({t})=>{P.clear();P.fn(f,K.tq,0,null,3.2);const m=g(t);TG(P,f,t,m,Math.abs(m)<1e-9?'rx':m>0?'vd':'vm',2);P.dot([2,f(2)],K.rx,5.5);P.dot([4,f(4)],K.lr,5.5);P.dot([t,f(t)],K.az,7);setTeX(o,H`<p style="margin:.3em 0">$c'(${t})${Math.abs(m)<1e-9||t===0?'=':H`\approx `}${dZ(m,2)}$ mg/L por hora</p>`)})};
+const iN=(a,b)=>intT(a,b),EX=(t,v,a)=>H`${t} local $${v}$, em $${a}$`,INF=Infinity,cre=l=>l.map(([a,b,x])=>H`$${x||intT(a,b,Number.isFinite(a),Number.isFinite(b))}$`).join(' e em '),ex_=n=>n===0?'1':n===1?'e':H`e^{${n}}`;
+W.exmon={init(s){exAleat(s,[['p','Polinómio'],['e','Exponencial'],['f','Fração'],['l','Logaritmo']],tp=>{
+  if(tp==='p'){const p=entre(-4,3),q=p+2*entre(1,3),k=rnd(4)?1:-1,c=entre(-6,6),C=[k,-3*k*(p+q)/2,3*k*p*q,c],f=x=>C.reduce((s,v)=>s*x+v,0),A=f(p),B=f(q);if(Math.abs(A)>99||Math.abs(B)>99)return null;const S1=k>0?['+','$0$','-','$0$','+']:['-','$0$','+','$0$','-'],S2=k>0?['up',`$${A}$`,'dn',`$${B}$`,'up']:['dn',`$${A}$`,'up',`$${B}$`,'dn'],dC=[3*k,-3*k*(p+q),3*k*p*q];return{en:H`<p>Estude a monotonia e os extremos de $f(x)=${polyT(C,'x')}$.</p>`,h:XS('1. Derivada',H`$f'(x)=${polyT(dC,'x')}=${3*k}${xmp(p)}${xmp(q)}$`)+XS('2. Tabela de variação',tabSinal(['',p,'',q,''],[["$f'(x)$",S1],['$f(x)$',S2]]))+XS('Resultado',k>0?H`Crescente em ${cre([[-INF,p],[q,INF]])}; decrescente em ${cre([[p,q]])}.<br>${EX('Máximo',A,p)}. ${EX('Mínimo',B,q)}.`:H`Decrescente em ${cre([[-INF,p],[q,INF]])}; crescente em ${cre([[p,q]])}.<br>${EX('Mínimo',A,p)}. ${EX('Máximo',B,q)}.`,true)}}
+  if(tp==='e'){const a=nz(-5,5),k=pick([1,-1]),z=k>0?-a-1:1-a,E_=k>0?'e^x':'e^{-x}',v=k>0?'-'+ex_(z):ex_(-z),L=lin(1,a),D=k>0?lin(1,a+1):lin(-1,1-a);return{en:H`<p>Estude a monotonia e os extremos de $f(x)=(${L})\,${E_}$.</p>`,h:XS('1. Derivada',H`$f'(x)=${E_}${k>0?'+':'-'}(${L})\,${E_}=${D.includes('+')||D.slice(1).includes('-')?'('+D+')':D}\,${E_}$`)+XS('2. Tabela de variação',H`<p>$${E_}>0$: o sinal é o de $${D}$.</p>`+tabSinal(['',z,''],[["$f'(x)$",k>0?['-','$0$','+']:['+','$0$','-']],['$f(x)$',k>0?['dn',`$${v}$`,'up']:['up',`$${v}$`,'dn']]]))+XS('Resultado',k>0?H`Decrescente em ${cre([[-INF,z]])}; crescente em ${cre([[z,INF]])}. ${EX('Mínimo',v,z)}.`:H`Crescente em ${cre([[-INF,z]])}; decrescente em ${cre([[z,INF]])}. ${EX('Máximo',v,z)}.`,true)}}
+  if(tp==='f'){const k=entre(1,6),c=entre(-5,5);return{en:H`<p>Estude a monotonia e os extremos de $f(x)=x${sg(c)}+\dfrac{${k*k}}x$.</p>`,h:XS('1. Derivada',H`$f'(x)=1-\dfrac{${k*k}}{x^2}=\dfrac{x^2-${k*k}}{x^2}$, com $x\ne0$`)+XS('2. Tabela de variação',tabSinal(['',-k,'','0','',k,''],[["$f'(x)$",['+','$0$','-','nd','-','$0$','+']],['$f(x)$',['up',`$${c-2*k}$`,'dn','nd','dn',`$${c+2*k}$`,'up']]]))+XS('Resultado',H`Crescente em ${cre([[-INF,-k],[k,INF]])}; decrescente em $[-${k},0[$ e em $]0,${k}]$.<br>${EX('Máximo',c-2*k,-k)}. ${EX('Mínimo',c+2*k,k)}.`,true)}}
+  const k=entre(1,6),m=pick([1,-1]),fk=k===1?(m>0?'1':'-1'):m>0?H`${k}-${k}\ln ${k}`:H`${k}\ln ${k}-${k}`;return{en:H`<p>Estude a monotonia e os extremos de $f(x)=${m>0?H`x-${k>1?k:''}\ln x`:H`${k>1?k:''}\ln x-x`}$.</p>`,h:XS('1. Domínio e derivada',H`$D_f=\,]0,+\infty[\;$ e $\;f'(x)=${m>0?H`1-\dfrac{${k}}x=\dfrac{x-${k}}x`:H`\dfrac{${k}}x-1=\dfrac{${k}-x}x`}$`)+XS('2. Tabela de variação',tabSinal(['0','',k,''],[["$f'(x)$",m>0?['nd','-','$0$','+']:['nd','+','$0$','-']],['$f(x)$',m>0?['nd','dn',`$${fk}$`,'up']:['nd','up',`$${fk}$`,'dn']]]))+XS('Resultado',H`${m>0?'Decrescente':'Crescente'} em $]0,${k}]$; ${m>0?'crescente':'decrescente'} em $[${k},+\infty[$. ${EX(m>0?'Mínimo':'Máximo',fk,k)}.`,true)}})}};
+W.exoti={init(s){exAleat(s,[['l','Lucro'],['v','Vedação'],['c','Caixa'],['m','Custo médio']],tp=>{
+  if(tp==='l'){const m=entre(4,12),n=m-2*entre(1,Math.floor((m-1)/2));if(n>6)return null;const d=entre(1,20)*10,b=3*(m-n)/2,c=3*m*n,L=-(m**3)+b*m*m+c*m-d;if(L<=0)return null;return{en:H`<p>O lucro, em milhares de euros, de produzir $x$ toneladas é $L(x)=${polyT([-1,b,c,-d],'x')}$, com $0\le x\le ${m+5}$. Que produção dá o maior lucro?</p>`,h:XS('1. Derivada',H`$L'(x)=${polyT([-3,2*b,c],'x')}=-3${xmp(m)}${xmp(-n)}$`)+XS('2. Zeros',H`$x=${m}\lor x=${-n}$. Só $${m}$ pertence ao domínio.`)+XS('3. Sinal',H`$L'$ é positiva antes de $${m}$ e negativa depois: é um máximo.`)+XS('Resultado',H`$${m}$ toneladas, com um lucro de $${L}$ mil euros.`,true)}}
+  if(tp==='v'){const x=entre(4,30),p=4*x;if(rnd(2))return{en:H`<p>Com $${p}$ m de rede, quer-se vedar um terreno retangular encostado a um muro, que fica sem rede. Que medidas dão a maior área?</p>`,h:XS('1. Função',H`Dois lados medem $x$ e o outro mede $${p}-2x$: $A(x)=x(${p}-2x)$, com $0<x<${p/2}$.`)+XS('2. Derivada',H`$A'(x)=${p}-4x=0\iff x=${x}$`)+XS('3. Sinal',H`$A'$ passa de $+$ para $-$: é um máximo.`)+XS('Resultado',H`$${x}$ m por $${2*x}$ m, com $${2*x*x}$ m² de área.`,true)};return{en:H`<p>Com $${p}$ m de rede, quer-se vedar um terreno retangular, dos quatro lados. Que medidas dão a maior área?</p>`,h:XS('1. Função',H`Lados $x$ e $${p/2}-x$: $A(x)=x(${p/2}-x)$, com $0<x<${p/2}$.`)+XS('2. Derivada',H`$A'(x)=${p/2}-2x=0\iff x=${x}$`)+XS('3. Sinal',H`$A'$ passa de $+$ para $-$: é um máximo.`)+XS('Resultado',H`Um quadrado de lado $${x}$ m, com $${x*x}$ m² de área.`,true)}}
+  if(tp==='c'){const k=entre(2,10),L=6*k;return{en:H`<p>De uma folha quadrada com $${L}$ cm de lado cortam-se quadrados de lado $x$ nos cantos, para fazer uma caixa sem tampa. Que valor de $x$ dá o maior volume?</p>`,h:XS('1. Função',H`$V(x)=x(${L}-2x)^2$, com $0<x<${L/2}$`)+XS('2. Derivada',H`$V'(x)=(${L}-2x)^2-4x(${L}-2x)=(${L}-2x)(${L}-6x)$`)+XS('3. Zeros e sinal',H`Em $]0,${L/2}[$, só $x=${k}$. $V'$ passa de $+$ para $-$: é um máximo.`)+XS('Resultado',H`Cortes de $${k}$ cm: $V(${k})=${k}\times ${4*k}^2=${16*k**3}$ cm³.`,true)}}
+  const a=entre(1,4),x=entre(2,15)*5,b=entre(2,30),c=a*x*x;return{en:H`<p>O custo médio, em euros por unidade, de produzir $x$ unidades é $M(x)=${co(a)}x+${b}+\dfrac{${c}}x$, com $x>0$. Que produção dá o menor custo médio?</p>`,h:XS('1. Derivada',H`$M'(x)=${a}-\dfrac{${c}}{x^2}$`)+XS('2. Zeros',H`$x^2=${c/a}\iff x=${x}$, porque $x>0$.`)+XS('3. Sinal',H`$M'$ passa de $-$ para $+$: é um mínimo.`)+XS('Resultado',H`$${x}$ unidades, com um custo médio de $${2*a*x+b}$ € por unidade.`,true)}})}};
+W.exconc={init(s){exAleat(s,[['c','Terceiro grau'],['q','Quarto grau'],['e','Exponencial'],['t','Teste da 2.ª derivada']],tp=>{
+  if(tp==='c'){const k=pick([1,1,-1,2]),z=entre(-4,4),c=entre(-6,6),d=entre(-6,6),C=[k,-3*k*z,c,d],v=C.reduce((s,x)=>s*z+x,0);return{en:H`<p>Estude as concavidades e os pontos de inflexão do gráfico de $f(x)=${polyT(C,'x')}$.</p>`,h:XS('1. Derivadas',H`$f'(x)=${polyT([3*k,-6*k*z,c],'x')}$<br>$f''(x)=${lin(6*k,-6*k*z)}$`)+XS("2. Sinal de $f''$",tabSinal(['',z,''],[["$f''(x)$",k>0?['-','$0$','+']:['+','$0$','-']],['$f(x)$',k>0?[CP,`$${v}$`,CU]:[CU,`$${v}$`,CP]]]))+XS('Resultado',H`Ponto de inflexão: $(${z},${v})$.`,true)}}
+  if(tp==='q'){const p=entre(-3,2),q=entre(p+1,4),c=entre(-5,5),C=[1,-2*(p+q),6*p*q,0,c],f=x=>C.reduce((s,v)=>s*x+v,0);return{en:H`<p>Estude as concavidades e os pontos de inflexão do gráfico de $f(x)=${polyT(C,'x')}$.</p>`,h:XS('1. Derivadas',H`$f'(x)=${polyT([4,-6*(p+q),12*p*q,0],'x')}$<br>$f''(x)=${polyT([12,-12*(p+q),12*p*q],'x')}=12${xmp(p)}${xmp(q)}$`.replace(/12x\(x([+-]\d)\)/,'12x(x$1)'))+XS("2. Sinal de $f''$",tabSinal(['',p,'',q,''],[["$f''(x)$",['+','$0$','-','$0$','+']],['$f(x)$',[CU,`$${f(p)}$`,CP,`$${f(q)}$`,CU]]]))+XS('Resultado',H`Pontos de inflexão: $(${p},${f(p)})$ e $(${q},${f(q)})$.`,true)}}
+  if(tp==='e'){const a=nz(-5,5),z=-a-2,w=lin(1,a+1),u=lin(1,a+2),pr=x=>x==='x'?x:'('+x+')';return{en:H`<p>Estude as concavidades e os pontos de inflexão do gráfico de $f(x)=(${lin(1,a)})\,e^x$.</p>`,h:XS('1. Derivadas',H`$f'(x)=e^x+(${lin(1,a)})\,e^x=${pr(w)}\,e^x$<br>$f''(x)=e^x+${pr(w)}\,e^x=${pr(u)}\,e^x$`)+XS("2. Sinal de $f''$",H`<p>$e^x>0$: o sinal é o de $${u}$.</p>`+tabSinal(['',z,''],[["$f''(x)$",['-','$0$','+']],['$f(x)$',[CP,H`$-2${z===0?'':z===1?'e':'e^{'+z+'}'}$`,CU]]]))+XS('Resultado',H`Ponto de inflexão: $\left(${z},-2${z===0?'':z===1?'e':'e^{'+z+'}'}\right)$.`,true)}}
+  const p=entre(-4,3),q=p+2*entre(1,3),k=pick([1,-1]),c=entre(-6,6),C=[k,-3*k*(p+q)/2,3*k*p*q,c],f=x=>C.reduce((s,v)=>s*x+v,0),h=x=>6*k*x-3*k*(p+q),t=x=>h(x)<0?`$f''(${x})=${h(x)}<0$: $\\;f(${x})=${f(x)}$ é um máximo local.`:`$f''(${x})=${h(x)}>0$: $\\;f(${x})=${f(x)}$ é um mínimo local.`;return{en:H`<p>Use a segunda derivada para determinar os extremos locais de $f(x)=${polyT(C,'x')}$.</p>`,h:XS("1. Zeros de $f'$",H`$f'(x)=${polyT([3*k,-3*k*(p+q),3*k*p*q],'x')}=0\iff x=${p}\lor x=${q}$`)+XS('2. Segunda derivada',H`$f''(x)=${lin(6*k,-3*k*(p+q))}$`)+XS('Resultado',t(p)+'<br>'+t(q),true)}})}};
+MCQS.mo=[
+  [H`Se $f'(x)=(x-2)(x+5)$, então $f$ é decrescente em…`,'$[-5,2]$',[H`$]-\infty,-5]$`,H`$[2,+\infty[$`,H`$\R$`],H`$f'$ é negativa entre os zeros $-5$ e $2$.`],
+  [H`Se $f'(3)=0$ e $f'$ passa de negativa a positiva em $3$, então $f(3)$ é…`,'um mínimo local',['um máximo local','igual a $0$','a ordenada de um ponto de inflexão'],H`A função decresce antes de $3$ e cresce depois.`],
+  [H`Qual destas funções tem derivada nula em $0$, mas não tem extremo em $0$?`,'$x^3$',['$x^2$','$|x|$',H`$\cos x$`],H`$(x^3)'=3x^2$ anula-se em $0$ e não muda de sinal.`],
+  [H`Se $f''(x)=6-2x$, o gráfico de $f$ tem a concavidade voltada para cima em…`,H`$]-\infty,3[$`,[H`$]3,+\infty[$`,H`$]-\infty,0[$`,H`$\R$`],H`$6-2x>0\iff x<3$.`],
+  [H`Se $f'(1)=0$ e $f''(1)=-4$, então $f(1)$ é…`,'um máximo local',['um mínimo local','igual a $-4$','a ordenada de um ponto de inflexão'],H`Segunda derivada negativa num zero de $f'$: máximo local.`],
+  [H`O gráfico de $f(x)=x^4$ tem quantos pontos de inflexão?`,'Nenhum',['Um','Dois','Quatro'],H`$f''(x)=12x^2\ge0$ não muda de sinal.`]];
+capaCenas({init:v=>Graf(v,{x:[-.5,6.4],y:[-.5,4.7],semNum:true}),n:2,leg:k=>['Cresce ou decresce','Maior valor possível'][k],dur:2600,
+  draw(P,k,u){P.clear();const f=x=>.12*(x-.2)*(x-3.2)*(x-6.9)*.9+2.1,g=x=>(f(x+.001)-f(x-.001))/.002;P.fn(f,'var(--line)',0,6.2,2);if(k===0){const x=.05+6.1*u,m=g(x);SGC(P,f,g,0,x);TG(P,f,x,m,Math.abs(m)<.08?'rx':m>0?'vd':'vm',2.2);P.dot([x,f(x)],K.ink,6)}else{SGC(P,f,g,0,6.2);let z=0;for(let x=0;x<3;x+=.005)if(f(x)>f(z))z=x;const w=Math.min(1,u*1.5);P.seg([z-1.4*w,f(z)],[z+1.4*w,f(z)],L_('rx',2.6));P.dot([z,f(z)],K.lr,7.5)}}});
+
+start();
+</script>
+</body>
+</html>

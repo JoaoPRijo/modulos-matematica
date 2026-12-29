@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: estudo completo de funções (domínio, zeros, assíntotas, monotonia, extremos, concavidades e contradomínio), assíntotas de funções com exponenciais e logaritmos e construção do gráfico. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>8. Estudo completo de uma função · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="8">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 8 · Derivadas de Funções e Aplicações</p>
+      <h1>Estudo completo de uma função</h1>
+      <p class="lead">Domínio, zeros, assíntotas, monotonia e concavidades: com estas informações, o gráfico desenha-se à mão.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-asl"><span><b>Assíntotas com exponenciais e logaritmos</b><span class="small muted">Uma função com logaritmo e outra com exponencial.</span></span></li>
+      <li data-go="sec-est"><span><b>Estudo completo de uma função</b><span class="small muted">Passos do estudo e uma função racional do princípio ao fim.</span></span></li>
+      <li data-go="sec-tra"><span><b>Funções com exponenciais e logaritmos</b><span class="small muted">Uma função com exponencial e outra com logaritmo.</span></span></li>
+      <li data-go="sec-usar"><span><b>Usar o gráfico</b><span class="small muted">Número de soluções de uma equação e reconhecer gráficos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Adesão a um serviço e um estudo mais exigente.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../assintotas/index.html#passos-ass">Assíntotas</a>, <a href="../regra-cauchy/index.html#regra">regra de Cauchy</a>, <a href="../monotonia-extremos/index.html#variacao">tabela de variação</a> e <a href="../monotonia-extremos/index.html#concavidade">concavidades</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.1: ASSÍNTOTAS COM EXPONENCIAIS E LOGARITMOS -->
+<section class="slide secao" data-id="sec-asl" data-title="Assíntotas com exponenciais e logaritmos" data-sec="Assíntotas com exponenciais e logaritmos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.1</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 1 de 6</p>
+      <h1>Assíntotas com exponenciais e logaritmos</h1>
+      <p class="lead">Os passos são os mesmos. Quando há indeterminação, usa-se a regra de Cauchy.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="assintotas-ln" data-title="Exemplo: assíntotas de uma função com logaritmo" data-sec="Assíntotas com exponenciais e logaritmos">
+<div class="wrap">
+  <h2>Exemplo: assíntotas de uma função com logaritmo</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{\ln x}x\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: domínio</span>
+<p class="step">\(D_f=\,]0,+\infty[\). Estuda-se \(x\to0^+\) e \(x\to+\infty\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: vertical</span>
+<p class="step">\(\lim_{x\to0^+}\dfrac{\ln x}x=\dfrac{-\infty}{0^+}=-\infty\)</p>
+<p class="step">\(x=0\) é assíntota vertical.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: não vertical</span>
+<p class="step">\(\lim_{x\to+\infty}\dfrac{\ln x}x=0\)</p>
+<p class="step">\(y=0\) é assíntota horizontal quando \(x\to+\infty\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gln" style="--grh:40vh" role="img" aria-label="Gráfico de ln x sobre x com as duas assíntotas"></svg>
+<div class="box ideia step"><span class="k">Atenção ao passo 2</span>
+<p>\(\frac{-\infty}{0^+}\) <b>não</b> é uma indeterminação. Aplicar aí a regra de Cauchy daria um resultado errado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="assintotas-exp" data-title="Exemplo: assíntotas de uma função com exponencial" data-sec="Assíntotas com exponenciais e logaritmos">
+<div class="wrap">
+  <h2>Exemplo: assíntotas de uma função com exponencial</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=x+e^{-x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Vertical</span>
+<p class="step">\(f\) é contínua em \(\R\): não há.</p>
+</div>
+<div class="box ex step"><span class="k">Quando \(x\to+\infty\)</span>
+<p class="step">\(f(x)-x=e^{-x}\to0\)</p>
+<p class="step">Pela definição, \(y=x\) é assíntota oblíqua.</p>
+</div>
+<div class="box ex step"><span class="k">Quando \(x\to-\infty\)</span>
+<div class="step">\[\lim_{x\to-\infty}\frac{f(x)}x=\lim_{x\to-\infty}\left(1+\frac{e^{-x}}x\right)\]</div>
+<div class="step">\[\lim_{x\to-\infty}\frac{e^{-x}}x=\lim_{x\to-\infty}\frac{-e^{-x}}1=-\infty\]</div>
+<p class="step">\(m\) não é um número real: não há assíntota.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gexp" style="--grh:42vh" role="img" aria-label="Gráfico de x mais e elevado a menos x com a assíntota y igual a x"></svg>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Com exponenciais, os dois lados comportam-se de modo diferente. Estude <b>sempre</b> \(+\infty\) e \(-\infty\) em separado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-assl" data-title="Exercício aleatório: assíntotas com exponencial ou logaritmo" data-sec="Assíntotas com exponenciais e logaritmos" data-w="exassl">
+<div class="wrap">
+  <h2>Exercício aleatório: assíntotas com exponencial ou logaritmo</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pelo domínio: ele diz que limites há a estudar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.2: ESTUDO COMPLETO DE UMA FUNÇÃO -->
+<section class="slide secao" data-id="sec-est" data-title="Estudo completo de uma função" data-sec="Estudo completo de uma função">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.2</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 2 de 6</p>
+      <h1>Estudo completo de uma função</h1>
+      <p class="lead">Reunir tudo o que se sabe sobre uma função para desenhar o seu gráfico.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="passos-estudo" data-title="Quadro-resumo: passos do estudo de uma função" data-sec="Estudo completo de uma função">
+<div class="wrap">
+  <h2>Quadro-resumo: passos do estudo de uma função</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">1. Domínio</span>
+<p>Denominadores diferentes de \(0\), radicandos de índice par não negativos e logaritmos de números positivos.</p>
+</div>
+<div class="box def step"><span class="k">2. Zeros, ordenada na origem e sinal</span>
+<p>Resolver \(f(x)=0\), calcular \(f(0)\) e estudar o <a href="../../funcoes-numeros-complexos/funcoes/index.html#zeros-sinal">sinal</a>.</p>
+</div>
+<div class="box teo step"><span class="k">3. Continuidade e assíntotas</span>
+<p><a href="../assintotas/index.html#vertical">Verticais</a> e <a href="../assintotas/index.html#obliqua">não verticais</a>, dos dois lados.</p>
+</div>
+<div class="box teo step"><span class="k">4. Monotonia e extremos</span>
+<p><a href="../monotonia-extremos/index.html#sinal-derivada">Sinal de \(f'\)</a> e tabela de variação.</p>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">5. Concavidades e pontos de inflexão</span>
+<p><a href="../monotonia-extremos/index.html#concavidade">Sinal de \(f''\)</a>.</p>
+</div>
+<div class="box prop step"><span class="k">6. Gráfico</span>
+<p>Marcar primeiro as assíntotas e os pontos importantes. Só depois se desenha a curva.</p>
+</div>
+<div class="box prop step"><span class="k">7. Contradomínio</span>
+<p>Lê-se no gráfico e na tabela de variação.</p>
+</div>
+<div class="box ideia step"><span class="k">Conselho</span>
+<p>Os passos confirmam-se uns aos outros. Se a tabela diz que a função cresce e a assíntota diz o contrário, há um erro algures.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racional-um" data-title="Exemplo: estudo de uma função racional" data-sec="Estudo completo de uma função">
+<div class="wrap">
+  <h2>Exemplo: estudo de uma função racional</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Faça o estudo completo de \(f(x)=\dfrac{x^2+3}{x-1}\) e esboce o gráfico.</p>
+</div>
+<div class="box ex step"><span class="k">Domínio</span>
+<p class="step">\(D_f=\R\setminus\{1\}\)</p>
+</div>
+<div class="box ex step"><span class="k">Zeros, ordenada na origem e sinal</span>
+<p class="step">\(x^2+3=0\) não tem soluções: \(f\) não tem zeros.</p>
+<p class="step">\(f(0)=-3\)</p>
+<p class="step">\(x^2+3\gt 0\), por isso o sinal é o de \(x-1\): negativa em \(]-\infty,1[\) e positiva em \(]1,+\infty[\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Assíntota vertical</span>
+<p class="step">\(\lim_{x\to1^-}f(x)=\dfrac4{0^-}=-\infty\;\) e \(\;\lim_{x\to1^+}f(x)=+\infty\): é a reta \(x=1\).</p>
+</div>
+<div class="box ex step"><span class="k">Assíntota não vertical</span>
+<p class="step">\(m=\lim_{x\to\pm\infty}\dfrac{x^2+3}{x^2-x}=1\)</p>
+<p class="step">\(b=\lim_{x\to\pm\infty}\left(\dfrac{x^2+3}{x-1}-x\right)=\lim_{x\to\pm\infty}\dfrac{x+3}{x-1}=1\)</p>
+<p class="step">É a reta \(y=x+1\), dos dois lados.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racional-dois" data-title="Exemplo: derivadas da função racional" data-sec="Estudo completo de uma função">
+<div class="wrap">
+  <h2>Exemplo: derivadas da função racional</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Primeira derivada</span>
+<div class="step">\[f'(x)=\frac{2x(x-1)-(x^2+3)}{(x-1)^2}=\frac{x^2-2x-3}{(x-1)^2}\]</div>
+<p class="step">\(x^2-2x-3=0\iff x=-1\lor x=3\)</p>
+<p class="step">\(f(-1)=\dfrac4{-2}=-2\;\) e \(\;f(3)=\dfrac{12}2=6\)</p>
+</div>
+<div class="box ex step"><span class="k">Segunda derivada</span>
+<div class="step">\[f''(x)=\frac{(2x-2)(x-1)^2-(x^2-2x-3)\cdot2(x-1)}{(x-1)^4}\]</div>
+<p class="step">Simplifica-se por \(x-1\):</p>
+<div class="step">\[f''(x)=\frac{2(x-1)^2-2(x^2-2x-3)}{(x-1)^3}=\frac8{(x-1)^3}\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Tabela</span>
+<div data-out="tab1"></div>
+</div>
+<div class="box ex step"><span class="k">Conclusões</span>
+<ul>
+<li>Máximo local \(-2\), em \(-1\). Mínimo local \(6\), em \(3\).</li>
+<li>Concavidade para baixo em \(]-\infty,1[\) e para cima em \(]1,+\infty[\).</li>
+<li>Não há pontos de inflexão, porque \(1\notin D_f\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Um máximo local pode ser <b>menor</b> do que um mínimo local. Aqui, \(-2\lt 6\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racional-grafico" data-title="Exemplo: construir o gráfico passo a passo" data-sec="Estudo completo de uma função" data-w="etapas" data-set="est">
+<div class="wrap">
+  <h2>Exemplo: construir o gráfico passo a passo</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 380" style="--grh:54vh" role="img" aria-label="Construção do gráfico da função racional por etapas"></svg></div>
+</div>
+<div>
+<div class="leit" data-out="txt" style="min-height:13em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="n"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-est" data-title="Exercício aleatório: estudo de uma função algébrica" data-sec="Estudo completo de uma função" data-w="exest">
+<div class="wrap">
+  <h2>Exercício aleatório: estudo de uma função algébrica</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Faça o estudo e o esboço em papel. O gráfico aparece no último passo.</p>
+<svg class="gr" viewBox="0 0 440 300" data-q style="--grh:34vh" role="img" aria-label="O gráfico aparece no fim da resolução"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.3: FUNÇÕES COM EXPONENCIAIS E LOGARITMOS -->
+<section class="slide secao" data-id="sec-tra" data-title="Funções com exponenciais e logaritmos" data-sec="Funções com exponenciais e logaritmos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.3</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 3 de 6</p>
+      <h1>Funções com exponenciais e logaritmos</h1>
+      <p class="lead">Os mesmos passos. Os limites calculam-se, quando é preciso, com a regra de Cauchy.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exponencial-um" data-title="Exemplo: estudo de uma função com exponencial" data-sec="Funções com exponenciais e logaritmos">
+<div class="wrap">
+  <h2>Exemplo: estudo de uma função com exponencial</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Faça o estudo completo de \(g(x)=\dfrac{e^x}{x+1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Domínio, zeros e sinal</span>
+<p class="step">\(D_g=\R\setminus\{-1\}\), sem zeros, porque \(e^x\gt 0\).</p>
+<p class="step">Negativa em \(]-\infty,-1[\) e positiva em \(]-1,+\infty[\). \(\;g(0)=1\)</p>
+</div>
+<div class="box ex step"><span class="k">Assíntota vertical</span>
+<p class="step">\(\lim_{x\to-1^\pm}g(x)=\dfrac{e^{-1}}{0^\pm}=\pm\infty\): é a reta \(x=-1\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Quando \(x\to-\infty\)</span>
+<p class="step">\(\dfrac{e^x}{x+1}\to0\), porque \(e^x\to0\) e \(x+1\to-\infty\): \(\;y=0\) é assíntota.</p>
+</div>
+<div class="box ex step"><span class="k">Quando \(x\to+\infty\)</span>
+<p class="step">É do tipo \(\frac\infty\infty\). Pela <a href="../regra-cauchy/index.html#regra">regra de Cauchy</a>:</p>
+<div class="step">\[\begin{aligned}\lim_{x\to+\infty}\frac{g(x)}x&=\lim_{x\to+\infty}\frac{e^x}{x^2+x}\\&=\lim_{x\to+\infty}\frac{e^x}{2x+1}=\lim_{x\to+\infty}\frac{e^x}2=+\infty\end{aligned}\]</div>
+<p class="step">Não há assíntota deste lado.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(\frac0{-\infty}\) não é uma indeterminação: o limite é \(0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exponencial-dois" data-title="Exemplo: derivadas e gráfico da função com exponencial" data-sec="Funções com exponenciais e logaritmos">
+<div class="wrap">
+  <h2>Exemplo: derivadas e gráfico da função com exponencial</h2>
+<div class="cols">
+<div>
+<div class="box ex"><span class="k">Primeira derivada</span>
+<div class="step">\[g'(x)=\frac{e^x(x+1)-e^x}{(x+1)^2}=\frac{x\,e^x}{(x+1)^2}\]</div>
+<p class="step">O sinal é o de \(x\). \(\;g'(x)=0\iff x=0\)</p>
+</div>
+<div class="box ex step"><span class="k">Segunda derivada</span>
+<div class="step">\[g''(x)=\frac{(x+1)e^x(x+1)-2x\,e^x}{(x+1)^3}=\frac{(x^2+1)\,e^x}{(x+1)^3}\]</div>
+<p class="step">O sinal é o de \(x+1\). Não há pontos de inflexão.</p>
+</div>
+<div class="box ex step"><span class="k">Tabela</span>
+<div data-out="tab2"></div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gexpo" style="--grh:40vh" role="img" aria-label="Gráfico de e elevado a x sobre x mais 1"></svg>
+<div class="box ex step"><span class="k">Conclusões</span>
+<ul>
+<li>Mínimo local \(1\), em \(0\).</li>
+<li>\(CD_g=\,]-\infty,0[\,\cup\,[1,+\infty[\)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="logaritmo-estudo" data-title="Exemplo: estudo de uma função com logaritmo" data-sec="Funções com exponenciais e logaritmos">
+<div class="wrap">
+  <h2>Exemplo: estudo de uma função com logaritmo</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Faça o estudo completo de \(h(x)=x-\ln x\).</p>
+</div>
+<div class="box ex step"><span class="k">Domínio e assíntotas</span>
+<p class="step">\(D_h=\,]0,+\infty[\)</p>
+<p class="step">\(\lim_{x\to0^+}(x-\ln x)=+\infty\): \(\;x=0\) é assíntota vertical.</p>
+<p class="step">\(\lim_{x\to+\infty}\dfrac{h(x)}x=\lim_{x\to+\infty}\left(1-\dfrac{\ln x}x\right)=1\), mas \(h(x)-x=-\ln x\to-\infty\). Não há assíntota não vertical.</p>
+</div>
+<div class="box ex step"><span class="k">Derivadas</span>
+<p class="step">\(h'(x)=1-\dfrac1x=\dfrac{x-1}x\;\) e \(\;h''(x)=\dfrac1{x^2}\gt 0\)</p>
+<div data-out="tab3"></div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="glog" style="--grh:38vh" role="img" aria-label="Gráfico de x menos ln x"></svg>
+<div class="box ex step"><span class="k">Conclusões</span>
+<ul>
+<li>Mínimo \(h(1)=1\). Concavidade sempre para cima.</li>
+<li>\(CD_h=[1,+\infty[\). Como o mínimo é \(1\), \(h\) não tem zeros.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Encontrar \(m=1\) e concluir logo que há assíntota. Falta confirmar que \(b\) é um número real.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-trans" data-title="Exercício aleatório: estudo de uma função com exponencial" data-sec="Funções com exponenciais e logaritmos" data-w="extra">
+<div class="wrap">
+  <h2>Exercício aleatório: estudo de uma função com exponencial</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O sinal das derivadas depende só do fator que não é a exponencial. O gráfico aparece no último passo.</p>
+<svg class="gr" viewBox="0 0 440 300" data-q style="--grh:34vh" role="img" aria-label="O gráfico aparece no fim da resolução"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.4: USAR O GRÁFICO -->
+<section class="slide secao" data-id="sec-usar" data-title="Usar o gráfico" data-sec="Usar o gráfico">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.4</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 4 de 6</p>
+      <h1>Usar o gráfico</h1>
+      <p class="lead">O estudo de uma função responde a outras perguntas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="solucoes" data-title="Exemplo: número de soluções de uma equação" data-sec="Usar o gráfico" data-w="nsol">
+<div class="wrap">
+  <h2>Exemplo: número de soluções de uma equação</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Quantas soluções tem a equação \(\dfrac{x^2+3}{x-1}=\rx k\), consoante o valor de \(\rx k\)?</p>
+</div>
+<div class="box ideia"><span class="k">Ideia</span>
+<p>As soluções são as abcissas dos pontos em que o gráfico de \(f\) corta a reta horizontal \(y=\rx k\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>Do estudo de \(f\): máximo local \(-2\), mínimo local \(6\) e nenhum valor entre os dois.</p>
+<ul>
+<li>\(\rx k\lt -2\) ou \(\rx k\gt 6\): <b>duas</b> soluções.</li>
+<li>\(\rx k=-2\) ou \(\rx k=6\): <b>uma</b> solução.</li>
+<li>\(-2\lt \rx k\lt 6\): <b>nenhuma</b> solução.</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 350" style="--grh:44vh" role="img" aria-label="Gráfico da função e reta horizontal móvel"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-qual" data-title="Exercício aleatório: identificar a função pelo gráfico" data-sec="Usar o gráfico" data-w="banco" data-set="qual">
+<div class="wrap">
+  <h2>Exercício aleatório: identificar a função pelo gráfico</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span>
+<ol>
+<li>Domínio: há pontos sem gráfico?</li>
+<li>Assíntotas verticais e comportamento quando \(x\to\pm\infty\).</li>
+<li>Zeros, ordenada na origem e extremos.</li>
+</ol>
+</div>
+<svg class="gr" viewBox="0 0 440 330" data-q style="--grh:38vh" role="img" aria-label="Gráfico de uma função a identificar"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-est" data-title="Perguntas rápidas: estudo de funções" data-sec="Usar o gráfico" data-w="mcq" data-set="es">
+<div class="wrap">
+  <h2>Perguntas rápidas: estudo de funções</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.5</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Primeiro passo do estudo de uma função</div></div><div class="fc-b"><div>O domínio.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calculam os zeros?</div></div><div class="fc-b"><div>Resolve-se \(f(x)=0\), com \(x\in D_f\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que derivada dá a monotonia?</div></div><div class="fc-b"><div>A primeira: sinal de \(f'\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que derivada dá as concavidades?</div></div><div class="fc-b"><div>A segunda: sinal de \(f''\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se marca primeiro no gráfico?</div></div><div class="fc-b"><div>As assíntotas e os pontos importantes.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se obtém o contradomínio?</div></div><div class="fc-b"><div>Com a tabela de variação, os limites e o gráfico.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Pode haver inflexão num ponto fora do domínio?</div></div><div class="fc-b"><div>Não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Um máximo local é sempre maior do que um mínimo local?</div></div><div class="fc-b"><div>Não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Número de soluções de \(f(x)=k\)</div></div><div class="fc-b"><div>Número de vezes que o gráfico corta a reta \(y=k\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f(x)=x+e^{-x}\): assíntota quando \(x\to+\infty\)</div></div><div class="fc-b"><div>\(y=x\), porque \(e^{-x}\to0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Sinal de \(e^x\cdot p(x)\)</div></div><div class="fc-b"><div>É o sinal de \(p(x)\), porque \(e^x\gt 0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se o mínimo absoluto é positivo, há zeros?</div></div><div class="fc-b"><div>Não.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Antes das derivadas</h3><div class="small">Domínio, zeros, sinal e assíntotas.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Assíntotas</h3><div class="small">Verticais e não verticais. Com \(e^x\), estudar \(+\infty\) e \(-\infty\) em separado.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Primeira derivada</h3><div class="small">Monotonia e extremos.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Segunda derivada</h3><div class="small">Concavidades e pontos de inflexão.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Gráfico</h3><div class="small">Assíntotas e pontos importantes primeiro, curva depois.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Contradomínio</h3><div class="small">Lê-se no gráfico e na tabela de variação.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Polinómio</span>
+<p>Faça o estudo completo de \(f(x)=x^3-3x+2\). Repare que \(f(1)=0\).</p>
+</div>
+<div class="box erro"><span class="k">2. Racional</span>
+<p>Faça o estudo completo de \(f(x)=x+\dfrac4x\).</p>
+</div>
+<div class="box erro"><span class="k">3. Exponencial</span>
+<p>Faça o estudo completo de \(f(x)=x\,e^x\).</p>
+</div>
+<div class="box erro"><span class="k">4. Número de soluções</span>
+<p>Com o exercício 1, indique o número de soluções de \(x^3-3x+2=k\), consoante \(k\).</p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(f(x)=(x-1)^2(x+2)\), zeros \(1\) e \(-2\). Máximo \(4\), em \(-1\); mínimo \(0\), em \(1\). Inflexão \((0,2)\). Sem assíntotas. \(CD=\R\).</li>
+<li>\(D=\R\setminus\{0\}\), sem zeros. Assíntotas \(x=0\) e \(y=x\). Máximo \(-4\), em \(-2\); mínimo \(4\), em \(2\). \(CD=\,]-\infty,-4]\cup[4,+\infty[\).</li>
+<li>Zero \(0\). \(y=0\) quando \(x\to-\infty\). Mínimo \(-\frac1e\), em \(-1\). Inflexão \(\left(-2,-\frac2{e^2}\right)\). \(CD=\left[-\frac1e,+\infty\right[\).</li>
+<li>Uma se \(k\lt 0\) ou \(k\gt 4\); duas se \(k=0\) ou \(k=4\); três se \(0\lt k\lt 4\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Racional</span>
+<p>Estude \(f(x)=\dfrac{4x}{x^2+1}\): assíntotas, extremos e contradomínio.</p>
+</div>
+<div class="box erro"><span class="k">6. Logaritmo</span>
+<p>Estude \(f(x)=\ln(x^2+1)\): domínio, extremos e pontos de inflexão.</p>
+</div>
+<div class="box erro"><span class="k">7. Exponencial</span>
+<p>Faça o estudo completo de \(f(x)=(2-x)\,e^x\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Quociente com logaritmo</span>
+<p>Estude \(f(x)=\dfrac{\ln x}x\): assíntotas, extremos e contradomínio.</p>
+</div>
+<div class="box erro"><span class="k">9. Quarto grau</span>
+<p>Faça o estudo completo de \(f(x)=x^4-2x^2\).</p>
+</div>
+<div class="box erro"><span class="k">10. Desigualdade</span>
+<p>Estude \(f(x)=e^x-x-1\) e mostre que \(e^x\ge x+1\) para todo o \(x\in\R\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(y=0\). \(f'(x)=\frac{4-4x^2}{(x^2+1)^2}\). Máximo \(2\), em \(1\); mínimo \(-2\), em \(-1\). \(CD=[-2,2]\).</li>
+<li>\(D=\R\). \(f'(x)=\frac{2x}{x^2+1}\): mínimo \(0\), em \(0\). \(f''(x)=\frac{2-2x^2}{(x^2+1)^2}\): inflexões \((\pm1,\ln2)\).</li>
+<li>Zero \(2\). \(y=0\) quando \(x\to-\infty\). \(f'(x)=(1-x)\,e^x\): máximo \(e\), em \(1\). \(f''(x)=-x\,e^x\): inflexão \((0,2)\). \(CD=\,]-\infty,e]\).</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="8">
+<li>\(x=0\) e \(y=0\). \(f'(x)=\frac{1-\ln x}{x^2}\): máximo \(\frac1e\), em \(e\). \(CD=\left]-\infty,\frac1e\right]\).</li>
+<li>Zeros \(0\) e \(\pm\sqrt2\). Mínimos \(-1\), em \(\pm1\); máximo \(0\), em \(0\). \(f''(x)=12x^2-4\): inflexões em \(x=\pm\frac{\sqrt3}3\), com ordenada \(-\frac59\). \(CD=[-1,+\infty[\).</li>
+<li>\(f'(x)=e^x-1\): mínimo \(f(0)=0\). Logo, \(f(x)\ge0\), ou seja, \(e^x\ge x+1\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.6</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a adesão a um serviço ao longo do tempo e um estudo em que a derivada precisa da bisseção.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-adesao" data-title="Aplicação: adesão a um serviço digital" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: adesão a um serviço digital</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O número de utilizadores de um serviço numa empresa, \(t\) semanas após o lançamento, é dado por</p>
+\[N(t)=\frac{1000}{1+9e^{-t}}\qquad(t\ge0)\]
+<p>Descreva a evolução do número de utilizadores.</p>
+</div>
+<div class="box ex step"><span class="k">Início e longo prazo</span>
+<p class="step">\(N(0)=\dfrac{1000}{10}=100\;\) e \(\;\lim_{t\to+\infty}N(t)=1000\): assíntota \(y=1000\).</p>
+</div>
+<div class="box ex step"><span class="k">Monotonia</span>
+<p class="step">\(N'(t)=\dfrac{9000\,e^{-t}}{(1+9e^{-t})^2}\gt 0\): está sempre a crescer.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 320" data-fig="adesao" style="--grh:32vh" role="img" aria-label="Número de utilizadores ao longo do tempo"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+<div class="box ex step"><span class="k">Inflexão</span>
+<p class="step">\(N''(t)=0\iff9e^{-t}=1\iff t=\ln9\approx2{,}2\), com \(N(\ln9)=500\).</p>
+</div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>O crescimento é mais rápido quando metade das pessoas já aderiu. Depois, abranda e o total aproxima-se de \(1000\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-exigente" data-title="Exemplo: estudo de uma função com a ajuda da bisseção" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: estudo de uma função com a ajuda da bisseção</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Estude as assíntotas e os extremos de \(f(x)=\dfrac{x^3-1}{x^2+1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Assíntotas</span>
+<p class="step">\(D_f=\R\): não há verticais.</p>
+<p class="step">Dividindo, \(f(x)=x-\dfrac{x+1}{x^2+1}\). Como \(\dfrac{x+1}{x^2+1}\to0\), a assíntota é \(y=x\), dos dois lados.</p>
+</div>
+<div class="box ex step"><span class="k">Derivada</span>
+<div class="step">\[f'(x)=\frac{3x^2(x^2+1)-2x(x^3-1)}{(x^2+1)^2}=\frac{x(x^3+3x+2)}{(x^2+1)^2}\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Zeros de \(x^3+3x+2\)</span>
+<p class="step">É estritamente crescente. Vale \(-2\) em \(-1\) e \(2\) em \(0\): tem um único zero, em \(]-1,0[\).</p>
+<p class="step">Pela <a href="../continuidade/index.html#bissecao">bisseção</a>, esse zero é \(c\approx-0{,}596\).</p>
+</div>
+<div class="box ex step"><span class="k">Extremos</span>
+<div data-out="tab4"></div>
+</div>
+<svg class="gr" viewBox="0 0 460 300" data-fig="gexig" style="--grh:28vh" role="img" aria-label="Gráfico da função com a assíntota y igual a x"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const INF=Infinity,lin=(a,b)=>polyT([a,b],'x'),PCS=(P,f,ps,cor,w)=>{const e=.004,z=[null,...ps,null];for(let i=0;i<z.length-1;i++)P.fn(f,cor||K.tq,z[i]==null?null:z[i]+e,z[i+1]==null?null:z[i+1]-e,w||3.2)},RT=(P,m,b,cor)=>P.seg([-60,-60*m+b],[60,60*m+b],L_(cor||'rx',2,'7 5')),FR=x=>(x*x+3)/(x-1),FE=x=>Math.exp(x)/(x+1);
+const TB=(k,h)=>{const e=$('[data-out='+k+']');if(e)setTeX(e,h)};
+TB('tab1',tabSinal(['','-1','','1','','3',''],[["$f'(x)$",['+','$0$','-','nd','-','$0$','+']],["$f''(x)$",['-','-','-','nd','+','+','+']],['$f(x)$',['up','$-2$','dn','nd','dn','$6$','up']]]));
+TB('tab2',tabSinal(['','-1','','0',''],[["$g'(x)$",['-','nd','-','$0$','+']],["$g''(x)$",['-','nd','+','+','+']],['$g(x)$',['dn','nd','dn','$1$','up']]]));
+TB('tab3',tabSinal(['0','','1',''],[["$h'(x)$",['nd','-','$0$','+']],['$h(x)$',['nd','dn','$1$','up']]]));
+TB('tab4',tabSinal(['','c','','0',''],[["$f'(x)$",['+','$0$','-','$0$','+']],['$f(x)$',['up',H`$\approx-0{,}89$`,'dn','$-1$','up']]]));
+ETAPAS.est={init:v=>Graf(v,{x:[-8.6,9.6],y:[-9,14],tx:2,ty:2}),draw(v,i,P){P.clear();const cv=i>=5;if(i>=1)P.vl(1,'lr','7 5');if(i>=2)RT(P,1,1);if(i===1){P.path([[-9,0],[1,0],[1,14],[-9,14]],'fill:'+K.cz+';fill-opacity:.14;stroke:none',null,true);P.path([[1,0],[10,0],[10,-9],[1,-9]],'fill:'+K.cz+';fill-opacity:.14;stroke:none',null,true)}
+  if(i>=1)P.dot([0,-3],K.az,6);if(i>=3){[[-1,-2],[3,6]].forEach(p=>{P.seg([p[0]-1.3,p[1]],[p[0]+1.3,p[1]],L_('rx',2.4));P.dot(p,K.vd,6.5)})}if(i===4){P.path([[-9,-9],[1,-9],[1,14],[-9,14]],'fill:'+K.vm+';fill-opacity:.07;stroke:none',null,true);P.path([[1,-9],[10,-9],[10,14],[1,14]],'fill:'+K.vd+';fill-opacity:.08;stroke:none',null,true);P.txt([-6,8],'∩',K.vm,0,0,null,'');P.txt([5,-4],'∪',K.vd,0,0,null,'')}if(cv)PCS(P,FR,[1],K.tq,3.4);if(i===6){P.seg([0,-9],[0,-2],'stroke:'+K.lr+';stroke-width:7;opacity:.55');P.seg([0,6],[0,14],'stroke:'+K.lr+';stroke-width:7;opacity:.55')}},
+  txt:[BX('ex','Preparar os eixos',H`<p>$f(x)=\dfrac{x^2+3}{x-1}$. Escolhe-se uma escala que mostre os extremos: $(-1,-2)$ e $(3,6)$.</p>`),BX('ex','Domínio, sinal e ordenada na origem',H`<p>Reta $x=1$ a tracejado. $f(0)=-3$. O gráfico não passa nas zonas a cinzento: $f$ é negativa à esquerda de $1$ e positiva à direita.</p>`),BX('ex','Assíntota oblíqua',H`<p>Reta $y=x+1$ a tracejado.</p>`),BX('ex','Extremos',H`<p>Máximo local em $(-1,-2)$ e mínimo local em $(3,6)$, com tangente horizontal.</p>`),BX('ex','Concavidades',H`<p>Para baixo à esquerda de $1$ e para cima à direita.</p>`),BX('ex','Curva',H`<p>Desenha-se cada ramo, encostado às duas assíntotas e a passar pelos pontos marcados.</p>`),BX('ex','Contradomínio',H`<p>No eixo das ordenadas:</p><p>$CD_f=\,]-\infty,-2]\,\cup\,[6,+\infty[$</p>`)]};
+FIGS.gexpo=s=>{const P=Graf(s,{x:[-5.4,3.6],y:[-4.4,6.4]});P.vl(-1,'lr','7 5');P.seg([-5.4,0],[0,0],L_('rx',2.4,'7 5'));PCS(P,FE,[-1]);P.dot([0,1],K.vd,6.5);P.txt([-1,6.4],'x = −1',K.lr,-52,18);P.txt([-5.2,0],'y = 0',K.rx,4,-10)};
+FIGS.glog=s=>{const P=Graf(s,{x:[-.8,7.4],y:[-.8,6.4]});P.vl(0,'lr','7 5');P.seg([-1,-1],[9,9],L_('cz',1.6,'3 5'));P.fn(x=>x-Math.log(x),K.tq,.0005,null,3.2);P.dot([1,1],K.vd,6.5);P.txt([1,1],'(1, 1)',K.vd,-14,24);P.txt([5.6,5.6],'y = x',K.cz,-52,-4)};
+FIGS.gexig=s=>{const P=Graf(s,{x:[-4.4,4.8],y:[-3.4,3.6]}),f=x=>(x**3-1)/(x*x+1);RT(P,1,0);P.fn(f,K.tq,null,null,3.2);P.dot([-.596,f(-.596)],K.vd,5.5);P.dot([0,-1],K.vm,5.5)};
+FIGS.adesao=s=>{const P=Graf(s,{x:[-.7,10.4],y:[-90,1180],tx:2,ty:200,lx:'t',ly:'N'}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),f=t=>1000/(1+9*Math.exp(-t));cursores(sl,[['t','Semanas',0,10,1,2]],({t})=>{P.clear();P.hl(1000,'rx','7 5');P.fn(f,K.tq,0,null,3.2);P.dot([Math.log(9),500],K.lr,6);P.ler([t,f(t)]);P.dot([t,f(t)],K.az,6.5);setTeX(o,H`<p style="margin:.3em 0">$N(${t})${t?H`\approx `:'='}${Math.round(f(t))}$ utilizadores</p>`)})};
+W.nsol={init(s){const P=Graf($('svg.gr',s),{x:[-8.6,10.6],y:[-9,14],tx:2,ty:2}),o=$('[data-out=leit]',s);cursores(s,[['k','Valor de $k$',-7,12,1,9]],({k})=>{P.clear();P.vl(1,'cz','4 5');PCS(P,FR,[1]);P.hl(k,'rx','');const D=k*k-4*(3+k),n=D<0?0:D===0?1:2,X=D<0?[]:D===0?[k/2]:[(k-Math.sqrt(D))/2,(k+Math.sqrt(D))/2];X.forEach(x=>P.dot([x,k],K.lr,7));setTeX(o,H`<p style="margin:.3em 0">$k=${k}$: ${['nenhuma solução','uma solução','duas soluções'][n]}.</p>`)})}};
+const ax=a=>co(a)+'x';
+const CU=H`$\vd\cup$`,CP=H`$\vm\cap$`,eT=n=>n===0?'1':n===1?'e':H`e^{${n}}`,pr=x=>x==='x'?x:'('+x+')';
+/* o gráfico do exercício só aparece quando se chega ao último passo */
+const noFim=s=>{const box=$('[data-out=steps]',s),e={P:null,ver(){const f=$('.xstep.fin',box);if(e.P)e.P.dyn.style.visibility=f&&f.classList.contains('on')?'visible':'hidden'}};new MutationObserver(e.ver).observe(box,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});e.novo=o=>{const g=$('svg[data-q]',s);g.innerHTML='';e.P=Graf(g,o);return e.P};return e};
+FIGS.gln=s=>{const P=Graf(s,{x:[-.9,10.4],y:[-2.4,1.2],tx:2,ty:1});P.hl(0,'rx','7 5');P.vl(0,'lr','7 5');P.fn(x=>Math.log(x)/x,K.tq,.05,null,3.2);P.txt([0,-2.4],'x = 0',K.lr,-42,-10);P.txt([10.4,0],'y = 0',K.rx,-52,24)};
+FIGS.gexp=s=>{const P=Graf(s,{x:[-3.4,5.4],y:[-2.2,6.4]});P.seg([-9,-9],[9,9],L_('rx',2,'7 5'));P.fn(x=>x+Math.exp(-x),K.tq,null,null,3.2);P.txt([4,4],'y = x',K.rx,12,18)};
+W.exassl={init(s){exAleat(s,[['l','Logaritmo'],['e','Exponencial']],tp=>{const a=nz(-3,3),b=entre(-5,5),k=entre(1,3);
+  if(tp==='l'){const t=rnd(2),m=nz(-4,4);if(t===0)return{en:H`<p>Determine as assíntotas do gráfico de $f(x)=${b||''}${m<0?'-':b?'+':''}\dfrac{${Math.abs(m)===1?'':Math.abs(m)}\ln x}x$.</p>`,h:XS('1. Domínio',H`$D_f=\,]0,+\infty[$`)+XS('2. Vertical',H`$\lim_{x\to0^+}f(x)=${m>0?H`-\infty`:H`+\infty`}$: a reta $x=0$ é assíntota.`)+XS('3. Não vertical',H`$\lim_{x\to+\infty}\dfrac{\ln x}x=0$, logo $f(x)\to ${b}$.`)+XS('Resultado',H`$x=0$ e $y=${b}$.`,true)};
+    return{en:H`<p>Determine as assíntotas do gráfico de $f(x)=${lin(a,b)}${m<0?'-':'+'}\dfrac{${Math.abs(m)===1?'':Math.abs(m)}\ln x}x$.</p>`,h:XS('1. Domínio',H`$D_f=\,]0,+\infty[$`)+XS('2. Vertical',H`$\lim_{x\to0^+}f(x)=${m>0?H`-\infty`:H`+\infty`}$: a reta $x=0$ é assíntota.`)+XS('3. Não vertical',H`$f(x)-${b||a<0?'('+lin(a,b)+')':lin(a,b)}=${m<0?'-':''}\dfrac{${Math.abs(m)===1?'':Math.abs(m)}\ln x}x\to0$`)+XS('Resultado',H`$x=0$ e $y=${lin(a,b)}$.`,true)}}
+  if(rnd(2)){const m=nz(-4,4);return{en:H`<p>Determine as assíntotas do gráfico de $f(x)=${lin(1,m)==='x'?'x':'('+lin(1,m)+')'}\,e^{${ax(k)}}${sg(b)}$.</p>`,h:XS('1. Vertical',H`$f$ é contínua em $\R$: não há.`)+XS('2. Quando $x\\to-\\infty$',H`$\lim_{x\to-\infty}\dfrac{${lin(1,m)}}{e^{${ax(-k)}}}=\lim_{x\to-\infty}\dfrac1{-${k>1?k:''}e^{${ax(-k)}}}=0$, logo $f(x)\to ${b}$.`)+XS('3. Quando $x\\to+\\infty$',H`$f(x)\to+\infty$ e $\dfrac{f(x)}x\to+\infty$: não há.`)+XS('Resultado',H`Só $y=${b}$, quando $x\to-\infty$.`,true)}}
+  const c=nz(-4,4),d=rnd(2)?1:-1,L=lin(a,b);return{en:H`<p>Determine as assíntotas do gráfico de $f(x)=${L}${c<0?'-':'+'}${Math.abs(c)===1?'':Math.abs(c)}e^{${ax(d*k)}}$.</p>`,h:XS('1. Vertical',H`$f$ é contínua em $\R$: não há.`)+XS(H`2. Quando $x\to ${d>0?'-':'+'}\infty$`,H`$f(x)-${b||a<0?'('+L+')':L}=${co(c)}e^{${ax(d*k)}}\to0$: $\;y=${L}$ é assíntota.`)+XS(H`3. Quando $x\to ${d>0?'+':'-'}\infty$`,H`$\dfrac{e^{${ax(d*k)}}}x\to ${d>0?'+':'-'}\infty$, logo $\dfrac{f(x)}x$ não tende para um número real: não há.`)+XS('Resultado',H`Só $y=${L}$, quando $x\to ${d>0?'-':'+'}\infty$.`,true)}})}};
+W.exest={init(s){const G=noFim(s);exAleat(s,[['r','Racional'],['p','Polinómio']],tp=>{
+  if(tp==='r'){const p=entre(-2,2),m=entre(-3,3),k=entre(1,3),b=m-p,c=k*k-m*p,D=b*b-4*c,r=Math.round(Math.sqrt(Math.max(0,D)));if(D>=0&&(r*r!==D||(b+r)%2))return null;const N=polyT([1,b,c],'x'),z=D<0?null:D===0?[-b/2]:[(-b-r)/2,(-b+r)/2],A=p-2*k+m,B=p+2*k+m,f=x=>x+m+k*k/(x-p),y0=p?Q(c,-p):null;return{en:H`<p>Faça o estudo completo de</p>$$f(x)=\frac{${N}}{${xm(p)}}$$`,h:XS('1. Domínio e zeros',H`$D_f=\R\setminus\{${p}\}$. ${z?(z.length===1?`Zero: $${z[0]}$.`:`Zeros: $${z[0]}$ e $${z[1]}$.`):'Não tem zeros.'}${y0?H` $f(0)=${qT(y0)}$.`:''}`)+XS('2. Assíntotas',H`$\lim_{x\to ${p<0?p:' '+p}^\pm}f(x)=\pm\infty$: $x=${p}$.<br>Dividindo, $f(x)=${lin(1,m)}+\dfrac{${k*k}}{${xm(p)}}$, logo $y=${lin(1,m)}$, dos dois lados.`)+XS('3. Monotonia e extremos',H`<p>$f'(x)=\dfrac{${polyT([1,-2*p,p*p-k*k],'x')}}{${xmp(p)}^2}$, com zeros $${p-k}$ e $${p+k}$.</p>`+tabSinal(['',p-k,'',p,'',p+k,''],[["$f'(x)$",['+','$0$','-','nd','-','$0$','+']],['$f(x)$',['up',`$${A}$`,'dn','nd','dn',`$${B}$`,'up']]]))+XS('4. Concavidades',H`$f''(x)=\dfrac{${2*k*k}}{${xmp(p)}^3}$: para baixo em $]-\infty,${p}[$ e para cima em $]${p},+\infty[$. Sem inflexões.`)+XS('Contradomínio',H`$CD_f=\,]-\infty,${A}]\,\cup\,[${B},+\infty[$`,true),fim(){const h=Math.max(Math.abs(A),Math.abs(B))+5,P=G.novo({x:[p-9,p+9],y:[-h,h],tx:2,ty:h>12?4:2});P.vl(p,'lr','7 5');RT(P,1,m);PCS(P,f,[p]);P.dot([p-k,A],K.vd,5.5);P.dot([p+k,B],K.vm,5.5)}}}
+  const j=pick([1,-1]),q=entre(-3,3),p=q+3*j,R=q+j,x0=q+2*j,C=[1,-(2*p+q),p*p+2*p*q,-p*p*q],f=x=>(x-p)**2*(x-q),a=Math.min(p,R),b=Math.max(p,R);return{en:H`<p>Faça o estudo completo de $f(x)=${polyT(C,'x')}$, sabendo que $f(${p})=0$.</p>`,h:XS('1. Domínio e zeros',H`$D_f=\R$. Pela regra de Ruffini, $f(x)=${xmp(p)}^2${xmp(q)}$.<br>Zeros: $${p}$ (duplo) e $${q}$.${p*q?H` $\;f(0)=${C[3]}$.`:''}`)+XS('2. Assíntotas','É um polinómio do 3.º grau: não há.')+XS('3. Derivadas',H`$f'(x)=${polyT([3,2*C[1],C[2]],'x')}$, com zeros $${a}$ e $${b}$.<br>$f''(x)=${lin(6,2*C[1])}$, com zero $${x0}$.`)+XS('4. Tabela',tabSinal(['',a,'',x0,'',b,''],[["$f'(x)$",['+','$0$','-','-','-','$0$','+']],["$f''(x)$",['-','-','-','$0$','+','+','+']],['$f(x)$',['up',`$${f(a)}$`,'dn',`$${f(x0)}$`,'dn',`$${f(b)}$`,'up']]]))+XS('5. Conclusões',H`Máximo local $${f(a)}$, em $${a}$. Mínimo local $${f(b)}$, em $${b}$.<br>Ponto de inflexão: $(${x0},${f(x0)})$.`)+XS('Contradomínio',H`$CD_f=\R$`,true),fim(){const P=G.novo({x:[x0-4,x0+4],y:[-7,7],ty:2});P.fn(f,K.tq,null,null,3.2);P.dot([a,f(a)],K.vd,5.5);P.dot([b,f(b)],K.vm,5.5);P.dot([x0,f(x0)],K.lr,5.5)}}})}};
+W.extra={init(s){const G=noFim(s);exAleat(s,null,()=>{const d=pick([1,-1]),a=d>0?entre(-2,1):entre(-1,2),E_=d>0?'e^x':'e^{-x}',L=lin(1,a),z1=d>0?-a-1:1-a,z2=d>0?-a-2:2-a,D1=d>0?lin(1,a+1):lin(-1,1-a),D2=d>0?lin(1,a+2):lin(1,a-2),p1=x=>x==='x'||x==='-x'?x:'('+x+')',v1=d>0?'-'+eT(z1):eT(-z1),v2=d>0?(z2===0?'-2':'-2'+eT(z2)):(z2===0?'2':'2'+eT(-z2)),f=x=>(x+a)*Math.exp(d*x);return{en:H`<p>Faça o estudo completo de $f(x)=${pr(L)}\,${E_}$.</p>`,h:XS('1. Domínio e zeros',H`$D_f=\R$. Zero: $${-a}$.${a?H` $f(0)=${a}$.`:''}`)+XS('2. Assíntotas',H`Quando $x\to ${d>0?'-':'+'}\infty$: $\dfrac{${L}}{e^{${d>0?'-x':'x'}}}\to0$, pela regra de Cauchy. A reta $y=0$ é assíntota.<br>Quando $x\to ${d>0?'+':'-'}\infty$: $\dfrac{f(x)}x\to+\infty$. Não há.`)+XS('3. Derivadas',H`$f'(x)=${p1(D1)}\,${E_}$, com zero $${z1}$.<br>$f''(x)=${p1(D2)}\,${E_}$, com zero $${z2}$.`)+XS('4. Tabela',d>0?tabSinal(['',z2,'',z1,''],[["$f'(x)$",['-','-','-','$0$','+']],["$f''(x)$",['-','$0$','+','+','+']],['$f(x)$',['dn',`$${v2}$`,'dn',`$${v1}$`,'up']]]):tabSinal(['',z1,'',z2,''],[["$f'(x)$",['+','$0$','-','-','-']],["$f''(x)$",['-','-','-','$0$','+']],['$f(x)$',['up',`$${v1}$`,'dn',`$${v2}$`,'dn']]]))+XS('5. Conclusões',H`${d>0?'Mínimo':'Máximo'} local $${v1}$, em $${z1}$. Ponto de inflexão: $(${z2},${v2})$.`)+XS('Contradomínio',d>0?H`$CD_f=[${v1},+\infty[$`:H`$CD_f=\,]-\infty,${v1}]$`,true),fim(){const m=Math.abs(f(z1)),P=G.novo({x:d>0?[z2-4,z1+3]:[z1-3,z2+4],y:d>0?[-1.7*m,2.6*m]:[-2.6*m,1.7*m],ty:m>1.5?1:m>.8?.5:.2});P.fn(f,K.tq,null,null,3.2);P.dot([z1,f(z1)],d>0?K.vm:K.vd,5.5);P.dot([z2,f(z2)],K.lr,5.5)}}})}};
+BANCOS.qual={gen(){const F=[[H`$f(x)=\frac{2x}{x-1}$`,x=>2*x/(x-1),[1],H`Assíntotas $x=1$ e $y=2$, e o gráfico passa na origem.`],[H`$f(x)=\frac{x^2}{x-1}$`,x=>x*x/(x-1),[1],H`Assíntota vertical $x=1$ e assíntota oblíqua. Só se anula em $0$.`],[H`$f(x)=\frac1{(x-1)^2}$`,x=>1/(x-1)**2,[1],H`Assíntotas $x=1$ e $y=0$, com valores sempre positivos.`],[H`$f(x)=\frac3{x^2+1}$`,x=>3/(x*x+1),[],H`Domínio $\R$, assíntota $y=0$ e máximo $3$, em $0$.`],[H`$f(x)=\ln(x+2)$`,x=>Math.log(x+2),'l',H`Só existe para $x>-2$, com assíntota vertical $x=-2$, e anula-se em $-1$.`],[H`$f(x)=e^x-2$`,x=>Math.exp(x)-2,[],H`Assíntota $y=-2$, só quando $x\to-\infty$, e $f(0)=-1$.`],[H`$f(x)=x^3-3x$`,x=>x**3-3*x,[],H`Polinómio do 3.º grau, com zeros $0$ e $\pm\sqrt3$ e extremos em $\pm1$.`],[H`$f(x)=\frac{3x}{x^2+1}$`,x=>3*x/(x*x+1),[],H`Domínio $\R$, assíntota $y=0$, zero em $0$ e valores positivos e negativos.`],[H`$f(x)=x\,e^{-x}$`,x=>x*Math.exp(-x),[],H`Zero em $0$, máximo em $1$ e assíntota $y=0$, só quando $x\to+\infty$.`]],i=rnd(F.length),q=F[i];return{q:'Qual é a função representada na figura?',ok:q[0],maus:F.filter((_,j)=>j!==i).map(x=>x[0]),exp:q[3],n:4,fig:g=>{const P=Graf(g,{x:[-5.4,5.4],y:[-4.4,4.8]});q[2]==='l'?P.fn(q[1],K.tq,-1.9995,null,3.2):PCS(P,q[1],q[2])}}}};
+MCQS.es=[
+  [H`O gráfico de $f(x)=3+e^{-x}$ tem a assíntota…`,H`$y=3$, só quando $x\to+\infty$`,[H`$y=3$, dos dois lados`,H`$y=3$, só quando $x\to-\infty$`,'$x=3$'],H`$e^{-x}\to0$ quando $x\to+\infty$ e $e^{-x}\to+\infty$ quando $x\to-\infty$.`],
+  [H`O domínio de $f(x)=\frac{\ln x}{x-2}$ é…`,H`$]0,2[\,\cup\,]2,+\infty[$`,[H`$]0,+\infty[$`,H`$\R\setminus\{2\}$`,H`$]2,+\infty[$`],H`$x>0$ por causa do logaritmo e $x\ne2$ por causa do denominador.`],
+  [H`$f$ é contínua em $\R$, tem um único extremo, o mínimo $f(2)=-1$, e tende para $+\infty$ dos dois lados. O contradomínio é…`,H`$[-1,+\infty[$`,[H`$[2,+\infty[$`,H`$\R$`,H`$]-\infty,-1]$`],H`$f$ toma todos os valores a partir do mínimo.`],
+  [H`Com a função da pergunta anterior, a equação $f(x)=0$ tem…`,'duas soluções',['uma solução','nenhuma solução','três soluções'],H`A reta $y=0$ está acima do mínimo $-1$: corta o gráfico uma vez de cada lado de $2$.`],
+  [H`$f'(x)=(x-3)\,e^x$. Então $f$ tem…`,'um mínimo em $3$',['um máximo em $3$','um mínimo em $0$','dois extremos'],H`$e^x>0$: $f'$ passa de negativa a positiva em $3$.`],
+  [H`$\lim_{x\to+\infty}\frac{f(x)}x=2$ e $\lim_{x\to+\infty}(f(x)-2x)=+\infty$. Então, quando $x\to+\infty$…`,'não há assíntota',['$y=2x$ é assíntota','$y=2$ é assíntota','$x=2$ é assíntota'],H`O valor de $b$ tem de ser um número real.`],
+  [H`$f''(x)=\frac{6}{(x+2)^3}$. O gráfico de $f$…`,'não tem pontos de inflexão',['tem uma inflexão em $x=-2$','tem uma inflexão em $x=0$','tem sempre a concavidade para cima'],H`$f''$ muda de sinal em $-2$, mas esse ponto não pertence ao domínio.`]];
+capaCenas({init:v=>Graf(v,{x:[-6.4,8.4],y:[-7.4,12.4],semNum:true}),n:3,leg:k=>['Assíntotas','Extremos','Gráfico'][k],dur:1900,
+  draw(P,k,u){P.clear();P.vl(1,'lr','7 5');RT(P,1,1);if(k>=1){const w=k===1?Math.min(1,u*2):1;[[-1,-2],[3,6]].forEach(p=>{P.seg([p[0]-1.4*w,p[1]],[p[0]+1.4*w,p[1]],L_('rx',2.4));P.dot(p,K.vd,7)})}if(k===2){P.fn(FR,K.tq,1.004,1.004+7.6*u,3.6);P.fn(FR,K.tq,.996-7.6*u,.996,3.6)}}});
+
+start();
+</script>
+</body>
+</html>

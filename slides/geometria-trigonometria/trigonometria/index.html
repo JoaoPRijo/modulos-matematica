@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: graus e radianos, razões trigonométricas, circunferência trigonométrica, fórmula fundamental, redução ao 1.º quadrante e fórmulas da soma. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>6. Trigonometria · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="6">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 6 · Geometria e Trigonometria</p>
+      <h1>Trigonometria</h1>
+      <p class="lead">Do triângulo retângulo à circunferência trigonométrica: o seno, o cosseno e a tangente de qualquer ângulo.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:64em">
+    <ol class="plan p2">
+      <li data-go="sec-ang"><span><b>Graus e radianos</b><span class="small muted">O radiano e a conversão entre as duas unidades.</span></span></li>
+      <li data-go="sec-tri"><span><b>Razões trigonométricas no triângulo retângulo</b><span class="small muted">Seno, cosseno e tangente de um ângulo agudo. Alturas e distâncias.</span></span></li>
+      <li data-go="sec-circ"><span><b>Circunferência trigonométrica</b><span class="small muted">Ângulos orientados, voltas completas, seno, cosseno e tangente de qualquer ângulo.</span></span></li>
+      <li data-go="sec-exatos"><span><b>Valores exatos</b><span class="small muted">Seno, cosseno e tangente de \(\frac{\pi}{6}\), \(\frac{\pi}{4}\) e \(\frac{\pi}{3}\).</span></span></li>
+      <li data-go="sec-fund"><span><b>Fórmula fundamental da trigonometria</b><span class="small muted">Relação entre seno, cosseno e tangente.</span></span></li>
+      <li data-go="sec-red"><span><b>Redução ao 1.º quadrante</b><span class="small muted">Ângulos \(\pi-\alpha\), \(\pi+\alpha\) e \(-\alpha\).</span></span></li>
+      <li data-go="sec-soma"><span><b>Fórmulas do seno e do cosseno da soma</b><span class="small muted">Soma, diferença e dobro de um ângulo.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Roda gigante e demonstração de \(\cos(a-b)\).</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#pitagoras">teorema de Pitágoras</a> e <a href="../circunferencia-regioes/index.html#circunferencia">equação da circunferência</a>. Convém ter uma calculadora científica.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.1: GRAUS E RADIANOS -->
+<section class="slide secao" data-id="sec-ang" data-title="Graus e radianos" data-sec="Graus e radianos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.1</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 1 de 9</p>
+      <h1>Graus e radianos</h1>
+      <p class="lead">Duas unidades para medir a mesma coisa: a amplitude de um ângulo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="radiano" data-title="O que é um radiano" data-sec="Graus e radianos">
+<div class="wrap">
+  <h2>O que é um radiano</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um <b>radiano</b> (rad) é a amplitude de um ângulo ao centro que determina na circunferência um <b>arco com comprimento igual ao raio</b>.</p>
+</div>
+<div class="box prop step"><span class="k">Relação com os graus</span>
+<p>A circunferência completa tem comprimento \(2\pi r\), ou seja, \(2\pi\) raios. Por isso:</p>
+\[360^\circ=2\pi\text{ rad}\qquad 180^\circ=\pi\text{ rad}\]
+</div>
+<div class="box nota step"><span class="k">Ordem de grandeza</span>
+<p>\(1\) rad é cerca de \(57{,}3^\circ\). Quando não se escreve a unidade, o ângulo está em radianos: \(\dfrac{\pi}{2}\) significa \(\dfrac{\pi}{2}\) rad.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="rad" style="--plw:56vh" role="img" aria-label="Ângulo de um radiano: o arco tem o mesmo comprimento que o raio"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="converter" data-title="Exemplo: converter graus em radianos e radianos em graus" data-sec="Graus e radianos">
+<div class="wrap">
+  <h2>Exemplo: converter graus em radianos e radianos em graus</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Converta \(60^\circ\) em radianos e \(\dfrac{5\pi}{6}\) em graus.</p>
+</div>
+<div class="box nota step"><span class="k">Regra</span>
+<ul>
+<li>De graus para radianos: multiplicar por \(\dfrac{\pi}{180}\).</li>
+<li>De radianos para graus: multiplicar por \(\dfrac{180}{\pi}\), ou substituir \(\pi\) por \(180^\circ\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(60^\circ=60\cdot\dfrac{\pi}{180}=\dfrac{60\pi}{180}=\dfrac{\pi}{3}\)</p>
+<p class="step">\(\dfrac{5\pi}{6}=\dfrac{5\cdot180^\circ}{6}=\dfrac{900^\circ}{6}=150^\circ\)</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Ângulos mais usados</span>
+<table class="tab"><tr><th>Graus</th><th>Radianos</th></tr><tr><td>\(30^\circ\)</td><td>\(\frac{\pi}{6}\)</td></tr><tr><td>\(45^\circ\)</td><td>\(\frac{\pi}{4}\)</td></tr><tr><td>\(60^\circ\)</td><td>\(\frac{\pi}{3}\)</td></tr><tr><td>\(90^\circ\)</td><td>\(\frac{\pi}{2}\)</td></tr><tr><td>\(180^\circ\)</td><td>\(\pi\)</td></tr><tr><td>\(270^\circ\)</td><td>\(\frac{3\pi}{2}\)</td></tr><tr><td>\(360^\circ\)</td><td>\(2\pi\)</td></tr></table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-rad" data-title="Exercício aleatório: graus e radianos" data-sec="Graus e radianos" data-w="banco" data-set="rad">
+<div class="wrap">
+  <h2>Exercício aleatório: graus e radianos</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Regra</span>
+<ul>
+<li>Graus para radianos: multiplicar por \(\dfrac{\pi}{180}\) e simplificar.</li>
+<li>Radianos para graus: substituir \(\pi\) por \(180^\circ\).</li>
+</ul>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.2: RAZÕES TRIGONOMÉTRICAS NO TRIÂNGULO RETÂNGULO -->
+<section class="slide secao" data-id="sec-tri" data-title="Razões trigonométricas no triângulo retângulo" data-sec="Razões trigonométricas no triângulo retângulo">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.2</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 2 de 9</p>
+      <h1>Razões trigonométricas no triângulo retângulo</h1>
+      <p class="lead">Num triângulo retângulo, os quocientes entre os lados dependem só do ângulo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="razoes" data-title="Seno, cosseno e tangente de um ângulo agudo" data-sec="Razões trigonométricas no triângulo retângulo">
+<div class="wrap">
+  <h2>Seno, cosseno e tangente de um ângulo agudo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Num triângulo retângulo com um ângulo agudo \(\alpha\):</p>
+\[\lr{\sin\alpha}=\frac{\lr{\text{cateto oposto}}}{\rx{\text{hipotenusa}}}\qquad\az{\cos\alpha}=\frac{\az{\text{cateto adjacente}}}{\rx{\text{hipotenusa}}}\]
+\[\vd{\tan\alpha}=\frac{\lr{\text{cateto oposto}}}{\az{\text{cateto adjacente}}}\]
+</div>
+<div class="box nota step"><span class="k">Oposto e adjacente</span>
+<p>O cateto <b class="c-lr">oposto</b> fica em frente ao ângulo \(\alpha\). O cateto <b class="c-az">adjacente</b> é um dos lados do ângulo \(\alpha\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com catetos \(\lr{3}\) (oposto) e \(\az{4}\) (adjacente), a hipotenusa é \(\rx{5}\):</p>
+<div class="step">\[\sin\alpha=\tfrac35\qquad\cos\alpha=\tfrac45\qquad\tan\alpha=\tfrac34\]</div>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="tri" style="--plw:50vh" role="img" aria-label="Triângulo retângulo com o ângulo alfa, o cateto oposto, o cateto adjacente e a hipotenusa"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="altura-exemplo" data-title="Exemplo: altura de um edifício" data-sec="Razões trigonométricas no triângulo retângulo">
+<div class="wrap">
+  <h2>Exemplo: altura de um edifício</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A \(20\) m da base de um edifício, o topo vê-se segundo um ângulo de \(35^\circ\) com a horizontal. Calcule a altura do edifício, arredondada às décimas (sem contar com a altura do observador).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escolher a razão</span>
+<p>Conhecemos o cateto <b>adjacente</b> (\(20\) m) e queremos o cateto <b>oposto</b> (\(h\)). A razão que liga os dois é a <b>tangente</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: escrever e resolver</span>
+<p class="step">\(\tan35^\circ=\dfrac{h}{20}\)</p>
+<p class="step">\(h=20\cdot\tan35^\circ\approx20\cdot0{,}7002\approx14{,}0\)</p>
+<p class="step">O edifício tem cerca de \(14{,}0\) m de altura.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Confirme a unidade da calculadora: <b>DEG</b> para graus e <b>RAD</b> para radianos. Para testar, \(\sin30^\circ\) tem de dar \(0{,}5\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 420 330" data-fig="predio" style="--grh:46vh" role="img" aria-label="Um edifício e um observador a 20 metros da base"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-tri" data-title="Exercício aleatório: problemas com triângulos retângulos" data-sec="Razões trigonométricas no triângulo retângulo" data-w="extri">
+<div class="wrap">
+  <h2>Exercício aleatório: problemas com triângulos retângulos</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="enun" data-out="enun" style="min-height:4em"></div>
+      <div class="resp" data-out="campos"></div>
+      <div class="ctrl"><button class="btn primary" data-act="ver">Verificar</button><button class="btn" data-act="sol">Ver resolução</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+      <div class="fb" data-out="fb"></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Faça um esboço e marque o ângulo.</li>
+<li>Veja que lado conhece e que lado procura.</li>
+<li>Escolha a razão que liga esses dois lados.</li>
+</ol>
+</div>
+<div class="box prop"><span class="k">Razões</span>
+<p>\(\sin=\dfrac{\text{op.}}{\text{hip.}}\qquad\cos=\dfrac{\text{adj.}}{\text{hip.}}\qquad\tan=\dfrac{\text{op.}}{\text{adj.}}\)</p>
+</div>
+<svg class="gr" viewBox="0 0 420 250" data-q style="--grh:28vh" role="img" aria-label="Triângulo retângulo com os dados do problema"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.3: CIRCUNFERÊNCIA TRIGONOMÉTRICA -->
+<section class="slide secao" data-id="sec-circ" data-title="Circunferência trigonométrica" data-sec="Circunferência trigonométrica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.3</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 3 de 9</p>
+      <h1>Circunferência trigonométrica</h1>
+      <p class="lead">Para falar do seno de \(200^\circ\) é preciso sair do triângulo retângulo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="angulos-orientados" data-title="Ângulos orientados e ângulos generalizados" data-sec="Circunferência trigonométrica" data-w="giro">
+<div class="wrap">
+  <h2>Ângulos orientados e ângulos generalizados</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:46vh" role="img" aria-label="Ângulo que roda a partir do semieixo positivo das abcissas"></svg>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3.2em></div>
+</div>
+</div>
+<div>
+<div class="box def"><span class="k">Sentido</span>
+<p>Um ângulo desenha-se a partir do semieixo positivo \(Ox\) (<b>lado origem</b>) até ao <b>lado extremidade</b>.</p>
+<ul>
+<li>Sentido contrário ao dos ponteiros do relógio: amplitude <b>positiva</b>.</li>
+<li>Sentido dos ponteiros do relógio: amplitude <b>negativa</b>.</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Ângulo generalizado</span>
+<p>Podemos dar voltas completas. O ângulo \((\alpha,n)\) tem amplitude</p>
+\[\alpha+n\cdot360^\circ,\quad n\in\Z\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\(780^\circ=60^\circ+2\cdot360^\circ\): duas voltas completas e mais \(60^\circ\). Tem o mesmo lado extremidade que \(60^\circ\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="circ-trig" data-title="Seno e cosseno de qualquer ângulo" data-sec="Circunferência trigonométrica">
+<div class="wrap">
+  <h2>Seno e cosseno de qualquer ângulo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Circunferência trigonométrica</span>
+<p>É a circunferência de centro na origem e <b>raio \(1\)</b>, com equação \(x^2+y^2=1\).</p>
+</div>
+<div class="box def step"><span class="k">Seno e cosseno</span>
+<p>O lado extremidade do ângulo \(\alpha\) corta a circunferência num ponto \(P\). As suas coordenadas são</p>
+\[P(\az{\cos\alpha},\;\lr{\sin\alpha})\]
+</div>
+<div class="box def step"><span class="k">Tangente</span>
+<p>Se \(\cos\alpha\neq0\):</p>
+\[\vd{\tan\alpha}=\frac{\lr{\sin\alpha}}{\az{\cos\alpha}}\]
+</div>
+<div class="box nota step"><span class="k">Ligação ao triângulo</span>
+<p>Para um ângulo agudo, o triângulo tem hipotenusa \(1\) e catetos \(\az{\cos\alpha}\) e \(\lr{\sin\alpha}\). As definições coincidem.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="ctrig" style="--plw:58vh" role="img" aria-label="Circunferência trigonométrica com o ponto P, o cosseno no eixo Ox e o seno na vertical"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="explorar-circ" data-title="Explorar: seno, cosseno e tangente" data-sec="Circunferência trigonométrica" data-w="circexp">
+<div class="wrap">
+  <h2>Explorar: seno, cosseno e tangente</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Circunferência trigonométrica com um ponto que se pode arrastar"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Arraste o ponto \(P\) à volta da circunferência. O segmento azul é o cosseno e o segmento laranja é o seno.</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:11.5em></div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Em que quadrantes é que o cosseno é negativo?</li>
+<li>Qual é o maior valor do seno? E o menor?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="sinais" data-title="Sinais e valores nos eixos" data-sec="Circunferência trigonométrica">
+<div class="wrap">
+  <h2>Sinais e valores nos eixos</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Sinal em cada quadrante</span>
+<table class="tab"><tr><th>Quadrante</th><th class="hl">\(\sin\alpha\)</th><th class="hz">\(\cos\alpha\)</th><th>\(\tan\alpha\)</th></tr><tr><td>1.º</td><td class="c-vd">\(+\)</td><td class="c-vd">\(+\)</td><td class="c-vd">\(+\)</td></tr><tr><td>2.º</td><td class="c-vd">\(+\)</td><td class="c-vm">\(-\)</td><td class="c-vm">\(-\)</td></tr><tr><td>3.º</td><td class="c-vm">\(-\)</td><td class="c-vm">\(-\)</td><td class="c-vd">\(+\)</td></tr><tr><td>4.º</td><td class="c-vm">\(-\)</td><td class="c-vd">\(+\)</td><td class="c-vm">\(-\)</td></tr></table>
+</div>
+<div class="box prop step"><span class="k">Valores possíveis</span>
+\[-1\le\sin\alpha\le1\qquad-1\le\cos\alpha\le1\]
+<p>A tangente pode ter qualquer valor real.</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Ângulos dos eixos</span>
+<table class="tab"><tr><th>\(\alpha\)</th><td>\(0\)</td><td>\(\frac{\pi}{2}\)</td><td>\(\pi\)</td><td>\(\frac{3\pi}{2}\)</td></tr><tr><th>\(P\)</th><td>\((1,0)\)</td><td>\((0,1)\)</td><td>\((-1,0)\)</td><td>\((0,-1)\)</td></tr><tr><th class="hl">\(\sin\alpha\)</th><td>\(0\)</td><td>\(1\)</td><td>\(0\)</td><td>\(-1\)</td></tr><tr><th class="hz">\(\cos\alpha\)</th><td>\(1\)</td><td>\(0\)</td><td>\(-1\)</td><td>\(0\)</td></tr><tr><th>\(\tan\alpha\)</th><td>\(0\)</td><td>n.d.</td><td>\(0\)</td><td>n.d.</td></tr></table>
+<p class="small muted">n.d.: não definida, porque o cosseno é \(0\).</p>
+</div>
+<div class="box ideia step"><span class="k">Ideia</span>
+<p>Não é preciso decorar: basta imaginar o ponto \(P\) na circunferência e ler as suas coordenadas.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-quad" data-title="Exercício aleatório: quadrantes e sinais" data-sec="Circunferência trigonométrica" data-w="banco" data-set="quad">
+<div class="wrap">
+  <h2>Exercício aleatório: quadrantes e sinais</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Desenhe a circunferência e marque o lado extremidade do ângulo.</li>
+<li>O seno tem o sinal da ordenada de \(P\) e o cosseno o sinal da abcissa.</li>
+</ol>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.4: VALORES EXATOS -->
+<section class="slide secao" data-id="sec-exatos" data-title="Valores exatos" data-sec="Valores exatos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.4</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 4 de 9</p>
+      <h1>Valores exatos</h1>
+      <p class="lead">Os ângulos de \(30^\circ\), \(45^\circ\) e \(60^\circ\) têm seno, cosseno e tangente com valores exatos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exatos-deducao" data-title="De onde vêm os valores exatos" data-sec="Valores exatos" data-w="etapas" data-set="exatos">
+<div class="wrap">
+  <h2>De onde vêm os valores exatos</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Calcular o seno, o cosseno e a tangente de \(30^\circ\), \(45^\circ\) e \(60^\circ\) sem calculadora.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:48vh" role="img" aria-label="Metade de um quadrado e metade de um triângulo equilátero"></svg></div>
+</div>
+<div>
+<div class="leit" data-out="txt" style="min-height:12em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="n"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exatos-tabela" data-title="Quadro-resumo: valores exatos" data-sec="Valores exatos">
+<div class="wrap">
+  <h2>Quadro-resumo: valores exatos</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Tabela</span>
+<table class="tab" style="font-size:1.05em"><tr><th>\(\alpha\)</th><th>\(\frac{\pi}{6}\;(30^\circ)\)</th><th>\(\frac{\pi}{4}\;(45^\circ)\)</th><th>\(\frac{\pi}{3}\;(60^\circ)\)</th></tr><tr><th class="hl">\(\sin\alpha\)</th><td>\(\dfrac12\)</td><td>\(\dfrac{\sqrt2}{2}\)</td><td>\(\dfrac{\sqrt3}{2}\)</td></tr><tr><th class="hz">\(\cos\alpha\)</th><td>\(\dfrac{\sqrt3}{2}\)</td><td>\(\dfrac{\sqrt2}{2}\)</td><td>\(\dfrac12\)</td></tr><tr><th>\(\tan\alpha\)</th><td>\(\dfrac{\sqrt3}{3}\)</td><td>\(1\)</td><td>\(\sqrt3\)</td></tr></table>
+</div>
+<div class="box ideia step"><span class="k">Como memorizar</span>
+<p>Na linha do seno, os numeradores são \(\sqrt1\), \(\sqrt2\) e \(\sqrt3\), sempre sobre \(2\). A linha do cosseno é a mesma, por ordem contrária. A tangente é o quociente das duas.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="exc" style="--plw:52vh" role="img" aria-label="Os ângulos de 30, 45 e 60 graus na circunferência trigonométrica"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.5: FÓRMULA FUNDAMENTAL DA TRIGONOMETRIA -->
+<section class="slide secao" data-id="sec-fund" data-title="Fórmula fundamental da trigonometria" data-sec="Fórmula fundamental da trigonometria">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.5</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 5 de 9</p>
+      <h1>Fórmula fundamental da trigonometria</h1>
+      <p class="lead">Sabendo o seno, consegue-se o cosseno, e ao contrário.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="fundamental" data-title="Fórmula fundamental da trigonometria" data-sec="Fórmula fundamental da trigonometria">
+<div class="wrap">
+  <h2>Fórmula fundamental da trigonometria</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Fórmula fundamental</span>
+<p>Para qualquer ângulo \(\alpha\):</p>
+\[\lr{\sin^2\alpha}+\az{\cos^2\alpha}=1\]
+<p class="small muted">\(\sin^2\alpha\) é uma forma abreviada de escrever \((\sin\alpha)^2\).</p>
+</div>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>O ponto \(P(\az{\cos\alpha},\lr{\sin\alpha})\) pertence à circunferência \(x^2+y^2=1\). Substituindo as coordenadas de \(P\) na equação, obtém-se a fórmula.</p>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Relação com a tangente</span>
+<p>Se \(\cos\alpha\neq0\):</p>
+\[1+\vd{\tan^2\alpha}=\frac{1}{\az{\cos^2\alpha}}\]
+</div>
+<div class="box ex step"><span class="k">Justificação</span>
+<p>Dividimos a fórmula fundamental por \(\cos^2\alpha\):</p>
+<p class="step">\(\dfrac{\sin^2\alpha}{\cos^2\alpha}+\dfrac{\cos^2\alpha}{\cos^2\alpha}=\dfrac{1}{\cos^2\alpha}\)</p>
+<p class="step">\(\tan^2\alpha+1=\dfrac{1}{\cos^2\alpha}\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="fundamental-exemplo" data-title="Exemplo: calcular o cosseno e a tangente a partir do seno" data-sec="Fórmula fundamental da trigonometria">
+<div class="wrap">
+  <h2>Exemplo: calcular o cosseno e a tangente a partir do seno</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Sabe-se que \(\sin\alpha=\dfrac35\) e que \(\alpha\) é um ângulo do 2.º quadrante. Calcule \(\cos\alpha\) e \(\tan\alpha\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: usar a fórmula fundamental</span>
+<p class="step">\(\left(\dfrac35\right)^2+\cos^2\alpha=1\)</p>
+<p class="step">\(\cos^2\alpha=1-\dfrac{9}{25}=\dfrac{16}{25}\)</p>
+<p class="step">\(\cos\alpha=\pm\dfrac45\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: escolher o sinal</span>
+<p>No 2.º quadrante o cosseno é <b>negativo</b>. Logo \(\cos\alpha=-\dfrac45\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: calcular a tangente</span>
+\[\tan\alpha=\frac{\sin\alpha}{\cos\alpha}=\frac{\frac35}{-\frac45}=-\frac34\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>A fórmula dá sempre <b>dois</b> valores possíveis. É o <b>quadrante</b> que decide o sinal. Não basta dar o valor positivo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-fund" data-title="Exercício aleatório: fórmula fundamental" data-sec="Fórmula fundamental da trigonometria" data-w="exfund">
+<div class="wrap">
+  <h2>Exercício aleatório: fórmula fundamental</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Não se esqueça de justificar o sinal com o quadrante.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.6: REDUÇÃO AO 1.º QUADRANTE -->
+<section class="slide secao" data-id="sec-red" data-title="Redução ao 1.º quadrante" data-sec="Redução ao 1.º quadrante">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.6</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 6 de 9</p>
+      <h1>Redução ao 1.º quadrante</h1>
+      <p class="lead">O seno e o cosseno de qualquer ângulo relacionam-se com os de um ângulo agudo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="reducao" data-title="Explorar: ângulos com o mesmo seno ou o mesmo cosseno" data-sec="Redução ao 1.º quadrante" data-w="redu">
+<div class="wrap">
+  <h2>Explorar: ângulos com o mesmo seno ou o mesmo cosseno</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:54vh" role="img" aria-label="O ponto do ângulo alfa e o ponto simétrico"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:7.5em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha um dos três ângulos e mude \(\alpha\) com o cursor. Compare as coordenadas dos dois pontos: têm sempre os mesmos números, a menos do sinal.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reducao-formulas" data-title="Fórmulas de redução ao 1.º quadrante" data-sec="Redução ao 1.º quadrante">
+<div class="wrap">
+  <h2>Fórmulas de redução ao 1.º quadrante</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Fórmulas</span>
+<table class="tab"><tr><th>Ângulo</th><th class="hl">seno</th><th class="hz">cosseno</th><th>tangente</th></tr><tr><th>\(\pi-\alpha\)</th><td>\(\sin\alpha\)</td><td>\(-\cos\alpha\)</td><td>\(-\tan\alpha\)</td></tr><tr><th>\(\pi+\alpha\)</th><td>\(-\sin\alpha\)</td><td>\(-\cos\alpha\)</td><td>\(\tan\alpha\)</td></tr><tr><th>\(-\alpha\)</th><td>\(-\sin\alpha\)</td><td>\(\cos\alpha\)</td><td>\(-\tan\alpha\)</td></tr></table>
+</div>
+<div class="box ideia step"><span class="k">Como evitar decorar</span>
+<ol>
+<li>Imagine \(\alpha\) no 1.º quadrante.</li>
+<li>Veja em que quadrante fica o novo ângulo.</li>
+<li>Use o sinal do seno e do cosseno nesse quadrante.</li>
+</ol>
+</div>
+<div class="box nota step"><span class="k">Voltas completas</span>
+<p>Somar \(2\pi\) não muda nada: \(\sin(\alpha+2\pi)=\sin\alpha\) e \(\cos(\alpha+2\pi)=\cos\alpha\). Em particular, \(2\pi-\alpha\) tem o mesmo seno e o mesmo cosseno que \(-\alpha\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="redfig" style="--plw:54vh" role="img" aria-label="Os quatro pontos simétricos na circunferência trigonométrica"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reducao-exemplo" data-title="Exemplo: valores exatos fora do 1.º quadrante" data-sec="Redução ao 1.º quadrante">
+<div class="wrap">
+  <h2>Exemplo: valores exatos fora do 1.º quadrante</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule o valor exato de:</p>
+<ol class="al">
+<li>\(\sin\dfrac{2\pi}{3}\)</li>
+<li>\(\cos\dfrac{5\pi}{4}\)</li>
+<li>\(\tan\left(-\dfrac{\pi}{6}\right)\)</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">a) 2.º quadrante</span>
+<p class="step">\(\sin\dfrac{2\pi}{3}=\sin\left(\pi-\dfrac{\pi}{3}\right)=\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) 3.º quadrante</span>
+<p class="step">\(\cos\dfrac{5\pi}{4}=\cos\left(\pi+\dfrac{\pi}{4}\right)=-\cos\dfrac{\pi}{4}=-\dfrac{\sqrt2}{2}\)</p>
+</div>
+<div class="box ex step"><span class="k">c) 4.º quadrante</span>
+<p class="step">\(\tan\left(-\dfrac{\pi}{6}\right)=-\tan\dfrac{\pi}{6}=-\dfrac{\sqrt3}{3}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Como escrever o ângulo</span>
+<p>\(\dfrac{5\pi}{4}\) é \(\dfrac{4\pi}{4}+\dfrac{\pi}{4}\), ou seja, \(\pi+\dfrac{\pi}{4}\). Compare sempre com \(\pi\): falta ou passa?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-red" data-title="Exercício aleatório: valores exatos" data-sec="Redução ao 1.º quadrante" data-w="exred">
+<div class="wrap">
+  <h2>Exercício aleatório: valores exatos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Localize primeiro o ângulo na circunferência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.7: FÓRMULAS DO SENO E DO COSSENO DA SOMA -->
+<section class="slide secao" data-id="sec-soma" data-title="Fórmulas do seno e do cosseno da soma" data-sec="Fórmulas do seno e do cosseno da soma">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.7</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 7 de 9</p>
+      <h1>Fórmulas do seno e do cosseno da soma</h1>
+      <p class="lead">O seno de uma soma não é a soma dos senos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="formulas-soma" data-title="Seno e cosseno da soma e da diferença" data-sec="Fórmulas do seno e do cosseno da soma">
+<div class="wrap">
+  <h2>Seno e cosseno da soma e da diferença</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Atenção</span>
+<p>\(\sin(a+b)\) <b>não</b> é \(\sin a+\sin b\). Com \(a=b=\dfrac{\pi}{2}\):</p>
+<ul>
+<li>\(\sin\left(\frac{\pi}{2}+\frac{\pi}{2}\right)=\sin\pi=0\)</li>
+<li>\(\sin\frac{\pi}{2}+\sin\frac{\pi}{2}=1+1=2\)</li>
+</ul>
+</div>
+<div class="box teo step"><span class="k">Fórmulas da soma</span>
+\[\sin(a+b)=\lr{\sin a}\az{\cos b}+\az{\cos a}\lr{\sin b}\]
+\[\cos(a+b)=\az{\cos a\cos b}-\lr{\sin a\sin b}\]
+</div>
+<div class="box teo step"><span class="k">Fórmulas da diferença</span>
+\[\sin(a-b)=\lr{\sin a}\az{\cos b}-\az{\cos a}\lr{\sin b}\]
+\[\cos(a-b)=\az{\cos a\cos b}+\lr{\sin a\sin b}\]
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Dobro de um ângulo</span>
+<p>Com \(a=b=\alpha\) nas fórmulas da soma:</p>
+\[\sin2\alpha=2\sin\alpha\cos\alpha\]
+\[\cos2\alpha=\cos^2\alpha-\sin^2\alpha\]
+</div>
+<div class="box ex step"><span class="k">Confirmar uma fórmula de redução</span>
+<p class="step">\(\cos(\pi-\alpha)=\cos\pi\cos\alpha+\sin\pi\sin\alpha\)</p>
+<p class="step">\(\phantom{\cos(\pi-\alpha)}=(-1)\cdot\cos\alpha+0\cdot\sin\alpha=-\cos\alpha\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-exemplo" data-title="Exemplo: valor exato de sin 75°" data-sec="Fórmulas do seno e do cosseno da soma">
+<div class="wrap">
+  <h2>Exemplo: valor exato de \(\sin75^\circ\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule o valor exato de \(\sin75^\circ\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: escrever como uma soma</span>
+<p>\(75^\circ=45^\circ+30^\circ\), e conhecemos os valores exatos dos dois.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar a fórmula</span>
+<p class="step">\(\sin75^\circ=\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ\)</p>
+<p class="step">\(\phantom{\sin75^\circ}=\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt2}{2}\cdot\dfrac12\)</p>
+<p class="step">\(\phantom{\sin75^\circ}=\dfrac{\sqrt6+\sqrt2}{4}\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Se \(\sin\alpha=\dfrac35\) e \(\alpha\) é do 1.º quadrante, calcule \(\sin2\alpha\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\cos^2\alpha=1-\dfrac{9}{25}=\dfrac{16}{25}\) e \(\cos\alpha\gt 0\), logo \(\cos\alpha=\dfrac45\).</p>
+<p class="step">\(\sin2\alpha=2\sin\alpha\cos\alpha=2\cdot\dfrac35\cdot\dfrac45=\dfrac{24}{25}\)</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>\(\dfrac{\sqrt6+\sqrt2}{4}\approx0{,}966\) e a calculadora dá \(\sin75^\circ\approx0{,}966\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-soma" data-title="Exercício aleatório: fórmulas da soma e do dobro" data-sec="Fórmulas do seno e do cosseno da soma" data-w="exsoma">
+<div class="wrap">
+  <h2>Exercício aleatório: fórmulas da soma e do dobro</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escolha dois ângulos com valores exatos conhecidos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-trig" data-title="Perguntas rápidas: trigonometria" data-sec="Fórmulas do seno e do cosseno da soma" data-w="mcq" data-set="trig">
+<div class="wrap">
+  <h2>Perguntas rápidas: trigonometria</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.8: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.8</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 8 de 9</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantos graus são \(\pi\) radianos?</div></div><div class="fc-b"><div>\(180^\circ\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(\sin\alpha\) num triângulo retângulo?</div></div><div class="fc-b"><div>Cateto oposto a dividir pela hipotenusa.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(\tan\alpha\) num triângulo retângulo?</div></div><div class="fc-b"><div>Cateto oposto a dividir pelo cateto adjacente.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que são \(\cos\alpha\) e \(\sin\alpha\) na circunferência trigonométrica?</div></div><div class="fc-b"><div>A abcissa e a ordenada do ponto \(P\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que sinal tem o cosseno no 2.º quadrante?</div></div><div class="fc-b"><div>Negativo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o valor de \(\sin\frac{\pi}{6}\)?</div></div><div class="fc-b"><div>\(\dfrac12\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o valor de \(\cos\frac{\pi}{6}\)?</div></div><div class="fc-b"><div>\(\dfrac{\sqrt3}{2}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a fórmula fundamental?</div></div><div class="fc-b"><div>\(\sin^2\alpha+\cos^2\alpha=1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\sin(\pi-\alpha)\)?</div></div><div class="fc-b"><div>\(\sin\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\cos(\pi+\alpha)\)?</div></div><div class="fc-b"><div>\(-\cos\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\cos(-\alpha)\)?</div></div><div class="fc-b"><div>\(\cos\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A quanto é igual \(\sin2\alpha\)?</div></div><div class="fc-b"><div>\(2\sin\alpha\cos\alpha\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Radianos</h3><div class="small">\(180^\circ=\pi\) rad. Para radianos multiplica-se por \(\frac{\pi}{180}\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Triângulo retângulo</h3><div class="small">\(\sin=\frac{\text{op.}}{\text{hip.}}\), \(\cos=\frac{\text{adj.}}{\text{hip.}}\), \(\tan=\frac{\text{op.}}{\text{adj.}}\)</div></div>
+<div class="card" style="--c:var(--green)"><h3>Circunferência trigonométrica</h3><div class="small">\(P(\az{\cos\alpha},\lr{\sin\alpha})\) e \(\tan\alpha=\frac{\sin\alpha}{\cos\alpha}\). O sinal depende do quadrante.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Fórmula fundamental</h3><div class="small">\[\sin^2\alpha+\cos^2\alpha=1\] \[1+\tan^2\alpha=\tfrac{1}{\cos^2\alpha}\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Redução</h3><div class="small">\(\sin(\pi-\alpha)=\sin\alpha\), \(\cos(\pi-\alpha)=-\cos\alpha\), \(\sin(-\alpha)=-\sin\alpha\), \(\cos(-\alpha)=\cos\alpha\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Soma</h3><div class="small">\(\sin(a+b)=\sin a\cos b+\cos a\sin b\) e \(\cos(a+b)=\cos a\cos b-\sin a\sin b\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Conversão</span>
+<p>Converta \(225^\circ\) em radianos e \(\frac{7\pi}{6}\) em graus.</p>
+</div>
+<div class="box erro"><span class="k">2. Rampa</span>
+<p>Uma rampa com \(6\) m de comprimento faz um ângulo de \(10^\circ\) com o chão. A que altura chega, arredondada às centésimas?</p>
+</div>
+<div class="box erro"><span class="k">3. Fórmula fundamental</span>
+<p>Sabendo que \(\cos\alpha=-\frac{5}{13}\) e que \(\alpha\) é do 3.º quadrante, calcule \(\sin\alpha\) e \(\tan\alpha\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Valores exatos</span>
+<p>Calcule: a) \(\sin\frac{4\pi}{3}\); b) \(\cos\frac{3\pi}{4}\); c) \(\tan\frac{5\pi}{3}\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(\frac{5\pi}{4}\) e \(210^\circ\)</li>
+<li>\(6\sin10^\circ\approx1{,}04\) m</li>
+<li>\(\sin\alpha=-\frac{12}{13}\) e \(\tan\alpha=\frac{12}{5}\)</li>
+<li>a) \(-\frac{\sqrt3}{2}\); b) \(-\frac{\sqrt2}{2}\); c) \(-\sqrt3\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Escada</span>
+<p>Uma escada de \(5\) m está encostada a uma parede e faz um ângulo de \(70^\circ\) com o chão. A que distância da parede está o pé da escada (às centésimas)?</p>
+</div>
+<div class="box erro"><span class="k">6. Simplificar</span>
+<p>Simplifique a expressão \(\sin(\pi-x)+\cos(\pi+x)-\sin(-x)\).</p>
+</div>
+<div class="box erro"><span class="k">7. A partir da tangente</span>
+<p>Se \(\tan\alpha=2\) e \(\alpha\) é do 3.º quadrante, calcule \(\cos\alpha\) e \(\sin\alpha\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Identidade</span>
+<p>Mostre que \((\sin x+\cos x)^2=1+\sin2x\).</p>
+</div>
+<div class="box erro"><span class="k">9. Cosseno da diferença</span>
+<p>Calcule o valor exato de \(\cos15^\circ\).</p>
+</div>
+<div class="box erro"><span class="k">10. Mais de uma volta</span>
+<p>Calcule o valor exato de \(\sin\frac{25\pi}{6}\) e de \(\cos(-420^\circ)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\cos70^\circ=\frac{d}{5}\), logo \(d=5\cos70^\circ\approx1{,}71\) m.</li>
+<li>\(\sin x-\cos x-(-\sin x)=2\sin x-\cos x.\)</li>
+<li>\(1+2^2=\frac{1}{\cos^2\alpha}\), logo \(\cos^2\alpha=\frac15\). No 3.º quadrante, \(\cos\alpha=-\frac{\sqrt5}{5}\) e \(\sin\alpha=\tan\alpha\cdot\cos\alpha=-\frac{2\sqrt5}{5}\).</li>
+<li>\((\sin x+\cos x)^2=\sin^2x+2\sin x\cos x+\cos^2x\). Como \(\sin^2x+\cos^2x=1\) e \(2\sin x\cos x=\sin2x\), fica \(1+\sin2x\).</li>
+<li>\(\cos(45^\circ-30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}\).</li>
+<li>\(\frac{25\pi}{6}=4\pi+\frac{\pi}{6}\), logo o seno é \(\frac12\). \(-420^\circ=-60^\circ-360^\circ\), logo o cosseno é \(\cos(-60^\circ)=\frac12\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.9: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.9</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 9 de 9</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a altura de uma cabine numa roda gigante e a demonstração da fórmula do cosseno da diferença.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-roda" data-title="Aplicação: altura de uma cabine numa roda gigante" data-sec="Explorar em casa" data-w="roda">
+<div class="wrap">
+  <h2>Aplicação: altura de uma cabine numa roda gigante</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma roda gigante tem raio de \(30\) m e o centro está a \(32\) m do chão. Qual é a altura de uma cabine quando o raio faz um ângulo \(\alpha\) com a horizontal?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:46vh" role="img" aria-label="Roda gigante com uma cabine que roda"></svg>
+<div data-out="ctl"></div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Escrever a altura</span>
+<p>Numa circunferência de raio \(1\), a altura em relação ao centro é \(\lr{\sin\alpha}\). Com raio \(30\), é \(\lr{30\sin\alpha}\). Somando a altura do centro:</p>
+\[h=32+\lr{30\sin\alpha}\]
+</div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box nota step"><span class="k">Alturas máxima e mínima</span>
+<p>O seno varia entre \(-1\) e \(1\). A altura varia entre \(32-30=2\) m e \(32+30=62\) m.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-cosseno" data-title="Demonstração: cosseno da diferença" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: cosseno da diferença</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Justificar que \(\cos(a-b)=\cos a\cos b+\sin a\sin b\), calculando de duas maneiras a mesma distância.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: dois pontos na circunferência</span>
+<p>\(A(\cos a,\sin a)\) e \(B(\cos b,\sin b)\). Pela fórmula da distância:</p>
+<p class="step">\(d^2=(\cos a-\cos b)^2+(\sin a-\sin b)^2\)</p>
+<p class="step">Desenvolvendo e usando a fórmula fundamental duas vezes:</p>
+<p class="step">\(d^2=2-2(\cos a\cos b+\sin a\sin b)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: rodar a figura</span>
+<p>Rodamos os dois pontos um ângulo \(-b\). A distância não muda. \(B\) passa para \((1,0)\) e \(A\) para \((\cos(a-b),\sin(a-b))\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: a mesma distância</span>
+<p class="step">\(d^2=(\cos(a-b)-1)^2+\sin^2(a-b)\)</p>
+<p class="step">\(\phantom{d^2}=\cos^2(a-b)-2\cos(a-b)+1+\sin^2(a-b)\)</p>
+<p class="step">\(\phantom{d^2}=2-2\cos(a-b)\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>Igualando as duas expressões de \(d^2\):</p>
+\[\cos(a-b)=\cos a\cos b+\sin a\sin b\]
+</div>
+<div class="box nota step"><span class="k">As outras fórmulas</span>
+<p>\(\cos(a+b)\) obtém-se trocando \(b\) por \(-b\), porque \(\cos(-b)=\cos b\) e \(\sin(-b)=-\sin b\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+FIGS.rad=s=>{const P=trigC(s,1.35),g=180/Math.PI,p=P.pto(g),A=[];for(let i=0;i<=40;i++)A.push(P.pto(g*i/40));P.path([[0,0],...A],'fill:var(--accent);fill-opacity:.1;stroke:none',null,true);P.seg([0,0],[1,0],L_('az',4));P.seg([0,0],p,L_('az',2.6));P.path(A,L_('lr',5));P.txt([.5,0],'r',K.az,-4,24);P.txt(P.pto(g/2),'r',K.lr,12,0);P.arc(0,1,34,K.rx);P.txt([0,0],'1 rad',K.rx,42,-14)};
+BANCOS.rad={gen(){const g=pick([15,30,45,60,75,90,105,120,135,150,180,210,225,240,270,300,315,330,20,36,40,72,100]),t=rnd(2),o=[g+30,g-15,180-g,2*g,g+45,g/2|0,360-g].filter(x=>x>0&&x!==g&&x%5===0||x%12===0&&x>0&&x!==g);
+  return t?{q:H`$${g}^\circ$ em radianos é…`,ok:'$'+rT(g)+'$',maus:shuf(o).slice(0,4).map(x=>'$'+rT(x)+'$'),exp:H`$${g}\cdot\frac{\pi}{180}=\frac{${g}\pi}{180}=${rT(g)}$`}:{q:H`$${rT(g)}$ radianos são…`,ok:H`$${g}^\circ$`,maus:shuf(o).slice(0,4).map(x=>H`$${x}^\circ$`),exp:H`Substituindo $\pi$ por $180^\circ$: $${rT(g).replace(/\\pi/,(m,i,s)=>/\d$/.test(s.slice(0,i))?'\\cdot180^\\circ':'180^\\circ')}=${g}^\circ$.`}}};
+const triang=(s,o)=>{const P=PlaneB(s,[-1,9,-2.4,7.6],{noAx:true,noGrid:true}),A=[0,0],B=[7.4,0],C=[7.4,5.2];P.path([A,B,C],'fill:var(--teal);fill-opacity:.07;stroke:none',null,true);P.seg(A,B,L_('az',4));P.seg(B,C,L_('lr',4));P.seg(A,C,L_('rx',3.6));P.right(B,[-1,0],[0,1]);P.arc(0,Math.atan2(5.2,7.4),46,K.ink);P.txt(A,'α',K.ink,54,-12);const t=(p,l,c,x,y,an)=>T(P.dyn,P.X(p[0])+x,P.Y(p[1])+y,l,'',{'text-anchor':an||'middle',style:'fill:'+K[c]+';font-size:16px;font-weight:600'});t([3.7,0],'cateto adjacente','az',0,26);t([7.4,2.6],'cateto','lr',10,-4,'start');t([7.4,2.6],'oposto','lr',10,16,'start');t([3.7,2.6],'hipotenusa','rx',-12,-14,'end')};
+FIGS.tri=triang;
+const cena=(s,o)=>{/* triângulo retângulo com etiquetas: base b, altura h (unidades do desenho) */const vb=s.viewBox.baseVal,W=vb.width,Hh=vb.height,x0=50,x1=W-90,y0=Hh-46,y1=y0-(x1-x0)*Math.tan(o.g*Math.PI/180),yy=Math.max(34,y1),xx=yy>y1?x0+(y0-yy)/Math.tan(o.g*Math.PI/180):x1;const g=S('g',{},s),L=(a,b,c,d,c2,w)=>S('line',{x1:a,y1:b,x2:c,y2:d,style:L_(c2,w)},g),t=(x,y,l,c,an)=>T(g,x,y,l,'',{'text-anchor':an||'middle',style:'fill:'+K[c]+';font-size:16px;font-weight:600'});
+  if(o.predio){S('rect',{x:xx,y:yy,width:54,height:y0-yy,style:'fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.4'},g);for(let i=0;i<5;i++)for(let j=0;j<2;j++)S('rect',{x:xx+10+j*20,y:yy+14+i*((y0-yy-20)/5),width:12,height:12,style:'fill:var(--surface);stroke:var(--accent);stroke-width:1'},g)}
+  S('line',{x1:10,y1:y0,x2:W-10,y2:y0,style:'stroke:var(--muted);stroke-width:1.2'},g);L(x0,y0,xx,y0,'az',3.4);L(xx,y0,xx,yy,'lr',3.4);L(x0,y0,xx,yy,'rx',3);S('path',{d:'M'+(xx-12)+' '+y0+'v-12h12',style:L_('cz',1.4)},g);const r=44,a=o.g*Math.PI/180;S('path',{d:'M'+(x0+r)+' '+y0+'A'+r+' '+r+' 0 0 0 '+(x0+r*Math.cos(a)).toFixed(1)+' '+(y0-r*Math.sin(a)).toFixed(1),style:L_('ink',1.8)},g);t(x0+r+8+(o.g<25?14:0),y0-8-(o.g<25?0:6),o.g+'°','ink','start');
+  if(o.b)t((x0+xx)/2,y0+24,o.b,'az');if(o.h)t(o.predio?xx+62:xx+8,(y0+yy)/2+5,o.h,'lr','start');if(o.hip)t((x0+xx)/2-10,(y0+yy)/2-10,o.hip,'rx','end')};
+FIGS.predio=s=>cena(s,{g:35,b:'20 m',h:'h',predio:true});
+W.extri={init(s){exResp(s,()=>{const t=rnd(4),g=entre(4,14)*5,d=entre(4,30),f=t===0||t===3?'tan':t===1?'sin':'cos',V=trigV(f,g),r=t===3?d/V:d*V;const E=[
+    [H`A $${d}$ m da base de uma torre, o topo vê-se segundo um ângulo de $${g}^\circ$ com a horizontal. Calcule a altura da torre, em metros, arredondada às décimas.`,H`Conhecemos o cateto adjacente e queremos o oposto: $\tan ${g}^\circ=\frac{h}{${d}}$, logo $h=${d}\tan ${g}^\circ\approx ${dT(r,1)}$ m.`,{b:d+' m',h:'h',predio:true}],
+    [H`Um cabo esticado com $${d}$ m liga o chão ao topo de um poste e faz um ângulo de $${g}^\circ$ com o chão. Calcule a altura do poste, em metros, arredondada às décimas.`,H`Conhecemos a hipotenusa e queremos o cateto oposto: $\sin ${g}^\circ=\frac{h}{${d}}$, logo $h=${d}\sin ${g}^\circ\approx ${dT(r,1)}$ m.`,{hip:d+' m',h:'h'}],
+    [H`Um cabo esticado com $${d}$ m liga o chão ao topo de um poste e faz um ângulo de $${g}^\circ$ com o chão. A que distância do poste está preso ao chão, em metros, arredondada às décimas?`,H`Conhecemos a hipotenusa e queremos o cateto adjacente: $\cos ${g}^\circ=\frac{d}{${d}}$, logo $d=${d}\cos ${g}^\circ\approx ${dT(r,1)}$ m.`,{hip:d+' m',b:'d'}],
+    [H`Uma árvore com $${d}$ m de altura vê-se do chão segundo um ângulo de $${g}^\circ$. A que distância da árvore está o observador, em metros, arredondada às décimas?`,H`Conhecemos o cateto oposto e queremos o adjacente: $\tan ${g}^\circ=\frac{${d}}{d}$, logo $d=\frac{${d}}{\tan ${g}^\circ}\approx ${dT(r,1)}$ m.`,{h:d+' m',b:'d'}]][t];
+  const v=$('svg[data-q]',s);v.innerHTML='';cena(v,Object.assign({g:g},E[2]));return{en:'<p>'+E[0]+'</p>',campos:[['Resposta (m)',Math.round(r*10)/10]],tol:.051,sol:E[1]}})}};
+W.giro={init(s){const P=trigC($('svg.pl',s),1.42),o=$('[data-out=leit]',s);cursores(s,[['g','$\\alpha$',-720,1080,15,780]],({g})=>{P.clear();P.seg([0,0],[1.36,0],L_('az',3));const p=P.pto(g);P.seg([0,0],[p[0]*1.3,p[1]*1.3],L_('lr',3));P.giro(g,'rx',34);P.dot(p,K.ink,4.5);const n=Math.floor(g/360),a=g-360*n;setTeX(o,H`<p style="margin:.2em 0">$${g}^\circ=${a}^\circ ${n<0?'-'+(-n):'+'+n}\cdot360^\circ$, ou $${rT(g)}$ rad</p><p style="margin:.2em 0">Mesmo lado extremidade que $${a}^\circ$.</p>`)},{g:v=>nf(v)+'°'})}};
+FIGS.ctrig=s=>{const P=trigC(s,1.42),g=52,p=P.pto(g);P.giro(g,'rx',40);P.angulo(g,{cs:true});P.right([p[0],0],[-1,0],[0,1]);P.txt([.15,.1],'α',K.rx,6,2);P.txt([p[0]/2,0],'cos α',K.az,-22,24);P.txt([p[0],p[1]/2],'sin α',K.lr,10,6);P.txt(p,'P',K.ink,10,-8);P.txt([p[0]/2,p[1]/2],'1',K.ink,-18,-4)};
+W.circexp={init(s){const P=trigC($('svg.pl',s),1.42),o=$('[data-out=leit]',s);let g=60;
+  function d(){P.clear();const p=P.pto(g),ex=g%30===0||g%45===0,q=p.map(x=>Math.abs(x)<1e-9?0:x);P.giro(g,'rx',34);P.angulo(g,{cs:true});P.handle(p);P.txt([p[0]*1.18,p[1]*1.18],'P',K.ink,-7,6);
+    const V=(f,c)=>{const e=ex?trigT(f,g):null,v=trigV(f,g);return f==='tan'&&g%180===90?H`\vd{\tan\alpha}\text{ não está definida}`:H`\${c}{\${f}\alpha}${ex?'='+e:''}${ex&&/^-?\d$/.test(e)?'':H`\approx ${dT(v,2)}`}`.replace('\\${c}','\\'+c).replace('\\${f}','\\'+f)};
+    const Qd=g%90===0?'nos eixos':'no '+(1+Math.floor(g/90))+'.º quadrante';
+    setTeX(o,BX('def','Ângulo '+Qd,H`<p>$\rx{\alpha=${g}^\circ}${ex||g%15===0?H`=${rT(g)}\text{ rad}`:''}$</p>$$\az{\cos\alpha}${ex?'='+trigT('cos',g):''}${ex&&/^-?\d$/.test(trigT('cos',g))?'':H`\approx ${dT(q[0],2)}`}\qquad\lr{\sin\alpha}${ex?'='+trigT('sin',g):''}${ex&&/^-?\d$/.test(trigT('sin',g))?'':H`\approx ${dT(q[1],2)}`}$$<p>${g%180===90?H`$\vd{\tan\alpha}$ não está definida, porque $\cos\alpha=0$.`:H`$\vd{\tan\alpha}=\dfrac{\sin\alpha}{\cos\alpha}${ex?'='+trigT('tan',g):''}${ex&&/^-?\d$/.test(trigT('tan',g))?'':H`\approx ${dT(trigV('tan',g),2)}`}$`}</p>`))}
+  arrastaAng(P,x=>{g=x;d()});d()}};
+BANCOS.quad={gen(){const t=rnd(3),Qn=['1.º','2.º','3.º','4.º'].map(x=>x+' quadrante');
+  if(t===0){const n=rnd(2),b=pick([20,40,70,100,130,160,200,230,250,280,310,340]),g=n?b:b-360,k=Math.floor(b/90);return{q:H`Em que quadrante fica o lado extremidade do ângulo de $${g}^\circ$?`,ok:Qn[k],maus:Qn,ordem:Qn,exp:g<0?H`$${g}^\circ$ tem o mesmo lado extremidade que $${g}^\circ+360^\circ=${b}^\circ$.`:H`$${k*90}^\circ<${b}^\circ<${k*90+90}^\circ$.`}}
+  if(t===1){const k=rnd(4),sn=k<2,cs=k===0||k===3;return{q:H`Se $\sin\alpha ${sn?'>':'<'}0$ e $\cos\alpha ${cs?'>':'<'}0$, em que quadrante está $\alpha$?`,ok:Qn[k],maus:Qn,ordem:Qn,exp:H`A ordenada de $P$ é ${sn?'positiva':'negativa'} e a abcissa é ${cs?'positiva':'negativa'}.`}}
+  const g=pick([100,130,160,200,230,250,280,310,340,50]),f=pick(['sin','cos','tan']),v=trigV(f,g);const O=['Positivo','Negativo','Zero'];return{q:H`Qual é o sinal de $\${f}${g}^\circ$?`.replace('\\${f}','\\'+f+' '),ok:v>0?O[0]:O[1],maus:O,n:3,ordem:O,exp:H`O ângulo está no ${Qn[Math.floor(g/90)]}, onde ${f==='sin'?'a ordenada':f==='cos'?'a abcissa':'o quociente entre ordenada e abcissa'} é ${v>0?'positivo':'negativo'}.`.replace(/(ordenada|abcissa) é (positiv|negativ)o/,'$1 é $2a')}}};
+ETAPAS.exatos={init:v=>v,draw(v,i){v.innerHTML='';const g=S('g',{},v),p=(q,st)=>S('polygon',{points:q.map(a=>a.join(',')).join(' '),style:st},g),t=(x,y,l,c)=>T(g,x,y,l,'m',{'text-anchor':'middle',style:'fill:'+(K[c]||c)+';font-size:22px'}),L=(a,b,c,w)=>S('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],style:L_(c,w||3.4)},g);
+    if(i<2){const A=[90,310],B=[310,310],C=[310,90],D=[90,90];p([A,B,C,D],'fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 5');p([A,B,C],'fill:var(--teal);fill-opacity:.1;stroke:none');L(A,B,'az');L(B,C,'lr');L(A,C,'rx');t(200,340,'1','az');t(332,206,'1','lr');t(182,186,'√2','rx');S('path',{d:'M140 310A50 50 0 0 0 125 275',style:L_('ink',2)},g);t(160,296,'45°','ink');S('path',{d:'M296 310v-14h14',style:L_('cz',1.5)},g)}
+    else{const A=[70,330],B=[330,330],C=[200,105],M=[200,330];p([A,B,C],'fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 5');p([A,M,C],'fill:var(--teal);fill-opacity:.1;stroke:none');L(A,M,'az');L(M,C,'lr');L(A,C,'rx');t(135,358,'1','az');t(224,236,'√3','lr');t(118,214,'2','rx');t(110,318,'60°','ink');t(181,172,'30°','ink');S('path',{d:'M186 330v-14h14',style:L_('cz',1.5)},g)}},
+  txt:[BX('ex','Metade de um quadrado',H`<p>A diagonal de um quadrado de lado $1$ divide o ângulo reto ao meio: $45^\circ$.</p><p>A diagonal mede $\sqrt{1^2+1^2}=\rx{\sqrt2}$.</p>`),
+    BX('ex','Valores para 45°',H`$$\sin45^\circ=\frac{\lr{1}}{\rx{\sqrt2}}=\frac{\sqrt2}{2}\qquad\cos45^\circ=\frac{\az{1}}{\rx{\sqrt2}}=\frac{\sqrt2}{2}$$$$\tan45^\circ=\frac{\lr1}{\az1}=1$$<p class="small muted">Multiplicámos os dois termos da fração por $\sqrt2$.</p>`),
+    BX('ex','Metade de um triângulo equilátero',H`<p>Num triângulo equilátero de lado $2$, os ângulos são de $60^\circ$. A altura divide-o ao meio.</p><p>A altura mede $\sqrt{2^2-1^2}=\lr{\sqrt3}$.</p>`),
+    BX('ex','Valores para 60°',H`<p>O cateto oposto a $60^\circ$ é $\lr{\sqrt3}$ e o adjacente é $\az1$:</p>$$\sin60^\circ=\frac{\sqrt3}{2}\qquad\cos60^\circ=\frac12\qquad\tan60^\circ=\sqrt3$$`),
+    BX('ex','Valores para 30°',H`<p>Para o ângulo de $30^\circ$ os catetos trocam de papel: o oposto é $1$ e o adjacente é $\sqrt3$.</p>$$\sin30^\circ=\frac12\qquad\cos30^\circ=\frac{\sqrt3}{2}\qquad\tan30^\circ=\frac{1}{\sqrt3}=\frac{\sqrt3}{3}$$`)]};
+FIGS.exc=s=>{const P=trigC(s,1.3);[[30,'30°'],[45,'45°'],[60,'60°']].forEach(([g,l])=>{const p=P.pto(g);P.seg([p[0],0],p,L_('lr',1.6,'4 4'));P.seg([0,p[1]],p,L_('az',1.6,'4 4'));P.angulo(g,{lab:l,fino:true})});};
+W.exfund={init(s){exAleat(s,[['s','Seno dado'],['c','Cosseno dado'],['t','Tangente dada']],tp=>{const[a,b,c]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[7,24,25],[20,21,29]]),q=rnd(4),ss=q<2?1:-1,sc=q===0||q===3?1:-1,sn=Q(ss*a,c),cs=Q(sc*b,c),tn=Q(ss*sc*a,b),Qn=['1.º','2.º','3.º','4.º'][q],sg1=x=>x>0?'positivo':'negativo';
+  if(tp==='t')return{en:H`<p>Sabendo que $\tan\alpha=${qT(tn)}$ e que $\alpha$ é do ${Qn} quadrante, calcule $\cos\alpha$ e $\sin\alpha$.</p>`,h:XS('1. Relação com a tangente',H`$1+\tan^2\alpha=\frac{1}{\cos^2\alpha}$<br>$1+${qT(qmul(tn,tn))}=${qT(qadd(Q(1),qmul(tn,tn)))}=\frac{1}{\cos^2\alpha}\iff\cos^2\alpha=${qT(qmul(cs,cs))}$`)+XS('2. Escolher o sinal',H`No ${Qn} quadrante o cosseno é ${sg1(sc)}: $\az{\cos\alpha=${qT(cs)}}$`)+XS('3. Seno',H`$\sin\alpha=\tan\alpha\cdot\cos\alpha=${parQ(tn)}\cdot ${parQ(cs)}=${qT(sn)}$`)+XS('Resultado',H`$\cos\alpha=${qT(cs)}$ e $\sin\alpha=${qT(sn)}$`,true)};
+  const S1=tp==='s',g=S1?sn:cs,r=S1?cs:sn,f=S1?H`\sin`:H`\cos`,h=S1?H`\cos`:H`\sin`,g2=qmul(g,g),r2=qmul(r,r);return{en:H`<p>Sabendo que $${f}\alpha=${qT(g)}$ e que $\alpha$ é do ${Qn} quadrante, calcule $${h}\alpha$ e $\tan\alpha$.</p>`,h:XS('1. Fórmula fundamental',H`$${h}^2\alpha=1-${parQ(g)}^2=1-${qT(g2)}=${qT(r2)}$<br>$${h}\alpha=\pm ${qT(qabs(r))}$`)+XS('2. Escolher o sinal',H`No ${Qn} quadrante o ${S1?'cosseno':'seno'} é ${sg1(qv(r))}: $${h}\alpha=${qT(r)}$`)+XS('3. Tangente',H`$\tan\alpha=\frac{\sin\alpha}{\cos\alpha}=${parQ(sn)}:${parQ(cs)}=${qT(tn)}$`)+XS('Resultado',H`$${h}\alpha=${qT(r)}$ e $\tan\alpha=${qT(tn)}$`,true)}})}};
+W.redu={init(s){const P=trigC($('svg.pl',s),1.42),o=$('[data-out=leit]',s);let m='a',C=null;const N={a:H`\pi-\alpha`,b:H`\pi+\alpha`,c:H`-\alpha`},F={a:g=>180-g,b:g=>180+g,c:g=>-g},Z={a:[H`\sin(\pi-\alpha)=\sin\alpha`,H`\cos(\pi-\alpha)=-\cos\alpha`,'Os dois pontos são simétricos em relação ao eixo $Oy$: a ordenada é a mesma.'],b:[H`\sin(\pi+\alpha)=-\sin\alpha`,H`\cos(\pi+\alpha)=-\cos\alpha`,'Os dois pontos são simétricos em relação à origem: trocam as duas coordenadas de sinal.'],c:[H`\sin(-\alpha)=-\sin\alpha`,H`\cos(-\alpha)=\cos\alpha`,'Os dois pontos são simétricos em relação ao eixo $Ox$: a abcissa é a mesma.']};
+  const d=()=>{if(!C)return;const g=C.v.g,h=F[m](g);P.clear();P.seg(P.pto(g),P.pto(h),L_('cz',1.4,'5 5'));P.angulo(g,{cs:true,lab:'P',w:4});P.angulo(h,{cs:true,lab:'Q',cor:'rx',w:4});P.giro(g,'ink',26);P.giro(h,'rx',42);setTeX(o,H`<p style="margin:.2em 0">$P$ corresponde a $\alpha=${g}^\circ$ e $\rx{Q}$ a $\rx{${N[m]}=${h}^\circ}$.</p>$$\lr{${Z[m][0]}}\qquad\az{${Z[m][1]}}$$<p style="margin:.2em 0">${Z[m][2]}</p>`)};
+  segBtns($('[data-out=tseg]',s),[['a','$'+N.a+'$'],['b','$'+N.b+'$'],['c','$'+N.c+'$']],k=>{m=k;d()},'a');C=cursores(s,[['g','$\\alpha$',5,85,5,35]],()=>d(),{g:v=>nf(v)+'°'});d()}};
+FIGS.redfig=s=>{const P=trigC(s,1.5),g=35;P.seg(P.pto(g),P.pto(180-g),L_('cz',1.3,'5 5'));P.seg(P.pto(180-g),P.pto(180+g),L_('cz',1.3,'5 5'));P.seg(P.pto(180+g),P.pto(-g),L_('cz',1.3,'5 5'));P.seg(P.pto(-g),P.pto(g),L_('cz',1.3,'5 5'));[[g,'α','tq',30,2],[180-g,'π − α','lr',-28,0],[180+g,'π + α','rx',-28,10],[-g,'−α','vd',26,10]].forEach(([a,l,c,x,y])=>{const p=P.angulo(a,{cor:c});T(P.dyn,P.X(p[0])+x,P.Y(p[1])+y,l,'m',{'text-anchor':'middle',style:'fill:'+K[c]+';font-size:20px'})})};
+W.exred={init(s){exAleat(s,[['s','Seno'],['c','Cosseno'],['t','Tangente']],tp=>{const f=tp==='s'?'sin':tp==='c'?'cos':'tan',r=pick([30,45,60]),q=1+rnd(3),n=pick([0,0,1]),F='\\'+f;let g=q===1?180-r:q===2?180+r:(rnd(2)?-r:360-r);const neg=g<0,g2=g+(neg?0:360*n),R=rT(r),v=trigT(f,g),bs=trigT(f,r),e=q===1?H`\pi-${R}`:q===2?H`\pi+${R}`:'-'+R,sn=v[0]==='-';const Ar=x=>H`\left(${x}\right)`;
+  return{en:H`<p>Calcule o valor exato de</p>$$${F}${neg?Ar(rT(g2)):' '+rT(g2)}$$`,h:(n&&!neg?XS('1. Retirar a volta completa',H`$${rT(g2)}=${rT(g)}+2\pi$, logo $${F} ${rT(g2)}=${F} ${rT(g)}$`):'')+XS((n&&!neg?'2':'1')+'. Localizar o ângulo',H`$${rT(g)}$ está no ${['1.º','2.º','3.º','4.º'][q]} quadrante${q===3?(neg?'.':H`: $${rT(g)}=2\pi-${R}$, com o mesmo lado extremidade que $-${R}$.`):H`: $${rT(g)}=${e}$.`}`)+XS((n&&!neg?'3':'2')+'. Aplicar a fórmula de redução',H`$${F}${Ar(e)}=${sn?'-':''}${F} ${R}$`)+XS('Resultado',H`$$${F}${neg?Ar(rT(g2)):' '+rT(g2)}=${v}$$`,true)}})}};
+/* soma: valores exatos de 15°, 75°, 105°, 165° … */
+W.exsoma={init(s){exAleat(s,[['e','Valor exato'],['d','Dobro de um ângulo']],tp=>{
+  if(tp==='e'){const f=pick(['sin','cos']),A=pick([[45,30,1],[45,30,-1],[60,45,1],[60,45,-1],[120,45,1],[135,30,-1],[135,30,1]]),[a,b,k]=A,g=a+k*b,va=trigT('sin',a),ca=trigT('cos',a),vb=trigT('sin',b),cb=trigT('cos',b),pr=(x,y)=>(x[0]==='-'?'\\left('+x+'\\right)':x)+'\\cdot'+(y[0]==='-'?'\\left('+y+'\\right)':y);
+    const tm=(f1,x,f2,y)=>{const n=v=>{const t=v.replace('-','');return[v[0]==='-'?-1:1,t.includes('sqrt{3}')?3:t.includes('sqrt{2}')?2:1]},p=n(trigT(f1,x)),q=n(trigT(f2,y));return[p[0]*q[0],p[1]*q[1]]};const T1=f==='sin'?tm('sin',a,'cos',b):tm('cos',a,'cos',b),T2=f==='sin'?tm('cos',a,'sin',b):tm('sin',a,'sin',b),s2=(f==='sin'?k:-k),R=[[T1[0],T1[1]],[s2*T2[0],T2[1]]].sort((p,q)=>q[0]-p[0]),val=(R[0][0]*Math.sqrt(R[0][1])+R[1][0]*Math.sqrt(R[1][1]))/4,rt=n=>n===1?'1':H`\sqrt{${n}}`;if(Math.abs(val-trigV(f,g))>1e-9)return null;
+    const op=k>0?'+':'-';return{en:H`<p>Calcule o valor exato de</p>$$\${f}${g}^\circ$$`.replace('\\${f}','\\'+f+' '),h:XS('1. Escrever como soma ou diferença',H`$${g}^\circ=${a}^\circ ${op}${b}^\circ$`)+XS('2. Aplicar a fórmula',f==='sin'?H`$\sin ${g}^\circ=\sin ${a}^\circ\cos ${b}^\circ ${op}\cos ${a}^\circ\sin ${b}^\circ$`:H`$\cos ${g}^\circ=\cos ${a}^\circ\cos ${b}^\circ ${k>0?'-':'+'}\sin ${a}^\circ\sin ${b}^\circ$`)+XS('3. Substituir',f==='sin'?H`$=${pr(va,cb)}${op}${pr(ca,vb)}$`:H`$=${pr(ca,cb)}${k>0?'-':'+'}${pr(va,vb)}$`)+XS('Resultado',H`$$\${f}${g}^\circ=\frac{${R[0][0]<0?'-':''}${rt(R[0][1])}${R[1][0]<0?'-':'+'}${rt(R[1][1])}}{4}\approx ${dT(val,3)}$$`.replace('\\${f}','\\'+f+' '),true)}}
+  const[a,b,c]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17]]),q=rnd(4),sn=Q(q<2?a:-a,c),cs=Q(q===0||q===3?b:-b,c),s2=qmul(Q(2),qmul(sn,cs)),c2=qsub(qmul(cs,cs),qmul(sn,sn)),Qn=['1.º','2.º','3.º','4.º'][q];return{en:H`<p>Sabendo que $\sin\alpha=${qT(sn)}$ e que $\alpha$ é do ${Qn} quadrante, calcule $\sin2\alpha$ e $\cos2\alpha$.</p>`,h:XS('1. Calcular o cosseno',H`$\cos^2\alpha=1-${qT(qmul(sn,sn))}=${qT(qmul(cs,cs))}$<br>No ${Qn} quadrante: $\cos\alpha=${qT(cs)}$`)+XS('2. Seno do dobro',H`$\sin2\alpha=2\cdot ${parQ(sn)}\cdot ${parQ(cs)}=${qT(s2)}$`)+XS('3. Cosseno do dobro',H`$\cos2\alpha=${qT(qmul(cs,cs))}-${qT(qmul(sn,sn))}=${qT(c2)}$`)+XS('Resultado',H`$\sin2\alpha=${qT(s2)}$ e $\cos2\alpha=${qT(c2)}$`,true)}})}};
+MCQS.trig=[
+  [H`$\dfrac{3\pi}{4}$ radianos são…`,H`$135^\circ$`,[H`$120^\circ$`,H`$150^\circ$`,H`$45^\circ$`],H`$\frac{3\cdot180^\circ}{4}=135^\circ$.`],
+  [H`Num triângulo retângulo, a hipotenusa mede $10$ e um ângulo agudo tem seno $0{,}6$. O cateto oposto a esse ângulo mede…`,'$6$',['$8$','$0{,}06$','$16{,}7$'],H`$\frac{\text{op.}}{10}=0{,}6$, logo o cateto oposto mede $6$.`],
+  [H`Em que quadrante são negativos o seno e a tangente?`,'4.º quadrante',['1.º quadrante','2.º quadrante','3.º quadrante'],H`No 4.º quadrante a ordenada é negativa e a abcissa é positiva.`],
+  [H`$\cos(\pi-x)$ é igual a…`,H`$-\cos x$`,[H`$\cos x$`,H`$\sin x$`,H`$-\sin x$`],H`O ponto de $\pi-x$ é simétrico do de $x$ em relação ao eixo $Oy$: a abcissa troca de sinal.`],
+  [H`Se $\sin\alpha=\frac13$, então $\cos^2\alpha$ é igual a…`,H`$\frac89$`,[H`$\frac23$`,H`$\frac19$`,H`$-\frac89$`],H`$1-\left(\frac13\right)^2=1-\frac19=\frac89$.`],
+  [H`Qual destas igualdades é impossível?`,H`$\sin\alpha=\frac32$`,[H`$\cos\alpha=-\frac23$`,H`$\tan\alpha=5$`,H`$\sin\alpha=0$`],H`O seno está sempre entre $-1$ e $1$. A tangente pode ter qualquer valor.`]];
+W.roda={init(s){const P=PlaneB($('svg.pl',s),[-40,40,-8,72],{noAx:true,noGrid:true}),o=$('[data-out=leit]',s);cursores(s,[['g','$\\alpha$',0,360,15,30]],({g})=>{P.clear();const c=[0,32],q=a=>[30*trigV('cos',a),32+30*trigV('sin',a)],p=q(g);P.seg([-40,0],[40,0],L_('cz',2));P.seg([-12,0],c,L_('cz',2.4));P.seg([12,0],c,L_('cz',2.4));S('circle',{cx:P.X(0),cy:P.Y(32),r:30*P.U,style:L_('tq',2.6)},P.dyn);for(let a=0;a<360;a+=30){P.seg(c,q(a+g%30),L_('cz',.7));P.dot(q(a+g%30),K.cz,3)}P.seg(c,[36,32],L_('az',1.4,'5 4'));P.seg(c,p,L_('ink',2.2));P.seg([p[0],32],p,L_('lr',4));P.seg([p[0],0],[p[0],Math.min(32,p[1])],L_('cz',1.4,'4 4'));P.dot(p,K.lr,8);P.dot(c,K.ink,4);
+  const h=32+30*trigV('sin',g),e=g%30===0;setTeX(o,BX('ex','Exemplo',H`<p>Com $\alpha=${g}^\circ$:</p>$$h=32+30\sin ${g}^\circ ${e||g%45===0?H`=32+30\cdot ${ppTr(trigT('sin',g))}`:''}${Math.abs(h-Math.round(h))<1e-9?'=':H`\approx`}${dT(h,1)}\text{ m}$$`))},{g:v=>nf(v)+'°'})}};
+const ppTr=t=>t[0]==='-'?'\\left('+t+'\\right)':t;
+W.capa={init(s){const P=trigC($('svg',s),1.42),cap=$('[data-out=cap]',s);let raf=0,t0=0,g0=50;function d(g){P.clear();P.giro(g,'rx',32);P.angulo(g,{cs:true})}function f(t){if(!t0)t0=t;d((g0+(t-t0)*.02)%360);raf=requestAnimationFrame(f)}setTeX(cap,H`O ponto tem coordenadas $(\az{\cos\alpha},\lr{\sin\alpha})$`);d(g0);s._enter=()=>{cancelAnimationFrame(raf);t0=0;if(!RM)raf=requestAnimationFrame(f)};s._leave=()=>cancelAnimationFrame(raf)}};
+
+start();
+</script>
+</body>
+</html>

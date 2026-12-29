@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: polinómios, divisão inteira, regra de Ruffini, fatorização, equações e inequações polinomiais. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>4. Polinómios e funções polinomiais · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Funções e Números Complexos</p>
+      <h1>Polinómios e funções polinomiais</h1>
+      <p class="lead">Um polinómio escrito como produto mostra logo os seus zeros. A regra de Ruffini ajuda a chegar a esse produto.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-pol"><span><b>Polinómios</b><span class="small muted">Grau, forma reduzida e operações.</span></span></li>
+      <li data-go="sec-div"><span><b>Divisão e regra de Ruffini</b><span class="small muted">Divisão inteira, regra de Ruffini e teorema do resto.</span></span></li>
+      <li data-go="sec-fat"><span><b>Zeros e fatorização</b><span class="small muted">Fatorização com Ruffini e multiplicidade de um zero.</span></span></li>
+      <li data-go="sec-eq"><span><b>Equações e inequações polinomiais</b><span class="small muted">Lei do anulamento do produto, equações biquadradas e quadros de sinal.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Volume de uma caixa e demonstração do teorema do resto.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../transformacoes-quadratica/index.html#sec-qua">Função quadrática</a>, <a href="../transformacoes-quadratica/index.html#sec-ine">inequações do 2.º grau</a> e <a href="../funcoes/index.html#sec-zer">zeros e sinal de uma função</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: POLINÓMIOS -->
+<section class="slide secao" data-id="sec-pol" data-title="Polinómios" data-sec="Polinómios">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 6</p>
+      <h1>Polinómios</h1>
+      <p class="lead">Somas de potências de \(x\) multiplicadas por números.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="polinomio" data-title="Polinómio e grau" data-sec="Polinómios">
+<div class="wrap">
+  <h2>Polinómio e grau</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Polinómio na variável \(x\)</span>
+\[a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\]
+<p>Os números \(a_n,\ldots,a_0\) são os <b>coeficientes</b>, \(a_0\) é o <b>termo independente</b> e os expoentes são números naturais ou zero.</p>
+</div>
+<div class="box def step"><span class="k">Grau</span>
+<p>É o maior expoente de \(x\) com coeficiente diferente de \(0\), depois de reduzir os termos semelhantes.</p>
+</div>
+<div class="box ex step"><span class="k">Forma reduzida e ordenada</span>
+<p class="step">\(3x+x^4-5x+2=x^4-2x+2\)</p>
+<p class="step">Grau \(4\), coeficientes \(1,\;0,\;0,\;-2,\;2\).</p>
+<p class="step">Os coeficientes nulos correspondem aos termos em \(x^3\) e em \(x^2\), que não aparecem.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Com \(A(x)=2x^3-x+4\) e \(B(x)=x^2-3x\), calcule \(A(x)-B(x)\) e \(A(x)\cdot B(x)\).</p>
+</div>
+<div class="box ex step"><span class="k">Diferença</span>
+<p class="step">\(2x^3-x+4-(x^2-3x)\)</p>
+<p class="step">\(=2x^3-x+4-x^2+3x=2x^3-x^2+2x+4\)</p>
+</div>
+<div class="box ex step"><span class="k">Produto</span>
+<p>Multiplica-se cada termo de \(A\) por cada termo de \(B\):</p>
+<p class="step">\(\az{2x^3}(x^2-3x)=2x^5-6x^4\)</p>
+<p class="step">\(\lr{-x}(x^2-3x)=-x^3+3x^2\)</p>
+<p class="step">\(\vd4(x^2-3x)=4x^2-12x\)</p>
+<p class="step">\(A(x)\cdot B(x)=2x^5-6x^4-x^3+7x^2-12x\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-op" data-title="Exercício aleatório: operações com polinómios" data-sec="Polinómios" data-w="exop">
+<div class="wrap">
+  <h2>Exercício aleatório: operações com polinómios</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Atenção aos sinais quando subtrai.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: DIVISÃO E REGRA DE RUFFINI -->
+<section class="slide secao" data-id="sec-div" data-title="Divisão e regra de Ruffini" data-sec="Divisão e regra de Ruffini">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 6</p>
+      <h1>Divisão e regra de Ruffini</h1>
+      <p class="lead">Dividir polinómios é como dividir números inteiros: há um quociente e um resto.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="divisao" data-title="Exemplo: divisão inteira de polinómios" data-sec="Divisão e regra de Ruffini">
+<div class="wrap">
+  <h2>Exemplo: divisão inteira de polinómios</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Divisão inteira</span>
+<p>Dividir \(D(x)\) por \(d(x)\) é encontrar o <b>quociente</b> \(\az{Q(x)}\) e o <b>resto</b> \(\lr{R(x)}\) tais que</p>
+\[D(x)=d(x)\cdot\az{Q(x)}+\lr{R(x)}\]
+<p>em que o resto é \(0\) ou tem grau menor do que \(d(x)\).</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Divida \(2x^3+3x^2-4x+5\) por \(x^2+1\).</p>
+</div>
+<div class="box ex step"><span class="k">Algoritmo</span>
+<p class="step">\(2x^3:x^2=\az{2x}\). Subtrai-se \(2x(x^2+1)=2x^3+2x\): fica \(3x^2-6x+5\).</p>
+<p class="step">\(3x^2:x^2=\az3\). Subtrai-se \(3(x^2+1)=3x^2+3\): fica \(-6x+2\).</p>
+<p class="step">O grau de \(-6x+2\) é menor do que \(2\): a divisão acaba.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Esquema</span>
+\[\begin{array}{rrrr|l}2x^3&+3x^2&-4x&+5&\;x^2+1\\ -2x^3&&-2x&&\;\overline{\az{2x+3}}\\ \hline&3x^2&-6x&+5\\&-3x^2&&-3\\ \hline&&\lr{-6x}&\lr{+2}\end{array}\]
+</div>
+<div class="box ideia step"><span class="k">Verificação</span>
+<p class="step">\((x^2+1)(\az{2x+3})=2x^3+3x^2+2x+3\)</p>
+<p class="step">Somando \(\lr{-6x+2}\): \(\;2x^3+3x^2-4x+5\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ruffini" data-title="Regra de Ruffini" data-sec="Divisão e regra de Ruffini" data-w="etapas" data-set="ruf">
+<div class="wrap">
+  <h2>Regra de Ruffini</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Divida \(D(x)=2x^3-9x+5\) por \(x-2\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 440 270" style="--grh:38vh" role="img" aria-label="Esquema da regra de Ruffini preenchido passo a passo"></svg></div>
+<div class="box nota"><span class="k">Quando se usa</span>
+<p>A regra de Ruffini serve para dividir por \(x-a\). Para dividir por \(x+3\), usa-se \(a=-3\).</p>
+</div>
+</div>
+<div>
+<div class="leit" data-out="txt" style="min-height:11em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="n"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="teorema-resto" data-title="Teorema do resto" data-sec="Divisão e regra de Ruffini">
+<div class="wrap">
+  <h2>Teorema do resto</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema do resto</span>
+<p>O resto da divisão de \(P(x)\) por \(x-a\) é \(P(a)\).</p>
+</div>
+<div class="box ex step"><span class="k">Confirmar no exemplo</span>
+<p class="step">\(P(x)=2x^3-9x+5\) dividido por \(x-2\) deu resto \(3\).</p>
+<p class="step">\(P(2)=2\cdot8-18+5=3\)</p>
+</div>
+<div class="box teo step"><span class="k">Consequência</span>
+\[P(a)=0\iff P(x)=(x-a)\cdot Q(x)\]
+<p>Se \(a\) é um <b>zero</b> de \(P\), então \(x-a\) é um <b>fator</b> de \(P\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine \(k\) de modo que \(P(x)=x^3+kx^2-4\) seja divisível por \(x-1\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">«Divisível» quer dizer que o resto é \(0\): \(\;P(1)=0\)</p>
+<p class="step">\(1+k-4=0\iff k=3\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>No esquema de Ruffini, escrever \(0\) no lugar dos termos que faltam.</li>
+<li>Ao dividir por \(x+3\), usar \(-3\) e não \(3\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ruf" data-title="Exercício aleatório: regra de Ruffini e teorema do resto" data-sec="Divisão e regra de Ruffini" data-w="exruf">
+<div class="wrap">
+  <h2>Exercício aleatório: regra de Ruffini e teorema do resto</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Confirme o resto com o teorema do resto.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: ZEROS E FATORIZAÇÃO -->
+<section class="slide secao" data-id="sec-fat" data-title="Zeros e fatorização" data-sec="Zeros e fatorização">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 6</p>
+      <h1>Zeros e fatorização</h1>
+      <p class="lead">Escrever um polinómio como produto de fatores do menor grau possível.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="fatorizacao" data-title="Exemplo: fatorizar um polinómio" data-sec="Zeros e fatorização">
+<div class="wrap">
+  <h2>Exemplo: fatorizar um polinómio</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Fatorize \(P(x)=x^3-2x^2-5x+6\), sabendo que tem um zero inteiro.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box prop step"><span class="k">Onde procurar</span>
+<p>Se os coeficientes são inteiros, os zeros inteiros são <b>divisores do termo independente</b>. Aqui: \(\pm1,\pm2,\pm3,\pm6\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: encontrar um zero</span>
+<p class="step">\(P(1)=1-2-5+6=0\): \(\;1\) é zero.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: dividir por \(x-1\)</span>
+<div class="step">\[\begin{array}{r|rrrr}&1&-2&-5&6\\ \az1&&1&-1&-6\\ \hline&1&-1&-6&\lr0\end{array}\]</div>
+<p class="step">\(P(x)=(x-1)(x^2-x-6)\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: zeros do quociente</span>
+<p class="step">\(x^2-x-6=0\iff x=\dfrac{1\pm5}2\iff x=-2\;\lor\;x=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 4: escrever o produto</span>
+<p class="step">\(P(x)=(x-1)(x+2)(x-3)\)</p>
+</div>
+<div class="box prop step"><span class="k">Fatorização de um polinómio do 2.º grau</span>
+<p>Se \(x_1\) e \(x_2\) são os zeros,</p>
+\[ax^2+bx+c=a(x-x_1)(x-x_2)\]
+<p>Não esqueça o fator \(a\). Se não há zeros reais, não se fatoriza em \(\R\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="multiplicidade" data-title="Explorar: multiplicidade de um zero" data-sec="Zeros e fatorização" data-w="mulexp">
+<div class="wrap">
+  <h2>Explorar: multiplicidade de um zero</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 360" style="--grh:50vh" role="img" aria-label="Gráfico de um polinómio com um zero de multiplicidade variável"></svg></div>
+</div>
+<div>
+<div class="box def"><span class="k">Multiplicidade</span>
+<p>É o número de vezes que o fator \(x-a\) aparece na fatorização.</p>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha a multiplicidade \(m\) do zero \(1\) em \(P(x)=k(x+2)(x-1)^m\) e observe o gráfico junto de \(x=1\).</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-fat" data-title="Exercício aleatório: fatorização" data-sec="Zeros e fatorização" data-w="exfat">
+<div class="wrap">
+  <h2>Exercício aleatório: fatorização</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Experimente primeiro \(1\) e \(-1\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: EQUAÇÕES E INEQUAÇÕES POLINOMIAIS -->
+<section class="slide secao" data-id="sec-eq" data-title="Equações e inequações polinomiais" data-sec="Equações e inequações polinomiais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 6</p>
+      <h1>Equações e inequações polinomiais</h1>
+      <p class="lead">Com tudo num membro e fatorizado, as equações e as inequações resolvem-se fator a fator.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="equacoes" data-title="Exemplo: equações polinomiais" data-sec="Equações e inequações polinomiais">
+<div class="wrap">
+  <h2>Exemplo: equações polinomiais</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Lei do anulamento do produto</span>
+\[A\cdot B=0\iff A=0\;\lor\;B=0\]
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(x^3=4x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(x^3-4x=0\iff x(x^2-4)=0\)</p>
+<p class="step">\(x=0\;\lor\;x^2=4\)</p>
+<p class="step">\(x=0\;\lor\;x=-2\;\lor\;x=2\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Dividir os dois membros por \(x\) dá \(x^2=4\) e perde-se a solução \(x=0\). Em vez de dividir, põe-se em evidência.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva a equação <b>biquadrada</b> \(x^4-5x^2+4=0\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: mudança de variável</span>
+<p>Com \(y=x^2\) tem-se \(x^4=y^2\):</p>
+<p class="step">\(y^2-5y+4=0\iff y=\dfrac{5\pm3}2\iff y=1\;\lor\;y=4\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: voltar a \(x\)</span>
+<p class="step">\(x^2=1\;\lor\;x^2=4\)</p>
+<p class="step">\(x=-1\;\lor\;x=1\;\lor\;x=-2\;\lor\;x=2\)</p>
+</div>
+<div class="box nota step"><span class="k">Atenção</span>
+<p>Uma solução negativa em \(y\), como \(y=-3\), não dá soluções reais em \(x\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inequacoes" data-title="Exemplo: inequação polinomial" data-sec="Equações e inequações polinomiais">
+<div class="wrap">
+  <h2>Exemplo: inequação polinomial</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva a inequação \(x^3-x^2\gt 6x\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: tudo num membro e fatorizar</span>
+<p class="step">\(x^3-x^2-6x\gt 0\iff x(x^2-x-6)\gt 0\)</p>
+<p class="step">\(x(x+2)(x-3)\gt 0\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: quadro de sinal</span>
+<div data-out="tabx"></div>
+</div>
+<div class="box ex step"><span class="k">Passo 3: ler o quadro</span>
+<p class="step">\(S=\,]-2,0[\,\cup\,]3,+\infty[\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 330" data-fig="gine3" style="--grh:40vh" role="img" aria-label="Gráfico do polinómio do exemplo com a parte positiva destacada"></svg>
+<div class="box ideia step"><span class="k">Sinal de um produto</span>
+<p>Em cada coluna contam-se os sinais \(-\): um número par de sinais \(-\) dá \(+\), e um número ímpar dá \(-\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ine" data-title="Exercício aleatório: equações e inequações polinomiais" data-sec="Equações e inequações polinomiais" data-w="exine">
+<div class="wrap">
+  <h2>Exercício aleatório: equações e inequações polinomiais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Passe tudo para um membro e fatorize.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-pol" data-title="Perguntas rápidas: polinómios" data-sec="Equações e inequações polinomiais" data-w="mcq" data-set="po">
+<div class="wrap">
+  <h2>Perguntas rápidas: polinómios</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o grau de um polinómio?</div></div><div class="fc-b"><div>O maior expoente de \(x\) com coeficiente não nulo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o grau do produto de um polinómio de grau \(2\) por um de grau \(3\)?</div></div><div class="fc-b"><div>\(5\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a igualdade da divisão inteira?</div></div><div class="fc-b"><div>\(D(x)=d(x)\cdot Q(x)+R(x)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Para que divisões serve a regra de Ruffini?</div></div><div class="fc-b"><div>Divisões por \(x-a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que valor se usa na regra de Ruffini para dividir por \(x+5\)?</div></div><div class="fc-b"><div>\(-5\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se escreve no lugar de um termo que falta?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema do resto?</div></div><div class="fc-b"><div>O resto da divisão de \(P(x)\) por \(x-a\) é \(P(a)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(P(3)=0\), que fator tem \(P(x)\)?</div></div><div class="fc-b"><div>\(x-3\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde se procuram os zeros inteiros?</div></div><div class="fc-b"><div>Nos divisores do termo independente.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a lei do anulamento do produto?</div></div><div class="fc-b"><div>Se \(A\cdot B=0\), então \(A=0\) ou \(B=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se resolve uma equação biquadrada?</div></div><div class="fc-b"><div>Com a mudança de variável \(y=x^2\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que faz o gráfico num zero de multiplicidade \(2\)?</div></div><div class="fc-b"><div>Toca no eixo \(Ox\) e não o atravessa.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Polinómios</h3><div class="small">Reduzir, ordenar e identificar o grau. No produto, cada termo multiplica cada termo.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Divisão</h3><div class="small">\(D(x)=d(x)Q(x)+R(x)\). O grau do resto é menor do que o de \(d(x)\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Ruffini</h3><div class="small">Divide por \(x-a\). Escrever \(0\) nos termos que faltam.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Teorema do resto</h3><div class="small">O resto é \(P(a)\). Se \(P(a)=0\), \(x-a\) é um fator.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Fatorização e equações</h3><div class="small">Procurar um zero, dividir, repetir. Produto nulo: um dos fatores é nulo.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Inequações</h3><div class="small">Tudo num membro, fatorizar, quadro de sinal, ler a resposta.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Operações</span>
+<p>Com \(A(x)=x^2-2x+3\) e \(B(x)=2x-1\), calcule \(A(x)+B(x)\) e \(A(x)\cdot B(x)\).</p>
+</div>
+<div class="box erro"><span class="k">2. Ruffini</span>
+<p>Divida \(x^3-4x^2+x+7\) por \(x-3\).</p>
+</div>
+<div class="box erro"><span class="k">3. Fatorização</span>
+<p>Fatorize \(P(x)=x^3-7x+6\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Inequação</span>
+<p>Resolva \(x^3-9x\le0\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(x^2+2\); \(\;2x^3-5x^2+8x-3\)</li>
+<li>Quociente \(x^2-x-2\) e resto \(1\).</li>
+<li>\(P(1)=0\) e \(P(x)=(x-1)(x^2+x-6)=(x-1)(x-2)(x+3)\)</li>
+<li>\(x(x-3)(x+3)\le0\): \(\;S=\,]-\infty,-3]\cup[0,3]\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Divisão inteira</span>
+<p>Divida \(x^4+2x^3-x+3\) por \(x^2+x\).</p>
+</div>
+<div class="box erro"><span class="k">6. Parâmetro</span>
+<p>O resto da divisão de \(x^3+kx+2\) por \(x+2\) é \(4\). Determine \(k\).</p>
+</div>
+<div class="box erro"><span class="k">7. Biquadrada</span>
+<p>Resolva \(x^4-8x^2-9=0\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Fator comum</span>
+<p>Resolva \(x^3+x^2=12x\).</p>
+</div>
+<div class="box erro"><span class="k">9. Zero duplo</span>
+<p>Verifique que \(2\) é zero duplo de \(P(x)=x^3-3x^2+4\) e fatorize.</p>
+</div>
+<div class="box erro"><span class="k">10. Inequação com zero duplo</span>
+<p>Resolva \((x-2)^2(x+1)\gt 0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Quociente \(x^2+x-1\) e resto \(3\).</li>
+<li>\(P(-2)=-8-2k+2=4\iff k=-5\)</li>
+<li>\(y^2-8y-9=0\iff y=9\;\lor\;y=-1\). Como \(x^2=-1\) não tem soluções reais, \(x=-3\;\lor\;x=3\).</li>
+<li>\(x(x^2+x-12)=0\iff x=0\;\lor\;x=3\;\lor\;x=-4\)</li>
+<li>\(P(2)=8-12+4=0\). Dividindo duas vezes por \(x-2\): \(P(x)=(x-2)^2(x+1)\).</li>
+<li>\((x-2)^2\) é positivo, exceto em \(x=2\): \(\;S=\,]-1,2[\,\cup\,]2,+\infty[\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.6</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o volume de uma caixa e a demonstração do teorema do resto.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-caixa" data-title="Aplicação: o volume de uma caixa" data-sec="Explorar em casa" data-w="caixa">
+<div class="wrap">
+  <h2>Aplicação: o volume de uma caixa</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>De uma folha de cartão com \(30\) cm por \(20\) cm cortam-se quatro quadrados iguais, de lado \(x\), nos cantos. Dobram-se as abas e obtém-se uma caixa sem tampa. Qual é o volume da caixa? Para que valores de \(x\) é que a caixa existe?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 300" style="--grh:38vh" role="img" aria-label="Folha de cartão com os quatro cantos cortados"></svg>
+<div data-out="ctl"></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Volume</span>
+<p class="step">Base: \(30-2x\) por \(20-2x\). Altura: \(x\).</p>
+<p class="step">\(V(x)=x(30-2x)(20-2x)=4x^3-100x^2+600x\)</p>
+</div>
+<div class="box ex step"><span class="k">Valores possíveis</span>
+<p class="step">\(x\gt 0\) e \(20-2x\gt 0\), logo \(x\in\,]0,10[\).</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+<div class="box ideia step"><span class="k">Produto ou forma reduzida</span>
+<p>O produto mostra os zeros (\(0\), \(10\) e \(15\)). A forma reduzida mostra que é um polinómio do 3.º grau.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-resto" data-title="Demonstração: teorema do resto" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: teorema do resto</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Mostrar que o resto da divisão de \(P(x)\) por \(x-a\) é \(P(a)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever a divisão inteira</span>
+<p class="step">\(P(x)=(x-a)\cdot Q(x)+R\)</p>
+<p class="step">O resto tem grau menor do que o de \(x-a\), que é \(1\). Logo, \(R\) é um <b>número</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: substituir \(x\) por \(a\)</span>
+<p class="step">\(P(a)=(a-a)\cdot Q(a)+R\)</p>
+<p class="step">\(P(a)=0\cdot Q(a)+R=R\)</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>\(R=P(a)\). Em particular, se \(P(a)=0\), o resto é zero e \(P(x)=(x-a)\cdot Q(x)\).</p>
+</div>
+<div class="box nota step"><span class="k">Consequência</span>
+<p>Um polinómio de grau \(n\) tem, no máximo, \(n\) zeros. Cada zero dá um fator do 1.º grau, e o produto não pode ter grau maior do que \(n\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const pv=(c,x)=>c.reduce((s,a)=>s*x+a,0),pm=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r},pt=c=>polyT(c,'x'),padd=(a,b,k)=>{const n=Math.max(a.length,b.length),z=c=>Array(n-c.length).fill(0).concat(c),A=z(a),B=z(b);return A.map((x,i)=>x+k*B[i])};
+const ruf=(c,a)=>{const q=[c[0]],m=[];for(let i=1;i<c.length;i++){m.push(q[i-1]*a);q.push(c[i]+m[i-1])}const r=q[q.length-1];return{q:q.slice(0,-1),r,tex:H`\begin{array}{r|${'r'.repeat(c.length)}}&${c.join('&')}\\ \az{${a}}&&${m.join('&')}\\ \hline&${q.slice(0,-1).join('&')}&\lr{${r}}\end{array}`}};
+ETAPAS.ruf={init:v=>S('g',{},v),draw(v,i,g){g.innerHTML='';const c=[2,0,-9,5],m=[4,8,-2],b=[2,4,-1,3],X=k=>130+k*78,t=(x,y,s,cor,w)=>T(g,x,y,String(s).replace('-','−'),'',{'text-anchor':'middle',style:`font-size:25px;font-weight:${w||500};fill:${cor||'var(--ink)'}`}),lin=(a,b2,c2,d)=>S('line',{x1:a,y1:b2,x2:c2,y2:d,style:L_('ink',2)},g);lin(92,24,92,226);lin(40,170,410,170);
+  c.forEach((x,k)=>t(X(k),66,x,k===1&&i===0?K.rx:null));if(i>=1)t(62,140,2,K.az,700);const n=[0,0,1,2,3,3,3][i],qb=[0,0,2,3,4,4,4][i];if(i>=2)for(let k=0;k<Math.max(1,qb);k++)t(X(k),212,b[k],k===3?K.lr:K.vd,700);for(let k=0;k<n;k++)t(X(k+1),140,m[k],k===n-1&&i<5?K.az:null);if(i>=2&&i<=4){const k=n-1;S('path',{d:`M${X(k)+14} 200 L${X(k+1)-16} 146`,style:L_('az',1.8,'5 4')},g);T(g,(X(k)+X(k+1))/2-6,166,'× 2','',{'text-anchor':'end',style:'font-size:14px;fill:'+K.az})}if(i>=5){S('rect',{x:X(3)-26,y:182,width:52,height:42,rx:8,style:'fill:'+K.lr+';fill-opacity:.12;stroke:'+K.lr+';stroke-width:2'},g);T(g,X(3),250,'resto','',{'text-anchor':'middle',style:'font-size:14px;fill:'+K.lr});T(g,X(1),250,'quociente','',{'text-anchor':'middle',style:'font-size:14px;fill:'+K.vd})}},
+  txt:[BX('ex','Escrever os coeficientes',H`<p>Os coeficientes de $2x^3+\rx0x^2-9x+5$ são $2,\;\rx0,\;-9,\;5$. O termo em $x^2$ falta: escreve-se $\rx0$.</p>`),BX('ex','Escrever o valor de a',H`<p>O divisor é $x-\az2$, logo $a=\az2$. Escreve-se à esquerda.</p>`),BX('ex','Baixar, multiplicar e somar',H`<p>O primeiro coeficiente, $\vd2$, desce sem alteração.</p><p>$\vd2\cdot\az2=\az4$ e $0+4=\vd4$.</p>`),BX('ex','Repetir',H`<p>$\vd4\cdot\az2=\az8$ e $-9+8=\vd{-1}$.</p>`),BX('ex','Repetir até ao fim',H`<p>$\vd{-1}\cdot\az2=\az{-2}$ e $5-2=\lr3$.</p>`),BX('def','Ler o resultado',H`<p>Os números a verde são os coeficientes do quociente, com grau $1$ abaixo do grau de $D(x)$. O último é o resto.</p><p>$Q(x)=\vd{2x^2+4x-1}\;$ e $\;R=\lr3$</p><p>$2x^3-9x+5=(x-2)(2x^2+4x-1)+3$</p>`)]};
+W.mulexp={init(s){const P=Graf($('svg.gr',s),{x:[-3.6,3.6],y:[-5.2,5.2]}),o=$('[data-out=leit]',s),d=m=>{const k={1:.9,2:.8,3:.7,4:.5}[m],f=x=>k*(x+2)*(x-1)**m;P.clear();P.fn(f,K.tq,null,null,3.2);P.dot([-2,0],K.ink,6);P.dot([1,0],K.lr,7.5);const par=m%2===0;setTeX(o,BX('def',['','Zero simples','Zero duplo','Zero triplo','Zero de multiplicidade 4'][m],par?H`<p>Multiplicidade **par**: o gráfico **toca** no eixo $Ox$ em $x=1$ e volta para o mesmo lado. O sinal não muda.</p>`.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'):H`<p>Multiplicidade **ímpar**: o gráfico **atravessa** o eixo $Ox$ em $x=1$. O sinal muda.</p>`.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')))};segBtns($('[data-out=tseg]',s),[[1,'$m=1$'],[2,'$m=2$'],[3,'$m=3$'],[4,'$m=4$']],d,1);d(1)}};
+FIGS.gine3=s=>{const P=Graf(s,{x:[-3.6,4.6],y:[-9.4,9.4],ty:3}),f=x=>x*(x+2)*(x-3);P.fn(f,K.cz,null,-2,2.6);P.fn(f,K.vd,-2,0,3.4);P.fn(f,K.cz,0,3,2.6);P.fn(f,K.vd,3,null,3.4);P.seg([-2,0],[0,0],L_('vd',6)+';opacity:.45');P.seg([3,0],[4.5,0],L_('vd',6)+';opacity:.45');[-2,0,3].forEach(x=>P.oco([x,0],K.vd,5.5))};
+{const e=$('[data-out=tabx]');if(e)setTeX(e,tabProduto([-2,0,3],[['$x$',x=>x],['$x+2$',x=>x+2],['$x-3$',x=>x-3]],[],'$P(x)$'))}
+W.exop={init(s){exAleat(s,[['s','Soma e diferença'],['p','Produto']],tp=>{if(tp==='s'){const A=[nz(-3,3),entre(-5,5),entre(-5,5),nz(-6,6)],B=[entre(-2,2),nz(-5,5),nz(-5,5),entre(-6,6)],m=rnd(2),b=B[0]?B:B.slice(1),R=padd(A,b,m?-1:1);return{en:H`<p>Com $A(x)=${pt(A)}$ e $B(x)=${pt(b)}$, calcule $A(x)${m?'-':'+'}B(x)$.</p>`,h:XS('1. Escrever a operação',H`$${pt(A)}${m?'-':'+'}(${pt(b)})$`)+(m?XS('2. Trocar os sinais de B',H`$${pt(A)}${pt(b.map(x=>-x))[0]==='-'?'':'+'}${pt(b.map(x=>-x))}$`):XS('2. Juntar os termos do mesmo grau','Somam-se os coeficientes dos termos com o mesmo expoente.'))+XS('Resultado',H`$${pt(R)}$`,true)}}
+  const A=rnd(2)?[nz(-3,3),nz(-4,4),nz(-5,5)]:[nz(-3,3),0,nz(-5,5)],B=[nz(-3,3),nz(-5,5)],R=pm(A,B);return{en:H`<p>Calcule $(${pt(A)})(${pt(B)})$.</p>`,h:A.map((a,i)=>a?XS(`Termo ${i+1-(i===2&&!A[1]?1:0)}`,H`$${pt([a].concat(Array(2-i).fill(0)))}\cdot(${pt(B)})=${pt(pm([a].concat(Array(2-i).fill(0)),B))}$`.replace(/^\$(-[^\\]*)\\cdot/,(m,t)=>'$('+t+')\\cdot')):'').join('')+XS('Resultado',H`$${pt(R)}$`,true)}})}};
+W.exruf={init(s){exAleat(s,[['r','Regra de Ruffini'],['t','Teorema do resto'],['k','Parâmetro']],tp=>{const a=nz(-4,4),n=3+(rnd(3)===0),q=[nz(-2,3)];while(q.length<n)q.push(rnd(4)?nz(-4,4):0);const r=entre(-9,9),c=padd(pm(q,[1,-a]),[r],1);if(c.some(x=>Math.abs(x)>40))return null;
+  if(tp==='r'){const R=ruf(c,a),z=c.includes(0);return{en:H`<p>Divida $${pt(c)}$ por $${xm(a)}$.</p>`,h:XS('1. Coeficientes e valor de a',H`$a=${a}$. Coeficientes: $${c.join(',\\;')}$${z?'<br>Escreve-se $0$ nos termos que faltam.':''}`)+XS('2. Esquema',H`$$${R.tex}$$`)+XS('Resultado',H`$Q(x)=${pt(R.q)}\;$ e $\;R=${R.r}$`,true)}}
+  if(tp==='t'){const e=c.length-1;return{en:H`<p>Sem efetuar a divisão, determine o resto da divisão de $P(x)=${pt(c)}$ por $${xm(a)}$.</p>`,h:XS('1. Teorema do resto',H`O resto é $P(${a})$.`)+XS('2. Calcular',H`$P(${a})=${c.map((k,i)=>k===0?'':(i&&k>0?'+':'')+k+(e-i>0?H`\cdot ${ppT(a)}${e-i>1?'^'+(e-i):''}`:'')).join('')}$`)+XS('Resultado',H`$R=${r}$${r===0?H`. O polinómio é divisível por $${xm(a)}$.`:''}`,true)}}
+  const p=entre(-5,5),t=nz(-6,6),k=Q(-(a**3+p*a*0+t),a*a),pot=rnd(2);/* x³+kx²+t divisível por x-a */if(k.d!==1)return null;return{en:H`<p>Determine $k$ de modo que $P(x)=x^3+kx^2${sg(t)}$ seja divisível por $${xm(a)}$.</p>`,h:XS('1. Condição',H`O resto tem de ser $0$: $\;P(${a})=0$`)+XS('2. Substituir',H`$${a**3}${sg(a*a)==='+1'?'+':sg(a*a)}k${sg(t)}=0$`)+XS('Resultado',H`$k=${qT(k)}$`,true)}})}};
+const fT=(a,z)=>{const m={};z.forEach(x=>m[x]=(m[x]||0)+1);const K2=Object.keys(m).map(Number).sort((p,q)=>p-q);return co(a)+K2.map(x=>xmp(x).replace(/^x$/,'x')+(m[x]>1?'^'+m[x]:'')).join('')};
+W.exfat={init(s){exAleat(s,[['t','Três zeros'],['d','Zero duplo'],['u','Um só zero']],tp=>{const a=pick([1,1,1,2,-1]);let r=nz(-3,3),z,Q2,irr=false;if(tp==='t'){const p=nz(-4,4),q=nz(-4,4);if(new Set([r,p,q]).size<3)return null;z=[r,p,q]}else if(tp==='d'){const p=nz(-4,4);if(p===r)return null;z=[r,r,p]}else{const b=entre(-3,3),c=entre(1,6);if(b*b-4*c>=0)return null;irr=true;z=[r];Q2=[a,a*b,a*c]}
+  const q2=irr?Q2:pm([a,-a*z[1]],[1,-z[2]]),c=pm(q2,[1,-r]);const ok=[1,-1,2,-2,3,-3].filter(x=>pv(c,x)===0);const r0=ok[0];if(r0===undefined)return null;const R=ruf(c,r0),e=eq2(...R.q);if(c.some(x=>Math.abs(x)>60))return null;
+  return{en:H`<p>Fatorize o polinómio</p>$$P(x)=${pt(c)}$$`,h:XS('1. Encontrar um zero',H`$P(${r0})=0$`)+XS('2. Dividir',H`$$${R.tex}$$$P(x)=(${xm(r0)})(${pt(R.q)})$`)+XS('3. Zeros do quociente',e.D<0?H`$\Delta=${e.D}<0$: não há mais zeros reais.`:H`$${e.sol}$`)+XS('Resultado',H`$P(x)=${irr?`${xmp(r0)}(${pt(R.q)})`:fT(a,z)}$`,true)}})}};
+W.exine={init(s){exAleat(s,[['e','Equação'],['b','Biquadrada'],['i','Inequação']],tp=>{
+  if(tp==='e'){const p=nz(-5,5),q=nz(-5,5);if(p===q)return null;const c=[1,-(p+q),p*q,0],lhs=pt([1,0,0,0]),mv=polyT([p+q,-p*q,0],'x');const Z=[0,p,q].sort((a,b)=>a-b);return{en:H`<p>Resolva a equação</p>$$x^3=${mv}$$`,h:XS('1. Tudo num membro',H`$${pt(c)}=0$`)+XS('2. Pôr x em evidência',H`$x(${pt(c.slice(0,3))})=0$`)+XS('3. Anulamento do produto',H`$x=0\;\lor\;${pt(c.slice(0,3))}=0$`)+XS('Resultado',H`$${Z.map(z=>'x='+z).join(H`\;\lor\;`)}$`,true)}}
+  if(tp==='b'){const u=pick([1,4,9,16,25]),v=pick([1,4,9,16,-1,-2,-4,-5,-9]);if(u===v)return null;const b=-(u+v),c=u*v,ru=Math.sqrt(u);if(!b)return null;const Z=[-ru,ru].concat(v>0?[-Math.sqrt(v),Math.sqrt(v)]:[]).sort((p,q)=>p-q);return{en:H`<p>Resolva a equação</p>$$${pt([1,0,b,0,c])}=0$$`,h:XS('1. Mudança de variável',H`$y=x^2$: $\;${polyT([1,b,c],'y')}=0$`)+XS('2. Resolver em y',H`$y=${Math.min(u,v)}\;\lor\;y=${Math.max(u,v)}$`)+XS('3. Voltar a x',H`$x^2=${u}$${v>0?H`$\;\lor\;x^2=${v}$`:H`. A equação $x^2=${v}$ não tem soluções reais.`}`)+XS('Resultado',H`$${Z.map(z=>'x='+z).join(H`\;\lor\;`)}$`,true)}}
+  const z=[entre(-4,4),entre(-4,4),entre(-4,4)].sort((a,b)=>a-b);if(new Set(z).size<3)return null;const op=pick(['<','>',H`\le`,H`\ge`]),ab=op.length>1,gt=op==='>'||op===H`\ge`,a=pick([1,1,-1]),A=ab?'[':']',B=ab?']':'[',up=(a>0)===gt;const sol=up?H`\left ${A}${z[0]},${z[1]}\right ${B}\cup\left ${A}${z[2]},+\infty\right[`:H`\left]-\infty,${z[0]}\right ${B}\cup\left ${A}${z[1]},${z[2]}\right ${B}`;const c=pm(pm([a,-a*z[0]],[1,-z[1]]),[1,-z[2]]);
+  return{en:H`<p>Resolva a inequação</p>$$${pt(c)}${op} 0$$`,h:XS('1. Fatorizar',H`$${fT(a,z)}${op} 0$`)+XS('2. Quadro de sinal',tabProduto(z,(a<0?[['$-1$',()=>-1]]:[]).concat(z.map(r=>[H`$${xm(r)}$`,x=>x-r])),[],'$P(x)$'))+XS('Resultado',H`$S=${sol}$`,true)}})}};
+MCQS.po=[
+  [H`Para dividir $x^4-3x+1$ por $x+2$ com a regra de Ruffini, usam-se os coeficientes…`,H`$1,0,0,-3,1$ e $a=-2$`,[H`$1,-3,1$ e $a=-2$`,H`$1,0,0,-3,1$ e $a=2$`,H`$1,0,-3,1$ e $a=2$`],H`Faltam os termos em $x^3$ e em $x^2$. O divisor é $x-(-2)$.`],
+  [H`O resto da divisão de $x^3-2x+5$ por $x-1$ é…`,'$4$',['$0$','$6$','$5$'],H`$P(1)=1-2+5=4$.`],
+  [H`As soluções de $x^3=9x$ são…`,H`$-3$, $0$ e $3$`,[H`$-3$ e $3$`,H`$0$ e $3$`,'só $3$'],H`$x(x^2-9)=0$. Dividir por $x$ faria perder a solução $0$.`],
+  [H`$2x^2-10x+12$ fatoriza-se em…`,H`$2(x-2)(x-3)$`,[H`$(x-2)(x-3)$`,H`$2(x+2)(x+3)$`,H`$(2x-2)(x-3)$`],H`Os zeros são $2$ e $3$, e o coeficiente $a=2$ também é um fator.`],
+  [H`Se $P$ tem grau $3$ e $P(-4)=0$, então…`,H`$P(x)$ é divisível por $x+4$`,[H`$P(x)$ é divisível por $x-4$`,'$P$ tem três zeros','o termo independente é $-4$'],H`$-4$ é zero, logo $x-(-4)=x+4$ é um fator.`],
+  [H`O conjunto-solução de $x(x-2)^2\le0$ é…`,H`$]-\infty,0]\cup\{2\}$`,[H`$]-\infty,0]$`,H`$[0,2]$`,H`$]-\infty,2]$`],H`$(x-2)^2\ge0$: o sinal é o de $x$, e o produto também é $0$ em $x=2$.`]];
+W.caixa={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);cursores(s,[['x','Lado do corte (cm)',1,9,1,4]],({x})=>{svg.innerHTML='';const g=S('g',{},svg),k=11.6,X=56,Y=24,w=30*k,h=20*k,c=x*k;S('rect',{x:X,y:Y,width:w,height:h,style:'fill:'+K.tq+';fill-opacity:.12;stroke:'+K.tq+';stroke-width:2'},g);S('rect',{x:X+c,y:Y+c,width:w-2*c,height:h-2*c,style:'fill:'+K.vd+';fill-opacity:.2;'+L_('vd',2,'6 4')},g);[[X,Y],[X+w-c,Y],[X,Y+h-c],[X+w-c,Y+h-c]].forEach(([a,b])=>S('rect',{x:a,y:b,width:c,height:c,style:'fill:var(--bg);stroke:'+K.lr+';stroke-width:1.8'},g));const t=(a,b,q,cor)=>T(g,a,b,q,'',{'text-anchor':'middle',style:'font-size:15px;font-weight:600;fill:'+cor});t(X+w/2,Y+h/2+5,`${30-2*x} × ${20-2*x}`,K.vd);t(X+w/2,Y+h+24,'30 cm',K.ink);t(X-26,Y+h/2+5,'20 cm',K.ink);t(X+c/2,Y+c/2+5,'x',K.lr);setTeX(o,BX('def','Volume',H`<p>$V(${x})=${x}\cdot ${30-2*x}\cdot ${20-2*x}=${x*(30-2*x)*(20-2*x)}$ cm$^3$</p>`))},{x:x=>x+' cm'})}};
+capaCenas({init:v=>Graf(v,{x:[-3.6,4.6],y:[-9.4,9.4],semNum:true}),n:3,leg:k=>['Polinómio do 1.º grau: um zero','Polinómio do 2.º grau: dois zeros','Polinómio do 3.º grau: três zeros'][k],dur:1400,
+  draw(P,k,u){P.clear();const F=[x=>2.2*(x-1),x=>1.5*(x+2)*(x-3),x=>(x+2)*x*(x-3)],Z=[[1],[-2,3],[-2,0,3]],f=x=>F[(k+2)%3](x)*(1-u)+F[k](x)*u;P.fn(f,K.tq,null,null,3.4);if(u>.98)Z[k].forEach(z=>P.dot([z,0],K.lr,7.5))}});
+
+start();
+</script>
+</body>
+</html>

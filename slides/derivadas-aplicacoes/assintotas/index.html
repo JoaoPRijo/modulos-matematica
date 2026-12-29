@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: assíntotas verticais, horizontais e oblíquas de funções racionais e de funções com raízes. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>4. Assíntotas · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Derivadas de Funções e Aplicações</p>
+      <h1>Assíntotas</h1>
+      <p class="lead">Uma reta de que o gráfico se aproxima cada vez mais. As assíntotas descrevem o gráfico longe da origem e perto dos pontos fora do domínio.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-ver"><span><b>Assíntotas verticais</b><span class="small muted">Definição, candidatos e exemplos.</span></span></li>
+      <li data-go="sec-nao"><span><b>Assíntotas não verticais</b><span class="small muted">Horizontais, oblíquas e funções racionais.</span></span></li>
+      <li data-go="sec-raiz"><span><b>Funções com raízes</b><span class="small muted">O cuidado com \(\sqrt{x^2}=|x|\).</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Um depósito com água salgada e a divisão de polinómios.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../limites/index.html#infinito">Limites infinitos</a>, <a href="../limites/index.html#ind-infinito">indeterminações no infinito</a> e <a href="../../funcoes-numeros-complexos/racionais-modulo-raizes/index.html#racional">funções racionais</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: ASSÍNTOTAS VERTICAIS -->
+<section class="slide secao" data-id="sec-ver" data-title="Assíntotas verticais" data-sec="Assíntotas verticais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 5</p>
+      <h1>Assíntotas verticais</h1>
+      <p class="lead">Procuram-se nos pontos em que o denominador se anula.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="vertical" data-title="Assíntota vertical" data-sec="Assíntotas verticais">
+<div class="wrap">
+  <h2>Assíntota vertical</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A reta \(x=a\) é <b>assíntota vertical</b> do gráfico de \(f\) se pelo menos um dos limites laterais em \(a\) é infinito:</p>
+\[\lim_{x\to a^-}f(x)=\pm\infty\quad\text{ou}\quad\lim_{x\to a^+}f(x)=\pm\infty\]
+</div>
+<div class="box nota step"><span class="k">Onde procurar</span>
+<ul>
+<li>Nos pontos <b>fora do domínio</b> que são vizinhos do domínio, como os zeros do denominador.</li>
+<li>Nos pontos em que \(f\) não é contínua.</li>
+<li>Se \(f\) é contínua em \(\R\), não há assíntotas verticais.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Um zero do denominador é só um <b>candidato</b>. É preciso calcular o limite: com \(\frac00\), pode não haver assíntota.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gver" style="--grh:42vh" role="img" aria-label="Gráfico de uma função racional junto da reta x igual a 1"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:4.6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="vertical-exemplo" data-title="Exemplo: assíntotas verticais" data-sec="Assíntotas verticais">
+<div class="wrap">
+  <h2>Exemplo: assíntotas verticais</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine as assíntotas verticais do gráfico de</p>
+\[f(x)=\frac{x^2-1}{x^2-3x+2}\]
+</div>
+<div class="box ex step"><span class="k">Passo 1: domínio</span>
+<p class="step">\(x^2-3x+2=0\iff x=1\lor x=2\)</p>
+<p class="step">\(D_f=\R\setminus\{1,2\}\). Os candidatos são \(x=1\) e \(x=2\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: fatorizar</span>
+<div class="step">\[f(x)=\frac{(x-1)(x+1)}{(x-1)(x-2)}\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: limite em \(1\)</span>
+<p class="step">\(\lim_{x\to1}f(x)=\lim_{x\to1}\dfrac{x+1}{x-2}=\dfrac2{-1}=-2\)</p>
+<p class="step">É um número real: \(x=1\) <b>não</b> é assíntota.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 4: limites em \(2\)</span>
+<p class="step">\(\lim_{x\to2^+}\dfrac{x+1}{x-2}=\dfrac3{0^+}=+\infty\)</p>
+<p class="step">\(\lim_{x\to2^-}\dfrac{x+1}{x-2}=\dfrac3{0^-}=-\infty\)</p>
+<p class="step">\(x=2\) é assíntota vertical, e é a única.</p>
+</div>
+<div class="box nota step"><span class="k">Leitura do gráfico</span>
+<p>Em \(x=1\) há apenas um ponto em falta: \((1,-2)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: ASSÍNTOTAS NÃO VERTICAIS -->
+<section class="slide secao" data-id="sec-nao" data-title="Assíntotas não verticais" data-sec="Assíntotas não verticais">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 5</p>
+      <h1>Assíntotas não verticais</h1>
+      <p class="lead">Descrevem o gráfico quando \(x\) tende para \(+\infty\) ou para \(-\infty\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="horizontal" data-title="Assíntota horizontal" data-sec="Assíntotas não verticais">
+<div class="wrap">
+  <h2>Assíntota horizontal</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A reta \(y=b\) é <b>assíntota horizontal</b> do gráfico de \(f\) quando \(x\to+\infty\) se</p>
+\[\lim_{x\to+\infty}f(x)=b\qquad(b\in\R)\]
+<p>A definição quando \(x\to-\infty\) é análoga.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{2x-1}{x+3}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Vertical: \(\lim_{x\to-3^+}f(x)=\dfrac{-7}{0^+}=-\infty\). É a reta \(x=-3\).</p>
+<p class="step">Horizontal: \(\lim_{x\to\pm\infty}\dfrac{2x-1}{x+3}=\lim_{x\to\pm\infty}\dfrac{2x}{x}=2\). É a reta \(y=2\), dos dois lados.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="ghor" style="--grh:40vh" role="img" aria-label="Gráfico de uma função com assíntota horizontal"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O gráfico pode <b>cortar</b> uma assíntota horizontal. É o que faz \(\frac{4x}{x^2+1}\) em \(x=0\), com \(y=0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="obliqua" data-title="Assíntota oblíqua" data-sec="Assíntotas não verticais" data-w="dist">
+<div class="wrap">
+  <h2>Assíntota oblíqua</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A reta \(y=\vd mx+\rx b\) é <b>assíntota</b> do gráfico de \(f\) quando \(x\to+\infty\) se</p>
+\[\lim_{x\to+\infty}\big(f(x)-(\vd mx+\rx b)\big)=0\]
+<p>Se \(\vd m=0\), é horizontal. Se \(\vd m\ne0\), é <b>oblíqua</b>.</p>
+</div>
+<div class="box prop step"><span class="k">Como se calculam \(\vd m\) e \(\rx b\)</span>
+\[\vd m=\lim_{x\to+\infty}\frac{f(x)}x\qquad\rx b=\lim_{x\to+\infty}\big(f(x)-\vd mx\big)\]
+<p>Só há assíntota se os <b>dois</b> limites forem números reais. Quando \(x\to-\infty\) procede-se do mesmo modo.</p>
+</div>
+<div class="box nota step"><span class="k">Justificação</span>
+<p>Se \(f(x)-\vd mx\to\rx b\), então \(\dfrac{f(x)}x=\vd m+\dfrac{f(x)-\vd mx}x\to\vd m+0\).</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:42vh" role="img" aria-label="Distância vertical entre o gráfico e a assíntota"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4.6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="obliqua-exemplo" data-title="Exemplo: assíntota oblíqua" data-sec="Assíntotas não verticais">
+<div class="wrap">
+  <h2>Exemplo: assíntota oblíqua</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{x^2+3x+1}{x+1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: vertical</span>
+<p class="step">\(D_f=\R\setminus\{-1\}\;\) e \(\;\lim_{x\to-1^+}f(x)=\dfrac{-1}{0^+}=-\infty\)</p>
+<p class="step">\(x=-1\) é assíntota vertical.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: declive</span>
+<div class="step">\[\vd m=\lim_{x\to\pm\infty}\frac{x^2+3x+1}{x(x+1)}=\lim_{x\to\pm\infty}\frac{x^2}{x^2}=\vd1\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 3: ordenada na origem</span>
+<div class="step">\[\begin{aligned}\rx b&=\lim_{x\to\pm\infty}\left(\frac{x^2+3x+1}{x+1}-x\right)\\&=\lim_{x\to\pm\infty}\frac{x^2+3x+1-x^2-x}{x+1}\\&=\lim_{x\to\pm\infty}\frac{2x+1}{x+1}=\rx2\end{aligned}\]</div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 350" data-fig="gobl" style="--grh:42vh" role="img" aria-label="Gráfico da função com a assíntota vertical e a assíntota oblíqua"></svg>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>Assíntotas: \(x=-1\) e \(y=x+2\), esta última quando \(x\to+\infty\) e quando \(x\to-\infty\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racionais" data-title="Quadro-resumo: assíntotas não verticais de funções racionais" data-sec="Assíntotas não verticais" data-w="graus">
+<div class="wrap">
+  <h2>Quadro-resumo: assíntotas não verticais de funções racionais</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Comparar os graus</span>
+<p>Numa função racional, basta comparar o grau do numerador, \(N\), com o do denominador, \(D\):</p>
+<table class="tab"><tr><th>Graus</th><th>Assíntota não vertical</th></tr><tr><td>\(N\lt D\)</td><td>horizontal: \(y=0\)</td></tr><tr><td>\(N=D\)</td><td>horizontal: \(y=\) quociente dos coeficientes de maior grau</td></tr><tr><td>\(N=D+1\)</td><td>oblíqua: calcular \(\vd m\) e \(\rx b\)</td></tr><tr><td>\(N\gt D+1\)</td><td>não existe</td></tr></table>
+</div>
+<div class="box nota step"><span class="k">Os dois lados</span>
+<p>Numa função racional, a assíntota é a <b>mesma</b> quando \(x\to+\infty\) e quando \(x\to-\infty\). Noutras funções pode não ser.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:40vh" role="img" aria-label="Exemplo de função racional para cada caso"></svg></div>
+<div class="seg" data-out="tseg"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ass" data-title="Exercício aleatório: assíntotas de funções racionais" data-sec="Assíntotas não verticais" data-w="exass">
+<div class="wrap">
+  <h2>Exercício aleatório: assíntotas de funções racionais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pelo domínio. Depois, compare os graus.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-graf" data-title="Exercício aleatório: assíntotas a partir do gráfico" data-sec="Assíntotas não verticais" data-w="banco" data-set="gass">
+<div class="wrap">
+  <h2>Exercício aleatório: assíntotas a partir do gráfico</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:3em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span>
+<ol>
+<li><b>Vertical</b>: a reta \(x=a\) junto da qual o gráfico sobe ou desce sem limite.</li>
+<li><b>Não vertical</b>: a reta de que o gráfico se aproxima dos dois lados, longe da origem.</li>
+<li>Ler o declive e a ordenada na origem dessa reta.</li>
+</ol>
+</div>
+<svg class="gr" viewBox="0 0 440 330" data-q style="--grh:38vh" role="img" aria-label="Gráfico de uma função com uma assíntota vertical e outra não vertical"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: FUNÇÕES COM RAÍZES -->
+<section class="slide secao" data-id="sec-raiz" data-title="Funções com raízes" data-sec="Funções com raízes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 5</p>
+      <h1>Funções com raízes</h1>
+      <p class="lead">Os dois lados podem ter assíntotas diferentes.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="raiz-mais" data-title="Exemplo: função com raiz, quando x→+∞" data-sec="Funções com raízes">
+<div class="wrap">
+  <h2>Exemplo: função com raiz, quando \(x\to+\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\sqrt{x^2+4x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: domínio</span>
+<p class="step">\(x^2+4x\ge0\iff x\le-4\lor x\ge0\)</p>
+<p class="step">\(f\) é contínua no domínio e tem limite real em \(-4\) e em \(0\). Não há assíntotas verticais.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: declive quando \(x\to+\infty\)</span>
+<div class="step">\[\vd m=\lim_{x\to+\infty}\frac{\sqrt{x^2+4x}}x=\lim_{x\to+\infty}\sqrt{1+\frac4x}=\vd1\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: ordenada na origem</span>
+<p>É do tipo \(\infty-\infty\). Multiplica-se pelo <a href="../limites/index.html#ind-infinito">conjugado</a>:</p>
+<div class="step">\[\begin{aligned}\rx b&=\lim_{x\to+\infty}\left(\sqrt{x^2+4x}-x\right)\\&=\lim_{x\to+\infty}\frac{x^2+4x-x^2}{\sqrt{x^2+4x}+x}\\&=\lim_{x\to+\infty}\frac4{\sqrt{1+\frac4x}+1}=\rx2\end{aligned}\]</div>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>\(y=x+2\) é assíntota oblíqua quando \(x\to+\infty\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="raiz-menos" data-title="Exemplo: função com raiz, quando x→-∞" data-sec="Funções com raízes">
+<div class="wrap">
+  <h2>Exemplo: função com raiz, quando \(x\to-\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Cuidado com o sinal</span>
+<p>\(\sqrt{x^2}=|x|\). Quando \(x\to-\infty\), \(x\) é negativo e \(\sqrt{x^2}=-x\).</p>
+</div>
+<div class="box ex step"><span class="k">Declive</span>
+<div class="step">\[\vd m=\lim_{x\to-\infty}\frac{\sqrt{x^2+4x}}x=\lim_{x\to-\infty}\frac{-x\sqrt{1+\frac4x}}x=\vd{-1}\]</div>
+</div>
+<div class="box ex step"><span class="k">Ordenada na origem</span>
+<div class="step">\[\begin{aligned}\rx b&=\lim_{x\to-\infty}\left(\sqrt{x^2+4x}+x\right)\\&=\lim_{x\to-\infty}\frac{4x}{\sqrt{x^2+4x}-x}\\&=\lim_{x\to-\infty}\frac4{-\sqrt{1+\frac4x}-1}=\rx{-2}\end{aligned}\]</div>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="grz" style="--grh:40vh" role="img" aria-label="Gráfico da raiz quadrada de x ao quadrado mais 4x com as duas assíntotas"></svg>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>\(y=-x-2\) é assíntota oblíqua quando \(x\to-\infty\).</p>
+</div>
+<div class="box nota step"><span class="k">Duas assíntotas</span>
+<p>Um gráfico tem, no máximo, <b>duas</b> assíntotas não verticais: uma de cada lado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="passos-ass" data-title="Quadro-resumo: como determinar todas as assíntotas" data-sec="Funções com raízes">
+<div class="wrap">
+  <h2>Quadro-resumo: como determinar todas as assíntotas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">1. Domínio</span>
+<p>Indicar \(D_f\) e os pontos em que \(f\) não é contínua.</p>
+</div>
+<div class="box def step"><span class="k">2. Verticais</span>
+<p>Calcular os limites laterais nesses pontos. Se algum for infinito, há assíntota vertical.</p>
+</div>
+<div class="box teo step"><span class="k">3. Quando \(x\to+\infty\)</span>
+<ul>
+<li>Calcular \(\lim f(x)\). Se for um número \(b\), a assíntota é \(y=b\).</li>
+<li>Se for infinito, calcular \(\vd m=\lim\frac{f(x)}x\). Se \(\vd m\) for um número diferente de \(0\), calcular \(\rx b=\lim(f(x)-\vd mx)\).</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">4. Quando \(x\to-\infty\)</span>
+<p>Repetir o passo 3, se o domínio o permitir.</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Escrever \(x=2\) em vez de \(y=2\) numa assíntota horizontal.</li>
+<li>Esquecer um dos lados.</li>
+<li>Indicar a assíntota oblíqua só com o declive, sem confirmar que \(\rx b\) é um número real.</li>
+<li>Procurar \(x\to-\infty\) quando o domínio não o permite, como em \(\sqrt x\).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">Outras funções</span>
+<p>As <a href="../estudo-funcoes/index.html#sec-asl">assíntotas de funções com exponenciais e logaritmos</a> ficam para mais tarde, porque precisam de outro processo para calcular limites.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-ass" data-title="Perguntas rápidas: assíntotas" data-sec="Funções com raízes" data-w="mcq" data-set="as">
+<div class="wrap">
+  <h2>Perguntas rápidas: assíntotas</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(x=a\) é assíntota vertical?</div></div><div class="fc-b"><div>Quando um dos limites laterais em \(a\) é infinito.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde se procuram as assíntotas verticais?</div></div><div class="fc-b"><div>Nos pontos em que \(f\) não está definida ou não é contínua.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Um zero do denominador dá sempre uma assíntota?</div></div><div class="fc-b"><div>Não. É preciso calcular o limite.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(y=b\) é assíntota horizontal?</div></div><div class="fc-b"><div>Quando \(\lim_{x\to\pm\infty}f(x)=b\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Fórmula do declive \(m\) da assíntota</div></div><div class="fc-b"><div>\(m=\lim_{x\to\pm\infty}\dfrac{f(x)}x\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Fórmula da ordenada na origem \(b\)</div></div><div class="fc-b"><div>\(b=\lim_{x\to\pm\infty}(f(x)-mx)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Racional com \(N\lt D\)</div></div><div class="fc-b"><div>Assíntota \(y=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Assíntota horizontal de \(\dfrac{6x+1}{2x-5}\)</div></div><div class="fc-b"><div>\(y=3\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Racional com \(N=D+1\)</div></div><div class="fc-b"><div>Tem assíntota oblíqua.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O gráfico pode cortar uma assíntota horizontal?</div></div><div class="fc-b"><div>Sim.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\sqrt{x^2}\) quando \(x\to-\infty\)</div></div><div class="fc-b"><div>É igual a \(-x\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Número máximo de assíntotas não verticais</div></div><div class="fc-b"><div>Duas: uma de cada lado.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Vertical</h3><div class="small">\(x=a\), se um dos limites laterais em \(a\) é infinito.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Candidatos</h3><div class="small">Zeros do denominador. O limite decide.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Horizontal</h3><div class="small">\(y=b\), se \(\lim_{x\to\pm\infty}f(x)=b\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Oblíqua</h3><div class="small">\(y=mx+b\), com \(m=\lim\frac{f(x)}x\) e \(b=\lim(f(x)-mx)\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Racionais</h3><div class="small">Comparar os graus do numerador e do denominador.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Raízes</h3><div class="small">\(\sqrt{x^2}=|x|\): os dois lados podem ter assíntotas diferentes.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Vertical e horizontal</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{3x+2}{x-4}\).</p>
+</div>
+<div class="box erro"><span class="k">2. Dois candidatos</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{x-3}{x^2-9}\).</p>
+</div>
+<div class="box erro"><span class="k">3. Oblíqua</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{2x^2+x-5}{x+2}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Com raiz</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\sqrt{x^2+6x}\) quando \(x\to+\infty\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(x=4\) e \(y=3\).</li>
+<li>\(f(x)=\frac1{x+3}\), para \(x\ne3\). Em \(3\) o limite é \(\frac16\). Assíntotas: \(x=-3\) e \(y=0\).</li>
+<li>\(x=-2\), porque o numerador vale \(1\). \(m=2\), \(b=\lim\frac{-3x-5}{x+2}=-3\): \(\;y=2x-3\).</li>
+<li>\(m=1\), \(b=\lim\frac{6x}{\sqrt{x^2+6x}+x}=3\): \(\;y=x+3\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Graus</span>
+<p>Indique a assíntota não vertical, se existir: a) \(\frac{5x}{x^2+4}\); b) \(\frac{1-4x^2}{2x^2+3}\); c) \(\frac{x^3}{x+1}\).</p>
+</div>
+<div class="box erro"><span class="k">6. Forma dada</span>
+<p>\(f(x)=3x-1+\dfrac2{x-5}\). Indique as assíntotas sem calcular \(m\) nem \(b\) pelas fórmulas.</p>
+</div>
+<div class="box erro"><span class="k">7. Duas verticais</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{2x^2}{x^2-4}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Parâmetros</span>
+<p>O gráfico de \(f(x)=\dfrac{ax+1}{x+b}\) tem as assíntotas \(x=2\) e \(y=5\). Determine \(a\) e \(b\).</p>
+</div>
+<div class="box erro"><span class="k">9. Domínio limitado</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{\sqrt x}{x-1}\).</p>
+</div>
+<div class="box erro"><span class="k">10. Dois lados</span>
+<p>Determine as assíntotas do gráfico de \(f(x)=\dfrac{\sqrt{x^2+1}}x\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>a) \(y=0\); b) \(y=-2\); c) não existe, porque \(\frac{f(x)}x\to+\infty\).</li>
+<li>\(f(x)-(3x-1)=\frac2{x-5}\to0\): \(\;y=3x-1\). Além disso, \(x=5\) é assíntota vertical.</li>
+<li>\(x=-2\), \(x=2\) (o numerador vale \(8\)) e \(y=2\).</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="8">
+<li>\(b=-2\) e \(a=5\). O numerador em \(x=2\) é \(11\ne0\).</li>
+<li>\(D_f=\R_0^+\setminus\{1\}\). Vertical: \(x=1\). Quando \(x\to+\infty\): \(\frac{\sqrt x}{x-1}\to0\), logo \(y=0\). Não se estuda \(x\to-\infty\).</li>
+<li>\(x=0\), porque \(\frac1{0^+}=+\infty\). \(\;y=1\) quando \(x\to+\infty\) e \(y=-1\) quando \(x\to-\infty\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a concentração de sal num depósito e a divisão de polinómios.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-sal" data-title="Aplicação: concentração de sal num depósito" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: concentração de sal num depósito</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um depósito tem \(100\) litros de água pura. Entram \(5\) litros por minuto de água salgada, com \(30\) g de sal por litro. Nada sai. Para que valor tende a concentração de sal?</p>
+</div>
+<div class="box ex step"><span class="k">Modelo</span>
+<p>Ao fim de \(t\) minutos:</p>
+<p class="step">Água: \(100+5t\) litros. Sal: \(30\times5t=150t\) gramas.</p>
+<div class="step">\[c(t)=\frac{150t}{100+5t}=\frac{30t}{20+t}\ \text{g/L}\]</div>
+</div>
+<div class="box ex step"><span class="k">Limite</span>
+<p class="step">\(\lim_{t\to+\infty}c(t)=\lim_{t\to+\infty}\dfrac{30t}t=30\): a assíntota horizontal é \(y=30\).</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 330" data-fig="sal" style="--grh:38vh" role="img" aria-label="Concentração de sal ao longo do tempo"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>A concentração aproxima-se da concentração da água que entra, \(30\) g/L, mas nunca a atinge.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="divisao-obliqua" data-title="Exemplo: assíntota oblíqua pela divisão de polinómios" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: assíntota oblíqua pela divisão de polinómios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a assíntota não vertical do gráfico de \(f(x)=\dfrac{x^2+3x+1}{x+1}\) sem calcular limites com \(\frac{f(x)}x\).</p>
+</div>
+<div class="box ex step"><span class="k">Dividir</span>
+<p>Pela <a href="../../funcoes-numeros-complexos/polinomios/index.html#ruffini">regra de Ruffini</a>, com \(-1\):</p>
+<p class="step">\(x^2+3x+1=(x+1)(x+2)-1\)</p>
+<div class="step">\[f(x)=x+2-\frac1{x+1}\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p class="step">\(f(x)-(x+2)=-\dfrac1{x+1}\to0\) quando \(x\to\pm\infty\).</p>
+<p class="step">Pela definição, \(y=x+2\) é assíntota oblíqua.</p>
+</div>
+<div class="box nota step"><span class="k">Posição do gráfico</span>
+<ul>
+<li>Se \(x\gt -1\), então \(-\frac1{x+1}\lt 0\): o gráfico está <b>abaixo</b> da assíntota.</li>
+<li>Se \(x\lt -1\), então \(-\frac1{x+1}\gt 0\): o gráfico está <b>acima</b>.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Em geral</span>
+<p>Numa função racional com \(N=D+1\), a assíntota oblíqua é \(y=\) quociente da divisão do numerador pelo denominador.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const PCS=(P,f,ps,cor,w)=>{const e=.004,z=[null,...ps,null];for(let i=0;i<z.length-1;i++)P.fn(f,cor||K.tq,z[i]==null?null:z[i]+e,z[i+1]==null?null:z[i+1]-e,w||3.2)},RT=(P,m,b,cor)=>{P.seg([-60,-60*m+b],[60,60*m+b],L_(cor||'rx',2,'7 5'))};
+FIGS.gver=s=>{const P=Graf(s,{x:[-3.4,5.4],y:[-5.2,5.2]}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),D={a:[x=>1/(x-1),H`f(x)=\frac1{x-1}`,H`Limites $-\infty$ e $+\infty$: $x=1$ é assíntota.`,1],b:[x=>1/(x-1)**2,H`f(x)=\frac1{(x-1)^2}`,H`Limites $+\infty$ dos dois lados: $x=1$ é assíntota.`,1],c:[x=>x+1,H`f(x)=\frac{x^2-1}{x-1}`,H`O limite é $2$, um número real: $x=1$ não é assíntota.`,0]},d=k=>{const q=D[k];P.clear();if(q[3]){P.vl(1,'lr','7 5');PCS(P,q[0],[1])}else{P.fn(q[0],K.tq,null,null,3.2);P.oco([1,2],K.tq,6)}setTeX(o,BX(q[3]?'def':'erro','$'+q[1]+'$','<p>'+q[2]+'</p>'))};segBtns($('[data-out=tseg]',sl),[['a',H`$\frac1{x-1}$`],['b',H`$\frac1{(x-1)^2}$`],['c',H`$\frac{x^2-1}{x-1}$`]],d,'a');d('a')};
+FIGS.ghor=s=>{const P=Graf(s,{x:[-12.5,12.5],y:[-5.5,8.5],tx:4,ty:2}),sl=s.closest('.slide'),d=k=>{P.clear();if(k==='a'){P.vl(-3,'lr','7 5');P.hl(2,'rx','7 5');PCS(P,x=>(2*x-1)/(x+3),[-3]);P.txt([12.5,2],'y = 2',K.rx,-52,-9);P.txt([-3,8.5],'x = −3',K.lr,8,18)}else{P.hl(0,'rx','7 5');P.fn(x=>4*x/(x*x+1),K.tq,null,null,3.2);P.dot([0,0],K.lr,6);P.txt([12.5,0],'y = 0',K.rx,-52,-9)}};segBtns($('[data-out=tseg]',sl),[['a',H`$\frac{2x-1}{x+3}$`],['b',H`$\frac{4x}{x^2+1}$`]],d,'a');d('a')};
+W.dist={init(s){const P=Graf($('svg.gr',s),{x:[-.9,11.4],y:[-.7,8.2],tx:2,ty:2}),o=$('[data-out=leit]',s),f=x=>x/2+1+2/x;cursores(s,[['x','Objeto $x$',1,10,.5,2]],({x})=>{P.clear();P.fn(f,K.tq,.15,null,3.2);P.seg([-.9,.55],[11.4,6.7],L_('rx',2,'7 5'));P.seg([x,x/2+1],[x,f(x)],L_('lr',4));P.dot([x,f(x)],K.tq,5.5);P.dot([x,x/2+1],K.rx,5);P.seg([x,0],[x,x/2+1],L_('cz',1.3,'4 4'));P.txt([8.4,4.2],'y = x/2 + 1',K.rx,0,0);setTeX(o,BX('def',H`$f(x)=\dfrac{x^2+2x+4}{2x}$`,H`<p>Distância para $x=${dZ(x,1)}$: $\;\lr{f(x)-\left(\frac x2+1\right)=\frac2x${Number.isInteger(200/x)?'=':H`\approx `}${dZ(Math.round(200/x)/100,2)}}$</p>`))})}};
+FIGS.gobl=s=>{const P=Graf(s,{x:[-7.4,6.4],y:[-6.4,8.4],tx:2,ty:2});P.vl(-1,'lr','7 5');RT(P,1,2);PCS(P,x=>x+2-1/(x+1),[-1]);P.txt([-1,-6.4],'x = −1',K.lr,-52,-10);P.txt([4.2,6.2],'y = x + 2',K.rx,-86,-6)};
+W.graus={init(s){const P=Graf($('svg.gr',s),{x:[-8.4,8.4],y:[-6.2,6.2],tx:2,ty:2}),o=$('[data-out=leit]',s),D={a:[H`\frac{4x}{x^2+3}`,x=>4*x/(x*x+3),[],0,0,H`$N=1$ e $D=2$: $\;y=0$`],b:[H`\frac{3x^2}{x^2+2}`,x=>3*x*x/(x*x+2),[],0,3,H`$N=D=2$: $\;y=\frac31=3$`],c:[H`\frac{x^2-2x+2}{2x-2}`,x=>(x*x-2*x+2)/(2*x-2),[1],.5,-.5,H`$N=2$ e $D=1$: $\;y=\frac12x-\frac12$`],d:[H`\frac{x^3-4x}{x^2+1}`,null]};
+  D.d=[H`\frac{x^3}{4x+4}`,x=>x**3/(4*x+4),[-1],null,null,H`$N=3$ e $D=1$: não há assíntota não vertical.`];const d=k=>{const q=D[k];P.clear();if(q[3]!=null)RT(P,q[3],q[4]);q[2].forEach(p=>P.vl(p,'lr','7 5'));q[2].length?PCS(P,q[1],q[2]):P.fn(q[1],K.tq,null,null,3.2);setTeX(o,BX('def',H`$f(x)=${q[0].replace('\\frac','\\dfrac')}$`,'<p>'+q[5]+'</p>'))};segBtns($('[data-out=tseg]',s),[['a','$N<D$'],['b','$N=D$'],['c','$N=D+1$'],['d','$N>D+1$']],d,'a');d('a')}};
+FIGS.grz=s=>{const P=Graf(s,{x:[-10.4,6.4],y:[-3.2,8.4],tx:2,ty:2}),f=x=>Math.sqrt(Math.max(0,x*x+4*x));RT(P,1,2);RT(P,-1,-2,'lr');P.fn(f,K.tq,null,-4,3.2);P.fn(f,K.tq,0,null,3.2);P.dot([-4,0],K.tq,5.5);P.dot([0,0],K.tq,5.5);P.txt([4,6],'y = x + 2',K.rx,-84,-4);P.txt([-8,6],'y = −x − 2',K.lr,14,-6)};
+FIGS.sal=s=>{const P=Graf(s,{x:[-14,205],y:[-4,36],tx:40,ty:10,lx:'min',ly:'g/L'}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),f=t=>30*t/(20+t);cursores(sl,[['t','Minutos',0,200,10,40]],({t})=>{P.clear();P.hl(30,'rx','7 5');P.fn(f,K.tq,0,200,3.2);P.ler([t,f(t)]);P.dot([t,f(t)],K.lr,6.5);const v=Math.round(f(t)*100)/100;setTeX(o,H`<p style="margin:.3em 0">$c(${t})=\dfrac{30\times ${t}}{20+${t}}${Math.abs(v-f(t))<1e-9?'=':H`\approx `}${dZ(v,2)}$ g/L</p>`)})};
+const lin=(a,b)=>polyT([a,b],'x'),inf=s=>s>0?H`+\infty`:H`-\infty`,xt=a=>H`x\to ${a<0?a:' '+a}`,PI_=H`x\to\pm\infty`;
+W.exass={init(s){exAleat(s,[['h','Horizontal'],['o','Oblíqua'],['s','Dois candidatos']],tp=>{
+  if(tp==='h'){const c=pick([1,1,1,2]),a=rnd(5)?nz(-3,3)*c:0,p=entre(-5,5),d=-c*p,b=nz(-9,9),v=a*p+b;if(!v||(a===0&&c===2)||gcd(gcd(Math.abs(a),Math.abs(b)),gcd(c,Math.abs(d)))>1)return null;const N=lin(a,b),D=lin(c,d);return{en:H`<p>Determine as assíntotas do gráfico de</p>$$f(x)=\frac{${N}}{${D}}$$`,h:XS('1. Domínio',H`$${D}=0\iff x=${p}$, logo $D_f=\R\setminus\{${p}\}$.`)+XS('2. Vertical',H`$\lim_{${xt(p)}^+}f(x)=\dfrac{${v}}{0^+}=${inf(v)}$: a reta $x=${p}$ é assíntota.`)+XS('3. Não vertical',a?H`$$\lim_{${PI_}}\frac{${N}}{${D}}=\lim_{${PI_}}\frac{${co(a)}x}{${co(c)}x}=${a/c}$$`:H`$$\lim_{${PI_}}\frac{${N}}{${D}}=0$$`)+XS('Resultado',H`$x=${p}$ e $y=${a/c}$.`,true)}}
+  if(tp==='o'){const a=nz(-3,3),b=entre(-5,5),p=entre(-4,4),r=nz(-8,8),N=polyT([a,b-a*p,r-b*p],'x'),D=xm(p),R=lin(b,r-b*p),den=p?polyT([1,-p,0],'x'):'x^2',mx=(a<0?'+':'-')+co(Math.abs(a))+'x';if(Math.abs(b-a*p)>14||(p===0&&b===0))return null;return{en:H`<p>Determine as assíntotas do gráfico de</p>$$f(x)=\frac{${N}}{${D}}$$`,h:XS('1. Vertical',H`$D_f=\R\setminus\{${p}\}\;$ e $\;\lim_{${xt(p)}^+}f(x)=\dfrac{${r}}{0^+}=${inf(r)}$: $\;x=${p}$ é assíntota.`)+XS('2. Declive',H`$$m=\lim_{${PI_}}\frac{f(x)}x=\lim_{${PI_}}\frac{${N}}{${den}}=${a}$$`)+XS('3. Ordenada na origem',H`$$b=\lim_{${PI_}}\left(f(x)${mx}\right)=\lim_{${PI_}}\frac{${R}}{${D}}=${b}$$`)+XS('Resultado',H`$x=${p}$ e $y=${lin(a,b)}$.`,true)}}
+  const p=entre(-4,4),q=entre(-5,5),k=pick([1,1,2,3,-1,-2]),u=entre(-4,4);if(p===q||p===u||u===q)return null;const N=polyT([k,-k*(p+q),k*p*q],'x'),D=polyT([1,-(p+u),p*u],'x'),L=Q(k*(p-q),p-u),v=k*(u-q),[z1,z2]=p<u?[p,u]:[u,p];return{en:H`<p>Determine as assíntotas do gráfico de</p>$$f(x)=\frac{${N}}{${D}}$$`,h:XS('1. Domínio',H`$${D}=0\iff x=${z1}\lor x=${z2}$, logo $D_f=\R\setminus\{${z1},${z2}\}$.`)+XS('2. Fatorizar',H`$$f(x)=\frac{${co(k)}${xmp(p)}${xmp(q)}}{${xmp(p)}${xmp(u)}}=\frac{${lin(k,-k*q)}}{${xm(u)}}$$`)+XS('3. Limites nos candidatos',H`$\lim_{${xt(p)}}f(x)=${qT(L)}$: $x=${p}$ não é assíntota.<br>$\lim_{${xt(u)}^+}f(x)=\dfrac{${v}}{0^+}=${inf(v)}$: $x=${u}$ é assíntota.`)+XS('4. Não vertical',H`Os graus são iguais: $\lim_{${PI_}}f(x)=${k}$.`)+XS('Resultado',H`$x=${u}$ e $y=${k}$.`,true)}})}};
+BANCOS.gass={gen(){const t=rnd(3),p=nz(-2,2),b=nz(-2,2),m=pick([1,-1]),r=pick([1,-1,2,-2]),v=H`$x=${p}$`,mk=(m,b)=>H`$y=${m?lin(m,b):b}$`;let f,ok,maus,exp;if(t<2){f=x=>b+r/(x-p);ok=H`${v} e ${mk(0,b)}`;maus=[H`$x=${b===p?-b:b}$ e $y=${p===b?-p:p}$`,H`$x=${-p}$ e ${mk(0,b)}`,H`${v} e ${mk(0,-b)}`,H`${v}, apenas`];exp=H`Perto de $x=${p}$ os valores de $f$ tendem para infinito. Longe da origem, aproximam-se de $${b}$.`}else{f=x=>m*x+b+r/(x-p);ok=H`${v} e ${mk(m,b)}`;maus=[H`${v} e ${mk(-m,b)}`,H`${v} e ${mk(m,-b)}`,H`$x=${-p}$ e ${mk(m,b)}`,H`${v} e ${mk(0,b)}`];exp=H`Longe da origem, o gráfico aproxima-se da reta de declive $${m}$ que corta o eixo das ordenadas em $${b}$.`}
+  return{q:'Indique as assíntotas do gráfico da figura.',ok,maus,exp,n:4,fig:g=>{const P=Graf(g,{x:[-6.6,6.6],y:[-5.4,5.4]});PCS(P,f,[p])}}}};
+MCQS.as=[
+  [H`O gráfico de $f(x)=\frac{x-2}{x^2-4}$ tem a assíntota vertical…`,'$x=-2$',['$x=2$','$x=2$ e $x=-2$','não tem assíntotas verticais'],H`$f(x)=\frac1{x+2}$ para $x\ne2$. Em $x=2$ o limite é $\frac14$.`],
+  [H`A assíntota horizontal do gráfico de $f(x)=\frac{1-6x}{2x+5}$ é…`,'$y=-3$',['$y=3$','$x=-3$',H`$y=\frac15$`],H`$\lim_{x\to\pm\infty}\frac{-6x}{2x}=-3$.`],
+  [H`Qual destas funções tem assíntota oblíqua?`,H`$\frac{x^2+1}{x-3}$`,[H`$\frac{x+1}{x-3}$`,H`$\frac{x+1}{x^2-3}$`,H`$\frac{x^3+1}{x-3}$`],H`O grau do numerador tem de ser uma unidade maior do que o do denominador.`],
+  [H`Se $f(x)=2x+1-\frac3x$, a assíntota oblíqua é…`,'$y=2x+1$',['$y=2x$','$y=2x-3$','$y=2x-2$'],H`$f(x)-(2x+1)=-\frac3x\to0$.`],
+  [H`Se $\lim_{x\to3^+}f(x)=-\infty$ e $\lim_{x\to3^-}f(x)=5$, então…`,'$x=3$ é assíntota vertical',['$y=3$ é assíntota horizontal','não há assíntota em $x=3$','$y=5$ é assíntota horizontal'],H`Basta que um dos limites laterais seja infinito.`],
+  [H`$\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}x$ é igual a…`,'$-1$',['$1$','$0$',H`$-\infty$`],H`Quando $x<0$, $\sqrt{x^2}=-x$.`]];
+capaCenas({init:v=>Graf(v,{x:[-6.4,6.8],y:[-4.6,5.8],semNum:true}),n:2,leg:k=>['Assíntota vertical e horizontal','Assíntota vertical e oblíqua'][k],dur:2400,
+  draw(P,k,u){P.clear();P.vl(-1,'lr','7 5');const f=k===0?x=>1.6-2/(x+1):x=>.6*x+1-1.6/(x+1);k===0?P.hl(1.6,'rx','7 5'):RT(P,.6,1);const b=-.996+7.8*u,a=-1.004-5.4*u;if(u>.01){P.fn(f,K.tq,-.996,b,3.4);P.fn(f,K.tq,a,-1.004,3.4)}}});
+
+start();
+</script>
+</body>
+</html>

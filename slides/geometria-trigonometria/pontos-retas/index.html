@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: referencial cartesiano, distância entre dois pontos, ponto médio e equação reduzida da reta. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>1. Pontos e retas no plano · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Geometria e Trigonometria</p>
+      <h1>Pontos e retas no plano</h1>
+      <p class="lead">Marcar pontos, medir distâncias, encontrar pontos médios e escrever a equação de uma reta.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:2.6em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-ref"><span><b>Referencial e coordenadas</b><span class="small muted">Eixos, coordenadas de um ponto e quadrantes.</span></span></li>
+      <li data-go="sec-dist"><span><b>Distância entre dois pontos</b><span class="small muted">Teorema de Pitágoras e fórmula da distância.</span></span></li>
+      <li data-go="sec-medio"><span><b>Ponto médio</b><span class="small muted">A média das coordenadas.</span></span></li>
+      <li data-go="sec-reta"><span><b>Equação reduzida da reta</b><span class="small muted">Declive, ordenada na origem, retas horizontais, verticais e paralelas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Comparar tarifários e justificar a fórmula do ponto médio.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> não é preciso saber geometria. Usamos apenas operações com números (positivos e negativos), quadrados e raízes quadradas.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: REFERENCIAL E COORDENADAS -->
+<section class="slide secao" data-id="sec-ref" data-title="Referencial e coordenadas" data-sec="Referencial e coordenadas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 6</p>
+      <h1>Referencial e coordenadas</h1>
+      <p class="lead">Como indicar a posição de um ponto no plano com dois números.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="referencial" data-title="Referencial ortonormado" data-sec="Referencial e coordenadas">
+<div class="wrap">
+  <h2>Referencial ortonormado</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um <b>referencial ortonormado</b> do plano é formado por duas retas graduadas:</p>
+<ul>
+<li><b>perpendiculares</b> entre si;</li>
+<li>com a <b>mesma unidade</b> de comprimento.</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Eixos</span>
+<p>O eixo horizontal é o <b class="c-az">eixo das abcissas</b>, \(\az{Ox}\). O eixo vertical é o <b class="c-lr">eixo das ordenadas</b>, \(\lr{Oy}\).</p>
+<p>O ponto onde os eixos se cruzam é a <b>origem</b>, \(O\).</p>
+</div>
+<div class="box nota step"><span class="k">Notação</span>
+<p>Um referencial com estes eixos representa-se por \(xOy\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="eixos" style="--plw:58vh" role="img" aria-label="Referencial com o eixo das abcissas a azul e o eixo das ordenadas a laranja"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="coordenadas" data-title="Coordenadas de um ponto" data-sec="Referencial e coordenadas">
+<div class="wrap">
+  <h2>Coordenadas de um ponto</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A posição de um ponto \(P\) é dada por dois números, as suas <b>coordenadas</b>:</p>
+\[P(\az{a},\lr{b})\]
+<ul>
+<li>\(\az{a}\) é a <b class="c-az">abcissa</b>: lê-se no eixo horizontal;</li>
+<li>\(\lr{b}\) é a <b class="c-lr">ordenada</b>: lê-se no eixo vertical.</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Para marcar o ponto \(P(\az{3},\lr{-2})\), partimos da origem:</p>
+<p class="step">andamos \(\az{3}\) unidades para a <b>direita</b>;</p>
+<p class="step">depois andamos \(\lr{2}\) unidades para <b>baixo</b>, porque a ordenada é negativa.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>A ordem conta: \(P(\az{3},\lr{-2})\) e \(Q(\az{-2},\lr{3})\) são pontos diferentes. <b>Primeiro a abcissa, depois a ordenada.</b></p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="coord" style="--plw:58vh" role="img" aria-label="O ponto P de coordenadas 3 e -2, com as linhas de leitura até aos eixos"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quadrantes" data-title="Quadrantes e pontos dos eixos" data-sec="Referencial e coordenadas">
+<div class="wrap">
+  <h2>Quadrantes e pontos dos eixos</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Quadrantes</span>
+<p>Os eixos dividem o plano em quatro <b>quadrantes</b>, numerados no sentido contrário ao dos ponteiros do relógio.</p>
+<table class="tab"><tr><th>Quadrante</th><th class="hz">Abcissa</th><th class="hl">Ordenada</th></tr><tr><td>1.º</td><td class="c-vd">positiva</td><td class="c-vd">positiva</td></tr><tr><td>2.º</td><td class="c-vm">negativa</td><td class="c-vd">positiva</td></tr><tr><td>3.º</td><td class="c-vm">negativa</td><td class="c-vm">negativa</td></tr><tr><td>4.º</td><td class="c-vd">positiva</td><td class="c-vm">negativa</td></tr></table>
+</div>
+<div class="box prop step"><span class="k">Pontos dos eixos</span>
+<ul>
+<li>Um ponto do eixo \(Ox\) tem <b>ordenada</b> \(0\): por exemplo, \((\az{4},\lr{0})\).</li>
+<li>Um ponto do eixo \(Oy\) tem <b>abcissa</b> \(0\): por exemplo, \((\az{0},\lr{-3})\).</li>
+</ul>
+<p class="small muted">Os pontos dos eixos não pertencem a nenhum quadrante.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="quad" style="--plw:58vh" role="img" aria-label="Os quatro quadrantes do plano"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="arrastar-ponto" data-title="Explorar: mover um ponto no plano" data-sec="Referencial e coordenadas" data-w="arrasta">
+<div class="wrap">
+  <h2>Explorar: mover um ponto no plano</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Plano com um ponto que se pode arrastar"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Arraste o ponto \(P\) e observe como mudam as suas coordenadas.</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:7em></div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Coloque \(P\) no 2.º quadrante. Que sinais têm as coordenadas?</li>
+<li>Coloque \(P\) sobre o eixo \(Oy\). Quanto vale a abcissa?</li>
+<li>Mova \(P\) só na horizontal. Que coordenada fica igual?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-coord" data-title="Exercício aleatório: coordenadas e quadrantes" data-sec="Referencial e coordenadas" data-w="banco" data-set="coord">
+<div class="wrap">
+  <h2>Exercício aleatório: coordenadas e quadrantes</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>A <b>primeira</b> coordenada é a abcissa: diz se o ponto está à direita ou à esquerda do eixo \(Oy\).</li>
+<li>A <b>segunda</b> é a ordenada: diz se o ponto está acima ou abaixo do eixo \(Ox\).</li>
+<li>Se uma das coordenadas for \(0\), o ponto está sobre um eixo.</li>
+</ol>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: DISTÂNCIA ENTRE DOIS PONTOS -->
+<section class="slide secao" data-id="sec-dist" data-title="Distância entre dois pontos" data-sec="Distância entre dois pontos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 6</p>
+      <h1>Distância entre dois pontos</h1>
+      <p class="lead">Com o teorema de Pitágoras, as coordenadas de dois pontos permitem calcular a distância entre eles.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="pitagoras" data-title="Teorema de Pitágoras" data-sec="Distância entre dois pontos">
+<div class="wrap">
+  <h2>Teorema de Pitágoras</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Teorema de Pitágoras</span>
+<p>Num triângulo <b>retângulo</b>, o quadrado da <b>hipotenusa</b> é igual à soma dos quadrados dos <b>catetos</b>:</p>
+\[\rx{h}^2=\az{c}_1^2+\lr{c}_2^2\]
+</div>
+<div class="box nota step"><span class="k">Vocabulário</span>
+<p>A <b>hipotenusa</b> é o lado oposto ao ângulo reto. É sempre o lado maior. Os outros dois lados são os <b>catetos</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com catetos de comprimento \(\az{3}\) e \(\lr{4}\):</p>
+<div class="step">\[\rx{h}^2=\az{3}^2+\lr{4}^2=9+16=25\]</div>
+<p class="step">logo \(\rx{h}=\sqrt{25}=5\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="pitag" style="--plw:52vh" role="img" aria-label="Triângulo retângulo de catetos 3 e 4 e hipotenusa h"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dist-exemplo" data-title="Exemplo: distância entre dois pontos" data-sec="Distância entre dois pontos" data-w="etapas" data-set="dist">
+<div class="wrap">
+  <h2>Exemplo: distância entre dois pontos</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule a distância entre os pontos \(A(\az{-2},\lr{-3})\) e \(B(\az{4},\lr{5})\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:50vh" role="img" aria-label="Os pontos A e B e o triângulo retângulo que formam"></svg></div>
+</div>
+<div>
+<div class="leit" data-out="txt" style="min-height:11em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="n"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dist-formula" data-title="Fórmula da distância" data-sec="Distância entre dois pontos">
+<div class="wrap">
+  <h2>Fórmula da distância</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Distância entre dois pontos</span>
+<p>A distância entre \(A(\az{a_1},\lr{a_2})\) e \(B(\az{b_1},\lr{b_2})\) é</p>
+\[d(A,B)=\sqrt{(\az{b_1-a_1})^2+(\lr{b_2-a_2})^2}\]
+</div>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>É o teorema de Pitágoras. Os catetos medem o que se anda na <b class="c-az">horizontal</b> e na <b class="c-lr">vertical</b> para ir de \(A\) até \(B\), e a hipotenusa é a distância.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule a distância entre \(A(\az{5},\lr{-1})\) e \(B(\az{2},\lr{3})\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\az{b_1-a_1}=2-5=\az{-3}\)</p>
+<p class="step">\(\lr{b_2-a_2}=3-(-1)=\lr{4}\)</p>
+<p class="step">\(d(A,B)=\sqrt{(\az{-3})^2+\lr{4}^2}=\sqrt{9+16}=\sqrt{25}=5\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O quadrado de um número negativo é <b>positivo</b>: \((-3)^2=9\) e não \(-9\). Use sempre parênteses.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-dist" data-title="Exercício aleatório: distância entre dois pontos" data-sec="Distância entre dois pontos" data-w="exdist">
+<div class="wrap">
+  <h2>Exercício aleatório: distância entre dois pontos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Calcule primeiro as duas diferenças e só depois os quadrados.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: PONTO MÉDIO -->
+<section class="slide secao" data-id="sec-medio" data-title="Ponto médio" data-sec="Ponto médio">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 6</p>
+      <h1>Ponto médio</h1>
+      <p class="lead">O ponto que fica exatamente a meio de dois pontos dados.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="medio-ideia" data-title="Ponto médio de um segmento de reta" data-sec="Ponto médio">
+<div class="wrap">
+  <h2>Ponto médio de um segmento de reta</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Segmento de reta</span>
+<p>O <b>segmento de reta</b> \([AB]\) é a parte da reta que está entre os pontos \(A\) e \(B\), incluindo os dois pontos.</p>
+</div>
+<div class="box teo step"><span class="k">Ponto médio</span>
+<p>O <b>ponto médio</b> \(M\) do segmento \([AB]\) obtém-se com a <b>média</b> das abcissas e a <b>média</b> das ordenadas:</p>
+\[M\left(\az{\frac{a_1+b_1}{2}},\,\lr{\frac{a_2+b_2}{2}}\right)\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(A(\az{-2},\lr{-3})\) e \(B(\az{4},\lr{5})\):</p>
+<div class="step">\[M\left(\az{\frac{-2+4}{2}},\,\lr{\frac{-3+5}{2}}\right)=(\az{1},\lr{1})\]</div>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Na distância <b>subtraímos</b> as coordenadas. No ponto médio <b>somamos</b> e dividimos por \(2\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="medio" style="--plw:56vh" role="img" aria-label="O segmento AB e o seu ponto médio M"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="medio-inverso" data-title="Exemplo: descobrir um extremo do segmento" data-sec="Ponto médio">
+<div class="wrap">
+  <h2>Exemplo: descobrir um extremo do segmento</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O ponto \(M(3,-1)\) é o ponto médio do segmento \([AB]\). Sabendo que \(A(-1,2)\), determine as coordenadas de \(B\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever as equações</span>
+<p>Seja \(B(x,y)\). As coordenadas do ponto médio são</p>
+\[\frac{-1+x}{2}=3\qquad\text{e}\qquad\frac{2+y}{2}=-1\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: resolver cada equação</span>
+<p class="step">\(-1+x=6\iff x=7\)</p>
+<p class="step">\(2+y=-2\iff y=-4\)</p>
+<p class="step">Logo \(B(7,-4)\).</p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>O ponto médio de \(A(-1,2)\) e \(B(7,-4)\) é</p>
+\[\left(\frac{-1+7}{2},\,\frac{2+(-4)}{2}\right)=(3,-1)\]
+<p>como queríamos.</p>
+</div>
+<div class="box ideia step"><span class="k">Ideia</span>
+<p>De \(A\) para \(M\) andamos \(4\) para a direita e \(3\) para baixo. De \(M\) para \(B\) andamos o mesmo: \((3+4,\,-1-3)=(7,-4)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-medio" data-title="Exercício aleatório: ponto médio" data-sec="Ponto médio" data-w="exmedio">
+<div class="wrap">
+  <h2>Exercício aleatório: ponto médio</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="enun" data-out="enun" style="min-height:4em"></div>
+      <div class="resp" data-out="campos"></div>
+      <div class="ctrl"><button class="btn primary" data-act="ver">Verificar</button><button class="btn" data-act="sol">Ver resolução</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+      <div class="fb" data-out="fb"></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Some as abcissas e divida por \(2\).</li>
+<li>Some as ordenadas e divida por \(2\).</li>
+</ol>
+</div>
+<div class="box ideia"><span class="k">Atenção</span>
+<p>Cuidado com os sinais: \(\dfrac{-5+3}{2}=\dfrac{-2}{2}=-1\).</p>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: EQUAÇÃO REDUZIDA DA RETA -->
+<section class="slide secao" data-id="sec-reta" data-title="Equação reduzida da reta" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 6</p>
+      <h1>Equação reduzida da reta</h1>
+      <p class="lead">Uma reta fica descrita por dois números: um diz quanto inclina e o outro diz onde corta o eixo vertical.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-ideia" data-title="Uma reta descrita por uma equação" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Uma reta descrita por uma equação</h2>
+<div class="cols mid">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>
+<p>Um ginásio cobra \(20\) € de inscrição e \(15\) € por mês. Ao fim de \(\az{x}\) meses, o total pago é \(\lr{y}=15\az{x}+20\).</p>
+</div>
+<div class="box ex step"><span class="k">Alguns pontos</span>
+<table class="tab"><tr><th class="hz">Meses \(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th class="hl">Total \(y\) (€)</th><td>20</td><td>35</td><td>50</td><td>65</td><td>80</td></tr></table>
+</div>
+<div class="box nota step"><span class="k">O que se observa</span>
+<ul>
+<li>Os pontos estão todos sobre a mesma <b>reta</b>.</li>
+<li>Por cada mês a mais, o total sobe sempre \(\vd{15}\) €.</li>
+<li>A reta corta o eixo vertical em \(\rx{20}\), o valor inicial.</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 340" data-fig="ginasio" style="--grh:52vh" role="img" aria-label="Gráfico do total pago em função do número de meses"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-def" data-title="Equação reduzida da reta" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Equação reduzida da reta</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A <b>equação reduzida</b> de uma reta não vertical é</p>
+\[y=\vd{m}x+\rx{b}\]
+<ul>
+<li>\(\vd{m}\) é o <b class="c-vd">declive</b>: quanto varia \(y\) quando \(x\) aumenta \(1\) unidade;</li>
+<li>\(\rx{b}\) é a <b class="c-rx">ordenada na origem</b>: a reta corta o eixo \(Oy\) no ponto \((0,\rx{b})\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\(y=\vd{2}x\rx{-1}\): declive \(\vd{2}\) e ordenada na origem \(\rx{-1}\).</li>
+<li>\(y=\rx{4}\vd{-3}x\): declive \(\vd{-3}\) e ordenada na origem \(\rx{4}\).</li>
+<li>\(y=x\): declive \(\vd{1}\) e ordenada na origem \(\rx{0}\).</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Sinal do declive</span>
+<ul>
+<li>\(\vd{m}\gt 0\): a reta <b>sobe</b> da esquerda para a direita.</li>
+<li>\(\vd{m}\lt 0\): a reta <b>desce</b> da esquerda para a direita.</li>
+<li>\(\vd{m}=0\): a reta é <b>horizontal</b>.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O declive é o número que <b>multiplica</b> o \(x\), mesmo que não apareça em primeiro lugar. Em \(y=4-3x\), o declive é \(-3\).</p>
+</div>
+<div class="box prop step"><span class="k">Pertencer a uma reta</span>
+<p>Um ponto pertence à reta quando as suas coordenadas <b>verificam a equação</b>. Por exemplo, \((2,3)\) pertence a \(y=2x-1\), porque \(2\cdot2-1=3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-explorar" data-title="Explorar: declive e ordenada na origem" data-sec="Equação reduzida da reta" data-w="retamb">
+<div class="wrap">
+  <h2>Explorar: declive e ordenada na origem</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:56vh" role="img" aria-label="Reta que muda com o declive e a ordenada na origem"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4.6em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>O cursor \(\vd{m}\) muda a inclinação da reta. O cursor \(\rx{b}\) faz a reta subir ou descer sem mudar a inclinação.</p>
+</div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Fixe \(\rx{b}\) e mude \(\vd{m}\). Que ponto fica sempre no mesmo lugar?</li>
+<li>Fixe \(\vd{m}\) e mude \(\rx{b}\). O que têm em comum todas as retas obtidas?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="declive" data-title="Declive da reta que passa em dois pontos" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Declive da reta que passa em dois pontos</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Fórmula do declive</span>
+<p>Se uma reta não vertical passa em \(A(\az{a_1},\lr{a_2})\) e \(B(\az{b_1},\lr{b_2})\), o seu declive é</p>
+\[\vd{m}=\frac{\lr{\Delta y}}{\az{\Delta x}}=\frac{\lr{b_2-a_2}}{\az{b_1-a_1}}\]
+</div>
+<div class="box nota step"><span class="k">Notação</span>
+<p>\(\Delta x\) lê-se «delta \(x\)» e significa a <b>variação</b> de \(x\): o valor final menos o valor inicial.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(A(\az{1},\lr{1})\) e \(B(\az{3},\lr{5})\):</p>
+<div class="step">\[\vd{m}=\frac{\lr{5-1}}{\az{3-1}}=\frac{\lr{4}}{\az{2}}=2\]</div>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>No numerador ficam as <b>ordenadas</b>. No denominador, as abcissas subtraem-se pela <b>mesma ordem</b>.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="declive" style="--plw:56vh" role="img" aria-label="A reta que passa em A(1,1) e B(3,5), com as variações de x e de y"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-2pontos" data-title="Exemplo: equação da reta que passa em dois pontos" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Exemplo: equação da reta que passa em dois pontos</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a equação reduzida da reta que passa nos pontos \(A(-1,7)\) e \(B(3,-5)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: calcular o declive</span>
+\[\vd{m}=\frac{-5-7}{3-(-1)}=\frac{-12}{4}=\vd{-3}\]
+<p>A equação tem a forma \(y=\vd{-3}x+\rx{b}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: calcular a ordenada na origem</span>
+<p>Substituímos \(x\) e \(y\) pelas coordenadas de um dos pontos. Com \(A(-1,7)\):</p>
+<p class="step">\(7=-3\cdot(-1)+\rx{b}\)</p>
+<p class="step">\(7=3+\rx{b}\iff\rx{b}=4\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>A equação reduzida da reta é</p>
+\[y=\vd{-3}x+\rx{4}\]
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>Usamos o outro ponto, \(B(3,-5)\):</p>
+\[-3\cdot3+4=-9+4=-5\]
+<p>O ponto \(B\) também verifica a equação.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-reta" data-title="Exercício aleatório: equação reduzida da reta" data-sec="Equação reduzida da reta" data-w="exreta">
+<div class="wrap">
+  <h2>Exercício aleatório: equação reduzida da reta</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Primeiro o declive, depois a ordenada na origem.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="horiz-vert" data-title="Retas horizontais e retas verticais" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Retas horizontais e retas verticais</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Reta horizontal</span>
+<p>Todos os pontos têm a mesma <b>ordenada</b>. O declive é \(0\) e a equação é</p>
+\[y=b\]
+</div>
+<div class="box def step"><span class="k">Reta vertical</span>
+<p>Todos os pontos têm a mesma <b>abcissa</b>. A equação é</p>
+\[x=a\]
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Uma reta vertical <b>não tem declive</b> nem equação reduzida: na fórmula do declive aparecia uma divisão por \(0\), que não existe.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="hv" style="--plw:50vh" role="img" aria-label="A reta horizontal y=3 e a reta vertical x=-2"></svg>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>A reta que passa em \((-2,1)\) e \((-2,4)\) é vertical: \(x=-2\). A que passa em \((1,3)\) e \((4,3)\) é horizontal: \(y=3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="paralelas" data-title="Retas paralelas" data-sec="Equação reduzida da reta">
+<div class="wrap">
+  <h2>Retas paralelas</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Propriedade</span>
+<p>Duas retas não verticais são <b>paralelas</b> quando têm o <b>mesmo declive</b>.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine a equação reduzida da reta \(s\), paralela à reta \(r\) de equação \(y=2x-1\), que passa no ponto \(P(-1,2)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(s\) é paralela a \(r\), logo tem declive \(\vd{2}\): \(\;y=\vd{2}x+\rx{b}\).</p>
+<p class="step">\(P(-1,2)\) pertence a \(s\): \(\;2=2\cdot(-1)+\rx{b}\iff\rx{b}=4\).</p>
+<p class="step">A equação da reta \(s\) é \(y=2x+4\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="paral" style="--plw:56vh" role="img" aria-label="As retas paralelas r e s"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-reta" data-title="Perguntas rápidas: equação reduzida da reta" data-sec="Equação reduzida da reta" data-w="mcq" data-set="reta">
+<div class="wrap">
+  <h2>Perguntas rápidas: equação reduzida da reta</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a abcissa de um ponto?</div></div><div class="fc-b"><div>A primeira coordenada. Lê-se no eixo horizontal, \(Ox\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a ordenada de um ponto?</div></div><div class="fc-b"><div>A segunda coordenada. Lê-se no eixo vertical, \(Oy\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em que quadrante está \((-3,5)\)?</div></div><div class="fc-b"><div>No 2.º quadrante: abcissa negativa e ordenada positiva.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que coordenada é \(0\) nos pontos do eixo \(Ox\)?</div></div><div class="fc-b"><div>A ordenada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula a distância entre \(A\) e \(B\)?</div></div><div class="fc-b"><div>\(\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que teorema justifica a fórmula da distância?</div></div><div class="fc-b"><div>O teorema de Pitágoras.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o ponto médio?</div></div><div class="fc-b"><div>Com a média das abcissas e a média das ordenadas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Na equação \(y=mx+b\), o que é \(m\)?</div></div><div class="fc-b"><div>O declive: quanto varia \(y\) quando \(x\) aumenta \(1\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Na equação \(y=mx+b\), o que é \(b\)?</div></div><div class="fc-b"><div>A ordenada na origem: a reta passa em \((0,b)\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o declive com dois pontos?</div></div><div class="fc-b"><div>\(m=\dfrac{b_2-a_2}{b_1-a_1}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que equação tem uma reta vertical?</div></div><div class="fc-b"><div>\(x=a\). Não tem declive.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que duas retas não verticais são paralelas?</div></div><div class="fc-b"><div>Quando têm o mesmo declive.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Pontos</h3><div class="small">\(P(\az{a},\lr{b})\): primeiro a abcissa, depois a ordenada. No eixo \(Ox\) a ordenada é \(0\); no eixo \(Oy\) a abcissa é \(0\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Distância</h3><div class="small">\[d(A,B)=\sqrt{(b_1-a_1)^2+(b_2-a_2)^2}\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Ponto médio</h3><div class="small">\[M\left(\frac{a_1+b_1}{2},\frac{a_2+b_2}{2}\right)\]</div></div>
+<div class="card" style="--c:var(--green)"><h3>Equação reduzida</h3><div class="small">\(y=\vd{m}x+\rx{b}\), com \(\vd{m}\) o declive e \(\rx{b}\) a ordenada na origem.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Declive</h3><div class="small">\[m=\frac{b_2-a_2}{b_1-a_1}\] Retas paralelas têm o mesmo declive.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Casos especiais</h3><div class="small">Horizontal: \(y=b\) (declive \(0\)). Vertical: \(x=a\) (sem declive).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Distância e ponto médio</span>
+<p>Considere os pontos \(A(-4,3)\) e \(B(2,-5)\).</p>
+<ol class="al">
+<li>Calcule \(d(A,B)\).</li>
+<li>Determine o ponto médio do segmento \([AB]\).</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">2. Equação de uma reta</span>
+<p>Determine a equação reduzida da reta que passa em:</p>
+<ol class="al">
+<li>\(A(7,-3)\) e \(B(9,1)\)</li>
+<li>\(C(1,2)\) e \(D(-4,2)\)</li>
+<li>\(E(-2,5)\) e \(F(4,2)\)</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">3. Paralela</span>
+<p>Determine a equação da reta paralela a \(y=-3x+1\) que passa no ponto \(P(2,-1)\).</p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \(d(A,B)=\sqrt{6^2+(-8)^2}=\sqrt{100}=10\); b) \(M(-1,-1)\)</li>
+<li>a) \(y=2x-17\); b) \(y=2\); c) \(y=-\frac12x+4\)</li>
+<li>\(y=-3x+5\)</li>
+</ol>
+</div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span>
+<p><a data-go="aleatorio-dist" href="#aleatorio-dist">Distância</a>, <a data-go="treino-medio" href="#treino-medio">ponto médio</a> e <a data-go="aleatorio-reta" href="#aleatorio-reta">equação da reta</a> geram sempre exemplos novos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">4. Triângulo</span>
+<p>Os vértices de um triângulo são \(A(1,1)\), \(B(5,1)\) e \(C(3,6)\). Calcule o comprimento dos três lados. O triângulo é isósceles (tem dois lados iguais)?</p>
+</div>
+<div class="box erro"><span class="k">5. Extremo de um segmento</span>
+<p>\(M(2,-3)\) é o ponto médio de \([AB]\) e \(A(6,1)\). Determine \(B\).</p>
+</div>
+<div class="box erro"><span class="k">6. Pertence ou não?</span>
+<p>Verifique se os pontos \(P(4,1)\) e \(Q(-2,9)\) pertencem à reta \(y=-\frac32x+7\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">7. Interseção com os eixos</span>
+<p>Determine os pontos em que a reta \(y=2x-6\) corta os eixos coordenados.</p>
+</div>
+<div class="box erro"><span class="k">8. Contexto</span>
+<p>Uma empresa de aluguer de automóveis cobra uma taxa fixa e um valor por quilómetro. Uma viagem de \(100\) km custou \(45\) € e outra de \(250\) km custou \(75\) €.</p>
+<ol class="al">
+<li>Escreva a equação que dá o custo \(y\) em função dos quilómetros \(x\).</li>
+<li>Qual é a taxa fixa? E o preço por quilómetro?</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="4">
+<li>\(d(A,B)=4\), \(\;d(A,C)=\sqrt{2^2+5^2}=\sqrt{29}\;\) e \(\;d(B,C)=\sqrt{(-2)^2+5^2}=\sqrt{29}\). É isósceles, porque \(d(A,C)=d(B,C)\).</li>
+<li>\(\frac{6+x}{2}=2\iff x=-2\;\) e \(\;\frac{1+y}{2}=-3\iff y=-7\). Logo \(B(-2,-7)\).</li>
+<li>\(P\) pertence: \(-\frac32\cdot4+7=1\). \(Q\) não pertence: \(-\frac32\cdot(-2)+7=10\neq9\).</li>
+<li>No eixo \(Oy\), \(x=0\): ponto \((0,-6)\). No eixo \(Ox\), \(y=0\): \(2x-6=0\iff x=3\), ponto \((3,0)\).</li>
+<li>a) \(m=\frac{75-45}{250-100}=\frac{30}{150}=0{,}2\;\) e \(\;45=0{,}2\cdot100+b\iff b=25\). A equação é \(y=0{,}2x+25\). b) A taxa fixa é \(25\) € e cada quilómetro custa \(0{,}20\) €.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: uma aplicação das retas e a justificação da fórmula do ponto médio.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-tarifario" data-title="Aplicação: comparar dois tarifários" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: comparar dois tarifários</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O tarifário \(A\) de eletricidade custa \(12\) € fixos por mês mais \(0{,}15\) € por kWh. O tarifário \(B\) custa \(6\) € fixos mais \(0{,}20\) € por kWh. A partir de que consumo compensa o tarifário \(A\)?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever as duas equações</span>
+<p>Com \(x\) o consumo em kWh e \(y\) o custo em euros:</p>
+\[A:\;\az{y=0{,}15x+12}\qquad B:\;\lr{y=0{,}20x+6}\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: ver quando os custos são iguais</span>
+<p class="step">\(0{,}15x+12=0{,}20x+6\)</p>
+<p class="step">\(6=0{,}05x\iff x=120\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>Com \(120\) kWh os dois tarifários custam \(30\) €. Acima de \(120\) kWh compensa o tarifário \(A\), porque o seu declive é menor: o custo cresce mais devagar.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 340" data-fig="tarif" style="--grh:50vh" role="img" aria-label="As duas retas de custo, que se cruzam no ponto (120, 30)"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-medio" data-title="Demonstração: fórmula do ponto médio" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: fórmula do ponto médio</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Justificar que o ponto \(M\left(\frac{a_1+b_1}{2},\frac{a_2+b_2}{2}\right)\) está à mesma distância de \(A\) e de \(B\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: de \(A\) até \(M\)</span>
+<p class="step">Abcissas: \(\dfrac{a_1+b_1}{2}-a_1=\dfrac{a_1+b_1-2a_1}{2}=\az{\dfrac{b_1-a_1}{2}}\)</p>
+<p class="step">Ordenadas: \(\dfrac{a_2+b_2}{2}-a_2=\lr{\dfrac{b_2-a_2}{2}}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: de \(M\) até \(B\)</span>
+<p class="step">Abcissas: \(b_1-\dfrac{a_1+b_1}{2}=\dfrac{2b_1-a_1-b_1}{2}=\az{\dfrac{b_1-a_1}{2}}\)</p>
+<p class="step">Ordenadas: \(b_2-\dfrac{a_2+b_2}{2}=\lr{\dfrac{b_2-a_2}{2}}\)</p>
+</div>
+<div class="box nota step"><span class="k">Conclusão</span>
+<p>Os deslocamentos de \(A\) para \(M\) e de \(M\) para \(B\) são iguais, na horizontal e na vertical. Por isso, \(M\) está no segmento \([AB]\) e \(d(A,M)=d(M,B)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+FIGS.eixos=s=>{const P=Plano(s,[-5,5,-5,5]);P.seg([-5,0],[4.8,0],LX,P.base);P.seg([0,-5],[0,4.8],LY,P.base);P.pt([0,0],'O','var(--ink)',-20,20)};
+FIGS.coord=s=>{const P=Plano(s,[-5,5,-5,5]);P.seg([0,0],[3,0],LX);P.seg([3,0],[3,-2],LY);P.seg([0,-2],[3,-2],'stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 4');P.pt([3,-2],'P(3, −2)','var(--ink)',10,18)};
+FIGS.quad=s=>{const P=Plano(s,[-5,5,-5,5]);[[2.5,2.5,'1.º','(+, +)'],[-2.5,2.5,'2.º','(−, +)'],[-2.5,-2.5,'3.º','(−, −)'],[2.5,-2.5,'4.º','(+, −)']].forEach(([x,y,a,b])=>{T(P.dyn,P.X(x),P.Y(y)-4,a,'',{'text-anchor':'middle',style:'font-size:24px;font-weight:600;fill:var(--teal)'});T(P.dyn,P.X(x),P.Y(y)+22,b,'',{'text-anchor':'middle',style:'font-size:17px;fill:var(--muted)'})});P.pt([4,0],'','var(--blue)');P.pt([0,-3],'','var(--accent)')};
+FIGS.pitag=s=>{const P=PlaneB(s,[-1,4.6,-1,4.6],{noAx:true});P.path([[0,0],[3,0],[3,4]],'fill:var(--teal);fill-opacity:.08;stroke:none',null,true);P.seg([0,0],[3,0],LX);P.seg([3,0],[3,4],LY);P.seg([0,0],[3,4],'stroke:var(--purple);stroke-width:3.2;stroke-linecap:round');P.right([3,0],[-1,0],[0,1]);P.txt([1.5,0],'3','var(--blue)',-4,24);P.txt([3,2],'4','var(--accent)',12,6);P.txt([1.5,2],'h','var(--purple)',-24,-4)};
+FIGS.medio=s=>{const P=Plano(s,[-5,6,-5,6]);P.seg([-2,-3],[4,5],LT);P.pt([-2,-3],'A','var(--ink)',-22,16);P.pt([4,5],'B');const g=gStep(P.dyn);P.pt([1,1],'M(1, 1)','var(--purple)',12,16,g)};
+FIGS.ginasio=s=>{const P=Graf(s,{x:[-.6,5.4],y:[-12,100],ty:20});const g=gStep(P.dyn);P.fn(x=>15*x+20,'var(--teal)',0,5.4,2.4,'',g);[0,1,2,3,4].forEach(k=>P.dot([k,15*k+20],'var(--ink)',5));const h=gStep(P.dyn);P.seg([2,50],[3,50],'stroke:var(--blue);stroke-width:2.4',h);P.seg([3,50],[3,65],'stroke:var(--green);stroke-width:3',h);P.txt([3,57],'+15','var(--green)',8,5,h,'');P.dot([0,20],'var(--purple)',6,h)};
+FIGS.declive=s=>{const P=Plano(s,[-2,6,-2,6]);P.reta(2,-1,LT);P.seg([1,1],[3,1],LX);P.seg([3,1],[3,5],LY);P.txt([2,1],'Δx = 2','var(--blue)',-24,24);P.txt([3,3],'Δy = 4','var(--accent)',10,5);P.pt([1,1],'A','var(--ink)',-20,-6);P.pt([3,5],'B','var(--ink)',-22,-4)};
+FIGS.hv=s=>{const P=Plano(s,[-5,5,-5,5]);P.seg([-6,3],[6,3],'stroke:var(--accent);stroke-width:2.8');P.vert(-2,'stroke:var(--blue);stroke-width:2.8');P.txt([3.4,3],'y = 3','var(--accent)',0,-9);P.txt([-2,-4],'x = −2','var(--blue)',-66,6)};
+FIGS.paral=s=>{const P=Plano(s,[-5,5,-4,6]);P.reta(2,-1,LT);P.txt([2.2,3.4],'r','var(--teal)',10,8);const g=gStep(P.dyn);P.reta(2,4,'stroke:var(--accent);stroke-width:2.8',g);P.txt([.6,5.2],'s','var(--accent)',-36,10,g);P.pt([-1,2],'P','var(--ink)',-22,-4)};
+FIGS.tarif=s=>{const P=Graf(s,{x:[-18,215],y:[-6,54],tx:40,ty:10});P.fn(x=>.15*x+12,'var(--blue)',0,215);P.fn(x=>.2*x+6,'var(--accent)',0,215);P.txt([190,.15*190+12],'A','var(--blue)',4,20);P.txt([190,.2*190+6],'B','var(--accent)',-6,-10);P.ler([120,30]);P.dot([120,30],'var(--ink)',5)};
+
+/* capa: o ponto B desloca-se e o triângulo retângulo acompanha-o */
+W.capa={init(s){const P=Plano($('svg.pl',s),[-5,6,-5,6]),cap=$('[data-out=cap]',s),A=[-2,-3],L=[[4,5],[1,1],[3,-3],[-2,2]];let k=0,B=L[0].slice(),tm=0,st=null;
+  function d(){P.clear();P.seg(A,[B[0],A[1]],LX);P.seg([B[0],A[1]],B,LY);P.seg(A,B,'stroke:var(--purple);stroke-width:3.4;stroke-linecap:round');P.pt(A,'A','var(--ink)',-22,16);P.pt(B,'B')}
+  function leg(){setTeX(cap,H`$A${pcT(A)}$ e $B${pcT(L[k])}$`)}
+  function anda(){const a=L[k],b=L[(k+1)%L.length];st=animate(1100,u=>{const e=ease(u);B=[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e];d()},()=>{k=(k+1)%L.length;leg();tm=setTimeout(anda,2200)})}
+  d();leg();s._enter=()=>{clearTimeout(tm);if(!RM)tm=setTimeout(anda,2000)};s._leave=()=>{clearTimeout(tm);st&&st();k=0;B=L[0].slice();d();leg()}}};
+
+/* arrastar um ponto */
+W.arrasta={init(s){const P=Plano($('svg.pl',s),[-5,5,-5,5]),o=$('[data-out=leit]',s);let p=[3,2];
+  function d(){P.clear();P.seg([p[0],0],p,'stroke:var(--blue);stroke-width:2;stroke-dasharray:5 4');P.seg([0,p[1]],p,'stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4');P.dot([p[0],0],'var(--blue)',4);P.dot([0,p[1]],'var(--accent)',4);P.handle(p);P.txt(p,'P','var(--ink)',12,-12);
+    const[x,y]=p,q=x===0&&y===0?'na origem do referencial':y===0?'sobre o eixo $Ox$':x===0?'sobre o eixo $Oy$':'no '+(x>0?(y>0?'1.º':'4.º'):(y>0?'2.º':'3.º'))+' quadrante';
+    setTeX(o,H`<div class="box def"><span class="k">Posição de P</span><p>$P${pcT(p)}$</p><p>O ponto está ${q}.</p></div>`)}
+  dragPts(P,[{get:()=>p,set:q=>{p=[Math.round(q[0]),Math.round(q[1])]}}],d);d()}};
+
+BANCOS.coord={gen(){const t=rnd(4),x=nz(-9,9),y=nz(-9,9),p=[x,y];
+  if(t===0){const q=x>0?(y>0?0:3):(y>0?1:2);return[H`Em que quadrante está o ponto $P${pT(p)}$?`,q,H`A abcissa é ${x>0?'positiva':'negativa'} e a ordenada é ${y>0?'positiva':'negativa'}.`,['1.º quadrante','2.º quadrante','3.º quadrante','4.º quadrante']]}
+  if(t===1){const h=rnd(2),q=h?[x,0]:[0,y];return[H`Onde está o ponto $P${pT(q)}$?`,h?0:1,h?H`A ordenada é $0$, logo $P$ está sobre o eixo $Ox$.`:H`A abcissa é $0$, logo $P$ está sobre o eixo $Oy$.`,['Sobre o eixo $Ox$','Sobre o eixo $Oy$','No 1.º quadrante','No 3.º quadrante']]}
+  if(t===2){if(Math.abs(x)===Math.abs(y))return BANCOS.coord.gen();const O=shuf([[x,y],[y,x],[-x,y],[x,-y]]),i=O.findIndex(o=>o[0]===x&&o[1]===y);const f=(v,a,b)=>'$'+Math.abs(v)+'$ '+(Math.abs(v)===1?'unidade':'unidades')+' para '+(v>0?a:b);return[H`Partindo da origem, andamos ${f(x,'a direita','a esquerda')} e depois ${f(y,'cima','baixo')}. A que ponto chegamos?`,i,H`A abcissa é $${x}$ e a ordenada é $${y}$: o ponto é $${pT(p)}$.`,O.map(o=>'$'+pT(o)+'$')]}
+  const O=shuf([[x,0],[0,y],[x,y],[y,y+1===0?2:y+1]].filter((o,i,a)=>a.findIndex(b=>b[0]===o[0]&&b[1]===o[1])===i)),i=O.findIndex(o=>o[1]===0);return['Qual destes pontos pertence ao eixo $Ox$?',i,'Os pontos do eixo $Ox$ têm ordenada $0$.',O.map(o=>'$'+pT(o)+'$')]}};
+
+/* distância: etapas do exemplo */
+ETAPAS.dist={init:v=>Plano(v,[-4,6,-4,6]),draw(v,i,P){P.clear();const A=[-2,-3],B=[4,5];
+    if(i>=1)P.seg(A,[4,-3],LX);if(i>=2)P.seg([4,-3],B,LY);if(i>=1){P.txt([1,-3],'6','var(--blue)',-4,22)}if(i>=2){P.txt([4,1],'8','var(--accent)',10,5);P.right([4,-3],[-1,0],[0,1])}
+    P.seg(A,B,'stroke:var(--purple);stroke-width:3.2;stroke-linecap:round'+(i<3?';stroke-dasharray:7 7':''));if(i>=3)P.txt([1,1],'10','var(--purple)',-32,-4);P.pt(A,'A','var(--ink)',-22,4);P.pt(B,'B','var(--ink)',10,-6)},
+  txt:[H`<div class="box ex"><span class="k">Ideia</span><p>Queremos o comprimento do segmento que une $A(\az{-2},\lr{-3})$ a $B(\az{4},\lr{5})$. Vamos construir um triângulo retângulo com lados paralelos aos eixos.</p></div>`,
+    H`<div class="box ex"><span class="k">Cateto horizontal</span><p>É a diferença das abcissas:</p>$$\az{4-(-2)=6}$$</div>`,
+    H`<div class="box ex"><span class="k">Cateto vertical</span><p>É a diferença das ordenadas:</p>$$\lr{5-(-3)=8}$$</div>`,
+    H`<div class="box ex"><span class="k">Hipotenusa</span><p>Pelo teorema de Pitágoras:</p>$$d(A,B)=\sqrt{\az{6}^2+\lr{8}^2}=\sqrt{36+64}=\sqrt{100}=10$$</div>`]};
+W.exdist={init(s){exAleat(s,[['i','Resultado inteiro'],['r','Resultado com raiz']],tp=>{const a=[entre(-6,6),entre(-6,6)];let d;if(tp==='i'){d=pick([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5]]).map(x=>x*pick([1,-1]))}else{d=[nz(-7,7),nz(-7,7)];if(sqrtParts(d[0]**2+d[1]**2)[1]===1)return null}
+  const b=[a[0]+d[0],a[1]+d[1]],n=d[0]**2+d[1]**2;
+  return{en:H`<p>Calcule a distância entre os pontos</p>$$A${pcT(a)}\qquad B${pcT(b)}$$`,
+    h:XS('1. Subtrair as coordenadas',H`$\az{b_1-a_1}=${b[0]}-${ppT(a[0])}=\az{${d[0]}}$<br>$\lr{b_2-a_2}=${b[1]}-${ppT(a[1])}=\lr{${d[1]}}$`)
+     +XS('2. Aplicar a fórmula',H`$$d(A,B)=\sqrt{${cor2(0,d[0])}^2+${cor2(1,d[1])}^2}=\sqrt{${d[0]**2}+${d[1]**2}}$$`)
+     +XS('Resultado',H`$$d(A,B)=${rootT(Q(n))}${sqrtParts(n)[1]===1?'':H`\approx ${dT(Math.sqrt(n),2)}`}$$`,true)}})}};
+W.exmedio={init(s){exResp(s,()=>{const a=[entre(-8,8),entre(-8,8)],b=[entre(-8,8),entre(-8,8)];if(a[0]===b[0]||a[1]===b[1])return null;const m=[Q(a[0]+b[0],2),Q(a[1]+b[1],2)];
+  return{en:H`<p>Determine o ponto médio $M$ do segmento $[AB]$, com $A${pcT(a)}$ e $B${pcT(b)}$.</p>`,campos:[[H`$\az{\text{Abcissa}}$`,qv(m[0])],[H`$\lr{\text{Ordenada}}$`,qv(m[1])]],
+    sol:H`$M\left(\az{\frac{${a[0]}+${ppT(b[0])}}{2}},\,\lr{\frac{${a[1]}+${ppT(b[1])}}{2}}\right)=${pcT(m)}$`}})}};
+W.retamb={init(s){const P=Plano($('svg.pl',s),[-5,5,-5,5]),o=$('[data-out=leit]',s);cursores(s,[['m','$\\vd{m}$',-4,4,.5,1.5],['b','$\\rx{b}$',-4,4,1,-1]],v=>{P.clear();P.reta(v.m,v.b,LT);const x=v.b+v.m>5||v.b+v.m<-5?-1:0;P.seg([x,v.m*x+v.b],[x+1,v.m*x+v.b],LX);P.seg([x+1,v.m*x+v.b],[x+1,v.m*(x+1)+v.b],'stroke:var(--green);stroke-width:3.4;stroke-linecap:round');P.pt([0,v.b],'','var(--purple)');
+    const M=Q(Math.round(v.m*2),2);setTeX(o,H`$y=${v.m===0?'':H`\vd{${co(M)}}x`}${v.b===0?(v.m===0?'0':''):H`\rx{${v.m===0?v.b:sg(v.b)}}`}$<br>A reta ${v.m>0?'sobe':v.m<0?'desce':'é horizontal'}${v.m===0?'':H`: quando $x$ aumenta $1$, $y$ ${v.m>0?'aumenta':'diminui'} $\vd{${qT(qabs(M))}}$`}.`)})}};
+W.exreta={init(s){exAleat(s,[['i','Declive inteiro'],['f','Declive fracionário']],tp=>{const d=tp==='i'?1:pick([2,3]);const n=nz(-4,4);if(d>1&&n%d===0)return null;const m=Q(n,d),b0=entre(-6,6),k1=entre(-3,2),k2=k1+entre(1,3);const x1=k1*d,x2=k2*d,a=[x1,n*k1+b0],b=[x2,n*k2+b0];if(x1===0||x2===0||Math.max(Math.abs(a[1]),Math.abs(b[1]))>14)return null;const[p,q]=Math.random()<.5?[a,b]:[b,a];const mx=qmul(m,Q(p[0]));
+  return{en:H`<p>Determine a equação reduzida da reta que passa em</p>$$A${pcT(p)}\qquad B${pcT(q)}$$`,
+    h:XS('1. Calcular o declive',H`$$\vd{m}=\frac{\lr{${q[1]}-${ppT(p[1])}}}{\az{${q[0]}-${ppT(p[0])}}}=\frac{${q[1]-p[1]}}{${q[0]-p[0]}}${Math.abs(q[0]-p[0])===1&&q[0]>p[0]?H`=\vd{${qT(m)}}`:H`=\vd{${qT(m)}}`}$$`)
+     +XS('2. Substituir as coordenadas de A',H`$y=\vd{${co(m)}}x+\rx{b}$, e $A${pT(p)}$ pertence à reta:<br>$${p[1]}=${ppT(m)}\cdot ${ppT(p[0])}+\rx{b}\iff ${p[1]}=${qT(mx)}+\rx{b}\iff\rx{b}=${b0}$`)
+     +XS('Resultado',H`$$y=${retaT(m,b0)}$$<span class="small">Verificação com $B$: $${ppT(m)}\cdot ${ppT(q[0])}${b0?sg(b0):''}=${q[1]}$</span>`,true)}})}};
+MCQS.reta=[
+  [H`Qual é o declive da reta $y=5-2x$?`,['$5$','$-2$','$2$','$-2x$'],1,H`O declive é o número que multiplica $x$. A ordenada na origem é $5$.`],
+  [H`A reta $y=3x-4$ corta o eixo $Oy$ no ponto…`,['$(0,3)$','$(-4,0)$','$(0,-4)$','$(3,-4)$'],2,H`Com $x=0$ fica $y=-4$.`],
+  [H`Qual destas retas é paralela a $y=\frac12x+3$?`,[H`$y=2x+3$`,H`$y=-\frac12x+3$`,H`$y=3x+\frac12$`,H`$y=\frac12x-7$`],3,H`Têm o mesmo declive, $\frac12$, e ordenadas na origem diferentes.`],
+  [H`A reta que passa em $(4,-1)$ e $(4,6)$ tem equação…`,['$y=4$','$x=4$','$y=4x$','$y=7x-1$'],1,H`Os dois pontos têm a mesma abcissa: a reta é vertical.`],
+  [H`O ponto $(2,k)$ pertence à reta $y=-3x+10$. Então $k$ é igual a…`,['$16$','$-4$','$4$','$6$'],2,H`$k=-3\cdot2+10=4$.`],
+  [H`Uma reta passa em $(0,1)$ e $(2,0)$. O seu declive é…`,[H`$-\frac12$`,H`$\frac12$`,'$-2$','$2$'],0,H`$m=\frac{0-1}{2-0}=-\frac12$. A reta desce.`]];
+
+start();
+</script>
+</body>
+</html>

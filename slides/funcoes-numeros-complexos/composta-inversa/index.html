@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: função afim, função composta, função inversa, funções pares e ímpares. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>2. Função afim, função composta e função inversa · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="2">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 2 · Funções e Números Complexos</p>
+      <h1>Função afim, função composta e função inversa</h1>
+      <p class="lead">Aplicar uma função a seguir a outra, voltar atrás com a função inversa e reconhecer simetrias num gráfico.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-afim"><span><b>Função afim</b><span class="small muted">Zero, sinal e monotonia de \(f(x)=mx+b\).</span></span></li>
+      <li data-go="sec-comp"><span><b>Função composta</b><span class="small muted">Definição, expressão e domínio.</span></span></li>
+      <li data-go="sec-inv"><span><b>Função inversa</b><span class="small muted">Condição de existência, expressão analítica e gráfico.</span></span></li>
+      <li data-go="sec-par"><span><b>Funções pares e funções ímpares</b><span class="small muted">Definição e estudo da paridade.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Descontos seguidos e conversões.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../funcoes/index.html#sec-dom">Domínio de uma função</a>, <a href="../funcoes/index.html#sec-inj">funções injetivas e bijetivas</a>, <a href="../funcoes/index.html#sec-zer">zeros e sinal</a> e <a href="../funcoes/index.html#sec-mon">monotonia</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.1: FUNÇÃO AFIM -->
+<section class="slide secao" data-id="sec-afim" data-title="Função afim" data-sec="Função afim">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.1</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 1 de 6</p>
+      <h1>Função afim</h1>
+      <p class="lead">A função mais simples: o gráfico é uma reta.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="funcao-afim" data-title="Função afim: monotonia, zero e sinal" data-sec="Função afim">
+<div class="wrap">
+  <h2>Função afim: monotonia, zero e sinal</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função afim</span>
+<p>\(f(x)=\vd mx+\rx b\), com \(\vd m,\rx b\in\R\). O gráfico é uma <a href="../../geometria-trigonometria/pontos-retas/index.html#sec-reta">reta de declive \(m\)</a>.</p>
+<ul>
+<li>\(\vd m\gt 0\): crescente. \(\;\vd m\lt 0\): decrescente.</li>
+<li>\(\vd m=0\): constante.</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Zero</span>
+<p>Se \(\vd m\ne0\), tem um único zero:</p>
+\[\vd mx+\rx b=0\iff x=-\frac{\rx b}{\vd m}\]
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine o zero e o sinal de \(f(x)=6-2x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(6-2x=0\iff x=3\)</p>
+<p class="step">\(m=-2\lt 0\): a função é decrescente.</p>
+<p class="step">É positiva em \(]-\infty,3[\) e negativa em \(]3,+\infty[\).</p>
+</div>
+<div class="box ideia step"><span class="k">Porquê</span>
+<p>Uma função decrescente é positiva <b>antes</b> do zero e negativa <b>depois</b>. Numa função crescente é ao contrário.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-afim" data-title="Exercício aleatório: função afim" data-sec="Função afim" data-w="exafim">
+<div class="wrap">
+  <h2>Exercício aleatório: função afim</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O sinal do declive diz se a função cresce ou decresce.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.2: FUNÇÃO COMPOSTA -->
+<section class="slide secao" data-id="sec-comp" data-title="Função composta" data-sec="Função composta">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.2</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 2 de 6</p>
+      <h1>Função composta</h1>
+      <p class="lead">O resultado de uma função passa a ser o objeto da outra.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="composta" data-title="Função composta" data-sec="Função composta">
+<div class="wrap">
+  <h2>Função composta</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>Uma loja faz \(20\%\) de desconto e, no fim, soma \(5\) € de portes. Para um preço \(x\), o desconto dá \(g(x)=0{,}8x\). Os portes dão \(f(x)=x+5\).</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>A <b>função composta</b> \(f\circ g\) (lê-se «\(f\) após \(g\)») é</p>
+\[(f\circ g)(x)=f\big(g(x)\big)\]
+<p>Aplica-se <b>primeiro</b> \(\az g\) e <b>depois</b> \(\lr f\).</p>
+</div>
+<div class="box ex step"><span class="k">Na loja</span>
+<p class="step">\((f\circ g)(x)=f(0{,}8x)=0{,}8x+5\): primeiro o desconto, depois os portes.</p>
+<p class="step">\((g\circ f)(x)=g(x+5)=0{,}8(x+5)=0{,}8x+4\): o desconto também nos portes.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 250" data-fig="maq" style="--grh:34vh" role="img" aria-label="Duas máquinas em sequência: primeiro g, depois f"></svg>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>A ordem conta: em geral, \(f\circ g\ne g\circ f\).</li>
+<li>\(f\circ g\) não é o produto \(f\cdot g\).</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Domínio</span>
+\[D_{f\circ g}=\{x\in D_g:\;g(x)\in D_f\}\]
+<p>É preciso poder aplicar \(g\) a \(x\) <b>e</b> poder aplicar \(f\) ao resultado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="composta-exemplo" data-title="Exemplo: composta de duas funções" data-sec="Função composta">
+<div class="wrap">
+  <h2>Exemplo: composta de duas funções</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere \(f(x)=\sqrt{x}\) e \(g(x)=2x-6\). Determine \((f\circ g)(5)\) e as expressões e os domínios de \(f\circ g\) e de \(g\circ f\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: valor em 5</span>
+<p class="step">\(g(5)=2\cdot5-6=4\)</p>
+<p class="step">\((f\circ g)(5)=f(4)=\sqrt4=2\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: \(f\circ g\)</span>
+<p>No lugar do \(x\) de \(f\) escreve-se \(g(x)\):</p>
+<p class="step">\((f\circ g)(x)=f(2x-6)=\sqrt{2x-6}\)</p>
+<p class="step">\(D_{f\circ g}=\{x\in\R:\;2x-6\ge0\}=[3,+\infty[\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: \(g\circ f\)</span>
+<p>No lugar do \(x\) de \(g\) escreve-se \(f(x)\):</p>
+<p class="step">\((g\circ f)(x)=g(\sqrt x)=2\sqrt x-6\)</p>
+<p class="step">\(D_{g\circ f}=\{x\ge0:\;\sqrt x\in\R\}=[0,+\infty[\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>As duas compostas têm expressões e domínios diferentes.</p>
+</div>
+<div class="box nota step"><span class="k">Ao contrário</span>
+<p>\(h(x)=(3x+1)^2\) é a composta \(f\circ g\) com \(g(x)=3x+1\) (o que se faz primeiro) e \(f(x)=x^2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-comp" data-title="Exercício aleatório: função composta" data-sec="Função composta" data-w="excomp">
+<div class="wrap">
+  <h2>Exercício aleatório: função composta</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pela função de dentro.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.3: FUNÇÃO INVERSA -->
+<section class="slide secao" data-id="sec-inv" data-title="Função inversa" data-sec="Função inversa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.3</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 3 de 6</p>
+      <h1>Função inversa</h1>
+      <p class="lead">Se cada imagem vem de um só objeto, é possível voltar atrás.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa" data-title="Função inversa" data-sec="Função inversa">
+<div class="wrap">
+  <h2>Função inversa</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Se \(f:A\to B\) é <b>bijetiva</b>, a <b>função inversa</b> \(f^{-1}:B\to A\) faz o caminho contrário:</p>
+\[f^{-1}(\lr y)=\az x\iff f(\az x)=\lr y\]
+</div>
+<div class="box prop step"><span class="k">Consequências</span>
+<ul>
+<li>\(D_{f^{-1}}=CD_f\;\) e \(\;CD_{f^{-1}}=D_f\)</li>
+<li>\(f^{-1}\big(f(x)\big)=x\)</li>
+<li>Os gráficos de \(f\) e de \(f^{-1}\) são simétricos em relação à reta \(y=x\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>\(f^{-1}(x)\) <b>não</b> é \(\dfrac1{f(x)}\). O \(-1\) não é um expoente: indica a função inversa.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 400 400" data-fig="ginv" style="--grh:54vh" role="img" aria-label="Gráfico de uma função, da inversa e da reta y = x"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-exemplo" data-title="Exemplo: expressão da função inversa" data-sec="Função inversa">
+<div class="wrap">
+  <h2>Exemplo: expressão da função inversa</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a função inversa de \(f(x)=\dfrac{2x+1}{x-3}\), com domínio \(\R\setminus\{3\}\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box nota step"><span class="k">Passos</span>
+<ol>
+<li>Escrever \(y=f(x)\).</li>
+<li>Resolver a equação em ordem a \(x\).</li>
+<li>Trocar \(x\) com \(y\).</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">Passo 1 e 2: isolar \(x\)</span>
+<p class="step">\(y=\dfrac{2x+1}{x-3}\iff y(x-3)=2x+1\)</p>
+<p class="step">\(xy-3y=2x+1\iff xy-2x=3y+1\)</p>
+<p class="step">\(x(y-2)=3y+1\iff x=\dfrac{3y+1}{y-2}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: escrever a inversa</span>
+<p class="step">\(f^{-1}(x)=\dfrac{3x+1}{x-2}\), com domínio \(\R\setminus\{2\}\).</p>
+</div>
+<div class="box ex step"><span class="k">Verificação</span>
+<p class="step">\(f(4)=\dfrac{9}{1}=9\;\) e \(\;f^{-1}(9)=\dfrac{28}7=4\).</p>
+</div>
+<div class="box nota step"><span class="k">Contradomínio de \(f\)</span>
+<p>\(CD_f=D_{f^{-1}}=\R\setminus\{2\}\). A função inversa é uma maneira de descobrir o contradomínio.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="inversa-explorar" data-title="Explorar: a função e a sua inversa" data-sec="Função inversa" data-w="invexp">
+<div class="wrap">
+  <h2>Explorar: a função e a sua inversa</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 400 400" style="--grh:56vh" role="img" aria-label="Gráfico da função, da inversa e dos pontos correspondentes"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha uma função e mova o ponto. Ao ponto \((\az a,\lr b)\) do gráfico de \(f\) corresponde o ponto \((\lr b,\az a)\) do gráfico de \(f^{-1}\).</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Restringir o domínio</span>
+<p>\(x^2\) não é injetiva em \(\R\). Em \([0,+\infty[\) já é, e a inversa é \(\sqrt x\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-inv" data-title="Exercício aleatório: função inversa" data-sec="Função inversa" data-w="exinv">
+<div class="wrap">
+  <h2>Exercício aleatório: função inversa</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Isole \(x\) e troque as letras no fim.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.4: FUNÇÕES PARES E FUNÇÕES ÍMPARES -->
+<section class="slide secao" data-id="sec-par" data-title="Funções pares e funções ímpares" data-sec="Funções pares e funções ímpares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.4</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 4 de 6</p>
+      <h1>Funções pares e funções ímpares</h1>
+      <p class="lead">Simetrias do gráfico que se reconhecem na expressão.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="paridade" data-title="Funções pares e ímpares" data-sec="Funções pares e funções ímpares">
+<div class="wrap">
+  <h2>Funções pares e ímpares</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Função par</span>
+<p>\(f(-x)=f(x)\) para todo o \(x\in D_f\). O gráfico é simétrico em relação ao <b>eixo \(Oy\)</b>.</p>
+</div>
+<div class="box def step"><span class="k">Função ímpar</span>
+<p>\(f(-x)=-f(x)\) para todo o \(x\in D_f\). O gráfico é simétrico em relação à <b>origem</b>.</p>
+</div>
+<div class="box nota step"><span class="k">Condição</span>
+<p>O domínio tem de ser simétrico: se \(x\) pertence ao domínio, \(-x\) também tem de pertencer.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>«Não é par» não quer dizer «é ímpar». Muitas funções não são nem uma coisa nem outra, como \(f(x)=x^2+x\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 230" data-fig="gpar" style="--grh:30vh" role="img" aria-label="Gráfico de uma função par e de uma função ímpar"></svg>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Estude a paridade de \(f(x)=x^4-3x^2\) e de \(g(x)=x^3-x\).</p>
+<p class="step">\(f(-x)=(-x)^4-3(-x)^2=x^4-3x^2=f(x)\): é <b>par</b>.</p>
+<p class="step">\(g(-x)=(-x)^3-(-x)=-x^3+x=-g(x):\) é <b>ímpar</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-par" data-title="Exercício aleatório: paridade" data-sec="Funções pares e funções ímpares" data-w="expar">
+<div class="wrap">
+  <h2>Exercício aleatório: paridade</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Calcule \(f(-x)\) e compare com \(f(x)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-comp" data-title="Perguntas rápidas: composta, inversa e paridade" data-sec="Funções pares e funções ímpares" data-w="mcq" data-set="cp">
+<div class="wrap">
+  <h2>Perguntas rápidas: composta, inversa e paridade</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.5</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(f(x)=mx+b\) é decrescente?</div></div><div class="fc-b"><div>Quando \(m\lt 0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o zero de \(f(x)=mx+b\), com \(m\ne0\)?</div></div><div class="fc-b"><div>\(-\dfrac bm\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que significa \((f\circ g)(x)\)?</div></div><div class="fc-b"><div>\(f(g(x))\): primeiro \(g\) e depois \(f\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f\circ g\) e \(g\circ f\) são iguais?</div></div><div class="fc-b"><div>Em geral, não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o domínio de \(f\circ g\)?</div></div><div class="fc-b"><div>\(\{x\in D_g:\ g(x)\in D_f\}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que funções têm inversa?</div></div><div class="fc-b"><div>As bijetivas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o domínio de \(f^{-1}\)?</div></div><div class="fc-b"><div>O contradomínio de \(f\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(f(2)=7\), quanto é \(f^{-1}(7)\)?</div></div><div class="fc-b"><div>\(2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se relacionam os gráficos de \(f\) e de \(f^{-1}\)?</div></div><div class="fc-b"><div>São simétricos em relação à reta \(y=x\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(f^{-1}(x)\) é igual a \(\frac1{f(x)}\)?</div></div><div class="fc-b"><div>Não.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função par?</div></div><div class="fc-b"><div>\(f(-x)=f(x)\). Simetria em relação a \(Oy\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função ímpar?</div></div><div class="fc-b"><div>\(f(-x)=-f(x)\). Simetria em relação à origem.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Função afim</h3><div class="small">\(f(x)=mx+b\): crescente se \(m\gt 0\), decrescente se \(m\lt 0\). Zero: \(-\frac bm\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Composta</h3><div class="small">\((f\circ g)(x)=f(g(x))\): primeiro \(g\), depois \(f\). A ordem conta.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Domínio da composta</h3><div class="small">\(D_{f\circ g}=\{x\in D_g:\ g(x)\in D_f\}\)</div></div>
+<div class="card" style="--c:var(--green)"><h3>Inversa</h3><div class="small">\(f^{-1}(y)=x\iff f(x)=y\). Isolar \(x\) e trocar as letras.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Gráfico da inversa</h3><div class="small">Simétrico em relação à reta \(y=x\). O domínio e o contradomínio trocam.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Paridade</h3><div class="small">Par: \(f(-x)=f(x)\). Ímpar: \(f(-x)=-f(x)\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Zero e sinal</span>
+<p>Determine o zero e o sinal de \(f(x)=3x+12\).</p>
+</div>
+<div class="box erro"><span class="k">2. Composta</span>
+<p>Com \(f(x)=x^2+1\) e \(g(x)=3x-2\), determine \((f\circ g)(1)\), \((f\circ g)(x)\) e \((g\circ f)(x)\).</p>
+</div>
+<div class="box erro"><span class="k">3. Inversa</span>
+<p>Determine a função inversa de \(f(x)=5x-4\) e de \(g(x)=\frac{x+2}{x-1}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Paridade</span>
+<p>Estude a paridade de \(f(x)=\frac{x}{x^2+1}\) e de \(g(x)=x^2-6\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>Zero: \(-4\). Positiva em \(]-4,+\infty[\) e negativa em \(]-\infty,-4[\).</li>
+<li>\(g(1)=1\) e \(f(1)=2\); \(\;(3x-2)^2+1=9x^2-12x+5\); \(\;3(x^2+1)-2=3x^2+1\)</li>
+<li>\(f^{-1}(x)=\frac{x+4}5\); \(\;g^{-1}(x)=\frac{x+2}{x-1}\) (é a própria função)</li>
+<li>\(f(-x)=\frac{-x}{x^2+1}=-f(x)\): ímpar. \(g(-x)=g(x)\): par.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Domínio da composta</span>
+<p>Com \(f(x)=\frac1x\) e \(g(x)=x-4\), determine as expressões e os domínios de \(f\circ g\) e de \(g\circ f\).</p>
+</div>
+<div class="box erro"><span class="k">6. Descobrir as funções</span>
+<p>Escreva \(h(x)=\sqrt{x^2+9}\) como composta de duas funções.</p>
+</div>
+<div class="box erro"><span class="k">7. Inversa com domínio</span>
+<p>Determine a inversa de \(f:[0,+\infty[\,\to[-1,+\infty[\), com \(f(x)=x^2-1\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Graus Celsius e Fahrenheit</span>
+<p>A função \(F(c)=1{,}8c+32\) converte graus Celsius em Fahrenheit. Determine a função inversa e o seu significado.</p>
+</div>
+<div class="box erro"><span class="k">9. Função limitada</span>
+<p>Mostre que \(f(x)=\frac{1}{x^2+1}\) é limitada.</p>
+</div>
+<div class="box erro"><span class="k">10. Descobrir \(a\)</span>
+<p>Determine \(a\) de forma que \(f(x)=x^3+ax^2-x\) seja ímpar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\((f\circ g)(x)=\frac1{x-4}\), domínio \(\R\setminus\{4\}\). \(\;(g\circ f)(x)=\frac1x-4\), domínio \(\R\setminus\{0\}\).</li>
+<li>\(h=f\circ g\), com \(g(x)=x^2+9\) e \(f(x)=\sqrt x\).</li>
+<li>\(y=x^2-1\iff x=\sqrt{y+1}\), porque \(x\ge0\). \(\;f^{-1}(x)=\sqrt{x+1}\), com domínio \([-1,+\infty[\).</li>
+<li>\(F^{-1}(x)=\frac{x-32}{1{,}8}\): converte graus Fahrenheit em Celsius.</li>
+<li>\(x^2+1\ge1\), logo \(0\lt \frac1{x^2+1}\le1\).</li>
+<li>\(f(-x)=-x^3+ax^2+x\) e \(-f(x)=-x^3-ax^2+x\). São iguais para todo o \(x\) só se \(a=0\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.6</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: descontos em sequência e o câmbio de moedas, com compostas e inversas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-descontos" data-title="Aplicação: dois descontos seguidos" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: dois descontos seguidos</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Um casaco custa \(x\) euros. Há um vale de \(15\) € e um desconto de \(25\%\). O que é melhor para o cliente: usar primeiro o vale ou primeiro o desconto percentual?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Funções</span>
+<p class="step">Vale: \(v(x)=x-15\). Desconto: \(d(x)=0{,}75x\).</p>
+</div>
+<div class="box ex step"><span class="k">Primeiro o vale</span>
+<p class="step">\((d\circ v)(x)=0{,}75(x-15)=0{,}75x-11{,}25\)</p>
+</div>
+<div class="box ex step"><span class="k">Primeiro o desconto</span>
+<p class="step">\((v\circ d)(x)=0{,}75x-15\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Comparar</span>
+<p class="step">\((0{,}75x-11{,}25)-(0{,}75x-15)=3{,}75\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Para qualquer preço, é melhor aplicar <b>primeiro</b> a percentagem e <b>depois</b> o vale: paga-se menos \(3{,}75\) €. Um casaco de \(100\) € fica por \(60\) € em vez de \(63{,}75\) €.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-cambio" data-title="Aplicação: voltar atrás numa conversão" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: voltar atrás numa conversão</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma casa de câmbio troca euros por outra moeda. Cobra \(4\) € de comissão e entrega \(1{,}1\) unidades da moeda por cada euro que sobra. Escreva a função que dá o valor recebido e use a inversa para saber quantos euros é preciso entregar para receber \(220\) unidades.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Função</span>
+<p class="step">Entregam-se \(x\) euros, com \(x\ge4\). Sobram \(x-4\).</p>
+<p class="step">\(r(x)=1{,}1(x-4)\)</p>
+</div>
+<div class="box ex step"><span class="k">Função inversa</span>
+<p class="step">\(y=1{,}1(x-4)\iff\dfrac{y}{1{,}1}=x-4\iff x=\dfrac y{1{,}1}+4\)</p>
+<p class="step">\(r^{-1}(x)=\dfrac{x}{1{,}1}+4\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Resposta</span>
+<p class="step">\(r^{-1}(220)=\dfrac{220}{1{,}1}+4=204\) €</p>
+</div>
+<div class="box ideia step"><span class="k">Desfazer pela ordem inversa</span>
+<p>\(r\) subtrai \(4\) e depois multiplica por \(1{,}1\). A inversa desfaz a última operação primeiro: divide por \(1{,}1\) e depois soma \(4\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+FIGS.maq=s=>{const g=S('g',{},s),bx=(x,l,t,c)=>{S('rect',{x,y:82,width:104,height:76,rx:12,style:'fill:'+c+';fill-opacity:.13;stroke:'+c+';stroke-width:2.2'},g);T(g,x+52,116,l,'m',{'text-anchor':'middle',style:'font-size:26px;fill:'+c});T(g,x+52,144,t,'',{'text-anchor':'middle',style:'font-size:14px;fill:'+c})},ar=(a,b)=>{S('line',{x1:a,y1:120,x2:b-9,y2:120,style:L_('ink',2)},g);arrowAt(S('path',{d:AH,style:'fill:var(--ink)'},g),b,120,0)},t=(x,l,c)=>T(g,x,104,l,'',{'text-anchor':'middle',style:'font-size:16px;font-weight:600;fill:'+c});ar(8,74);bx(76,'g','× 0,8',K.az);ar(182,262);bx(264,'f','+ 5',K.lr);ar(370,434);t(38,'100',K.ink);t(220,'80',K.az);t(402,'85',K.lr);T(g,220,40,'f ∘ g: primeiro g, depois f','',{'text-anchor':'middle',style:'font-size:17px;font-weight:600;fill:var(--ink)'});T(g,220,204,'preço 100 €: com desconto 80 €, com portes 85 €','',{'text-anchor':'middle',style:'font-size:14px;fill:var(--muted)'})};
+FIGS.ginv=s=>{const P=Graf(s,{x:[-3.4,6.6],y:[-3.4,6.6]}),f=x=>1.6**x+.2;P.seg([-3.4,-3.4],[6.6,6.6],L_('cz',1.6,'6 5'));P.fn(f,K.tq,null,null,3);P.path(Array.from({length:161},(_,i)=>{const x=-3.4+i*.065;return[f(x),x]}),L_('lr',3));P.txt([3.05,4.7],'f',K.tq,-26,0);P.txt([4.7,3.05],'f⁻¹',K.lr,-4,26);P.txt([5.6,5.6],'y = x',K.cz,-62,-4,null,'');const a=2,b=f(2);P.seg([a,b],[b,a],L_('cz',1.4,'4 4'));P.dot([a,b],K.tq,6);P.dot([b,a],K.lr,6)};
+FIGS.gpar=s=>{const g=[[0,x=>.32*x*x*x*x-1.5*x*x+.6,'par'],[232,x=>.55*x*x*x-1.6*x,'ímpar']];g.forEach(([dx,f,l],i)=>{const G=S('svg',{x:dx,y:0,width:226,height:230,viewBox:'0 0 226 230'},s),P=Graf(G,{x:[-2.6,2.6],y:[-2.6,2.7],semNum:true});P.fn(f,i?K.lr:K.tq,null,null,3);const a=1.75;P.dot([a,f(a)],K.ink,5);P.dot([-a,f(-a)],K.ink,5);if(i)P.seg([-a,f(-a)],[a,f(a)],L_('cz',1.4,'4 4'));else P.seg([-a,f(a)],[a,f(a)],L_('cz',1.4,'4 4'));P.txt([.3,-2.3],l,i?K.lr:K.tq,0,0,null,'')})};
+W.invexp={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),D={a:['2x-3',x=>2*x-3,H`\frac{x+3}2`,x=>(x+3)/2,[-1,4,.5,2.5],null],b:['x^2',x=>x*x,H`\sqrt x`,x=>x<0?NaN:Math.sqrt(x),[0,2.4,.1,1.5],0],c:['x^3',x=>x**3,H`\sqrt[3]x`,x=>Math.cbrt(x),[-1.7,1.7,.1,1.2],null]};let k='a',C;
+  const d=()=>{if(!C)return;const q=D[k],[lo,hi]=q[4],a=lo+(hi-lo)*C.v.t/20,b=q[1](a);svg.innerHTML='';const P=Graf(svg,{x:[-5.4,6.4],y:[-5.4,6.4]});P.seg([-5.4,-5.4],[6.4,6.4],L_('cz',1.5,'6 5'));P.fn(q[1],K.tq,q[5],null,3);P.fn(q[3],K.lr,null,null,3);P.seg([a,b],[b,a],L_('cz',1.4,'4 4'));P.dot([a,b],K.tq,7);P.dot([b,a],K.lr,7);setTeX(o,BX('def',H`$f(x)=${q[0]}\;$ e $\;f^{-1}(x)=${q[2]}$`,H`<p>$f(\az{${dZ(a,2)}})${Math.abs(b*100-Math.round(b*100))<1e-6?'=':H`\approx`}\lr{${dZ(b,2)}}\;$ e $\;f^{-1}(\lr{${dZ(b,2)}})${Math.abs(b*100-Math.round(b*100))<1e-6?'=':H`\approx`}\az{${dZ(a,2)}}$</p>`))};
+  segBtns($('[data-out=tseg]',s),[['a','$2x-3$'],['b',H`$x^2,\;x\ge0$`],['c','$x^3$']],x=>{k=x;d()},'a');C=cursores(s,[['t','Mover o ponto',0,20,1,14]],d,{t:()=>''});d()}};
+const lin=(a,b)=>polyT([a,b],'x');
+W.exafim={init(s){exAleat(s,[['z','Zero e sinal'],['e','Descobrir a expressão']],tp=>{const m=nz(-5,5),b=nz(-9,9),z=Q(-b,m),cr=m>0,L=lin(m,b);
+  if(tp==='z')return{en:H`<p>Indique a monotonia, o zero e o sinal de $f(x)=${rnd(2)?L:H`${b}${st(m,'x')}`}$.</p>`,h:XS('1. Monotonia',H`$m=${m}${cr?'>':'<'}0$: a função é ${cr?'crescente':'decrescente'}.`)+XS('2. Zero',H`$${L}=0\iff ${co(m)}x=${-b}\iff x=${qT(z)}$`)+XS('Resultado',H`Positiva em $${cr?H`\left]${qT(z)},+\infty\right[`:H`\left]-\infty,${qT(z)}\right[`}\;$ e negativa em $\;${cr?H`\left]-\infty,${qT(z)}\right[`:H`\left]${qT(z)},+\infty\right[`}$.`,true)};
+  const x1=entre(-4,2),x2=x1+entre(1,4),y1=m*x1+b,y2=m*x2+b;return{en:H`<p>Determine a expressão da função afim $f$ tal que $f(${x1})=${y1}$ e $f(${x2})=${y2}$.</p>`,h:XS('1. Declive',H`$$m=\frac{${y2}-${ppT(y1)}}{${x2}-${ppT(x1)}}=\frac{${y2-y1}}{${x2-x1}}=${m}$$`)+XS('2. Ordenada na origem',H`$f(${x1})=${y1}$: $\;${m}\cdot ${ppT(x1)}+b=${y1}\iff b=${b}$`)+XS('Resultado',H`$f(x)=${L}$`,true)}})}};
+W.excomp={init(s){exAleat(s,[['v','Valores'],['e','Expressões'],['d','Domínio']],tp=>{const a=nz(-4,4),b=entre(-6,6),c=nz(-3,3),d=entre(-5,5),L=lin(a,b);
+  if(tp==='v'){const x=entre(-3,4),f=t=>t*t+c*t+d,F=polyT([1,c,d],'x'),g=a*x+b,fx_=f(x);return{en:H`<p>Com $f(x)=${F}$ e $g(x)=${L}$, calcule $(f\circ g)(${x})$ e $(g\circ f)(${x})$.</p>`,h:XS('1. Primeiro g, depois f',H`$g(${x})=${g}\;$ e $\;f(${g})=${f(g)}$`)+XS('2. Primeiro f, depois g',H`$f(${x})=${fx_}\;$ e $\;g(${fx_})=${a*fx_+b}$`)+XS('Resultado',H`$(f\circ g)(${x})=${f(g)}\;$ e $\;(g\circ f)(${x})=${a*fx_+b}$`,true)}}
+  if(tp==='e'){const t=rnd(2);if(t){return{en:H`<p>Com $f(x)=${lin(c,d)}$ e $g(x)=${L}$, determine $(f\circ g)(x)$ e $(g\circ f)(x)$.</p>`,h:XS('1. f após g',H`$f(${L})=${co(c)==='-'?'-':co(c)}(${L})${sg(d)}=${lin(a*c,c*b+d)}$`)+XS('2. g após f',H`$g(${lin(c,d)})=${co(a)}(${lin(c,d)})${sg(b)}=${lin(a*c,a*d+b)}$`)+XS('Resultado',c*b+d===a*d+b?'Neste caso, as duas compostas são iguais.':'As duas compostas são diferentes: a ordem conta.',true)}}
+    return{en:H`<p>Com $f(x)=x^2${sg(d)}$ e $g(x)=${L}$, determine $(f\circ g)(x)$ e $(g\circ f)(x)$.</p>`,h:XS('1. f após g',H`$f(${L})=(${L})^2${sg(d)}=${polyT([a*a,2*a*b,b*b+d],'x')}$`)+XS('2. g após f',H`$g(x^2${sg(d)})=${co(a)}(x^2${sg(d)})${sg(b)}=${polyT([a,0,a*d+b],'x')}$`)+XS('Resultado','As duas compostas são diferentes: a ordem conta.',true)}}
+  const z=Q(-b,a),pos=a>0;if(rnd(2))return{en:H`<p>Com $f(x)=\sqrt x$ e $g(x)=${L}$, determine $(f\circ g)(x)$ e o seu domínio.</p>`,h:XS('1. Expressão',H`$(f\circ g)(x)=f(${L})=\sqrt{${L}}$`)+XS('2. Condição',H`$g(x)\in D_f=[0,+\infty[$, ou seja, $${L}\ge0\iff x${pos?H`\ge`:H`\le`}${qT(z)}$`)+XS('Resultado',H`$D_{f\circ g}=${pos?H`\left[${qT(z)},+\infty\right[`:H`\left]-\infty,${qT(z)}\right]`}$`,true)};
+  const e=nz(-5,5);return{en:H`<p>Com $f(x)=\dfrac1{${xm(e)}}$ e $g(x)=${L}$, determine $(f\circ g)(x)$ e o seu domínio.</p>`,h:XS('1. Expressão',H`$(f\circ g)(x)=\dfrac{1}{(${L})${sg(-e)}}=\dfrac1{${lin(a,b-e)}}$`)+XS('2. Condição',H`$g(x)\in D_f=\R\setminus\{${e}\}$, ou seja, $${L}\ne ${e}\iff x\ne ${qT(Q(e-b,a))}$`)+XS('Resultado',H`$D_{f\circ g}=\R\setminus\left\{${qT(Q(e-b,a))}\right\}$`,true)}})}};
+W.exinv={init(s){exAleat(s,[['l','Função afim'],['f','Fração'],['r','Raiz e quadrado']],tp=>{const a=nz(-5,5),b=nz(-9,9);
+  if(tp==='l'){if(a===1)return null;return{en:H`<p>Determine a função inversa de $f(x)=${lin(a,b)}$ e calcule $f^{-1}(${a*2+b})$.</p>`,h:XS('1. Isolar x',H`$y=${lin(a,b)}\iff ${co(a)}x=y${sg(-b)}\iff x=\dfrac{y${sg(-b)}}{${a}}$`)+XS('2. Trocar as letras',H`$f^{-1}(x)=\dfrac{x${sg(-b)}}{${a}}$`)+XS('Resultado',H`$f^{-1}(${a*2+b})=2$. Verificação: $f(2)=${a*2+b}$.`,true)}}
+  if(tp==='f'){const c=entre(1,3),d=nz(-5,5);const A=nz(-4,5);if(A*d-b*c===0||A%c===0&&d%c===0&&b%c===0&&c>1)return null;/* y=(Ax+b)/(cx+d) → x=(b-dy)/(cy-A) */return{en:H`<p>Determine a função inversa de</p>$$f(x)=\frac{${lin(A,b)}}{${lin(c,d)}}$$`,h:XS('1. Eliminar o denominador',H`$y(${lin(c,d)})=${lin(A,b)}$<br>$${co(c)}xy${st(d,'y')}=${lin(A,b)}$`)+XS('2. Juntar os termos com x',H`$${co(c)}xy${st(-A,'x')}=${polyT([-d,b],'y')}$<br>$x(${polyT([c,-A],'y')})=${polyT([-d,b],'y')}$`)+XS('Resultado',H`$$f^{-1}(x)=\frac{${lin(-d,b)}}{${lin(c,-A)}},\quad x\ne ${qT(Q(A,c))}$$`,true)}}
+  const k=entre(-6,6),h=entre(-5,5);if(rnd(2))return{en:H`<p>Determine a inversa de $f(x)=\sqrt{${xm(k)}}${sg(h)}$, com domínio $[${k},+\infty[$.</p>`,h:XS('1. Isolar a raiz',H`$y${sg(-h)}=\sqrt{${xm(k)}}$, com $y\ge ${h}$`)+XS('2. Elevar ao quadrado',H`$${h?`(y${sg(-h)})^2`:'y^2'}=${xm(k)}\iff x=${h?`(y${sg(-h)})^2`:'y^2'}${sg(k)}$`)+XS('Resultado',H`$f^{-1}(x)=${h?`(x${sg(-h)})^2`:'x^2'}${sg(k)}$, com domínio $[${h},+\infty[$`,true)};
+  return{en:H`<p>Determine a inversa de $f(x)=x^2${sg(h)}$, com domínio $[0,+\infty[$.</p>`,h:XS('1. Isolar o quadrado',H`$y=x^2${sg(h)}\iff x^2=y${sg(-h)}$`)+XS('2. Raiz quadrada',H`$x\ge0$, logo $x=\sqrt{y${sg(-h)}}$`)+XS('Resultado',H`$f^{-1}(x)=\sqrt{x${sg(-h)}}$, com domínio $[${h},+\infty[$`,true)}})}};
+W.expar={init(s){exAleat(s,null,()=>{const t=rnd(6),a=nz(-5,5),b=nz(-7,7),c=nz(1,9);
+  const L=[[polyT([1,0,a,0,b],'x'),H`(-x)^4${st(a,'(-x)^2')}${sg(b)}=${polyT([1,0,a,0,b],'x')}`,'p'],[polyT([a,0,b,0],'x'),H`${co(a)}(-x)^3${st(b,'(-x)')}=${polyT([-a,0,-b,0],'x')}`,'i'],[polyT([1,a,0],'x'),H`(-x)^2${st(a,'(-x)')}=${polyT([1,-a,0],'x')}`,'n'],[H`\frac{${co(a)}x}{x^2+${c}}`,H`\frac{${co(-a)}x}{x^2+${c}}`,'i'],[H`\frac{${a}}{x^2+${c}}`,H`\frac{${a}}{(-x)^2+${c}}=\frac{${a}}{x^2+${c}}`,'p'],[polyT([1,0,a,b],'x'),H`(-x)^3${st(a,'(-x)')}${sg(b)}=${polyT([-1,0,-a,b],'x')}`,'n']][t];
+  return{en:H`<p>Estude a paridade da função</p>$$f(x)=${L[0]}$$`,h:XS('1. Domínio',H`$D_f=\R$, que é simétrico.`)+XS('2. Calcular f(−x)',H`$$f(-x)=${L[1]}$$`)+XS('Resultado',L[2]==='p'?'$f(-x)=f(x)$: a função é par.':L[2]==='i'?'$f(-x)=-f(x)$: a função é ímpar.':'$f(-x)$ não é igual a $f(x)$ nem a $-f(x)$: a função não é par nem ímpar.',true)}})}};
+MCQS.cp=[
+  [H`Com $f(x)=x+1$ e $g(x)=x^2$, $(f\circ g)(3)$ é igual a…`,'$10$',['$16$','$36$','$13$'],H`$g(3)=9$ e $f(9)=10$. O valor $16$ é $(g\circ f)(3)$.`],
+  [H`Se $f(5)=-2$, então $f^{-1}(-2)$ é…`,'$5$',[H`$-\frac12$`,'$2$','$-5$'],H`A inversa faz o caminho contrário: de $-2$ volta-se a $5$.`],
+  [H`A inversa de $f(x)=2x+6$ é…`,H`$\frac{x-6}2$`,[H`$\frac1{2x+6}$`,H`$\frac x2-6$`,'$-2x-6$'],H`$y=2x+6\iff x=\frac{y-6}2$.`],
+  [H`O gráfico de uma função ímpar é simétrico em relação…`,'à origem',['ao eixo $Oy$','ao eixo $Ox$','à reta $y=x$'],H`$f(-x)=-f(x)$: os pontos $(a,b)$ e $(-a,-b)$ pertencem ao gráfico.`],
+  [H`O domínio de $f\circ g$, com $f(x)=\sqrt x$ e $g(x)=x-7$, é…`,H`$[7,+\infty[$`,[H`$[0,+\infty[$`,H`$\R$`,H`$[-7,+\infty[$`],H`É preciso $g(x)\ge0$: $x-7\ge0$.`],
+  [H`Qual destas funções tem inversa em $\R$?`,'$x^3$',['$x^2$','$x^4-1$','$|x|$'],H`$x^3$ é bijetiva. As outras não são injetivas.`]];
+capaCenas({init:v=>Graf(v,{x:[-4.4,6],y:[-3.6,4.5],semNum:true}),n:3,leg:k=>['Uma função e a sua inversa','Uma função par','Uma função ímpar'][k],dur:1400,
+  draw(P,k,u){P.clear();if(k===0){const f=x=>1.55**x-.7;P.seg([-3.6,-3.6],[4.5,4.5],L_('cz',1.6,'6 5'));P.fn(f,K.tq,null,null,3.2);const q=[];for(let i=0;i<=120;i++){const x=-4+i*.075,y=f(x);q.push([x+(y-x)*u,y+(x-y)*u])}P.path(q,L_('lr',3.2))}else{const f=k===1?x=>.09*x**4-1.05*x*x+2.4:x=>.16*x**3-1.5*x;P.fn(f,K.tq,-4.2*u,4.2*u,3.2);if(u>.98){const a=2.4;P.dot([a,f(a)],K.lr,7);P.dot([-a,f(-a)],K.lr,7);P.seg([-a,f(-a)],[a,f(a)],L_('cz',1.6,'5 4'))}}}});
+
+start();
+</script>
+</body>
+</html>

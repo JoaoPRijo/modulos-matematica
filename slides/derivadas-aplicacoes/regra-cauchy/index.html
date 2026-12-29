@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: regra de Cauchy, indeterminações com exponenciais, logaritmos e funções trigonométricas e limites notáveis. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>6. Regra de Cauchy · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="6">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 6 · Derivadas de Funções e Aplicações</p>
+      <h1>Regra de Cauchy</h1>
+      <p class="lead">Duas funções tendem para zero ao mesmo tempo. O que decide o limite do quociente é a rapidez de cada uma, ou seja, a derivada.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-cau"><span><b>Regra de Cauchy</b><span class="small muted">Enunciado, exemplos e cuidados.</span></span></li>
+      <li data-go="sec-out"><span><b>Outras indeterminações</b><span class="small muted">Produtos e diferenças.</span></span></li>
+      <li data-go="sec-not"><span><b>Limites notáveis</b><span class="small muted">Limites notáveis e comparação de crescimentos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Outros exemplos, um medicamento no sangue e a justificação da regra.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../derivadas/index.html#tabela-derivadas">Tabela de derivadas</a> e <a href="../limites/index.html#sec-ope">indeterminações</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.1: REGRA DE CAUCHY -->
+<section class="slide secao" data-id="sec-cau" data-title="Regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.1</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 1 de 5</p>
+      <h1>Regra de Cauchy</h1>
+      <p class="lead">Uma forma de levantar as indeterminações \(\frac00\) e \(\frac\infty\infty\) com derivadas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="regra" data-title="Regra de Cauchy" data-sec="Regra de Cauchy" data-w="compara">
+<div class="wrap">
+  <h2>Regra de Cauchy</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Regra de Cauchy</span>
+<p>Sejam \(f\) e \(g\) diferenciáveis perto de \(a\) (exceto, eventualmente, em \(a\)), com \(g'(x)\ne0\). Se</p>
+<ul>
+<li>\(\lim_{x\to a}\dfrac{f(x)}{g(x)}\) é do tipo \(\frac00\) ou \(\frac\infty\infty\) e</li>
+<li>existe \(\lim_{x\to a}\dfrac{f'(x)}{g'(x)}\), finito ou infinito,</li>
+</ul>
+<p>então</p>
+\[\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\]
+<p>Também é válida para limites laterais e para \(x\to\pm\infty\).</p>
+</div>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>Perto de \(a\), cada gráfico confunde-se com a sua reta tangente. Se \(f(a)=g(a)=0\), o quociente dos valores aproxima-se do quociente dos <b>declives</b>.</p>
+</div>
+<div class="box nota step"><span class="k">Nomes</span>
+<p>Também é conhecida por regra de L'Hôpital.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:40vh" role="img" aria-label="Duas funções que se anulam em 0 e as retas tangentes"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-zero" data-title="Exemplo: indeterminação 0/0" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(\frac00\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to0}\dfrac{e^{2x}-1}{3x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 1: confirmar a indeterminação</span>
+<p class="step">Com \(x=0\): \(\dfrac{e^0-1}0=\dfrac00\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: derivar em cima e em baixo</span>
+<p class="step">\((e^{2x}-1)'=2e^{2x}\;\) e \(\;(3x)'=3\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: calcular o novo limite</span>
+<div class="step">\[\lim_{x\to0}\frac{e^{2x}-1}{3x}=\lim_{x\to0}\frac{2e^{2x}}3=\frac23\]</div>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to0}\dfrac{1-\cos x}{x^2}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução: aplicar a regra duas vezes</span>
+<p class="step">É do tipo \(\frac00\):</p>
+<div class="step">\[\lim_{x\to0}\frac{1-\cos x}{x^2}=\lim_{x\to0}\frac{\sin x}{2x}\]</div>
+<p class="step">Continua a ser do tipo \(\frac00\). Aplica-se outra vez:</p>
+<div class="step">\[\lim_{x\to0}\frac{\sin x}{2x}=\lim_{x\to0}\frac{\cos x}2=\frac12\]</div>
+</div>
+<div class="box nota step"><span class="k">Em cada passo</span>
+<p>Confirmar <b>sempre</b> que ainda há indeterminação antes de voltar a derivar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-inf" data-title="Exemplo: indeterminação ∞/∞" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(\frac\infty\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to+\infty}\dfrac{\ln x}x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\ln x\to+\infty\;\) e \(\;x\to+\infty\): é do tipo \(\frac\infty\infty\).</p>
+<div class="step">\[\lim_{x\to+\infty}\frac{\ln x}x=\lim_{x\to+\infty}\frac{\frac1x}1=0\]</div>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to+\infty}\dfrac{x^2+5x}{e^x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">É do tipo \(\frac\infty\infty\). Aplica-se a regra duas vezes:</p>
+<div class="step">\[\lim_{x\to+\infty}\frac{x^2+5x}{e^x}=\lim_{x\to+\infty}\frac{2x+5}{e^x}=\lim_{x\to+\infty}\frac2{e^x}=0\]</div>
+</div>
+<div class="box ideia step"><span class="k">Leitura</span>
+<p>A exponencial cresce mais depressa do que qualquer potência de \(x\), e o logaritmo cresce mais devagar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="cuidados" data-title="Erros frequentes na regra de Cauchy" data-sec="Regra de Cauchy">
+<div class="wrap">
+  <h2>Erros frequentes na regra de Cauchy</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Aplicar sem haver indeterminação</span>
+<p class="step">\(\lim_{x\to0}\dfrac{x+1}{x+2}=\dfrac12\): basta substituir.</p>
+<p class="step">Com a regra obter-se-ia \(\frac11=1\), que está <b>errado</b>.</p>
+</div>
+<div class="box erro step"><span class="k">2. Usar a regra do quociente</span>
+<p>Deriva-se o numerador e o denominador <b>em separado</b>. Não se calcula \(\left(\frac fg\right)'\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">3. Continuar a derivar quando já não há indeterminação</span>
+<p class="step">\(\lim_{x\to0}\dfrac{e^x-1}{x^2+x}=\lim_{x\to0}\dfrac{e^x}{2x+1}=1\)</p>
+<p class="step">Já não é \(\frac00\). Derivar outra vez daria \(\frac12\), que está errado.</p>
+</div>
+<div class="box erro step"><span class="k">4. Concluir quando o novo limite não existe</span>
+<p class="step">\(\dfrac{x+\sin x}x\to1\) quando \(x\to+\infty\), mas o quociente das derivadas, \(1+\cos x\), não tem limite. Nesse caso, a regra <b>não se aplica</b> e usa-se outro processo.</p>
+</div>
+<div class="box ideia step"><span class="k">Conselho</span>
+<p>Se for fácil simplificar ou fatorizar, a regra não é necessária.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cau" data-title="Exercício aleatório: regra de Cauchy" data-sec="Regra de Cauchy" data-w="excau">
+<div class="wrap">
+  <h2>Exercício aleatório: regra de Cauchy</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Confirme primeiro o tipo de indeterminação.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.2: OUTRAS INDETERMINAÇÕES -->
+<section class="slide secao" data-id="sec-out" data-title="Outras indeterminações" data-sec="Outras indeterminações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.2</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 2 de 5</p>
+      <h1>Outras indeterminações</h1>
+      <p class="lead">\(0\times\infty\) e \(\infty-\infty\) passam a quociente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-inf" data-title="Exemplo: indeterminação 0×∞" data-sec="Outras indeterminações">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(0\times\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Como transformar</span>
+\[f\cdot g=\frac f{\frac1g}\qquad\text{ou}\qquad f\cdot g=\frac g{\frac1f}\]
+<p>Obtém-se \(\frac00\) ou \(\frac\infty\infty\) e aplica-se a regra.</p>
+</div>
+<div class="box ideia step"><span class="k">Que fator passa para o denominador</span>
+<p>O que ficar mais simples depois de derivar. O <b>logaritmo</b> fica quase sempre no numerador.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to0^+}x\ln x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(x\to0\;\) e \(\;\ln x\to-\infty\): é do tipo \(0\times\infty\).</p>
+<div class="step">\[\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{\frac1x}\]</div>
+<p class="step">É do tipo \(\frac\infty\infty\). Pela regra de Cauchy:</p>
+<div class="step">\[\lim_{x\to0^+}\frac{\ln x}{\frac1x}=\lim_{x\to0^+}\frac{\frac1x}{-\frac1{x^2}}=\lim_{x\to0^+}(-x)=0\]</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="diferenca-inf" data-title="Exemplo: indeterminação ∞-∞" data-sec="Outras indeterminações">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(\infty-\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Como transformar</span>
+<p>Põe-se em evidência a parcela que cresce mais depressa. Se houver frações, reduz-se ao mesmo denominador.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to+\infty}(x-\ln x)\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 1: pôr em evidência</span>
+<div class="step">\[\lim_{x\to+\infty}(x-\ln x)=\lim_{x\to+\infty}x\left(1-\frac{\ln x}x\right)\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 2: calcular o limite do quociente</span>
+<div class="step">\[\lim_{x\to+\infty}\frac{\ln x}x=\lim_{x\to+\infty}\frac{\frac1x}1=0\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 3: concluir</span>
+<p class="step">O parêntesis tende para \(1\), logo o limite é \(+\infty\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-out" data-title="Exercício aleatório: produtos e diferenças" data-sec="Outras indeterminações" data-w="exout">
+<div class="wrap">
+  <h2>Exercício aleatório: produtos e diferenças</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escolha para o denominador o fator mais simples de derivar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.3: LIMITES NOTÁVEIS -->
+<section class="slide secao" data-id="sec-not" data-title="Limites notáveis" data-sec="Limites notáveis">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.3</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 3 de 5</p>
+      <h1>Limites notáveis</h1>
+      <p class="lead">Resultados muito usados, todos obtidos com a regra de Cauchy.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="notaveis" data-title="Quadro-resumo: limites notáveis" data-sec="Limites notáveis">
+<div class="wrap">
+  <h2>Quadro-resumo: limites notáveis</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Em \(0\), do tipo \(\frac00\)</span>
+<table class="tab"><tr><th>Limite</th><th>Com a regra de Cauchy</th></tr><tr><td>\(\lim_{x\to0}\dfrac{\sin x}x=1\)</td><td>\(\lim_{x\to0}\dfrac{\cos x}1\)</td></tr><tr><td>\(\lim_{x\to0}\dfrac{e^x-1}x=1\)</td><td>\(\lim_{x\to0}\dfrac{e^x}1\)</td></tr><tr><td>\(\lim_{x\to0}\dfrac{\ln(x+1)}x=1\)</td><td>\(\lim_{x\to0}\dfrac{\frac1{x+1}}1\)</td></tr></table>
+</div>
+<div class="box prop step"><span class="k">Em \(+\infty\), do tipo \(\frac\infty\infty\)</span>
+<table class="tab"><tr><td>\(\lim_{x\to+\infty}\dfrac{e^x}{x^p}=+\infty\)</td><td>\(\lim_{x\to+\infty}\dfrac{\ln x}x=0\)</td></tr></table>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Comparar crescimentos</span>
+<table class="tab"><tr><th>\(x\)</th><td>\(1\)</td><td>\(10\)</td><td>\(100\)</td></tr><tr><th>\(\ln x\)</th><td>\(0\)</td><td>\(2{,}3\)</td><td>\(4{,}6\)</td></tr><tr><th>\(x\)</th><td>\(1\)</td><td>\(10\)</td><td>\(100\)</td></tr><tr><th>\(x^2\)</th><td>\(1\)</td><td>\(100\)</td><td>\(10\,000\)</td></tr><tr><th>\(e^x\)</th><td>\(2{,}7\)</td><td>\(22\,026\)</td><td>\(2{,}7\times10^{43}\)</td></tr></table>
+</div>
+<div class="box nota step"><span class="k">Não é preciso decorar</span>
+<p>Se não se lembrar de um destes limites, aplique a regra de Cauchy.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Em \(\frac{\sin x}x\), \(x\) está em <b>radianos</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-cau" data-title="Perguntas rápidas: regra de Cauchy" data-sec="Limites notáveis" data-w="mcq" data-set="ca">
+<div class="wrap">
+  <h2>Perguntas rápidas: regra de Cauchy</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.4</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando se pode aplicar a regra de Cauchy?</div></div><div class="fc-b"><div>Quando há indeterminação \(\frac00\) ou \(\frac\infty\infty\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se deriva?</div></div><div class="fc-b"><div>O numerador e o denominador, em separado.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A regra serve para \(x\to\pm\infty\)?</div></div><div class="fc-b"><div>Sim, e para limites laterais.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\lim_{x\to0}\dfrac{\sin x}x\)</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\lim_{x\to0}\dfrac{e^x-1}x\)</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\lim_{x\to0}\dfrac{\ln(x+1)}x\)</div></div><div class="fc-b"><div>\(1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\lim_{x\to+\infty}\dfrac{\ln x}x\)</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\lim_{x\to+\infty}\dfrac{e^x}{x^p}\)</div></div><div class="fc-b"><div>\(+\infty\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se trata \(0\times\infty\)?</div></div><div class="fc-b"><div>Escreve-se como quociente: \(f\cdot g=\dfrac f{1/g}\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se trata \(\infty-\infty\)?</div></div><div class="fc-b"><div>Põe-se em evidência ou reduz-se ao mesmo denominador.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\dfrac{-\infty}{0^+}\) é uma indeterminação?</div></div><div class="fc-b"><div>Não. O limite é \(-\infty\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que cresce mais depressa em \(+\infty\)?</div></div><div class="fc-b"><div>A exponencial, depois as potências, depois o logaritmo.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Regra de Cauchy</h3><div class="small">\(\lim\frac fg=\lim\frac{f'}{g'}\), se for \(\frac00\) ou \(\frac\infty\infty\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Antes de aplicar</h3><div class="small">Confirmar a indeterminação em cada passo.</div></div>
+<div class="card" style="--c:var(--green)"><h3>\(0\times\infty\)</h3><div class="small">Passar um dos fatores, invertido, para o denominador.</div></div>
+<div class="card" style="--c:var(--green)"><h3>\(\infty-\infty\)</h3><div class="small">Pôr em evidência ou reduzir ao mesmo denominador.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Crescimentos</h3><div class="small">\(\ln x\) é mais lento do que \(x^p\), que é mais lento do que \(e^x\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Limites notáveis</h3><div class="small">\(\frac{\sin x}x\), \(\frac{e^x-1}x\) e \(\frac{\ln(x+1)}x\) tendem para \(1\) quando \(x\to0\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Tipo \(\frac00\)</span>
+<p>Calcule: a) \(\lim_{x\to0}\dfrac{\sin(4x)}{2x}\); b) \(\lim_{x\to1}\dfrac{\ln x}{x^2-1}\).</p>
+</div>
+<div class="box erro"><span class="k">2. Tipo \(\frac\infty\infty\)</span>
+<p>Calcule: a) \(\lim_{x\to+\infty}\dfrac{3x+1}{e^x}\); b) \(\lim_{x\to+\infty}\dfrac{\ln x}{x^2}\).</p>
+</div>
+<div class="box erro"><span class="k">3. Produto</span>
+<p>Calcule \(\lim_{x\to+\infty}x\,e^{-2x}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Diferença</span>
+<p>Calcule \(\lim_{x\to+\infty}(2x-3\ln x)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \(\lim_{x\to0}\frac{4\cos(4x)}2=2\); b) \(\lim_{x\to1}\frac{1/x}{2x}=\frac12\).</li>
+<li>a) \(\lim\frac3{e^x}=0\); b) \(\lim\frac{1/x}{2x}=\lim\frac1{2x^2}=0\).</li>
+<li>\(\lim\frac x{e^{2x}}=\lim\frac1{2e^{2x}}=0\).</li>
+<li>\(x\left(2-\frac{3\ln x}x\right)\to+\infty\), porque \(\frac{\ln x}x\to0\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Duas vezes</span>
+<p>Calcule \(\lim_{x\to0}\dfrac{e^x-x-1}{x^2}\).</p>
+</div>
+<div class="box erro"><span class="k">6. Com ou sem regra</span>
+<p>Calcule: a) \(\lim_{x\to0}\dfrac{\cos x}{x+2}\); b) \(\lim_{x\to0}\dfrac{x^2+x}{\sin x}\).</p>
+</div>
+<div class="box erro"><span class="k">7. Produto</span>
+<p>Calcule \(\lim_{x\to0^+}x^2\ln x\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Diferença</span>
+<p>Calcule \(\lim_{x\to+\infty}(e^x-x^2)\).</p>
+</div>
+<div class="box erro"><span class="k">9. Continuidade</span>
+<p>Determine \(k\) para que \(f(x)=\begin{cases}\frac{e^{3x}-1}x&\text{se }x\ne0\\k&\text{se }x=0\end{cases}\) seja contínua em \(0\).</p>
+</div>
+<div class="box erro"><span class="k">10. Dos dois lados</span>
+<p>Considere \(f(x)=(x+2)\,e^x\). Calcule: a) \(\lim_{x\to-\infty}f(x)\); b) \(\lim_{x\to+\infty}f(x)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\lim_{x\to0}\frac{e^x-1}{2x}=\lim_{x\to0}\frac{e^x}2=\frac12\)</li>
+<li>a) \(\frac12\), por substituição; b) é \(\frac00\): \(\lim_{x\to0}\frac{2x+1}{\cos x}=1\).</li>
+<li>\(\lim_{x\to0^+}\frac{\ln x}{1/x^2}=\lim_{x\to0^+}\frac{1/x}{-2/x^3}=\lim_{x\to0^+}\left(-\frac{x^2}2\right)=0\)</li>
+</ol>
+</div>
+</div>
+<div>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="8">
+<li>\(e^x\left(1-\frac{x^2}{e^x}\right)\to+\infty\), porque \(\frac{x^2}{e^x}\to0\).</li>
+<li>\(k=\lim_{x\to0}\frac{3e^{3x}}1=3\)</li>
+<li>a) É \(0\times\infty\): \(\lim_{x\to-\infty}\frac{x+2}{e^{-x}}=\lim_{x\to-\infty}\frac1{-e^{-x}}=0\); b) não há indeterminação: \(+\infty\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 6.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">6.5</p>
+    <div>
+      <p class="kicker">Tema 6 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: outros produtos e diferenças, a eliminação de um medicamento e a justificação da regra num caso simples.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-indeterminacoes" data-title="Exemplo: outro produto e outra diferença" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: outro produto e outra diferença</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to-\infty}x\,e^x\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(x\to-\infty\;\) e \(\;e^x\to0\): é do tipo \(0\times\infty\).</p>
+<div class="step">\[\lim_{x\to-\infty}x\,e^x=\lim_{x\to-\infty}\frac x{e^{-x}}=\lim_{x\to-\infty}\frac1{-e^{-x}}=0\]</div>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to0^+}\left(\dfrac1x-\dfrac1{e^x-1}\right)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução: reduzir ao mesmo denominador</span>
+<div class="step">\[\frac1x-\frac1{e^x-1}=\frac{e^x-1-x}{x(e^x-1)}\]</div>
+<p class="step">É do tipo \(\frac00\). Aplica-se a regra duas vezes:</p>
+<div class="step">\[\lim_{x\to0^+}\frac{e^x-1}{e^x-1+x\,e^x}=\lim_{x\to0^+}\frac{e^x}{2e^x+x\,e^x}=\frac12\]</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-medicamento" data-title="Aplicação: medicamento no sangue" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: medicamento no sangue</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>A concentração de um medicamento no sangue, em mg/L, \(t\) horas depois da toma, é dada por \(c(t)=6t\,e^{-0{,}5t}\). O que acontece à concentração ao fim de muito tempo?</p>
+</div>
+<div class="box ex step"><span class="k">Limite</span>
+<p class="step">\(6t\to+\infty\;\) e \(\;e^{-0{,}5t}\to0\): é do tipo \(0\times\infty\).</p>
+<div class="step">\[\lim_{t\to+\infty}\frac{6t}{e^{0{,}5t}}=\lim_{t\to+\infty}\frac6{0{,}5\,e^{0{,}5t}}=0\]</div>
+</div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>O fator \(6t\) representa a absorção e a exponencial representa a eliminação. A longo prazo, a exponencial domina: o medicamento é eliminado.</p>
+</div>
+</div>
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 330" data-fig="med" style="--grh:40vh" role="img" aria-label="Concentração do medicamento ao longo do tempo"></svg></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demonstracao-regra" data-title="Demonstração: regra de Cauchy num caso simples" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: regra de Cauchy num caso simples</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Caso particular</span>
+<p>Se \(f(a)=g(a)=0\), \(f\) e \(g\) são diferenciáveis em \(a\) e \(g'(a)\ne0\), então</p>
+\[\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{f'(a)}{g'(a)}\]
+</div>
+<div class="box ex step"><span class="k">Passo 1: usar \(f(a)=g(a)=0\)</span>
+<div class="step">\[\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}\]</div>
+</div>
+<div class="box ex step"><span class="k">Passo 2: dividir ambos por \(x-a\)</span>
+<div class="step">\[\frac{f(x)}{g(x)}=\frac{\dfrac{f(x)-f(a)}{x-a}}{\dfrac{g(x)-g(a)}{x-a}}\]</div>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: passar ao limite</span>
+<p>O numerador tende para \(f'(a)\) e o denominador tende para \(g'(a)\), pela definição de derivada:</p>
+<div class="step">\[\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{f'(a)}{g'(a)}\]</div>
+</div>
+<div class="box ex step"><span class="k">Verificação com um exemplo</span>
+<p class="step">\(f(x)=\sin(3x)\), \(g(x)=e^x-1\) e \(a=0\)</p>
+<p class="step">\(f'(0)=3\;\) e \(\;g'(0)=1\): o limite é \(3\).</p>
+</div>
+<div class="box nota step"><span class="k">Caso geral</span>
+<p>A demonstração do caso geral, com limites infinitos ou no infinito, é mais longa e não é necessária para usar a regra.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const nr=(v,n)=>{const r=Math.round(v*10**n)/10**n;return(Math.abs(r-v)<1e-9?'=':H`\approx `)+dZ(r,n)},XV=[1,.8,.6,.4,.2,.1,.05,.01];
+W.compara={init(s){const P=Graf($('svg.gr',s),{x:[-.5,1.25],y:[-1,6.6],tx:.5,ty:1}),o=$('[data-out=leit]',s),f=x=>Math.exp(2*x)-1,g=x=>Math.sin(x);cursores(s,[['k','Aproximar $x$ de $0$',0,7,1,2]],({k})=>{const x=XV[k];P.clear();P.seg([-3,-6],[3,6],L_('lr',1.8,'6 5'));P.seg([-3,-3],[3,3],L_('rx',1.8,'6 5'));P.fn(f,K.lr,null,null,3.2);P.fn(g,K.rx,null,null,3.2);P.vl(x,'cz','4 4');P.dot([x,f(x)],K.lr,6);P.dot([x,g(x)],K.rx,6);setTeX(o,BX('def',H`$\lr{f(x)=e^{2x}-1}\;$ e $\;\rx{g(x)=\sin x}$`,H`<p>$x=${dZ(x,2)}$: $\;\dfrac{\lr{f(x)}}{\rx{g(x)}}${nr(f(x)/g(x),3)}$</p><p>Quociente dos declives em $0$: $\dfrac{\lr{f'(0)}}{\rx{g'(0)}}=\dfrac{\lr2}{\rx1}=2$</p>`))},{k:k=>dZ(XV[k],2)})}};
+FIGS.med=s=>{const P=Graf(s,{x:[-1,16.6],y:[-.6,5.4],tx:2,ty:1,lx:'h',ly:'mg/L'}),sl=s.closest('.slide'),o=$('[data-out=leit]',sl),f=t=>6*t*Math.exp(-.5*t);cursores(sl,[['t','Horas',0,16,1,2]],({t})=>{P.clear();P.fn(f,K.tq,0,null,3.2);P.ler([t,f(t)]);P.dot([t,f(t)],K.lr,6.5);setTeX(o,H`<p style="margin:.3em 0">$c(${t})=6\times ${t}\times e^{${t?'-'+dZ(t/2,1):'0'}}${nr(f(t),2)}$ mg/L</p>`)})};
+const lin=(a,b)=>polyT([a,b],'x'),NI=H`x\to+\infty`,ax=a=>co(a)+'x',Lm=(X,e)=>H`$$\lim_{${X}}${e}$$`,fr=(a,b)=>H`\frac{${a}}{${b}}`;
+/* cada caso: [limite inicial, tipo, passos, resultado] */
+const exC=(X,ini,tipo,ps,fin)=>({en:H`<p>Calcule</p>$$\lim_{${X}}${ini}$$`,h:XS('1. Tipo de indeterminação',tipo)+ps.map((p,i)=>XS((i+2)+'. '+p[0],p[1])).join('')+XS('Resultado',H`$${fin}$`,true)}),RC='Aplicar a regra de Cauchy',T0=H`$\frac00$`,TI=H`$\frac\infty\infty$`;
+W.excau={init(s){exAleat(s,[['z','Tipo 0/0'],['i','Tipo ∞/∞']],tp=>{const a=nz(-5,5),b=nz(-5,5),X=H`x\to0`,q=qT(Q(a,b));
+  if(tp==='z'){const t=rnd(6);
+    if(t===0)return exC(X,fr(H`e^{${ax(a)}}-1`,ax(b)),T0,[[RC,Lm(X,fr(H`${co(a)}e^{${ax(a)}}`,b))]],q);
+    if(t===1)return exC(X,fr(H`\sin(${ax(a)})`,ax(b)),T0,[[RC,Lm(X,fr(H`${co(a)}\cos(${ax(a)})`,b))]],q);
+    if(t===2)return exC(X,fr(H`\ln(1${st(a,'x')})`,ax(b)),T0,[[RC,Lm(X,fr(H`\frac{${a}}{1${st(a,'x')}}`,b))]],q);
+    if(t===3){const n=entre(2,5),k=nz(-3,3);return exC(H`x\to1`,fr(co(k)+H`\ln x`,H`x^${n}-1`),T0,[[RC,Lm(H`x\to1`,fr(H`\frac{${k}}x`,H`${n}x${n>2?'^'+(n-1):''}`))]],qT(Q(k,n)))}
+    if(t===4){const m=Math.abs(a),d=pick([1,2,3]);return exC(X,fr(H`1-\cos(${ax(m)})`,(d>1?d:'')+'x^2'),T0,[[RC,Lm(X,fr(H`${co(m)}\sin(${ax(m)})`,2*d+'x'))+'<p>Continua a ser $\\frac00$.</p>'],['Aplicar outra vez',Lm(X,fr(H`${co(m*m)}\cos(${ax(m)})`,2*d))]],qT(Q(m*m,2*d)))}
+    if(a===b)return null;return exC(X,fr(H`\sin(${ax(a)})`,H`e^{${ax(b)}}-1`),T0,[[RC,Lm(X,fr(H`${co(a)}\cos(${ax(a)})`,H`${co(b)}e^{${ax(b)}}`))]],q)}
+  const t=rnd(5),m=Math.abs(a),n=entre(2,4);
+  if(t===0)return exC(NI,fr(H`\ln x`,ax(m)),TI,[[RC,Lm(NI,fr(H`\frac1x`,m)+(m>1?H`=\lim_{${NI}}\frac1{${m}x}`:''))]],'0');
+  if(t===1)return exC(NI,fr(H`\ln x`,'x^'+n),TI,[[RC,Lm(NI,fr(H`\frac1x`,H`${n}x${n>2?'^'+(n-1):''}`)+H`=\lim_{${NI}}\frac1{${n}x^${n}}`)]],'0');
+  if(t===2)return exC(NI,fr(lin(m,b),'e^x'),TI,[[RC,Lm(NI,fr(m,'e^x'))]],'0');
+  if(t===3)return exC(NI,fr(polyT([m,b,0],'x'),'e^x'),TI,[[RC,Lm(NI,fr(lin(2*m,b),'e^x'))+'<p>Continua a ser $\\frac\\infty\\infty$.</p>'],['Aplicar outra vez',Lm(NI,fr(2*m,'e^x'))]],'0');
+  const k=entre(1,3);return exC(NI,fr(H`e^{${ax(k)}}`,lin(m,b)),TI,[[RC,Lm(NI,fr(H`${co(k)}e^{${ax(k)}}`,m))]],H`+\infty`)})}};
+W.exout={init(s){exAleat(s,[['p','Produto'],['d','Diferença']],tp=>{const a=nz(-5,5),n=entre(1,3),X0=H`x\to0^+`,XM=H`x\to-\infty`,TP=H`$0\times\infty$`,TD=H`$\infty-\infty$`,PQ='Passar a quociente',xn=n>1?'x^'+n:'x';
+  if(tp==='p'){const t=rnd(5),k=entre(1,4),m=Math.abs(a);
+    if(t===0)return exC(X0,H`\left(${xn}\ln x\right)`,TP,[[PQ,Lm(X0,fr(H`\ln x`,H`\frac1{${xn}}`))],[RC,Lm(X0,fr(H`\frac1x`,H`-\frac{${n}}{x^${n+1}}`)+H`=\lim_{${X0}}\left(-${n>1?fr(xn,n):'x'}\right)`)]],'0');
+    if(t===1)return exC(NI,H`${lin(1,a)==='x'?'x':'('+lin(1,a)+')'}\,e^{${ax(-k)}}`,TP,[[PQ,Lm(NI,fr(lin(1,a),H`e^{${ax(k)}}`))],[RC,Lm(NI,fr(1,H`${co(k)}e^{${ax(k)}}`))]],'0');
+    if(t===2)return exC(XM,H`${m>1?m:''}x\,e^{${ax(k)}}`,TP,[[PQ,Lm(XM,fr(ax(m),H`e^{${ax(-k)}}`))],[RC,Lm(XM,fr(m,H`-${k>1?k:''}e^{${ax(-k)}}`))]],'0');
+    if(t===3)return exC(NI,H`x\left(e^{\frac{${a}}x}-1\right)`,TP,[[PQ,Lm(NI,fr(H`e^{\frac{${a}}x}-1`,H`\frac1x`))],[RC,Lm(NI,fr(H`${a<0?H`\frac{${-a}}{x^2}`:H`-\frac{${a}}{x^2}`}\,e^{\frac{${a}}x}`,H`-\frac1{x^2}`)+H`=\lim_{${NI}}${a===1?'':a===-1?H`\left(-`:a<0?H`\left(`+a:a}e^{\frac{${a}}x}${a<0?H`\right)`:''}`)]],String(a));
+    return exC(NI,H`x\sin\left(\frac{${m}}x\right)`,TP,[[PQ,Lm(NI,fr(H`\sin\left(\frac{${m}}x\right)`,H`\frac1x`))],[RC,Lm(NI,fr(H`-\frac{${m}}{x^2}\cos\left(\frac{${m}}x\right)`,H`-\frac1{x^2}`)+H`=\lim_{${NI}}${m>1?m:''}\cos\left(\frac{${m}}x\right)`)]],String(m))}
+  const t=rnd(3),k=entre(2,6),EV='Pôr em evidência';
+  if(t===0)return exC(NI,H`\left(x-${k}\ln x\right)`,TD,[[EV,Lm(NI,H`\,x\left(1-\frac{${k}\ln x}x\right)`)],['Limite do quociente',Lm(NI,H`\frac{${k}\ln x}x=\lim_{${NI}}\frac{\frac{${k}}x}1=0`)]],H`+\infty\times1=+\infty`);
+  if(t===1)return exC(NI,H`\left(e^x-${k}x\right)`,TD,[[EV,Lm(NI,H`\,e^x\left(1-\frac{${k}x}{e^x}\right)`)],['Limite do quociente',Lm(NI,H`\frac{${k}x}{e^x}=\lim_{${NI}}\frac{${k}}{e^x}=0`)]],H`+\infty\times1=+\infty`);
+  return exC(NI,H`\left(${k}\ln x-x^2\right)`,TD,[[EV,Lm(NI,H`\,x^2\left(\frac{${k}\ln x}{x^2}-1\right)`)],['Limite do quociente',Lm(NI,H`\frac{${k}\ln x}{x^2}=\lim_{${NI}}\frac{\frac{${k}}x}{2x}=0`)]],H`+\infty\times(-1)=-\infty`)})}};
+MCQS.ca=[
+  [H`Em qual destes limites se pode aplicar a regra de Cauchy?`,H`$\lim_{x\to0}\frac{e^x-1}x$`,[H`$\lim_{x\to0}\frac{e^x}x$`,H`$\lim_{x\to0}\frac{x}{e^x}$`,H`$\lim_{x\to1}\frac{e^x-1}x$`],H`É o único do tipo $\frac00$. Nos outros não há indeterminação.`],
+  [H`$\lim_{x\to0}\frac{\sin(6x)}{3x}$ é igual a…`,'$2$',['$1$','$6$',H`$\frac13$`],H`$\lim_{x\to0}\frac{6\cos(6x)}3=2$.`],
+  [H`$\lim_{x\to0}\frac{x^2+3}{x+1}$ é igual a…`,'$3$',['$0$','$2$',H`$+\infty$`],H`Não há indeterminação: basta substituir.`],
+  [H`$\lim_{x\to+\infty}\frac{x^{10}}{e^x}$ é igual a…`,'$0$',['$1$','$10$',H`$+\infty$`],H`A exponencial cresce mais depressa do que qualquer potência.`],
+  [H`Para calcular $\lim_{x\to0^+}x^3\ln x$, convém escrever…`,H`$\frac{\ln x}{\frac1{x^3}}$`,[H`$\frac{x^3}{\ln x}$`,H`$\frac{x^3}{\frac1{\ln x}}$`,H`$3x^2\cdot\frac1x$`],H`Com o logaritmo no numerador, as derivadas ficam simples.`],
+  [H`$\lim_{x\to+\infty}(\ln x-x)$ é igual a…`,H`$-\infty$`,['$0$','$1$',H`$+\infty$`],H`$x\left(\frac{\ln x}x-1\right)$: o parêntesis tende para $-1$ e $x\to+\infty$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.25,2.3],y:[-.4,4.4],semNum:true}),n:2,leg:k=>['Duas funções que tendem para zero','Perto do zero, contam os declives'][k],dur:2400,
+  draw(P,k,u){P.clear();const f=x=>2*x+.35*x*x,g=x=>.9*x-.12*x*x;P.fn(f,K.lr,null,null,3.4);P.fn(g,K.rx,null,null,3.4);if(k===0){const x=1.75*(1-u)+.02;P.dot([x,f(x)],K.lr,7);P.dot([x,g(x)],K.rx,7);P.vl(x,'cz','4 4')}else{const z=Math.min(1,u*1.6);P.seg([-.3*z,-.6*z],[2.3*z,4.6*z],L_('lr',2,'6 5'));P.seg([-.3*z,-.27*z],[2.3*z,2.07*z],L_('rx',2,'6 5'))}}});
+
+start();
+</script>
+</body>
+</html>

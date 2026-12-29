@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: limites de sucessões, operações com limites, soma infinita de uma progressão geométrica, indeterminações e número de Neper. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>3. Limites de sucessões · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Limites de sucessões</h1>
+      <p class="lead">O que acontece aos termos de uma sucessão quando a ordem aumenta sem parar? O limite responde a essa pergunta.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:64em">
+    <ol class="plan p2">
+      <li data-go="sec-lim"><span><b>Limite de uma sucessão</b><span class="small muted">Limite finito, infinitésimos e limites infinitos.</span></span></li>
+      <li data-go="sec-op"><span><b>Operações com limites</b><span class="small muted">Regras para somar, multiplicar e dividir limites. Infinitésimo vezes sucessão limitada.</span></span></li>
+      <li data-go="sec-exp"><span><b>Potências e soma infinita</b><span class="small muted">Limite de \(a^n\) e soma de todos os termos de uma progressão geométrica.</span></span></li>
+      <li data-go="sec-ind"><span><b>Indeterminações</b><span class="small muted">Polinómios, frações e quocientes de potências.</span></span></li>
+      <li data-go="sec-raiz"><span><b>Indeterminações com raízes</b><span class="small muted">Expressões com raízes quadradas.</span></span></li>
+      <li data-go="sec-neper"><span><b>Número de Neper</b><span class="small muted">O número \(e\) como limite.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Número de Neper com frações, um medicamento e a definição de limite.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../sucessoes/index.html#sec-mon">monotonia</a>, <a href="../sucessoes/index.html#sec-lim">sucessões limitadas</a> e <a href="../progressoes/index.html#sec-pg">progressões geométricas</a>. Operações com frações, potências e raízes quadradas.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: LIMITE DE UMA SUCESSÃO -->
+<section class="slide secao" data-id="sec-lim" data-title="Limite de uma sucessão" data-sec="Limite de uma sucessão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 8</p>
+      <h1>Limite de uma sucessão</h1>
+      <p class="lead">Os termos aproximam-se de um número, e ficam tão perto dele quanto quisermos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="limite" data-title="Limite finito" data-sec="Limite de uma sucessão">
+<div class="wrap">
+  <h2>Limite finito</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Exemplo para começar</span>
+<p>Na sucessão \(u_n=\dfrac{2n+1}{n}=2+\dfrac1n\):</p>
+\[\begin{array}{c|ccccc}\az n&1&10&100&1000&10\,000\\ \hline \lr{u_n}&3&2{,}1&2{,}01&2{,}001&2{,}0001\end{array}\]
+<p>Os termos aproximam-se de \(2\).</p>
+</div>
+<div class="box def step"><span class="k">Limite de uma sucessão</span>
+<p>O número \(\rx L\) é o <b>limite</b> da sucessão \((u_n)\) quando os termos ficam tão próximos de \(\rx L\) quanto quisermos, a partir de certa ordem. Escreve-se</p>
+\[\lim u_n=\rx L\qquad\text{ou}\qquad u_n\to\rx L\]
+</div>
+<div class="box def step"><span class="k">Convergente e divergente</span>
+<p>Uma sucessão com limite finito é <b>convergente</b>. As outras são <b>divergentes</b>.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="glimite" style="--grh:46vh" role="img" aria-label="Os pontos da sucessão aproximam-se da reta de ordenada 2"></svg>
+<div class="box ex step"><span class="k">No exemplo</span>
+<p>\(\lim\dfrac{2n+1}{n}=\rx2\). A sucessão é convergente.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="explorar-limite" data-title="Explorar: tão próximo quanto quisermos" data-sec="Limite de uma sucessão" data-w="eps">
+<div class="wrap">
+  <h2>Explorar: tão próximo quanto quisermos</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:50vh" role="img" aria-label="Pontos da sucessão e uma faixa à volta do limite"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Escolha uma sucessão e a largura da faixa à volta do limite. Observe a partir de que ordem <b>todos</b> os termos ficam dentro da faixa.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Conclusão</span>
+<p>Por muito estreita que seja a faixa, há sempre uma ordem a partir da qual os termos já não saem dela. É isso que significa ter limite \(\rx L\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="limite-infinito" data-title="Infinitésimos e limites infinitos" data-sec="Limite de uma sucessão">
+<div class="wrap">
+  <h2>Infinitésimos e limites infinitos</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Infinitésimo</span>
+<p>Uma sucessão com limite \(0\) chama-se <b>infinitésimo</b>. Por exemplo:</p>
+\[\lim\frac1n=0\qquad\lim\frac{5}{n^2}=0\qquad\lim\frac1{\sqrt n}=0\]
+</div>
+<div class="box def step"><span class="k">Limites infinitos</span>
+<ul>
+<li>\(\lim u_n=+\infty\) quando os termos ultrapassam qualquer número, a partir de certa ordem.</li>
+<li>\(\lim u_n=-\infty\) quando os termos ficam abaixo de qualquer número, a partir de certa ordem.</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p>\(\lim n^2=+\infty\), \(\;\lim\sqrt n=+\infty\;\) e \(\;\lim(5-3n)=-\infty\).</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(+\infty\) e \(-\infty\) não são números. Uma sucessão com limite infinito é <b>divergente</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Uma sucessão sem limite</span>
+<p>Os termos de \((-1)^n\) são \(-1,\,1,\,-1,\,1,\dots\) Não se aproximam de um único número e não crescem sem parar: <b>não tem limite</b>. É divergente.</p>
+</div>
+<div class="box nota step"><span class="k">Os três casos</span>
+<p>Uma sucessão pode ter limite finito (convergente), ter limite infinito (divergente) ou não ter limite (divergente).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="conv-limitada" data-title="Convergência, monotonia e sucessões limitadas" data-sec="Limite de uma sucessão">
+<div class="wrap">
+  <h2>Convergência, monotonia e sucessões limitadas</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Limite único</span>
+<p>Se uma sucessão tem limite, esse limite é único.</p>
+</div>
+<div class="box teo step"><span class="k">Convergente implica limitada</span>
+<p>Toda a sucessão convergente é limitada.</p>
+</div>
+<div class="box teo step"><span class="k">Monótona e limitada implica convergente</span>
+<p>Toda a sucessão monótona <b>e</b> limitada é convergente.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Limitada, sozinha, não chega. \((-1)^n\) é limitada e não é convergente.</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Justifique que \(u_n=\dfrac{2n+1}{n+1}\) é convergente e indique o limite.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Já vimos que é <a href="../sucessoes/index.html#monotonia-exemplo">estritamente crescente</a> e <a href="../sucessoes/index.html#limitada">limitada</a>: \(\frac32\le u_n\lt 2\). Logo, é convergente.</p>
+<p class="step">\(u_n=2-\dfrac1{n+1}\) e \(\dfrac1{n+1}\to0\).</p>
+<p class="step">Portanto, \(\lim u_n=2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: OPERAÇÕES COM LIMITES -->
+<section class="slide secao" data-id="sec-op" data-title="Operações com limites" data-sec="Operações com limites">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 8</p>
+      <h1>Operações com limites</h1>
+      <p class="lead">Conhecidos os limites de duas sucessões, calculam-se os da soma, do produto e do quociente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes" data-title="Operações com limites" data-sec="Operações com limites">
+<div class="wrap">
+  <h2>Operações com limites</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Limites finitos</span>
+<p>Se \(\lim u_n=a\) e \(\lim v_n=b\), com \(a,b\in\R\):</p>
+\[\lim(u_n+v_n)=a+b\qquad\lim(u_n\cdot v_n)=a\cdot b\]
+\[\lim\frac{u_n}{v_n}=\frac ab,\ \text{se }b\ne0\]
+<p>As potências e as raízes também: \(\lim(u_n)^p=a^p\) e \(\lim\sqrt{u_n}=\sqrt a\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\(\lim\left(3+\dfrac2n\right)\left(5-\dfrac1{n^2}\right)=(3+0)(5-0)=15\)</p>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Regras com infinito</span>
+<p>Com \(k\) um número real:</p>
+\[\begin{array}{ll}k+(+\infty)=+\infty&\quad(+\infty)+(+\infty)=+\infty\\ k\cdot\infty=\infty\ \ (k\ne0)&\quad\infty\cdot\infty=\infty\\ \dfrac k\infty=0&\quad\dfrac k0=\infty\ \ (k\ne0)\end{array}\]
+<p>Nos produtos e quocientes, o sinal segue a regra dos sinais.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\(\lim(n^2+3n)=+\infty\)</li>
+<li>\(\lim(-2)\cdot n^3=-\infty\)</li>
+<li>\(\lim\dfrac{7}{n+4}=0\)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="infinitesimo-limitada" data-title="Produto de um infinitésimo por uma sucessão limitada" data-sec="Operações com limites">
+<div class="wrap">
+  <h2>Produto de um infinitésimo por uma sucessão limitada</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Propriedade</span>
+<p>Se \(\lim u_n=0\) e a sucessão \((v_n)\) é <b>limitada</b>, então</p>
+\[\lim(u_n\cdot v_n)=0\]
+<p>mesmo que \((v_n)\) não tenha limite.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo: \(\lim\dfrac{(-1)^n}{n}\)</span>
+<p class="step">\(\dfrac{(-1)^n}{n}=\dfrac1n\cdot(-1)^n\)</p>
+<p class="step">\(\dfrac1n\to0\) e \(-1\le(-1)^n\le1\), logo \((-1)^n\) é limitada.</p>
+<p class="step">\(\lim\dfrac{(-1)^n}{n}=0\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\dfrac{5n+\sin n}{n}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\dfrac{5n+\sin n}{n}=5+\dfrac1n\cdot\sin n\)</p>
+<p class="step">\(\dfrac1n\to0\) e \(-1\le\sin n\le1\), logo \(\dfrac1n\cdot\sin n\to0\).</p>
+<p class="step">\(\lim\dfrac{5n+\sin n}{n}=5+0=5\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>É preciso que \((v_n)\) seja limitada. Por exemplo, \(\frac1n\cdot n^2=n\to+\infty\): o primeiro fator tende para \(0\), mas \(n^2\) não é limitada.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-op" data-title="Exercício aleatório: operações com limites" data-sec="Operações com limites" data-w="exop">
+<div class="wrap">
+  <h2>Exercício aleatório: operações com limites</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Calcule primeiro o limite de cada parte.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: POTÊNCIAS E SOMA INFINITA -->
+<section class="slide secao" data-id="sec-exp" data-title="Potências e soma infinita" data-sec="Potências e soma infinita">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 8</p>
+      <h1>Potências e soma infinita</h1>
+      <p class="lead">O limite de \(a^n\) depende só da base. Com ele somamos infinitos termos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="limite-potencia" data-title="Limite de aⁿ" data-sec="Potências e soma infinita">
+<div class="wrap">
+  <h2>Limite de \(a^n\)</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Limite de \(a^n\)</span>
+<ul>
+<li>\(a\gt 1\): \(\;\lim a^n=+\infty\)</li>
+<li>\(a=1\): \(\;\lim 1^n=1\)</li>
+<li>\(-1\lt a\lt 1\): \(\;\lim a^n=0\)</li>
+<li>\(a\le-1\): não tem limite</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p>\(\lim1{,}01^n=+\infty\), \(\;\;\lim\left(\frac23\right)^n=0\;\;\) e \(\;\;\lim\left(-\frac12\right)^n=0\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left[6-4\left(\dfrac13\right)^n\right]\) e \(\lim\dfrac{10}{1{,}2^{\,n}}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(-1\lt \dfrac13\lt 1\), logo \(\left(\dfrac13\right)^n\to0\) e o limite é \(6-4\cdot0=6\).</p>
+<p class="step">\(1{,}2\gt 1\), logo \(1{,}2^{\,n}\to+\infty\) e o limite é \(0\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(-2^n\) e \((-2)^n\) são diferentes: \(-2^n\to-\infty\), mas \((-2)^n\) não tem limite.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-infinita" data-title="Soma de todos os termos de uma progressão geométrica" data-sec="Potências e soma infinita">
+<div class="wrap">
+  <h2>Soma de todos os termos de uma progressão geométrica</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Ideia</span>
+<p>Corta-se uma folha ao meio, depois metade da metade, e assim por diante. As partes \(\frac12,\;\frac14,\;\frac18,\dots\) nunca acabam, mas a soma não passa de \(1\).</p>
+</div>
+<div class="box teo step"><span class="k">Fórmula</span>
+<p>Numa progressão geométrica com \(|\vd r|\lt 1\), \(\;\vd r^{\,n}\to0\) e a soma de todos os termos é</p>
+\[S=\lim S_n=\lim u_1\cdot\frac{1-\vd r^{\,n}}{1-\vd r}=\frac{u_1}{1-\vd r}\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(u_1=\frac12\) e \(\vd r=\frac12\): \(\;S=\dfrac{\frac12}{1-\frac12}=1\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="folha" style="--plw:44vh" role="img" aria-label="Quadrado dividido em metade, um quarto, um oitavo, e assim por diante"></svg>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Se \(|r|\ge1\), a soma de todos os termos não é um número: por exemplo, \(1+2+4+8+\dots\) cresce sem parar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="soma-infinita-exemplo" data-title="Exemplo: soma infinita e dízima periódica" data-sec="Potências e soma infinita">
+<div class="wrap">
+  <h2>Exemplo: soma infinita e dízima periódica</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule a soma de todos os termos da progressão geométrica \(12,\,-4,\,\dfrac43,\dots\)</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(r=\dfrac{-4}{12}=-\dfrac13\) e \(\left|-\dfrac13\right|\lt 1\).</p>
+<p class="step">\(S=\dfrac{12}{1-\left(-\frac13\right)}=\dfrac{12}{\frac43}=9\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Escreva a dízima \(0{,}272727\dots\) na forma de fração.</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(0{,}272727\dots=0{,}27+0{,}0027+0{,}000027+\dots\)</p>
+<p class="step">É a soma de todos os termos de uma progressão geométrica com \(u_1=0{,}27\) e \(r=0{,}01\).</p>
+<p class="step">\(S=\dfrac{0{,}27}{1-0{,}01}=\dfrac{0{,}27}{0{,}99}=\dfrac{27}{99}=\dfrac3{11}\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-exp" data-title="Exercício aleatório: potências e somas infinitas" data-sec="Potências e soma infinita" data-w="exexp">
+<div class="wrap">
+  <h2>Exercício aleatório: potências e somas infinitas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Compare a base da potência com \(1\) ou identifique \(u_1\) e \(r\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: INDETERMINAÇÕES -->
+<section class="slide secao" data-id="sec-ind" data-title="Indeterminações" data-sec="Indeterminações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 8</p>
+      <h1>Indeterminações</h1>
+      <p class="lead">Quando as regras não dão resposta, transforma-se primeiro a expressão.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="indeterminacoes" data-title="Indeterminações" data-sec="Indeterminações">
+<div class="wrap">
+  <h2>Indeterminações</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Há casos em que as regras não dão resposta. Chamam-se <b>indeterminações</b>:</p>
+\[\frac\infty\infty\qquad\infty-\infty\qquad0\times\infty\qquad\frac00\]
+<p>O resultado depende das sucessões. É preciso <b>transformar a expressão</b> antes de calcular o limite.</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Escrever \(\frac\infty\infty=1\) ou \(\infty-\infty=0\). Uma indeterminação não é um resultado: é um sinal de que falta trabalho.</p>
+</div>
+<div class="box ex step"><span class="k">Dois limites do tipo \(\frac{0}{0}\), duas respostas</span>
+<ul>
+<li>\(\lim\dfrac{\;\frac3n\;}{\frac1n}=\lim\dfrac{3n}{n}=3\)</li>
+<li>\(\lim\dfrac{\;\frac1n\;}{\frac1{n^2}}=\lim\dfrac{n^2}{n}=\lim n=+\infty\)</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Três limites do tipo \(\frac{\infty}{\infty}\), três respostas</span>
+<ul>
+<li>\(\lim\dfrac{n^2}{n}=\lim n=+\infty\)</li>
+<li>\(\lim\dfrac{n}{n^2}=\lim\dfrac1n=0\)</li>
+<li>\(\lim\dfrac{3n}{n}=3\)</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Três limites do tipo \(\infty-\infty\), três respostas</span>
+<ul>
+<li>\(\lim(n^2-n)=\lim n(n-1)=+\infty\)</li>
+<li>\(\lim[(n+4)-n]=4\)</li>
+<li>\(\lim(n-n^2)=\lim n(1-n)=-\infty\)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="polinomios" data-title="Limite de um polinómio" data-sec="Indeterminações">
+<div class="wrap">
+  <h2>Limite de um polinómio</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim(2n^3-5n^2+n)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É uma indeterminação do tipo \(\infty-\infty\). Pomos em evidência a potência de maior grau:</p>
+<p class="step">\(\lim n^3\left(2-\dfrac5n+\dfrac1{n^2}\right)\)</p>
+<p class="step">\(=+\infty\cdot(2-0+0)=+\infty\)</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Regra</span>
+<p>O limite de um polinómio é o limite do seu <b>termo de maior grau</b>:</p>
+\[\lim(2n^3-5n^2+n)=\lim2n^3=+\infty\]
+</div>
+<div class="box ex step"><span class="k">Outros exemplos</span>
+<ul>
+<li>\(\lim(10n-n^2)=\lim(-n^2)=-\infty\)</li>
+<li>\(\lim(4-3n+n^4)=\lim n^4=+\infty\)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="racionais" data-title="Quociente de polinómios" data-sec="Indeterminações">
+<div class="wrap">
+  <h2>Quociente de polinómios</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\;\)a) \(\lim\dfrac{3n^2-5n+1}{2n^2+n}\quad\) b) \(\lim\dfrac{4n+7}{n^2+1}\quad\) c) \(\lim\dfrac{n^3-n}{5-2n^2}\)</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Graus iguais</span>
+<p>Dividimos o numerador e o denominador pela maior potência, \(n^2\):</p>
+<p class="step">\(\lim\dfrac{3-\frac5n+\frac1{n^2}}{2+\frac1n}=\dfrac{3-0+0}{2+0}=\dfrac32\)</p>
+</div>
+<div class="box ex step"><span class="k">b) Grau maior no denominador</span>
+<p class="step">\(\lim\dfrac{4n}{n^2}=\lim\dfrac4n=0\)</p>
+</div>
+<div class="box ex step"><span class="k">c) Grau maior no numerador</span>
+<p class="step">\(\lim\dfrac{n^3}{-2n^2}=\lim\dfrac{n}{-2}=-\infty\)</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Regra</span>
+<p>O limite de um quociente de polinómios é o limite do quociente dos <b>termos de maior grau</b>:</p>
+\[\lim\frac{a_pn^p+\dots}{b_qn^q+\dots}=\lim\frac{a_pn^p}{b_qn^q}\]
+<ul>
+<li>Graus iguais: \(\dfrac{a_p}{b_q}\).</li>
+<li>Maior grau no denominador: \(0\).</li>
+<li>Maior grau no numerador: \(+\infty\) ou \(-\infty\), conforme os sinais.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Esta regra vale para \(n\to+\infty\) e só para polinómios.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="zero-infinito" data-title="Exemplo: indeterminação 0×∞" data-sec="Indeterminações">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(0\times\infty\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\dfrac{3}{n+2}\cdot(4n-1)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>\(\dfrac3{n+2}\to0\) e \(4n-1\to+\infty\): é do tipo \(0\times\infty\). Escrevemos uma só fração:</p>
+<p class="step">\(\lim\dfrac{3(4n-1)}{n+2}=\lim\dfrac{12n-3}{n+2}=12\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left(\dfrac{n^2}{n+1}-n\right)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É do tipo \(\infty-\infty\). Reduzimos ao mesmo denominador:</p>
+<p class="step">\(\lim\dfrac{n^2-n(n+1)}{n+1}=\lim\dfrac{-n}{n+1}=-1\)</p>
+</div>
+<div class="box ideia step"><span class="k">Estratégia</span>
+<p>As indeterminações \(0\times\infty\) e \(\infty-\infty\) com frações passam a \(\frac\infty\infty\) quando se escreve tudo numa só fração.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quociente-potencias" data-title="Exemplo: quociente de potências" data-sec="Indeterminações">
+<div class="wrap">
+  <h2>Exemplo: quociente de potências</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\dfrac{5^{n}+2^{n}}{3\cdot5^{n}-1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É do tipo \(\frac\infty\infty\). Dividimos tudo pela potência de maior base, \(5^n\):</p>
+<p class="step">\(\lim\dfrac{1+\left(\frac25\right)^n}{3-\left(\frac15\right)^n}=\dfrac{1+0}{3-0}=\dfrac13\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\dfrac{2^n+6}{3^n-1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É do tipo \(\frac\infty\infty\). A potência de maior base é \(3^n\):</p>
+<p class="step">\(\lim\dfrac{\left(\frac23\right)^n+\frac6{3^n}}{1-\left(\frac13\right)^n}=\dfrac{0+0}{1-0}=0\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(\dfrac{2^n}{5^n}=\left(\dfrac25\right)^n\). As potências com o mesmo expoente dividem-se dividindo as bases.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-lim" data-title="Exercício aleatório: indeterminações" data-sec="Indeterminações" data-w="exlim">
+<div class="wrap">
+  <h2>Exercício aleatório: indeterminações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Identifique primeiro o tipo de indeterminação.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: INDETERMINAÇÕES COM RAÍZES -->
+<section class="slide secao" data-id="sec-raiz" data-title="Indeterminações com raízes" data-sec="Indeterminações com raízes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 8</p>
+      <h1>Indeterminações com raízes</h1>
+      <p class="lead">Uma multiplicação pelo conjugado faz desaparecer a raiz.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="conjugado" data-title="Exemplo: multiplicar pelo conjugado" data-sec="Indeterminações com raízes">
+<div class="wrap">
+  <h2>Exemplo: multiplicar pelo conjugado</h2>
+<div class="box nota"><span class="k">Regra que vamos usar</span>
+<p>\((A-B)(A+B)=A^2-B^2\). O <b>conjugado</b> de \(\sqrt{a}-b\) é \(\sqrt a+b\), e o produto dos dois é \(a-b^2\), sem raiz.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left(\sqrt{n^2+6n}-n\right)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: multiplicar e dividir pelo conjugado</span>
+<p>É uma indeterminação do tipo \(\infty-\infty\).</p>
+<p class="step">\(\dfrac{(\sqrt{n^2+6n}-n)(\sqrt{n^2+6n}+n)}{\sqrt{n^2+6n}+n}\)</p>
+<p class="step">\(=\dfrac{n^2+6n-n^2}{\sqrt{n^2+6n}+n}=\dfrac{6n}{\sqrt{n^2+6n}+n}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: pôr \(n\) em evidência</span>
+<p class="step">\(\sqrt{n^2+6n}=\sqrt{n^2\left(1+\frac6n\right)}=n\sqrt{1+\frac6n}\)</p>
+<p class="step">\(\lim\dfrac{6n}{n\left(\sqrt{1+\frac6n}+1\right)}=\lim\dfrac{6}{\sqrt{1+\frac6n}+1}=\dfrac6{1+1}=3\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="raiz-quociente" data-title="Exemplo: quociente com raiz" data-sec="Indeterminações com raízes">
+<div class="wrap">
+  <h2>Exemplo: quociente com raiz</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\dfrac{\sqrt{4n^2+n}}{n+3}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É do tipo \(\frac\infty\infty\). Pomos \(n\) em evidência em cima e em baixo:</p>
+<p class="step">\(\lim\dfrac{n\sqrt{4+\frac1n}}{n\left(1+\frac3n\right)}=\lim\dfrac{\sqrt{4+\frac1n}}{1+\frac3n}=\dfrac{\sqrt4}{1}=2\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left(\sqrt{n+5}-\sqrt n\right)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>O conjugado é \(\sqrt{n+5}+\sqrt n\):</p>
+<p class="step">\(\lim\dfrac{(n+5)-n}{\sqrt{n+5}+\sqrt n}=\lim\dfrac{5}{\sqrt{n+5}+\sqrt n}=0\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Para \(n\) positivo, \(\sqrt{n^2}=n\). Mas \(\sqrt{n^2+6n}\) <b>não</b> é igual a \(n+\sqrt{6n}\): a raiz de uma soma não é a soma das raízes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-raiz" data-title="Exercício aleatório: limites com raízes" data-sec="Indeterminações com raízes" data-w="exraiz">
+<div class="wrap">
+  <h2>Exercício aleatório: limites com raízes</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Se há uma diferença, use o conjugado. Se há um quociente, ponha \(n\) em evidência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.6: NÚMERO DE NEPER -->
+<section class="slide secao" data-id="sec-neper" data-title="Número de Neper" data-sec="Número de Neper">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.6</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 6 de 8</p>
+      <h1>Número de Neper</h1>
+      <p class="lead">A base aproxima-se de \(1\) e o expoente cresce sem parar. Que limite tem a potência?</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="neper" data-title="Número de Neper" data-sec="Número de Neper">
+<div class="wrap">
+  <h2>Número de Neper</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>A sucessão \(\left(1+\frac1n\right)^n\) é crescente e limitada, logo é convergente. O seu limite é o <b>número de Neper</b>:</p>
+\[\lim\left(1+\frac1n\right)^n=\rx e\approx2{,}71828\]
+</div>
+<div class="box teo step"><span class="k">Forma geral</span>
+<p>Se \(\lim u_n=+\infty\) (ou \(-\infty\)) e \(a\in\R\):</p>
+\[\lim\left(1+\frac{a}{u_n}\right)^{u_n}=\rx e^{a}\]
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>Pensar que \(\left(1+\frac1n\right)^n\to1\), porque \(1+\frac1n\to1\). A base aproxima-se de \(1\), mas o expoente cresce sem parar.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gneper" style="--grh:40vh" role="img" aria-label="Os termos da sucessão aproximam-se do número e"></svg>
+<div class="box ex step"><span class="k">Um exemplo com juros</span>
+<p>Deposita-se \(1\) € à taxa anual de \(100\%\). Com juros pagos \(n\) vezes por ano, o capital ao fim do ano é \(\left(1+\frac1n\right)^n\): \(2\) € com \(n=1\), \(2{,}61\) € com \(n=12\) e \(2{,}71\) € com \(n=365\). Nunca passa de \(\rx e\) euros.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="neper-exemplo" data-title="Exemplo: reconhecer e calcular limites com o número de Neper" data-sec="Número de Neper">
+<div class="wrap">
+  <h2>Exemplo: reconhecer e calcular limites com o número de Neper</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\;\)a) \(\lim\left(1+\dfrac3n\right)^{n}\quad\) b) \(\lim\left(1-\dfrac2n\right)^{5n}\quad\) c) \(\lim\left(1+\dfrac4{n^2}\right)^{n^2+3}\)</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">a) Aplicação direta</span>
+<p>Com \(u_n=n\) e \(a=3\): \(\;\lim\left(1+\dfrac3n\right)^n=e^3\).</p>
+</div>
+<div class="box ex step"><span class="k">b) O expoente é um múltiplo</span>
+<p class="step">\(\lim\left(1-\dfrac2n\right)^{5n}=\lim\left[\left(1+\dfrac{-2}n\right)^{n}\right]^5\)</p>
+<p class="step">\(=\left(e^{-2}\right)^5=e^{-10}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">c) O expoente tem uma parcela a mais</span>
+<p class="step">\(\lim\left(1+\dfrac4{n^2}\right)^{n^2}\cdot\left(1+\dfrac4{n^2}\right)^{3}\)</p>
+<p class="step">\(=e^4\cdot1^3=e^4\)</p>
+</div>
+<div class="box ideia step"><span class="k">Como reconhecer</span>
+<ul>
+<li>A base tem de tender para \(1\). Em \(\left(2+\frac1n\right)^n\) não tende: \(\left(2+\frac1n\right)^n\gt 2^n\), logo o limite é \(+\infty\).</li>
+<li>O denominador e o expoente têm de ser <b>a mesma expressão</b>. Se não forem, transforma-se primeiro o expoente.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-neper" data-title="Exercício aleatório: número de Neper" data-sec="Número de Neper" data-w="exnep">
+<div class="wrap">
+  <h2>Exercício aleatório: número de Neper</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Compare o denominador com o expoente.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-lim" data-title="Perguntas rápidas: limites de sucessões" data-sec="Número de Neper" data-w="mcq" data-set="li">
+<div class="wrap">
+  <h2>Perguntas rápidas: limites de sucessões</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.7</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma sucessão convergente?</div></div><div class="fc-b"><div>Uma sucessão com limite finito.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Uma sucessão com limite \(+\infty\) é convergente?</div></div><div class="fc-b"><div>Não, é divergente.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Toda a sucessão limitada é convergente?</div></div><div class="fc-b"><div>Não. \((-1)^n\) é limitada e não tem limite.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condições garantem a convergência?</div></div><div class="fc-b"><div>Ser monótona e limitada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que acontece ao produto de um infinitésimo por uma sucessão limitada?</div></div><div class="fc-b"><div>Tende para \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as quatro indeterminações deste tema?</div></div><div class="fc-b"><div>\(\frac\infty\infty\), \(\;\infty-\infty\), \(\;0\times\infty\), \(\;\frac00\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o limite de um quociente de polinómios?</div></div><div class="fc-b"><div>Com o quociente dos termos de maior grau.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se faz a \(\sqrt{n^2+n}-n\)?</div></div><div class="fc-b"><div>Multiplica-se e divide-se pelo conjugado.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim a^n\), se \(-1\lt a\lt 1\)?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Soma de todos os termos de uma progressão geométrica com \(|r|\lt 1\)?</div></div><div class="fc-b"><div>\(S=\dfrac{u_1}{1-r}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim\left(1+\frac1n\right)^n\)?</div></div><div class="fc-b"><div>\(e\approx2{,}718\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim\left(1-\frac5n\right)^n\)?</div></div><div class="fc-b"><div>\(e^{-5}\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Convergência</h3><div class="small">Convergente: limite finito. Convergente implica limitada. Monótona e limitada implica convergente.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Infinitésimos</h3><div class="small">Têm limite \(0\). Infinitésimo vezes sucessão limitada: o limite é \(0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Polinómios e frações</h3><div class="small">Conta só o termo de maior grau, em cima e em baixo.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Raízes</h3><div class="small">Diferença: conjugado. Quociente: pôr \(n\) em evidência.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Potências</h3><div class="small">\(a^n\to0\) se \(|a|\lt 1\). Soma infinita: \(S=\frac{u_1}{1-r}\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Número de Neper</h3><div class="small">\[\lim\left(1+\frac{a}{u_n}\right)^{u_n}=e^a,\ \text{se }u_n\to\pm\infty\]</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Polinómios e frações</span>
+<p>Calcule: a) \(\lim\frac{5n^2-n}{2n^2+3}\;\) b) \(\lim\frac{1-n^3}{n^2+4}\;\) c) \(\lim(3n-n^2+7)\)</p>
+</div>
+<div class="box erro"><span class="k">2. Raízes</span>
+<p>Calcule: a) \(\lim\left(\sqrt{n^2+4n}-n\right)\;\) b) \(\lim\frac{\sqrt{9n^2+1}}{2n-5}\)</p>
+</div>
+<div class="box erro"><span class="k">3. Soma infinita</span>
+<p>Calcule a soma de todos os termos da progressão geométrica \(20,\,8,\,\frac{16}5,\dots\)</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Número de Neper</span>
+<p>Calcule: a) \(\lim\left(1+\frac7n\right)^n\;\) b) \(\lim\left(1+\frac1{2n}\right)^{6n}\)</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \(\frac52\); b) \(\lim\frac{-n^3}{n^2}=-\infty\); c) \(\lim(-n^2)=-\infty\)</li>
+<li>a) \(\lim\frac{4n}{\sqrt{n^2+4n}+n}=\frac42=2\); b) \(\frac{\sqrt9}{2}=\frac32\)</li>
+<li>\(r=\frac25\) e \(S=\frac{20}{1-\frac25}=\frac{100}3\)</li>
+<li>a) \(e^7\); b) \(\lim\left[\left(1+\frac1{2n}\right)^{2n}\right]^3=e^3\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Potências</span>
+<p>Calcule \(\lim\frac{3^{n+1}+4}{3^n-2^n}\).</p>
+</div>
+<div class="box erro"><span class="k">6. Uma diferença de frações</span>
+<p>Calcule \(\lim\left(\frac{2n^2}{n+3}-2n\right)\).</p>
+</div>
+<div class="box erro"><span class="k">7. Dízima</span>
+<p>Escreva \(0{,}151515\dots\) na forma de fração irredutível.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Parâmetro</span>
+<p>Determine \(k\) de forma que \(\lim\frac{kn^2+1}{3n^2-n}=2\).</p>
+</div>
+<div class="box erro"><span class="k">9. Número de Neper</span>
+<p>Calcule \(\lim\left(1-\frac3{2n}\right)^{4n}\).</p>
+</div>
+<div class="box erro"><span class="k">10. Convergência</span>
+<p>Mostre que \(u_n=\frac{n}{n+2}\) é monótona e limitada. Indique o limite.</p>
+</div>
+<div class="box erro"><span class="k">11. Sucessão limitada</span>
+<p>Calcule \(\lim\frac{4n^2+(-1)^n}{2n^2+n}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Dividindo por \(3^n\): \(\lim\frac{3+\frac4{3^n}}{1-\left(\frac23\right)^n}=3\).</li>
+<li>\(\lim\frac{2n^2-2n(n+3)}{n+3}=\lim\frac{-6n}{n+3}=-6\).</li>
+<li>\(u_1=0{,}15\) e \(r=0{,}01\): \(S=\frac{0{,}15}{0{,}99}=\frac{15}{99}=\frac5{33}\).</li>
+<li>O limite é \(\frac k3\), logo \(k=6\).</li>
+<li>\(\lim\left[\left(1+\frac{-3}{2n}\right)^{2n}\right]^2=\left(e^{-3}\right)^2=e^{-6}\).</li>
+<li>\(u_{n+1}-u_n=\frac{n+1}{n+3}-\frac n{n+2}=\frac{2}{(n+2)(n+3)}\gt 0\): crescente. \(u_n=1-\frac2{n+2}\), logo \(\frac13\le u_n\lt 1\): limitada. O limite é \(1\).</li>
+<li>Dividindo por \(n^2\): \(\lim\frac{4+\frac1{n^2}\cdot(-1)^n}{2+\frac1n}=\frac{4+0}{2+0}=2\), porque \(\frac1{n^2}\to0\) e \((-1)^n\) é limitada.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.8</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: potências de frações que dão o número de Neper, a quantidade de um medicamento no sangue e a definição rigorosa de limite.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="neper-fracao" data-title="Número de Neper com uma fração na base" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Número de Neper com uma fração na base</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left(\dfrac{n+4}{n+1}\right)^{n}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>A base tende para \(1\). Dividimos o numerador e o denominador da fração por \(n\):</p>
+<p class="step">\(\lim\left(\dfrac{1+\frac4n}{1+\frac1n}\right)^n=\lim\dfrac{\left(1+\frac4n\right)^n}{\left(1+\frac1n\right)^n}\)</p>
+<p class="step">\(=\dfrac{e^4}{e^1}=e^3\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim\left(\dfrac{n-3}{n+2}\right)^n\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\lim\dfrac{\left(1-\frac3n\right)^n}{\left(1+\frac2n\right)^n}=\dfrac{e^{-3}}{e^2}=e^{-5}\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-medicamento" data-title="Aplicação: um medicamento tomado todos os dias" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: um medicamento tomado todos os dias</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Todos os dias, à mesma hora, toma-se um comprimido com \(200\) mg de uma substância. Em \(24\) horas, o corpo elimina \(80\%\) da quantidade presente. Que quantidade existe no corpo logo após cada toma, ao fim de muitos dias?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever a quantidade após cada toma</span>
+<p>Em cada dia sobra \(20\%\) do que havia:</p>
+<p class="step">1.ª toma: \(200\)</p>
+<p class="step">2.ª toma: \(200+200\cdot0{,}2=240\)</p>
+<p class="step">3.ª toma: \(200+200\cdot0{,}2+200\cdot0{,}2^2=248\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: reconhecer a soma</span>
+<p>É a soma dos termos de uma progressão geométrica com \(u_1=200\) e \(r=0{,}2\). Ao fim de muitos dias:</p>
+<p class="step">\(S=\dfrac{200}{1-0{,}2}=250\) mg</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="medic" style="--grh:44vh" role="img" aria-label="Quantidade no corpo ao longo dos dias, a estabilizar em 250 miligramas"></svg>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>A quantidade estabiliza perto de \(250\) mg. Não cresce sem parar, mesmo que o tratamento dure muito tempo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="definicao-epsilon" data-title="A definição rigorosa de limite" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>A definição rigorosa de limite</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>\(\lim u_n=L\) quando, para todo o \(\varepsilon\gt 0\), existe uma ordem \(p\) tal que</p>
+\[n\gt p\ \Rightarrow\ |u_n-L|\lt \varepsilon\]
+</div>
+<div class="box ideia step"><span class="k">Leitura</span>
+<p>\(|u_n-L|\) é a <b>distância</b> entre o termo e o limite. \(\varepsilon\) (épsilon) é a largura que escolhemos. A definição diz que, a partir de certa ordem, a distância é menor do que \(\varepsilon\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Em \(u_n=2+\dfrac1n\), a partir de que ordem os termos estão a menos de \(0{,}01\) do limite?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(|u_n-2|=\dfrac1n\)</p>
+<p class="step">\(\dfrac1n\lt 0{,}01\iff n\gt 100\)</p>
+<p class="step">A partir da ordem \(101\), inclusive.</p>
+</div>
+<div class="box nota step"><span class="k">Com qualquer \(\varepsilon\)</span>
+<p>\(\frac1n\lt \varepsilon\iff n\gt \frac1\varepsilon\). Há sempre uma ordem que serve, por mais pequeno que seja \(\varepsilon\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const GS=(s,x,y,o)=>Graf(s,Object.assign({x,y,lx:'n',ly:'uₙ'},o||{}));
+FIGS.glimite=s=>{const P=GS(s,[-1,21],[-.35,3.4],{tx:5,ty:1});P.hl(2,K.rx,'');P.txt([19.4,2],'L = 2',K.rx,-18,20,null,'');suc(P,n=>2+1/n,1,20,K.lr,4.6)};
+FIGS.gneper=s=>{const P=GS(s,[-1,26],[-.3,3.2],{tx:5,ty:1});P.hl(Math.E,K.rx,'');P.txt([1.2,Math.E],'e',K.rx,0,-7);suc(P,n=>(1+1/n)**n,1,25,K.lr,4.6)};
+FIGS.medic=s=>{const P=Graf(s,{x:[-.8,8.6],y:[-28,290],tx:1,ty:50,lx:' ',ly:'mg'});P.hl(250,K.rx);const q=[];let a=0;for(let d=1;d<=8;d++){if(d>1)for(let i=0;i<=16;i++)q.push([d-1+i/16,a*.2**(i/16)]);a=(d>1?a*.2:0)+200;q.push([d,a]);P.dot([d,a],K.lr,4.6)}P.path(q,L_('tq',2.2));P.txt([.4,250],'250',K.rx,0,-7,null,'')};
+FIGS.folha=s=>{const g=S('g',{},s);let x=40,y=40,w=320,h=320;const C=[K.az,K.lr,K.vd,K.rx,K.tq,K.az,K.lr,K.vd];for(let i=0;i<8;i++){const v=i%2===0,a=v?w/2:w,b=v?h:h/2;S('rect',{x,y,width:a,height:b,style:'fill:'+C[i]+';fill-opacity:.28;stroke:var(--surface);stroke-width:2.5'},g);if(i<5){const q=S('text',{x:x+a/2,y:y+b/2+6,'text-anchor':'middle',style:'font-size:'+(24-3*i)+'px;font-weight:600;fill:'+C[i]},g);q.textContent='1/'+2**(i+1)}if(v){x+=a;w-=a}else{y+=b;h-=b}}S('rect',{x:40,y:40,width:320,height:320,style:'fill:none;stroke:var(--ink);stroke-width:2'},g)};
+W.eps={init(s){const F={a:{f:n=>2+1/n,L:2,y:[-.3,3.4],t:H`2+\frac1n`},b:{f:n=>3-4/n,L:3,y:[-1.4,4.4],t:H`3-\frac4n`},c:{f:n=>1+2*(n%2?-1:1)/n,L:1,y:[-1.4,2.6],t:H`1+\frac{2(-1)^n}{n}`}},svg=$('svg.gr',s),o=$('[data-out=leit]',s);let k='a',C;
+  const d=()=>{if(!C)return;const q=F[k],e=C.v.e;svg.innerHTML='';const P=GS(svg,[-1.2,31],q.y,{tx:5,ty:1});S('rect',{x:0,y:P.Y(q.L+e),width:P.W,height:P.Y(q.L-e)-P.Y(q.L+e),style:'fill:'+K.rx+';fill-opacity:.14'},P.base);P.hl(q.L,K.rx,'');let p=1;for(let n=1;n<=400;n++)if(Math.abs(q.f(n)-q.L)>=e-1e-9)p=n+1;for(let n=1;n<=30;n++)P.dot([n,q.f(n)],n>=p?K.vd:K.lr,4.8);if(p<=30)P.seg([p,q.y[0]],[p,q.y[1]],L_('cz',1.4,'5 5'));setTeX(o,BX('def','Leitura',H`<p>Limite: $\rx{L=${q.L}}$. Faixa: de $${dZ(q.L-e,2)}$ a $${dZ(q.L+e,2)}$.</p><p>A partir da ordem $\az{${p}}$, todos os termos estão dentro da faixa.</p>`))};
+  segBtns($('[data-out=tseg]',s),[['a',H`$2+\frac1n$`],['b',H`$3-\frac4n$`],['c',H`$1+\frac{2(-1)^n}n$`]],x=>{k=x;d()},'a');C=cursores(s,[['e','Metade da largura',.15,1,.05,.5]],d);d()}};
+const gr=(a,p)=>p===0?String(a):co(a)+(p===1?'n':'n^'+p);
+const rpol=(g,lead)=>{const c=[lead];for(let i=1;i<=g;i++)c.push(rnd(3)?nz(-7,7):0);if(g&&!c.slice(1).some(x=>x))c[g]=nz(-7,7);return c};
+const infT=s=>s>0?'+\\infty':'-\\infty';
+W.exop={init(s){exAleat(s,[['r','Com as regras'],['c','Calcular'],['l','Sucessão limitada']],tp=>{
+  if(tp==='r'){const a=nz(-6,6),b=nz(-6,6),i=pick([1,-1]),p=entre(2,4),L=[
+      [H`${p}a_n+b_n`,H`$${p}\cdot ${ppT(Q(a))}${sg(b)}$`,String(p*a+b)],
+      [H`a_n\cdot b_n+d_n`,H`$${a}\cdot ${ppT(Q(b))}+0$`,String(a*b)],
+      [H`a_n\cdot c_n`,H`$${a}\cdot(${infT(i)})$: ${a*i>0?'sinais iguais':'sinais contrários'}.`,infT(a*i)],
+      [H`b_n-c_n`,H`$${b}-(${infT(i)})$`,infT(-i)],
+      [H`\frac{a_n+d_n}{c_n}`,H`O numerador tende para $${a}+0=${a}$ e o denominador para $${infT(i)}$.`,'0'],
+      [H`\frac{a_n}{b_n}+d_n`,H`$\dfrac{${a}}{${b}}+0$`,qT(Q(a,b))],
+      [H`a_n+b_n\cdot d_n`,H`$${a}+${ppT(Q(b))}\cdot0$`,String(a)]],q=pick(L);
+    return{en:H`<p>Sabe-se que $\lim a_n=${a}$, $\;\lim b_n=${b}$, $\;\lim c_n=${infT(i)}\;$ e $\;\lim d_n=0$. Calcule</p>$$\lim ${q[0].startsWith('\\frac{a_n+')?q[0]:H`\left(${q[0]}\right)`}$$`,h:XS('1. Substituir cada limite',q[1])+XS('Resultado',H`$${q[2]}$`,true)}}
+  if(tp==='c'){const k=rnd(3),a=nz(-6,6),b=nz(-6,6),p=nz(-9,9),q=nz(-9,9),f=(x,d)=>H`${x<0?'-':'+'}\frac{${Math.abs(x)}}{${d}}`;
+    if(k===0)return{en:H`<p>Calcule</p>$$\lim\left(${a}${f(p,'n')}\right)\left(${b}${f(q,'n^2')}\right)$$`,h:XS('1. Limite de cada fator',H`$\dfrac{${Math.abs(p)}}{n}\to0\;$ e $\;\dfrac{${Math.abs(q)}}{n^2}\to0$. Os fatores tendem para $${a}$ e $${b}$.`)+XS('2. Limite do produto',H`$${a}\cdot ${ppT(Q(b))}$`)+XS('Resultado',H`$${a*b}$`,true)};
+    if(k===1){const c=entre(1,9);return{en:H`<p>Calcule</p>$$\lim\left(${a}${f(p,'n+'+c)}\right)$$`,h:XS('1. Limite da fração',H`$n+${c}\to+\infty$, logo $\dfrac{${Math.abs(p)}}{n+${c}}\to0$.`)+XS('2. Limite da soma',H`$${a}${p<0?'-':'+'}0$`)+XS('Resultado',H`$${a}$`,true)}}
+    const g=pick([1,2,3]),N=g===1?'n':'n^'+g;return{en:H`<p>Calcule</p>$$\lim ${N}\left(${a}${f(p,'n^'+(g+1))}\right)$$`,h:XS('1. Limite de cada fator',H`$${N}\to+\infty\;$ e $\;${a}${f(p,'n^'+(g+1))}\to ${a}$.`)+XS('2. Limite do produto',H`$+\infty\cdot ${ppT(Q(a))}$: ${a>0?'sinais iguais':'sinais contrários'}.`)+XS('Resultado',H`$${infT(a)}$`,true)}}
+  const k=rnd(3),A=nz(-7,7),B=nz(-6,6),cB=Math.abs(B)===1?'':Math.abs(B),S0=B<0?'-':'+',F=pick([H`\sin n`,H`\cos n`]);
+  if(k===0){const c=entre(1,8);return{en:H`<p>Calcule</p>$$\lim\left(${A}${S0}\frac{${cB===''?'':cB+H`\cdot`}(-1)^n}{n+${c}}\right)$$`,h:XS('1. Escrever como produto',H`$\dfrac{${cB===''?'':cB+H`\cdot`}(-1)^n}{n+${c}}=\dfrac{${Math.abs(B)}}{n+${c}}\cdot(-1)^n$`)+XS('2. Infinitésimo vezes limitada',H`$\dfrac{${Math.abs(B)}}{n+${c}}\to0\;$ e $\;-1\le(-1)^n\le1$. O produto tende para $0$.`)+XS('Resultado',H`$${A}${S0}0=${A}$`,true)}}
+  if(k===1)return{en:H`<p>Calcule</p>$$\lim\frac{${co(A)}n${S0}${cB}${F}}{n}$$`,h:XS('1. Separar a fração',H`$$\frac{${co(A)}n${S0}${cB}${F}}{n}=${A}${S0}\frac{${Math.abs(B)}}{n}\cdot ${F}$$`)+XS('2. Infinitésimo vezes limitada',H`$\dfrac{${Math.abs(B)}}{n}\to0\;$ e $\;-1\le ${F}\le1$. O produto tende para $0$.`)+XS('Resultado',H`$${A}${S0}0=${A}$`,true)};
+  const g=pick([1,2,3]),N=g===1?'n':'n^'+g,V=rnd(2)?H`(-1)^n`:F;return{en:H`<p>Calcule</p>$$\lim\frac{${Math.abs(B)===1?'':Math.abs(B)}${V===H`(-1)^n`&&Math.abs(B)!==1?H`\cdot`:''}${V}}{${N}}$$`,h:XS('1. Escrever como produto',H`$\dfrac{${Math.abs(B)}}{${N}}\cdot ${V}$`)+XS('2. Infinitésimo vezes limitada',H`$\dfrac{${Math.abs(B)}}{${N}}\to0\;$ e $\;-1\le ${V}\le1$: a sucessão $${V}$ é limitada.`)+XS('Resultado','$0$',true)}})}};
+W.exlim={init(s){exAleat(s,[['q','Fração'],['p','Polinómio'],['m',H`$0\times\infty$ e $\infty-\infty$`],['e','Potências']],tp=>{
+  if(tp==='e'){const a=pick([3,4,5,7]),b=pick([2,3,4,5].filter(x=>x<a&&!(a===4&&x===2))),p=entre(1,6),q=nz(-5,5),r=entre(1,5),t=nz(-6,6),P=p===1?'':p+H`\cdot`,Rr=r===1?'':r+H`\cdot`,inv=rnd(4)===0;if(inv)return{en:H`<p>Calcule</p>$$\lim\frac{${P}${b}^n${sg(t)}}{${Rr}${a}^n+1}$$`,h:XS('1. Dividir por '+a+'ⁿ',H`$$\lim\frac{${P}\left(\frac{${b}}{${a}}\right)^n${t<0?'-':'+'}\frac{${Math.abs(t)}}{${a}^n}}{${r}+\frac1{${a}^n}}$$`)+XS('2. Usar o limite das potências',H`$\left(\dfrac{${b}}{${a}}\right)^n\to0\;$ e $\;\dfrac1{${a}^n}\to0$`)+XS('Resultado',H`$\dfrac{0}{${r}}=0$`,true)};
+  return{en:H`<p>Calcule</p>$$\lim\frac{${P}${a}^n${q<0?'-':'+'}${Math.abs(q)===1?'':Math.abs(q)+H`\cdot`}${b}^n}{${Rr}${a}^n${sg(t)}}$$`,h:XS('1. Dividir por '+a+'ⁿ',H`$$\lim\frac{${p}${q<0?'-':'+'}${Math.abs(q)===1?'':Math.abs(q)+H`\cdot`}\left(\frac{${b}}{${a}}\right)^n}{${r}${t<0?'-':'+'}\frac{${Math.abs(t)}}{${a}^n}}$$`)+XS('2. Usar o limite das potências',H`$\left(\dfrac{${b}}{${a}}\right)^n\to0\;$ e $\;\dfrac1{${a}^n}\to0$`)+XS('Resultado',H`$${qT(Q(p,r))}$`,true)}}
+  if(tp==='p'){const g=pick([2,3]),a=nz(-4,4),c=rpol(g,a);c[1]=-Math.sign(a)*entre(1,9);return{en:H`<p>Calcule</p>$$\lim\left(${polyT(c,'n')}\right)$$`,h:XS('1. Tipo','Há parcelas que tendem para $+\\infty$ e outras para $-\\infty$: indeterminação $\\infty-\\infty$.')+XS('2. Termo de maior grau',H`$\lim\left(${polyT(c,'n')}\right)=\lim(${gr(a,g)})$`)+XS('Resultado',H`$${infT(a)}$`,true)}}
+  if(tp==='m'){if(rnd(2)){const a=entre(1,6),b=entre(1,6),c=entre(1,5),d=nz(-6,6);return{en:H`<p>Calcule</p>$$\lim\frac{${a}}{n+${b}}\cdot(${polyT([c,d],'n')})$$`,h:XS('1. Tipo',H`$\dfrac{${a}}{n+${b}}\to0$ e $${polyT([c,d],'n')}\to+\infty$: indeterminação $0\times\infty$.`)+XS('2. Uma só fração',H`$$\lim\frac{${polyT([a*c,a*d],'n')}}{n+${b}}$$`)+XS('Resultado',H`Graus iguais: o limite é $${a*c}$.`,true)}}
+    const a=entre(1,5),b=nz(-6,6),A=a===1?'':a;return{en:H`<p>Calcule</p>$$\lim\left(\frac{${A}n^2}{${polyT([1,b],'n')}}-${A}n\right)$$`,h:XS('1. Tipo',H`As duas parcelas tendem para $+\infty$: indeterminação $\infty-\infty$.`)+XS('2. Mesmo denominador',H`$$\lim\frac{${A}n^2-${A}n(${polyT([1,b],'n')})}{${polyT([1,b],'n')}}=\lim\frac{${co(-a*b)}n}{${polyT([1,b],'n')}}$$`)+XS('Resultado',H`$${-a*b}$`,true)}}
+  const p=entre(1,3),q=pick([p,p,p>1?p-1:p+1,p+1]),a=nz(-6,6),b=nz(-5,5),N=polyT(rpol(p,a),'n'),D=polyT(rpol(q,b),'n'),v=Q(a,b),e=p-q;return{en:H`<p>Calcule</p>$$\lim\frac{${N}}{${D}}$$`,h:XS('1. Tipo',H`Indeterminação $\frac{\infty}{\infty}$.`)+XS('2. Termos de maior grau',H`$$\lim\frac{${gr(a,p)}}{${gr(b,q)}}=\lim ${e===0?qT(v):e>0?(v.d===1?gr(v.n,e):H`\frac{${gr(v.n,e)}}{${v.d}}`):H`${v.n<0?'\\left(-':''}\frac{${Math.abs(v.n)}}{${gr(v.d,-e)}}${v.n<0?'\\right)':''}`}$$`)+XS('Resultado',H`$${e===0?qT(v):e<0?'0':infT(v.n)}$`,true)}})}};
+W.exraiz={init(s){exAleat(s,[['d','Diferença'],['q','Quociente'],['r','Duas raízes']],tp=>{
+  if(tp==='d'){const a=nz(-9,9),k=pick([1,1,2,3]),K2=k*k,R=H`\sqrt{${polyT([K2,a,0],'n')}}`,kn=k===1?'n':k+'n';return{en:H`<p>Calcule</p>$$\lim\left(${R}-${kn}\right)$$`,h:XS('1. Conjugado',H`Indeterminação $\infty-\infty$. Multiplica-se e divide-se por $${R}+${kn}$:`+H`$$\lim\frac{(${polyT([K2,a,0],'n')})-${K2===1?'':K2}n^2}{${R}+${kn}}=\lim\frac{${co(a)}n}{${R}+${kn}}$$`)+XS('2. Pôr n em evidência',H`$$\lim\frac{${a}}{\sqrt{${K2}${a<0?'-':'+'}\frac{${Math.abs(a)}}{n}}+${k}}=\frac{${a}}{${k}+${k}}$$`)+XS('Resultado',H`$${qT(Q(a,2*k))}$`,true)}}
+  if(tp==='q'){const k=entre(1,5),a=nz(-9,9),g=rnd(2),b=nz(-4,5),c=nz(-7,7),r=polyT(g?[k*k,a,0]:[k*k,0,a],'n');return{en:H`<p>Calcule</p>$$\lim\frac{\sqrt{${r}}}{${polyT([b,c],'n')}}$$`,h:XS('1. Tipo',H`Indeterminação $\frac{\infty}{\infty}$.`)+XS('2. Pôr n em evidência',H`$$\lim\frac{n\sqrt{${k*k}${a<0?'-':'+'}\frac{${Math.abs(a)}}{${g?'n':'n^2'}}}}{n\left(${b}${c<0?'-':'+'}\frac{${Math.abs(c)}}n\right)}=\frac{\sqrt{${k*k}}}{${b}}$$`)+XS('Resultado',H`$${qT(Q(k,b))}$`,true)}}
+  const a=entre(1,9),b=entre(0,9);if(a===b)return null;const A=H`\sqrt{n+${a}}`,B=b?H`\sqrt{n+${b}}`:H`\sqrt n`;return{en:H`<p>Calcule</p>$$\lim\left(${A}-${B}\right)$$`,h:XS('1. Conjugado',H`Indeterminação $\infty-\infty$. Multiplica-se e divide-se por $${A}+${B}$:`+H`$$\lim\frac{(n+${a})-${b?`(n+${b})`:'n'}}{${A}+${B}}=\lim\frac{${a-b}}{${A}+${B}}$$`)+XS('2. Calcular','O denominador tende para $+\\infty$ e o numerador é constante.')+XS('Resultado','$0$',true)}})}};
+W.exexp={init(s){exAleat(s,[['a',H`Limite de $a^n$`],['s','Soma infinita'],['d','Dízima']],tp=>{
+  if(tp==='s'){const R=pick([Q(1,2),Q(1,3),Q(2,3),Q(-1,2),Q(-1,3),Q(1,4),Q(3,4),Q(2,5),Q(-2,3),Q(1,5)]),a=nz(-9,12),u=k=>{let r=Q(a);for(let i=1;i<k;i++)r=qmul(r,R);return r},S_=qdiv(Q(a),qsub(Q(1),R));return{en:H`<p>Calcule a soma de todos os termos da progressão geométrica</p>$$${[1,2,3].map(k=>qT(u(k))).join(',\\;')},\dots$$`,h:XS('1. Razão',H`$r=${qT(R)}\;$ e $\;|r|<1$`)+XS('2. Fórmula',H`$$S=\frac{u_1}{1-r}=\frac{${a}}{1-${ppT(R)}}=\frac{${a}}{${qT(qsub(Q(1),R))}}$$`)+XS('Resultado',H`$$S=${qT(S_)}$$`,true)}}
+  if(tp==='d'){const n=pick([1,2]),x=n===1?entre(1,8):entre(12,95);if(n===2&&x%11===0)return null;const t=n===1?String(x):String(x),z=n===1?'0{,}'+t:'0{,}'+t,q=Q(x,n===1?9:99);return{en:H`<p>Escreva na forma de fração irredutível:</p>$$0{,}${t}${t}${t}\dots$$`,h:XS('1. Escrever como soma',H`$${z}+0{,}${'0'.repeat(n)}${t}+0{,}${'0'.repeat(2*n)}${t}+\dots$`)+XS('2. Identificar a progressão',H`$u_1=${z}\;$ e $\;r=${n===1?'0{,}1':'0{,}01'}$`)+XS('3. Somar todos os termos',H`$$S=\frac{${z}}{1-${n===1?'0{,}1':'0{,}01'}}=\frac{${z}}{${n===1?'0{,}9':'0{,}99'}}=\frac{${x}}{${n===1?9:99}}$$`)+XS('Resultado',H`$${qT(q)}$`,true)}}
+  const A=nz(-9,9),B=nz(-6,6),R=pick([Q(1,2),Q(1,3),Q(2,3),Q(3,4),Q(2,5),Q(-1,2),Q(-2,3),Q(3,2),Q(5,4),Q(2),Q(3)]),bT=R.d===1?String(R.n):H`\left(${qT(R)}\right)`,pq=Math.abs(R.n)<R.d,cB=Math.abs(B)===1?'':Math.abs(B)+(R.d===1?H`\cdot`:'');return{en:H`<p>Calcule</p>$$\lim\left[${A}${B<0?'-':'+'}${cB}${bT}^n\right]$$`,h:XS('1. Comparar a base com 1',pq?H`$-1<${qT(R)}<1$, logo $${bT}^n\to0$.`:H`$${qT(R)}>1$, logo $${bT}^n\to+\infty$.`)+XS('2. Operações com limites',pq?H`$${A}${B<0?'-':'+'}${Math.abs(B)}\cdot0=${A}$`:H`Multiplicar por $${B}$ ${B<0?'troca':'mantém'} o sinal e somar $${A}$ não altera o limite.`)+XS('Resultado',pq?H`$${A}$`:H`$${infT(B)}$`,true)}})}};
+const eT=q=>{q=toQ(q);return q.n===0?'1':q.d===1&&q.n===1?'e':'e^{'+(q.d===1?q.n:(q.n<0?'-':'')+H`\frac{${Math.abs(q.n)}}{${q.d}}`)+'}'};
+W.exnep={init(s){exAleat(s,[['a','Direto'],['b','Expoente múltiplo'],['c','Parcela a mais']],tp=>{const a=nz(-7,7),fr=(x,d)=>H`${x<0?'-':'+'}\frac{${Math.abs(x)}}{${d}}`;
+  if(tp==='a'){const u=pick(['n','2n','n^2','n+1','3n']);return{en:H`<p>Calcule</p>$$\lim\left(1${fr(a,u)}\right)^{${u}}$$`,h:XS('1. Comparar',H`O denominador e o expoente são iguais: $u_n=${u}\to+\infty$ e $a=${a}$.`)+XS('Resultado',H`$${eT(a)}$`,true)}}
+  if(tp==='b'){const b=entre(2,5),c=pick([1,2,3]);if(b===c)return null;const v=Q(a*b,c),D=c===1?'n':c+'n',E=Q(b,c);return{en:H`<p>Calcule</p>$$\lim\left(1${fr(a,D)}\right)^{${b}n}$$`,h:XS('1. Escrever o expoente com o denominador',H`$${b}n=${c===1?'n':D}\cdot ${qT(E)}$`)+XS('2. Potência de potência',H`$$\lim\left[\left(1${fr(a,D)}\right)^{${D}}\right]^{${E.d===1?E.n:H`\frac{${E.n}}{${E.d}}`}}=\left(${eT(a)}\right)^{${E.d===1?E.n:H`\frac{${E.n}}{${E.d}}`}}$$`)+XS('Resultado',H`$${eT(v)}$`,true)}}
+  const u=pick(['n','2n','n^2','3n']),k=nz(-4,6),B=H`\left(1${fr(a,u)}\right)`;return{en:H`<p>Calcule</p>$$\lim ${B}^{${u}${sg(k)}}$$`,h:XS('1. Separar o expoente',H`$$\lim ${B}^{${u}}\cdot ${B}^{${k}}$$`)+XS('2. Limite de cada fator',H`O primeiro fator tende para $${eT(a)}$. No segundo, a base tende para $1$ e o expoente é fixo: tende para $1$.`)+XS('Resultado',H`$${eT(a)}\cdot1=${eT(a)}$`,true)}})}};
+MCQS.li=[
+  [H`$\lim\dfrac{6n^2+n}{3n^2-8}$ é igual a…`,'$2$',['$+\\infty$','$0$','$6$'],H`Graus iguais: $\frac63=2$.`],
+  [H`Qual destas afirmações é verdadeira?`,'Toda a sucessão convergente é limitada',['Toda a sucessão limitada é convergente','Toda a sucessão monótona é convergente','Toda a sucessão convergente é monótona'],H`$(-1)^n$ é limitada e não converge. $n$ é monótona e não converge. $\frac{(-1)^n}n$ converge e não é monótona.`],
+  [H`$\lim\left(n^2-100n\right)$ é igual a…`,H`$+\infty$`,[H`$-\infty$`,'$0$','não existe'],H`Conta o termo de maior grau: $n(n-100)\to+\infty$.`],
+  [H`$\lim\left(\dfrac34\right)^n$ é igual a…`,'$0$',[H`$\frac34$`,H`$+\infty$`,'$1$'],H`$-1<\frac34<1$, logo a potência tende para $0$.`],
+  [H`$\lim\left(1+\dfrac4n\right)^n$ é igual a…`,'$e^4$',['$1$',H`$+\infty$`,'$4e$'],H`$\lim\left(1+\frac{a}{u_n}\right)^{u_n}=e^a$, com $u_n=n$ e $a=4$.`],
+  [H`$\lim\dfrac{(-1)^n}{n+2}$ é igual a…`,'$0$',['não existe','$1$',H`$-1$`],H`$\frac1{n+2}\to0$ e $(-1)^n$ é limitada. O produto tende para $0$.`],
+  [H`$8+4+2+1+\dots$ (infinitas parcelas) é igual a…`,'$16$',['$15$',H`$+\infty$`,'$32$'],H`$S=\frac{8}{1-\frac12}=16$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.9,16],y:[-3.4,4.6],lx:'n',ly:'uₙ',semNum:true}),n:3,leg:k=>['Os termos aproximam-se de um número','Os termos crescem sem parar','Os termos não têm limite'][k],dur:1500,
+  draw(P,k,u){P.clear();const F=[n=>2.6-4.5/n,n=>-3+.3*n+.018*n*n,n=>(n%2?-1:1)*1.8],A=F[(k+2)%3],B=F[k];if(k===0)P.seg([0,2.6],[16,2.6],L_('rx',2)+';opacity:'+u);suc(P,n=>A(n)+(B(n)-A(n))*u,1,15,K.lr,5.6)}});
+
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: vetor normal, equação cartesiana e equação vetorial de um plano, posições relativas de retas e planos e plano tangente a uma superfície esférica. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>8. Equações do plano · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="8">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 8 · Geometria e Trigonometria</p>
+      <h1>Equações do plano</h1>
+      <p class="lead">Um ponto e um vetor perpendicular bastam para definir um plano. Com eles escreve-se a equação e resolvem-se os problemas de retas e planos.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption>Um plano, um dos seus pontos e um vetor normal</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-cart"><span><b>Equação cartesiana de um plano</b><span class="small muted">Vetor normal e equação cartesiana.</span></span></li>
+      <li data-go="sec-rp"><span><b>Retas e planos</b><span class="small muted">Posição relativa de uma reta e de um plano e ponto de interseção.</span></span></li>
+      <li data-go="sec-pp"><span><b>Planos paralelos e perpendiculares</b><span class="small muted">Posição relativa de dois planos.</span></span></li>
+      <li data-go="sec-vp"><span><b>Equação vetorial de um plano</b><span class="small muted">Vetores diretores e plano definido por três pontos.</span></span></li>
+      <li data-go="sec-tgesf"><span><b>Plano tangente a uma superfície esférica</b><span class="small muted">Equação do plano tangente num ponto.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Distância de um ponto a um plano e um problema de síntese.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../vetores-retas/index.html#sec-reta3">reta no espaço</a>, <a href="../produto-escalar/index.html#sec-pe3">produto escalar no espaço</a> e <a href="../geometria-espaco/index.html#sec-esf">superfície esférica</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.1: EQUAÇÃO CARTESIANA DE UM PLANO -->
+<section class="slide secao" data-id="sec-cart" data-title="Equação cartesiana de um plano" data-sec="Equação cartesiana de um plano">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.1</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 1 de 7</p>
+      <h1>Equação cartesiana de um plano</h1>
+      <p class="lead">O produto escalar transforma a ideia de perpendicularidade numa equação.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="vetor-normal" data-title="Vetor normal a um plano" data-sec="Equação cartesiana de um plano">
+<div class="wrap">
+  <h2>Vetor normal a um plano</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um vetor \(\rx{\vec n}\), não nulo, é <b>normal</b> a um plano quando é perpendicular a todos os vetores desse plano.</p>
+</div>
+<div class="box ideia step"><span class="k">Porque chega para definir o plano</span>
+<p>Fixamos um ponto \(A\) do plano. Um ponto \(P\) pertence ao plano quando o vetor \(\ve{AP}\) é perpendicular a \(\rx{\vec n}\).</p>
+</div>
+<div class="box teo step"><span class="k">Condição</span>
+<p>\(P\) pertence ao plano que passa em \(A\) e tem vetor normal \(\rx{\vec n}\) quando</p>
+\[\ve{AP}\cdot\rx{\vec n}=0\]
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="normal" style="--plw:54vh" role="img" aria-label="Um plano com o ponto A, o vetor normal n e o vetor AP contido no plano"></svg>
+<p class="small muted">Arraste o desenho para o rodar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-cartesiana" data-title="Equação cartesiana de um plano" data-sec="Equação cartesiana de um plano">
+<div class="wrap">
+  <h2>Equação cartesiana de um plano</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine uma equação do plano que passa em \(A(1,-2,3)\) e tem vetor normal \(\rx{\vec n}(\rx2,\rx1,\rx{-3})\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: vetor \(\ve{AP}\)</span>
+<p>Com \(P(x,y,z)\) um ponto qualquer do plano:</p>
+<p class="step">\(\ve{AP}=(x-1,\;y+2,\;z-3)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: produto escalar igual a \(0\)</span>
+<p class="step">\(\rx2(x-1)+\rx1(y+2)\rx{-3}(z-3)=0\)</p>
+<p class="step">\(2x-2+y+2-3z+9=0\)</p>
+<p class="step">\(\rx2x+y\rx{-3}z+9=0\)</p>
+</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Equação cartesiana</span>
+<p>Todo o plano tem uma equação da forma</p>
+\[\rx{a}x+\rx{b}y+\rx{c}z+d=0\]
+<p>em que \(\rx{\vec n}(\rx a,\rx b,\rx c)\) é um vetor normal.</p>
+</div>
+<div class="box ideia step"><span class="k">Leitura direta</span>
+<p>Os coeficientes de \(x\), \(y\) e \(z\) são as coordenadas de um vetor normal. Só falta \(d\), que se obtém substituindo um ponto do plano.</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>\(A(1,-2,3)\): \(\;2-2-9+9=0\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="plano-ler" data-title="Exemplo: ler e escrever equações de planos" data-sec="Equação cartesiana de um plano">
+<div class="wrap">
+  <h2>Exemplo: ler e escrever equações de planos</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere o plano \(\alpha:\;3x-y+2z-6=0\).</p>
+<ol class="al">
+<li>Indique um vetor normal.</li>
+<li>Averigue se \(A(1,1,2)\) pertence a \(\alpha\).</li>
+<li>Determine o ponto de \(\alpha\) que está no eixo \(Oz\).</li>
+</ol>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">a) \(\vec n(3,-1,2)\)</p>
+<p class="step">b) \(3-1+4-6=0\), logo \(A\) pertence a \(\alpha\).</p>
+<p class="step">c) No eixo \(Oz\), \(x=0\) e \(y=0\): \(\;2z-6=0\iff z=3\). O ponto é \((0,0,3)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine uma equação do plano perpendicular a \(\vec n(1,4,-1)\) que passa em \(B(2,0,5)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">A equação é \(x+4y-z+d=0\).</p>
+<p class="step">Com \(B\): \(2+0-5+d=0\iff d=3\).</p>
+<p class="step">\(x+4y-z+3=0\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Quando falta uma letra, o coeficiente é \(0\). O plano \(2x+5z=1\) tem vetor normal \((2,0,5)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cart" data-title="Exercício aleatório: equação cartesiana de um plano" data-sec="Equação cartesiana de um plano" data-w="excart">
+<div class="wrap">
+  <h2>Exercício aleatório: equação cartesiana de um plano</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O vetor normal dá os coeficientes. O ponto dá o valor de \(d\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.2: RETAS E PLANOS -->
+<section class="slide secao" data-id="sec-rp" data-title="Retas e planos" data-sec="Retas e planos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.2</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 2 de 7</p>
+      <h1>Retas e planos</h1>
+      <p class="lead">A direção da reta e o vetor normal do plano dizem tudo sobre a sua posição.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-plano" data-title="Posição relativa de uma reta e de um plano" data-sec="Retas e planos">
+<div class="wrap">
+  <h2>Posição relativa de uma reta e de um plano</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Dados</span>
+<p>Uma reta com vetor diretor \(\lr{\vec v}\) e um plano com vetor normal \(\rx{\vec n}\).</p>
+</div>
+<div class="box teo step"><span class="k">Reta perpendicular ao plano</span>
+<p>\(\lr{\vec v}\) e \(\rx{\vec n}\) são <b>colineares</b>: \(\;\lr{\vec v}=k\,\rx{\vec n}\).</p>
+</div>
+<div class="box teo step"><span class="k">Reta paralela ao plano</span>
+<p>\(\lr{\vec v}\) e \(\rx{\vec n}\) são <b>perpendiculares</b>: \(\;\lr{\vec v}\cdot\rx{\vec n}=0\).</p>
+<p class="small muted">Se, além disso, um ponto da reta pertence ao plano, a reta está <b>contida</b> no plano.</p>
+</div>
+<div class="box teo step"><span class="k">Reta secante ao plano</span>
+<p>\(\lr{\vec v}\cdot\rx{\vec n}\ne0\): a reta interseta o plano num único ponto.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="retapl" style="--plw:48vh" role="img" aria-label="Um plano e uma reta com o seu vetor diretor"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Para a reta ser <b>perpendicular</b> ao plano, o seu vetor diretor tem a direção do vetor normal. O produto escalar igual a \(0\) indica o contrário: a reta é <b>paralela</b> ao plano.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="reta-perp-plano" data-title="Exemplo: reta perpendicular e ponto de interseção" data-sec="Retas e planos">
+<div class="wrap">
+  <h2>Exemplo: reta perpendicular e ponto de interseção</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Considere o plano \(\alpha:\;x+2y-2z+3=0\) e o ponto \(A(2,3,-1)\). Escreva uma equação vetorial da reta que passa em \(A\) e é perpendicular a \(\alpha\). Determine o ponto de interseção da reta com o plano.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: equação da reta</span>
+<p>O vetor normal \((1,2,-2)\) serve de vetor diretor:</p>
+\[(x,y,z)=(2,3,-1)+k(1,2,-2),\ k\in\R\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: ponto genérico da reta</span>
+\[(2+k,\;3+2k,\;-1-2k)\]
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: substituir na equação do plano</span>
+<p class="step">\((2+k)+2(3+2k)-2(-1-2k)+3=0\)</p>
+<p class="step">\(2+k+6+4k+2+4k+3=0\)</p>
+<p class="step">\(9k+13=0\iff k=-\dfrac{13}{9}\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>Com \(k=-\dfrac{13}{9}\) obtém-se o ponto \(I\left(\dfrac59,\dfrac19,\dfrac{17}{9}\right)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-rp" data-title="Exercício aleatório: retas e planos" data-sec="Retas e planos" data-w="exrp">
+<div class="wrap">
+  <h2>Exercício aleatório: retas e planos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Compare o vetor diretor da reta com o vetor normal do plano.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.3: PLANOS PARALELOS E PERPENDICULARES -->
+<section class="slide secao" data-id="sec-pp" data-title="Planos paralelos e perpendiculares" data-sec="Planos paralelos e perpendiculares">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.3</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 3 de 7</p>
+      <h1>Planos paralelos e perpendiculares</h1>
+      <p class="lead">Comparar dois planos é comparar os seus vetores normais.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="dois-planos" data-title="Posição relativa de dois planos" data-sec="Planos paralelos e perpendiculares">
+<div class="wrap">
+  <h2>Posição relativa de dois planos</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Planos paralelos</span>
+<p>Os vetores normais são <b>colineares</b>: \(\;\rx{\vec n_2}=k\,\rx{\vec n_1}\).</p>
+</div>
+<div class="box teo step"><span class="k">Planos perpendiculares</span>
+<p>Os vetores normais são <b>perpendiculares</b>: \(\;\rx{\vec n_1}\cdot\rx{\vec n_2}=0\).</p>
+</div>
+<div class="box nota step"><span class="k">Planos concorrentes</span>
+<p>Se os vetores normais não são colineares, os planos intersetam-se numa <b>reta</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Exemplos com \(\alpha:\;2x-y+3z=1\)</span>
+<ul>
+<li>\(\beta:\;4x-2y+6z=5\) é paralelo a \(\alpha\): \((4,-2,6)=2\,(2,-1,3)\).</li>
+<li>\(\gamma:\;x+5y+z=0\) é perpendicular a \(\alpha\): \(2-5+3=0\).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="doispl" style="--plw:48vh" role="img" aria-label="Dois planos e os respetivos vetores normais"></svg>
+<div class="seg" data-out="tseg"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dois-planos-exemplo" data-title="Exemplo: plano paralelo a um plano dado" data-sec="Planos paralelos e perpendiculares">
+<div class="wrap">
+  <h2>Exemplo: plano paralelo a um plano dado</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine uma equação do plano paralelo a \(\alpha:\;2x+y-4z+1=0\) que passa em \(A(3,-1,2)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Planos paralelos podem ter o <b>mesmo</b> vetor normal: \(\;2x+y-4z+d=0\).</p>
+<p class="step">Com \(A\): \(6-1-8+d=0\iff d=3\).</p>
+<p class="step">\(2x+y-4z+3=0\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Para que valor de \(k\) os planos \(kx+2y-z=4\) e \(3x-y+4z=0\) são perpendiculares?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\((k,2,-1)\cdot(3,-1,4)=0\)</p>
+<p class="step">\(3k-2-4=0\iff k=2\)</p>
+</div>
+<div class="box ideia step"><span class="k">Paralelos ou coincidentes</span>
+<p>Se a equação inteira de um plano for múltipla da equação do outro, incluindo o termo independente, os planos são o mesmo: são <b>coincidentes</b>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-pp" data-title="Exercício aleatório: posição relativa de dois planos" data-sec="Planos paralelos e perpendiculares" data-w="expp">
+<div class="wrap">
+  <h2>Exercício aleatório: posição relativa de dois planos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escreva primeiro os dois vetores normais.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.4: EQUAÇÃO VETORIAL DE UM PLANO -->
+<section class="slide secao" data-id="sec-vp" data-title="Equação vetorial de um plano" data-sec="Equação vetorial de um plano">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.4</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 4 de 7</p>
+      <h1>Equação vetorial de um plano</h1>
+      <p class="lead">Outra maneira de descrever um plano: um ponto e duas direções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-vetorial-plano" data-title="Equação vetorial de um plano" data-sec="Equação vetorial de um plano">
+<div class="wrap">
+  <h2>Equação vetorial de um plano</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Dois vetores \(\az{\vec u}\) e \(\lr{\vec v}\), não colineares e paralelos ao plano, são <b>vetores diretores</b> do plano.</p>
+</div>
+<div class="box teo step"><span class="k">Equação vetorial</span>
+<p>O plano que passa em \(A\) e tem vetores diretores \(\az{\vec u}\) e \(\lr{\vec v}\) é o conjunto dos pontos \(P\) com</p>
+\[P=A+k\,\az{\vec u}+h\,\lr{\vec v},\quad k,h\in\R\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Com \(A(1,0,2)\), \(\az{\vec u}(1,2,0)\) e \(\lr{\vec v}(0,1,-1)\):</p>
+\[(x,y,z)=(1,0,2)+k\az{(1,2,0)}+h\lr{(0,1,-1)}\]
+</div>
+<div class="box ideia step"><span class="k">Comparação com a reta</span>
+<p>Uma reta precisa de um ponto e <b>uma</b> direção. Um plano precisa de um ponto e <b>duas</b> direções não colineares.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="vetpl" style="--plw:42vh" role="img" aria-label="Um plano com o ponto A e um ponto P obtido por combinação dos dois vetores diretores"></svg>
+<div data-out="ctl"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="normal-diretores" data-title="Exemplo: vetor normal a partir de dois vetores diretores" data-sec="Equação vetorial de um plano">
+<div class="wrap">
+  <h2>Exemplo: vetor normal a partir de dois vetores diretores</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine uma equação cartesiana do plano que passa em \(A(1,0,2)\) e tem vetores diretores \(\vec u(1,2,0)\) e \(\vec v(0,1,-1)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: condições para o vetor normal</span>
+<p>\(\vec n(a,b,c)\) é perpendicular aos dois vetores diretores:</p>
+<p class="step">\[\begin{cases}\vec n\cdot\vec u=0\\ \vec n\cdot\vec v=0\end{cases}\iff\begin{cases}a+2b=0\\ b-c=0\end{cases}\iff\begin{cases}a=-2b\\ c=b\end{cases}\]</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: escolher um valor</span>
+<p>Há infinitos vetores normais, todos colineares. Com \(b=1\): \(\;\vec n(-2,1,1)\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: equação do plano</span>
+<p class="step">\(-2x+y+z+d=0\)</p>
+<p class="step">Com \(A(1,0,2)\): \(-2+0+2+d=0\iff d=0\)</p>
+<p class="step">\(-2x+y+z=0\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Escolha um valor diferente de \(0\) para a letra livre. Com \(b=0\) obtinha-se o vetor nulo, que não é um vetor normal.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="tres-pontos" data-title="Exemplo: plano definido por três pontos" data-sec="Equação vetorial de um plano">
+<div class="wrap">
+  <h2>Exemplo: plano definido por três pontos</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine uma equação cartesiana do plano \(ABC\), com \(A(1,1,0)\), \(B(2,3,1)\) e \(C(0,2,2)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: vetores diretores</span>
+<p class="step">\(\ve{AB}=(1,2,1)\) e \(\ve{AC}=(-1,1,2)\)</p>
+<p class="step">Não são colineares, logo os três pontos definem um plano.</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: vetor normal</span>
+<p class="step">\(\begin{cases}a+2b+c=0\\ -a+b+2c=0\end{cases}\)</p>
+<p class="step">Somando as duas equações: \(3b+3c=0\iff b=-c\).</p>
+<p class="step">Na primeira: \(a=-2b-c=2c-c=c\).</p>
+<p class="step">Com \(c=1\): \(\;\vec n(1,-1,1)\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: equação do plano</span>
+<p class="step">\(x-y+z+d=0\)</p>
+<p class="step">Com \(A(1,1,0)\): \(1-1+0+d=0\iff d=0\)</p>
+<p class="step">\(x-y+z=0\)</p>
+</div>
+<div class="box nota step"><span class="k">Verificação com os outros pontos</span>
+<ul>
+<li>\(B\): \(2-3+1=0\)</li>
+<li>\(C\): \(0-2+2=0\)</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Do vetor normal para os vetores diretores</span>
+<p>Se \(a\) e \(b\) não são ambos nulos, \((b,-a,0)\) é perpendicular a \(\vec n(a,b,c)\). Trocam-se duas coordenadas, muda-se o sinal de uma e põe-se \(0\) na terceira.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-3p" data-title="Exercício aleatório: plano definido por três pontos" data-sec="Equação vetorial de um plano" data-w="ex3p">
+<div class="wrap">
+  <h2>Exercício aleatório: plano definido por três pontos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Verifique no fim com os três pontos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.5: PLANO TANGENTE A UMA SUPERFÍCIE ESFÉRICA -->
+<section class="slide secao" data-id="sec-tgesf" data-title="Plano tangente a uma superfície esférica" data-sec="Plano tangente a uma superfície esférica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.5</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 5 de 7</p>
+      <h1>Plano tangente a uma superfície esférica</h1>
+      <p class="lead">É a mesma ideia da reta tangente a uma circunferência, agora no espaço.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="plano-tangente" data-title="Plano tangente a uma superfície esférica" data-sec="Plano tangente a uma superfície esférica">
+<div class="wrap">
+  <h2>Plano tangente a uma superfície esférica</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Propriedade</span>
+<p>O plano tangente a uma superfície esférica de centro \(C\) num ponto \(A\) é perpendicular ao raio \([CA]\). O vetor \(\rx{\ve{CA}}\) é <b>normal</b> ao plano.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine uma equação do plano tangente à superfície esférica \((x-1)^2+y^2+(z+2)^2=9\) no ponto \(A(3,1,0)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(C(1,0,-2)\;\) e \(\;\ve{CA}=A-C=(2,1,2)\)</p>
+<p class="step">\(2x+y+2z+d=0\)</p>
+<p class="step">Com \(A\): \(6+1+0+d=0\iff d=-7\)</p>
+<p class="step">\(2x+y+2z-7=0\)</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>\(A\) pertence à superfície esférica: \(2^2+1^2+2^2=9\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="tgesf" style="--plw:54vh" role="img" aria-label="Superfície esférica com o plano tangente no ponto A e o vetor normal"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-tgesf" data-title="Exercício aleatório: plano tangente" data-sec="Plano tangente a uma superfície esférica" data-w="extgesf">
+<div class="wrap">
+  <h2>Exercício aleatório: plano tangente</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pelo centro da superfície esférica.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-planos" data-title="Perguntas rápidas: planos" data-sec="Plano tangente a uma superfície esférica" data-w="mcq" data-set="pl">
+<div class="wrap">
+  <h2>Perguntas rápidas: planos</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.6</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um vetor normal a um plano?</div></div><div class="fc-b"><div>Um vetor não nulo perpendicular a todos os vetores do plano.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição define o plano que passa em \(A\) e tem normal \(\vec n\)?</div></div><div class="fc-b"><div>\(\ve{AP}\cdot\vec n=0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que vetor normal se lê em \(2x-y+5z=3\)?</div></div><div class="fc-b"><div>\((2,-1,5)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se obtém \(d\) na equação cartesiana?</div></div><div class="fc-b"><div>Substituindo um ponto do plano.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma reta é perpendicular a um plano?</div></div><div class="fc-b"><div>Quando \(\vec v\) e \(\vec n\) são colineares.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que uma reta é paralela a um plano?</div></div><div class="fc-b"><div>Quando \(\vec v\cdot\vec n=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que dois planos são paralelos?</div></div><div class="fc-b"><div>Quando os vetores normais são colineares.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que dois planos são perpendiculares?</div></div><div class="fc-b"><div>Quando \(\vec n_1\cdot\vec n_2=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>De que precisa uma equação vetorial de um plano?</div></div><div class="fc-b"><div>De um ponto e de dois vetores diretores não colineares.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que três pontos definem um plano?</div></div><div class="fc-b"><div>Quando não são colineares.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se obtém \(\vec n\) a partir de \(\vec u\) e \(\vec v\)?</div></div><div class="fc-b"><div>Resolvendo \(\vec n\cdot\vec u=0\) e \(\vec n\cdot\vec v=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que vetor é normal ao plano tangente em \(A\) a uma superfície esférica de centro \(C\)?</div></div><div class="fc-b"><div>\(\ve{CA}\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Equação cartesiana</h3><div class="small">\(ax+by+cz+d=0\), com vetor normal \(\vec n(a,b,c)\). Vem de \(\ve{AP}\cdot\vec n=0\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Equação vetorial</h3><div class="small">\(P=A+k\vec u+h\vec v\), com \(\vec u\) e \(\vec v\) não colineares.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Reta e plano</h3><div class="small">Perpendicular: \(\vec v=k\vec n\). Paralela: \(\vec v\cdot\vec n=0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Dois planos</h3><div class="small">Paralelos: normais colineares. Perpendiculares: \(\vec n_1\cdot\vec n_2=0\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Três pontos</h3><div class="small">Dois vetores diretores, um sistema para \(\vec n\) e um ponto para \(d\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Plano tangente</h3><div class="small">O vetor \(\ve{CA}\) é normal ao plano tangente em \(A\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Equação cartesiana</span>
+<p>Determine uma equação do plano que passa em \(A(2,-1,4)\) e tem vetor normal \(\vec n(3,2,-1)\).</p>
+</div>
+<div class="box erro"><span class="k">2. Reta e plano</span>
+<p>Considere \(\alpha:\;x-2y+z=5\) e a reta \((x,y,z)=(0,1,1)+k(3,1,-1)\). Mostre que a reta é paralela ao plano e que não está contida nele.</p>
+</div>
+<div class="box erro"><span class="k">3. Planos perpendiculares</span>
+<p>Determine \(k\) de forma que \(2x+ky-z=1\) e \(x+3y+5z=0\) sejam perpendiculares.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Plano tangente</span>
+<p>Determine uma equação do plano tangente a \(x^2+(y-1)^2+(z-2)^2=14\) no ponto \(A(1,3,5)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(3x+2y-z+d=0\) e \(6-2-4+d=0\): \(\;3x+2y-z=0\)</li>
+<li>\((3,1,-1)\cdot(1,-2,1)=0\), logo é paralela. \((0,1,1)\): \(0-2+1=-1\ne5\), logo não está contida.</li>
+<li>\(2+3k-5=0\iff k=1\)</li>
+<li>\(C(0,1,2)\), \(\ve{CA}=(1,2,3)\): \(\;x+2y+3z-22=0\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Interseção com os eixos</span>
+<p>Determine os pontos em que o plano \(2x+3y+4z=12\) interseta cada um dos eixos coordenados.</p>
+</div>
+<div class="box erro"><span class="k">6. Interseção de reta e plano</span>
+<p>Determine o ponto de interseção da reta \((x,y,z)=(1,2,0)+k(1,-1,2)\) com o plano \(x+y+z=7\).</p>
+</div>
+<div class="box erro"><span class="k">7. Plano por três pontos</span>
+<p>Determine uma equação cartesiana do plano que passa em \(A(1,0,0)\), \(B(0,2,0)\) e \(C(0,0,3)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Plano perpendicular a uma reta</span>
+<p>Determine uma equação do plano perpendicular à reta \((x,y,z)=(1,1,1)+k(2,0,-3)\) que passa na origem.</p>
+</div>
+<div class="box erro"><span class="k">9. Plano mediador</span>
+<p>Usando um vetor normal, determine uma equação do plano mediador de \([AB]\), com \(A(1,2,3)\) e \(B(5,0,1)\).</p>
+</div>
+<div class="box erro"><span class="k">10. Três pontos colineares</span>
+<p>Os pontos \(A(1,2,0)\), \(B(3,1,1)\) e \(C(7,-1,3)\) definem um plano?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Em \(Ox\), \(y=z=0\) e \(x=6\): \((6,0,0)\). Em \(Oy\): \((0,4,0)\). Em \(Oz\): \((0,0,3)\).</li>
+<li>\((1+k)+(2-k)+2k=7\iff 3+2k=7\iff k=2\). O ponto é \((3,0,4)\).</li>
+<li>\(\ve{AB}=(-1,2,0)\) e \(\ve{AC}=(-1,0,3)\). De \(-a+2b=0\) e \(-a+3c=0\), com \(a=6\): \(\vec n(6,3,2)\). A equação é \(6x+3y+2z-6=0\).</li>
+<li>O vetor diretor da reta é normal ao plano: \(2x-3z+d=0\). Passa na origem, logo \(d=0\): \(\;2x-3z=0\).</li>
+<li>\(M(3,1,2)\) e \(\ve{AB}=(4,-2,-2)\), colinear com \((2,-1,-1)\). \(2x-y-z+d=0\) e \(6-1-2+d=0\): \(\;2x-y-z-3=0\).</li>
+<li>\(\ve{AB}=(2,-1,1)\) e \(\ve{AC}=(6,-3,3)=3\,\ve{AB}\). Os pontos são colineares, logo não definem um plano.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 8.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">8.7</p>
+    <div>
+      <p class="kicker">Tema 8 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a distância de um ponto a um plano e um problema que junta vetores, retas e planos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="distancia-plano" data-title="Exemplo: distância de um ponto a um plano" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: distância de um ponto a um plano</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine a distância do ponto \(P(4,3,5)\) ao plano \(\alpha:\;2x+y+2z-3=0\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: reta perpendicular ao plano que passa em \(P\)</span>
+\[(x,y,z)=(4,3,5)+k(2,1,2),\ k\in\R\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: interseção \(I\) da reta com o plano</span>
+<p class="step">\(2(4+2k)+(3+k)+2(5+2k)-3=0\)</p>
+<p class="step">\(18+9k=0\iff k=-2\)</p>
+<p class="step">\(I=(4,3,5)-2(2,1,2)=(0,1,1)\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: distância de \(P\) a \(I\)</span>
+<p class="step">\(d(P,I)=\sqrt{4^2+2^2+4^2}=\sqrt{36}=6\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="distpl" style="--plw:48vh" role="img" aria-label="Um ponto P, o plano e o ponto I, projeção de P no plano"></svg>
+<div class="box ideia step"><span class="k">Porque funciona</span>
+<p>A distância de um ponto a um plano é o comprimento do caminho mais curto. Esse caminho é o que segue a direção perpendicular ao plano.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-telhado" data-title="Aplicação: a água de um telhado" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: a água de um telhado</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma água de um telhado é um plano. Num referencial em metros, com \(Oz\) na vertical, passa pelos pontos \(A(0,0,3)\), \(B(8,0,3)\) e \(C(0,4,6)\). Determine uma equação do plano e o ângulo da água do telhado com a horizontal.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Passo 1: vetor normal</span>
+<p class="step">\(\ve{AB}=(8,0,0)\) e \(\ve{AC}=(0,4,3)\)</p>
+<p class="step">\(8a=0\) e \(4b+3c=0\). Com \(c=4\): \(\;\vec n(0,-3,4)\).</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: equação do plano</span>
+<p class="step">\(-3y+4z+d=0\) e, com \(A\), \(12+d=0\): \(\;-3y+4z-12=0\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 3: ângulo com a horizontal</span>
+<p>O ângulo de dois planos é o ângulo dos seus vetores normais. O plano horizontal tem vetor normal \((0,0,1)\):</p>
+<p class="step">\(\cos\theta=\dfrac{4}{\sqrt{9+16}\cdot1}=\dfrac45\), logo \(\theta\approx36{,}9^\circ\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="telhado" style="--plw:50vh" role="img" aria-label="Uma água de telhado inclinada, com os pontos A, B e C"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const nrm=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+/* n reduzido: mdc 1 e primeira coordenada não nula positiva */
+const redN=n=>{const g=Math.abs(n.reduce((a,b)=>gcd(a,b),0))*((n.find(x=>x)||1)<0?-1:1);return n.map(x=>x/g+0)};
+const quad=(V,M,u,w,a,b,cor,op)=>{u=nz3(u);w=nz3(w);const q=(s,t)=>add3(M,add3(mul3(s*a,u),mul3(t*b,w)));V.poly([q(-1,-1),q(1,-1),q(1,1),q(-1,1)],'fill:'+K[cor]+';fill-opacity:'+(op||.2)+';stroke:'+K[cor]+';stroke-width:1.5')};
+const pontoT=(n,A)=>n.map((c,i)=>c?ppT(c)+H`\cdot ${ppT(A[i])}`:'').filter(Boolean).join('+');
+const NN=nz3([.35,-.25,1]),UU=nz3([1,0,-.35]),WW=nrm(NN,UU);
+FIGS.normal=s=>v3(s,50,V=>{quad(V,[0,0,0],UU,WW,2.7,2.3,'tq',.2);const A=[0,0,0],p=add3(mul3(1.7,UU),mul3(1.2,WW)),e=mul3(.3,NN),f=mul3(.3,nz3(p));V.path([e,add3(e,f),f],L_('ink',1.4));V.arr(p,K.lr,3.4,'',A);V.arr(mul3(2.3,NN),K.rx,3.8,'',A);V.txt(mul3(2.3,NN),'n',K.rx,9,0);V.dot(A,K.ink,5);V.txt(A,'A',K.ink,-20,14);V.dot(p,K.ink,5);V.txt(p,'P',K.ink,8,-4)},{cy:235,el:.35});
+FIGS.retapl=s=>{let k='p';const v=v3(s,48,V=>{const n=mul3(1.7,NN),d=k==='p'?NN:k==='a'?UU:nz3([.8,.5,1]),M=k==='a'?mul3(1.1,NN):add3(mul3(.7,UU),mul3(-.5,WW)),a=add3(M,mul3(-2.3,d)),b=add3(M,mul3(2.5,d));if(k==='a')V.ln(a,b,L_('ink',2.4));else V.ln(a,M,L_('ink',2,'5 4'));quad(V,[0,0,0],UU,WW,2.7,2.3,'tq',.24);if(k!=='a'){V.ln(M,b,L_('ink',2.4));V.dot(M,K.ink,4.5)}const O=add3(mul3(-1.5,UU),mul3(.5,WW));V.arr(add3(O,n),K.rx,3.8,'',O);V.txt(add3(O,n),'n',K.rx,-22,2);const P=k==='a'?M:M;V.arr(add3(P,mul3(1.5,d)),K.lr,4,'',P);V.txt(add3(P,mul3(1.5,d)),'v',K.lr,10,k==='a'?-8:4)},{cy:225,el:.35});segBtns($('[data-out=tseg]',s.closest('.slide')),[['p','Perpendicular'],['a','Paralela'],['s','Secante']],x=>{k=x;v.draw()},'p')};
+FIGS.doispl=s=>{let k='p';const v=v3(s,46,V=>{if(k==='p'){[-1,1].forEach((h,i)=>{const M=[0,0,h*.95];quad(V,M,[1,0,0],[0,1,0],2.5,2.2,i?'az':'tq',.24);V.arr(add3(M,[0,0,1.25]),K.rx,3.8,'',M);V.txt(add3(M,[0,0,1.25]),i?'n₂':'n₁',K.rx,10,4)})}else{quad(V,[0,0,0],[1,0,0],[0,1,0],2.5,2.2,'tq',.24);const w=k==='e'?[0,0,1]:nz3([0,.9,1]),m=k==='e'?[0,1,0]:nz3([0,-1,.9]);quad(V,[0,0,0],[1,0,0],w,2.5,2.1,'az',.24);V.ln([-2.5,0,0],[2.5,0,0],L_('ink',2.6));const M=[1.2,-1.2,0],N=mul3(1.1,w);V.arr(add3(M,[0,0,1.4]),K.rx,3.8,'',M);V.txt(add3(M,[0,0,1.4]),'n₁',K.rx,-10,-8);V.arr(add3(N,mul3(1.4,m)),K.rx,3.8,'',N);V.txt(add3(N,mul3(1.4,m)),'n₂',K.rx,4,-8)}},{cy:215,el:.32,az:-2.5});segBtns($('[data-out=tseg]',s.closest('.slide')),[['p','Paralelos'],['e','Perpendiculares'],['c','Concorrentes']],x=>{k=x;v.draw()},'p')};
+FIGS.vetpl=s=>{let k=2,h=1;const u=mul3(1.15,nz3([1,.15,-.1])),w=mul3(1.15,nz3([.1,1,.35])),A=add3(mul3(-1.1,u),mul3(-1.2,w)),v=v3(s,56,V=>{quad(V,[0,0,0],u,w,3.1,2.9,'tq',.18);const p=add3(A,mul3(k,u)),P=add3(p,mul3(h,w));V.ln(add3(A,mul3(h,w)),P,L_('cz',1.5,'4 4'));V.ln(p,P,L_('cz',1.5,'4 4'));V.arr(add3(A,u),K.az,4.2,'',A);V.arr(add3(A,w),K.lr,4.2,'',A);if(k)V.ln(A,p,L_('az',1.8));if(h)V.ln(A,add3(A,mul3(h,w)),L_('lr',1.8));V.txt(add3(A,u),'u',K.az,-4,22);V.txt(add3(A,w),'v',K.lr,4,-10);V.dot(A,K.ink,5);V.txt(A,'A',K.ink,-18,-6);V.dot(P,K.rx,6);V.txt(P,'P',K.rx,10,-6)},{cy:195,el:.7,az:-1.9}),S0=s.closest('.slide');cursores(S0,[['k','k',-1,3,.5,2],['h','h',-1,3,.5,1]],q=>{k=q.k;h=q.h;v.draw()})};
+FIGS.tgesf=s=>v3(s,46,V=>{const C=[0,0,0],r=2,d=nz3([1,1.5,1.1]),A=mul3(r,d),u=nz3([-1.5,1,0]),w=nrm(d,u);esfera3(V,C,r,'tq');quad(V,A,u,w,1.9,1.7,'lr',.2);V.arr(A,K.rx,3.6,'',C);V.dot(C,K.ink,5);V.txt(C,'C',K.ink,-20,12);V.dot(A,K.ink,5);V.txt(A,'A',K.ink,8,-8)},{cx:170,cy:215,az:-1.7});
+FIGS.distpl=s=>v3(s,46,V=>{const I=[.3,.2,0],P=add3(I,mul3(2.4,NN));quad(V,[0,0,0],UU,WW,2.8,2.4,'tq',.22);V.ln(I,P,L_('rx',3.2));V.dot(I,K.ink,5);V.txt(I,'I',K.ink,8,18);V.dot(P,K.lr,6);V.txt(P,'P',K.lr,10,-4);V.txt(add3(I,mul3(1.2,NN)),'6',K.rx,10,4)},{cy:240,el:.35});
+FIGS.telhado=s=>v3(s,27,V=>{const A=[0,0,3],B=[8,0,3],C=[0,4,6],D=[8,4,6];V.poly([[0,0,0],[8,0,0],[8,0,3],[0,0,3]],'fill:var(--muted);fill-opacity:.1;stroke:var(--muted);stroke-width:1.1');V.poly([[0,0,0],[0,4,0],C,A],'fill:var(--muted);fill-opacity:.1;stroke:var(--muted);stroke-width:1.1');V.poly([A,B,D,C],'fill:var(--accent);fill-opacity:.24;stroke:var(--accent);stroke-width:2');V.ln(A,[0,4,3],L_('cz',1.5,'5 4'));V.ln([0,4,3],C,L_('vd',2.4));V.txt([0,4,4.5],'3',K.vd,8,4);V.txt([0,2,3],'4',K.cz,0,18);eixos3(V,[9.6,6,7.4],{semNum:true});[[A,'A',-22,2],[B,'B',-22,0],[C,'C',4,-10]].forEach(([p,l,x,y])=>{V.dot(p,K.ink,5);V.txt(p,l,K.ink,x,y)})},{cx:235,cy:265,az:-2.35,el:.3});
+W.capa={init(s){const V=v3($('svg',s),52,V=>{quad(V,[0,0,0],UU,WW,2.8,2.4,'tq',.22);V.arr(mul3(2.2,NN),K.rx,4,'',[0,0,0]);V.txt(mul3(2.2,NN),'n',K.rx,10,0);const p=add3(mul3(1.6,UU),mul3(1.1,WW));V.arr(p,K.lr,3.2,'',[0,0,0]);V.dot([0,0,0],K.ink,5.5);V.txt([0,0,0],'A',K.ink,-20,16);V.dot(p,K.ink,5);V.txt(p,'P',K.ink,8,-4)},{spin:true,cy:230,el:.35});s._enter=V.start;s._leave=V.stop}};
+const eqP=(n,d)=>lcT([...n,d],['x','y','z',''])+'=0';
+const ptR=(d)=>{const p=[0,0,0].map(()=>entre(-d,d));return p},nv=(d)=>{const p=ptR(d);return p.filter(x=>x).length>=2?p:nv(d)};
+const acheD=(n,A)=>H`$${pontoT(n,A)}+d=0\iff d=${-iDot(n,A)}$`;
+W.excart={init(s){exAleat(s,[['n','Ponto e vetor normal'],['r','Perpendicular a uma reta'],['p','Paralelo a um plano'],['v','Ponto pertence']],tp=>{const n=nv(4),A=ptR(5),d=-iDot(n,A);
+  if(tp==='v'){const ok=rnd(2),e=ok?0:nz(-4,4),D=d+e;return{en:H`<p>Averigue se o ponto $A${pT(A)}$ pertence ao plano</p>$$${eqP(n,D)}$$`,h:XS('1. Substituir as coordenadas',H`$${pontoT(n,A)}${sg(D)}=${e}$`)+XS('Resultado',ok?'Obteve-se $0$: $A$ pertence ao plano.':H`Obteve-se $${e}\ne0$: $A$ não pertence ao plano.`,true)}}
+  const B=ptR(5),dd=entre(-9,9);if(dd===d)return null;const en={n:H`<p>Determine uma equação do plano que passa em $A${pT(A)}$ e tem vetor normal $\vec n${pT(n)}$.</p>`,r:H`<p>Determine uma equação do plano que passa em $A${pT(A)}$ e é perpendicular à reta</p>$$(x,y,z)=${pT(B)}+k${pT(n)}$$`,p:H`<p>Determine uma equação do plano que passa em $A${pT(A)}$ e é paralelo a</p>$$${eqP(n,dd)}$$`}[tp],v1={n:H`$\vec n${pT(n)}$`,r:H`O vetor diretor da reta é normal ao plano: $\vec n${pT(n)}$.`,p:H`Os planos paralelos têm vetores normais colineares: usa-se $\vec n${pT(n)}$.`}[tp];
+  return{en,h:XS('1. Vetor normal',v1)+XS('2. Forma da equação',H`$${lcT(n,['x','y','z'])}+d=0$`)+XS('3. Valor de d',acheD(n,A))+XS('Resultado',H`$$${eqP(n,d)}$$`,true)}})}};
+W.exrp={init(s){exAleat(s,[['c','Classificar'],['i','Interseção'],['e','Escrever a reta']],tp=>{const n=nv(3),d=entre(-9,9);
+  if(tp==='e'){const A=ptR(5);return{en:H`<p>Escreva uma equação vetorial da reta que passa em $A${pT(A)}$ e é perpendicular ao plano</p>$$${eqP(n,d)}$$`,h:XS('1. Vetor normal ao plano',H`$\vec n${pT(n)}$`)+XS('2. Vetor diretor da reta','A reta é perpendicular ao plano, logo o vetor normal serve de vetor diretor.')+XS('Resultado',H`$$(x,y,z)=${pT(A)}+k${pT(n)},\ k\in\R$$`,true)}}
+  if(tp==='c'){const t=rnd(4),A=ptR(4);let v;if(t===0)v=n.map(x=>x*pick([2,-1,-2]));if(t===0){const q=pick([2,-1,-2]);v=n.map(x=>x*q)}else if(t===3){v=nv(3);if(!iDot(v,n)||isPar(v,n))return null}else{v=nv(3);if(iDot(v,n))return null}const D=t===2?-iDot(n,A):d,e=iDot(n,A)+D;if(t===1&&!e)return null;const p=iDot(v,n);
+    return{en:H`<p>Indique a posição relativa da reta e do plano:</p>$$(x,y,z)=${pT(A)}+k${pT(v)}$$$$${eqP(n,D)}$$`,h:XS('1. Vetores',H`$\vec v${pT(v)}\;$ e $\;\vec n${pT(n)}$`)+(t===0?XS('2. Comparar',H`$\vec v=${ppT(v.find(x=>x)/n.find(x=>x))}\,\vec n$: são colineares.`)+XS('Resultado','A reta é perpendicular ao plano.',true):XS('2. Produto escalar',H`$\vec v\cdot\vec n=${prodSumT(v,n)}=${p}$`)+(t===3?XS('Resultado','O produto escalar não é $0$ e os vetores não são colineares: a reta é secante ao plano, mas não perpendicular.',true):XS('3. Ponto da reta no plano',H`$${pontoT(n,A)}${sg(D)}=${e}$`)+XS('Resultado',t===2?'A reta está contida no plano.':'A reta é estritamente paralela ao plano.',true)))}}
+  const A=ptR(4),v=nv(3),q=iDot(v,n),k=nz(-3,3);if(!q||Math.abs(q)>12)return null;const I=A.map((x,i)=>x+k*v[i]),D=-iDot(n,I),m=iDot(n,A)+D;if(I.some(x=>Math.abs(x)>9))return null;return{en:H`<p>Determine o ponto de interseção da reta com o plano:</p>$$(x,y,z)=${pT(A)}+k${pT(v)}$$$$${eqP(n,D)}$$`,h:XS('1. Ponto genérico da reta',H`$(${A.map((x,i)=>v[i]?(x?x:'')+(x?st(v[i],'k'):co(v[i])+'k'):x).join(',\\;')})$`)+XS('2. Substituir no plano',H`$${n.map((c,i)=>c?(v[i]?ppT(c)+'('+(A[i]?A[i]+st(v[i],'k'):co(v[i])+'k')+')':ppT(c)+H`\cdot ${ppT(A[i])}`):'').filter(Boolean).join('+')}${sg(D)}=0$<br>$${lcT([q,m],['k',''])}=0\iff k=${k}$`)+XS('Resultado',H`$$I${pT(I)}$$`,true)}})}};
+W.expp={init(s){exAleat(s,null,()=>{const t=rnd(4),n=nv(4),d=entre(-9,9);let m,e=entre(-9,9);if(t<2){const k=pick([2,3,-1,-2]);m=n.map(x=>x*k);e=t===0?d*k:e;if(t===1&&e===d*k)return null}else{m=nv(4);if(isPar(m,n)||(t===2)!==(iDot(m,n)===0))return null}const p=iDot(n,m),k=m.find(x=>x)/n.find(x=>x);return{en:H`<p>Indique a posição relativa dos dois planos:</p>$$\alpha:\;${eqP(n,d)}$$$$\beta:\;${eqP(m,e)}$$`,h:XS('1. Vetores normais',H`$\vec n_1${pT(n)}\;$ e $\;\vec n_2${pT(m)}$`)+(t<2?XS('2. Comparar',H`$\vec n_2=${ppT(k)}\,\vec n_1$: são colineares.`)+XS('3. Comparar os termos independentes',H`$${ppT(k)}\cdot ${ppT(d)}=${k*d}$${t?H`, diferente de $${e}$.`:', igual ao termo independente de $\\beta$.'}`)+XS('Resultado',t?'Os planos são estritamente paralelos.':'As equações são equivalentes: os planos são coincidentes.',true):XS('2. Comparar','Os vetores normais não são colineares: os planos são concorrentes.')+XS('3. Produto escalar',H`$\vec n_1\cdot\vec n_2=${prodSumT(n,m)}=${p}$`)+XS('Resultado',t===2?'O produto escalar é $0$: os planos são perpendiculares.':'O produto escalar não é $0$: os planos são concorrentes, mas não perpendiculares.',true))}})}};
+W.ex3p={init(s){exAleat(s,null,()=>{const A=ptR(3),u=pick([[1,0],[1,1],[1,2],[1,-1],[2,1],[1,-2]]),a=pick([[1,0],[0,1]]);/* u=(1,0,p), v=(0,1,q) e permutações: sistema fácil */const p=nz(-3,3),q=nz(-3,3),i=rnd(3),mk=(x,y,z)=>{const r=[0,0,0];r[(i+1)%3]=x;r[(i+2)%3]=y;r[i]=z;return r},g=nz(1,2),U=mk(g,0,p),V=pick([mk(0,1,q),mk(0,-1,q),mk(0,2,q)]),n=redN(nrm(U,V)),B=add3(A,U),C=add3(A,V),L=['a','b','c'],d=-iDot(n,A);if([...B,...C].some(x=>Math.abs(x)>6)||n.some(x=>Math.abs(x)>9))return null;
+  const eq=w=>lcT(w,L)+'=0',j=(i+1)%3,k=(i+2)%3,ex=(w,m)=>{const r=Q(-w[i],w[m]);return L[m]+'='+(r.d===1?co(r.n)+L[i]:H`${r.n<0?'-':''}\tfrac{${Math.abs(r.n)}}{${r.d}}${L[i]}`)};
+  return{en:H`<p>Determine uma equação cartesiana do plano que passa em</p>$$A${pT(A)}\quad B${pT(B)}\quad C${pT(C)}$$`,h:XS('1. Vetores diretores',H`$\ve{AB}=${pT(U)}\;$ e $\;\ve{AC}=${pT(V)}$`)+XS('2. Vetor normal (a, b, c)',H`$\begin{cases}${eq(U)}\\ ${eq(V)}\end{cases}\iff\begin{cases}${ex(U,j)}\\ ${ex(V,k)}\end{cases}$<br>Com $${L[i]}=${n[i]}$: $\;\vec n${pT(n)}$`)+XS('3. Valor de d, com o ponto A',H`$${lcT(n,['x','y','z'])}+d=0$<br>${acheD(n,A)}`)+XS('Resultado',H`$$${eqP(n,d)}$$`,true)}})}};
+W.extgesf={init(s){exAleat(s,null,()=>{const C=ptR(4),v=shuf(pick([[1,2,2],[2,1,1],[1,1,3],[2,3,6],[0,3,4],[1,2,3],[2,2,1],[1,0,2]]).slice()).map(x=>x*pick([1,-1])+0),A=add3(C,v),r2=iDot(v,v),d=-iDot(v,A);return{en:H`<p>Determine uma equação do plano tangente à superfície esférica no ponto $A${pT(A)}$:</p>$$${['x','y','z'].map((l,i)=>xmp(C[i],l)+'^2').join('+')}=${r2}$$`,h:XS('1. Centro',H`$C${pT(C)}$`)+XS('2. Vetor normal',H`$\ve{CA}=A-C=${pT(v)}$`)+XS('3. Valor de d',H`$${lcT(v,['x','y','z'])}+d=0$<br>${acheD(v,A)}`)+XS('Resultado',H`$$${eqP(v,d)}$$`,true)}})}};
+MCQS.pl=[
+  [H`Um vetor normal ao plano $x-3z=2$ é…`,'$(1,0,-3)$',['$(1,-3,2)$','$(1,-3,0)$','$(1,0,3)$'],H`O coeficiente de $y$ é $0$, porque $y$ não aparece na equação.`],
+  [H`A reta $(x,y,z)=(1,0,2)+k(2,-1,3)$ e o plano $4x-2y+6z=1$ são…`,'perpendiculares',['estritamente paralelos','secantes, mas não perpendiculares','a reta está contida no plano'],H`$(4,-2,6)=2\,(2,-1,3)$: o vetor diretor da reta tem a direção do vetor normal.`],
+  [H`Qual destes planos é perpendicular a $x+y+z=0$?`,'$x+y-2z=5$',['$2x+2y+2z=1$','$x+y+2z=0$','$x=0$'],H`$(1,1,1)\cdot(1,1,-2)=1+1-2=0$.`],
+  [H`O plano paralelo a $2x-y+z=4$ que passa na origem é…`,'$2x-y+z=0$',['$2x-y+z=4$','$x+2y=0$','$-2x-y+z=0$'],H`O vetor normal é o mesmo e a origem verifica a equação só quando o termo independente é $0$.`],
+  [H`Se $\vec v\cdot\vec n=0$, com $\vec v$ diretor de uma reta e $\vec n$ normal a um plano, a reta é…`,'paralela ao plano ou está contida nele',['perpendicular ao plano','secante ao plano','coincidente com o eixo $Oz$'],H`$\vec v$ é perpendicular ao vetor normal, logo tem a direção de um vetor do plano.`],
+  [H`O plano tangente em $A(0,0,3)$ à superfície esférica $x^2+y^2+z^2=9$ é…`,'$z=3$',['$x+y=3$','$z=0$','$x+y+z=3$'],H`$\ve{CA}=(0,0,3)$ é normal ao plano, que é horizontal e passa em $A$.`]];
+
+start();
+</script>
+</body>
+</html>

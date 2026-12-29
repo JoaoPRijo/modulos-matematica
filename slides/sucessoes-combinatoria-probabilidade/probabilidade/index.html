@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Sucessões, Combinatória e Probabilidade, módulos de Matemática do Iscte: conjuntos, experiências aleatórias, acontecimentos, regra de Laplace e propriedades da probabilidade. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>5. Probabilidade · Sucessões, Combinatória e Probabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="2" data-tema="5">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 5 · Sucessões, Combinatória e Probabilidade</p>
+      <h1>Probabilidade</h1>
+      <p class="lead">Medir o acaso com um número entre 0 e 1: contam-se os casos favoráveis e comparam-se com os casos possíveis.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-conj"><span><b>Linguagem dos conjuntos</b><span class="small muted">Interseção, reunião, complementar e leis de De Morgan.</span></span></li>
+      <li data-go="sec-ac"><span><b>Acontecimentos</b><span class="small muted">Experiência aleatória, espaço de resultados e tipos de acontecimentos.</span></span></li>
+      <li data-go="sec-lap"><span><b>Regra de Laplace</b><span class="small muted">Casos favoráveis a dividir por casos possíveis.</span></span></li>
+      <li data-go="sec-prop"><span><b>Propriedades da probabilidade</b><span class="small muted">Contrário, reunião e leis de De Morgan.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">O problema dos aniversários e o Euromilhões.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../contagem/index.html#decisao">Que contagem usar</a>: arranjos, permutações e combinações. Operações com frações.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.1: LINGUAGEM DOS CONJUNTOS -->
+<section class="slide secao" data-id="sec-conj" data-title="Linguagem dos conjuntos" data-sec="Linguagem dos conjuntos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.1</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 1 de 6</p>
+      <h1>Linguagem dos conjuntos</h1>
+      <p class="lead">Os acontecimentos são conjuntos. Por isso, começamos pelas operações com conjuntos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-conj" data-title="Operações com conjuntos" data-sec="Linguagem dos conjuntos" data-w="vennop">
+<div class="wrap">
+  <h2>Operações com conjuntos</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 440 300" style="--grh:46vh" role="img" aria-label="Diagrama com os conjuntos A e B e a parte escolhida sombreada"></svg></div>
+<div class="seg" data-out="tseg"></div>
+</div>
+<div>
+<div class="leit" data-out="leit" style=min-height:7em></div>
+<div class="box ex"><span class="k">Exemplo</span>
+<p>Com \(E=\{1,2,3,4,5,6\}\), \(\az A=\{2,4,6\}\) e \(\lr B=\{4,5,6\}\):</p>
+<ul>
+<li>\(A\cap B=\{4,6\}\;\) e \(\;A\cup B=\{2,4,5,6\}\)</li>
+<li>\(\ol A=\{1,3,5\}\;\) e \(\;A\setminus B=\{2\}\)</li>
+</ul>
+</div>
+<div class="box nota"><span class="k">Símbolos</span>
+<p>\(x\in A\) lê-se «\(x\) pertence a \(A\)». O conjunto sem elementos chama-se <b>conjunto vazio</b>, \(\varnothing\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="de-morgan" data-title="Leis de De Morgan" data-sec="Linguagem dos conjuntos">
+<div class="wrap">
+  <h2>Leis de De Morgan</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Leis de De Morgan</span>
+\[\ol{A\cup B}=\ol A\cap\ol B\qquad\qquad\ol{A\cap B}=\ol A\cup\ol B\]
+</div>
+<div class="box ideia step"><span class="k">Em palavras</span>
+<ul>
+<li>O contrário de «\(A\) <b>ou</b> \(B\)» é «nem \(A\) <b>nem</b> \(B\)».</li>
+<li>O contrário de «\(A\) <b>e</b> \(B\)» é «falha pelo menos um deles».</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\(A\): «fala inglês». \(B\): «fala francês».</p>
+<p class="step">\(\ol{A\cup B}\): não fala inglês nem francês.</p>
+<p class="step">\(\ol{A\cap B}\): não fala as duas línguas (pode falar uma delas).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 300" data-fig="morgan1" style="--grh:30vh" role="img" aria-label="Parte fora dos dois conjuntos"></svg>
+<p class="small muted">\(\ol{A\cup B}=\ol A\cap\ol B\)</p>
+<svg class="gr" viewBox="0 0 440 300" data-fig="morgan2" style="--grh:30vh" role="img" aria-label="Tudo exceto a interseção"></svg>
+<p class="small muted">\(\ol{A\cap B}=\ol A\cup\ol B\)</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-conj" data-title="Exercício aleatório: operações com conjuntos" data-sec="Linguagem dos conjuntos" data-w="exconj">
+<div class="wrap">
+  <h2>Exercício aleatório: operações com conjuntos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escreva os elementos por ordem crescente.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.2: ACONTECIMENTOS -->
+<section class="slide secao" data-id="sec-ac" data-title="Acontecimentos" data-sec="Acontecimentos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.2</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 2 de 6</p>
+      <h1>Acontecimentos</h1>
+      <p class="lead">Antes de calcular probabilidades, descrevemos tudo o que pode acontecer.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="acontecimentos" data-title="Experiência aleatória e acontecimentos" data-sec="Acontecimentos">
+<div class="wrap">
+  <h2>Experiência aleatória e acontecimentos</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<ul>
+<li>Uma <b>experiência aleatória</b> é uma experiência cujo resultado não se pode prever com certeza.</li>
+<li>O <b>espaço de resultados</b>, \(E\), é o conjunto de todos os resultados possíveis.</li>
+<li>Um <b>acontecimento</b> é um subconjunto de \(E\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo: lançar um dado</span>
+<p class="step">\(E=\{1,2,3,4,5,6\}\)</p>
+<p class="step">\(A\): «sair número par», \(A=\{2,4,6\}\)</p>
+<p class="step">\(B\): «sair número maior do que \(4\)», \(B=\{5,6\}\)</p>
+</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Tipos de acontecimentos</span>
+<ul>
+<li><b>Elementar</b>: tem um só resultado, como \(\{3\}\).</li>
+<li><b>Certo</b>: acontece sempre. É o próprio \(E\).</li>
+<li><b>Impossível</b>: nunca acontece. É \(\varnothing\).</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Relações entre acontecimentos</span>
+<ul>
+<li><b>Incompatíveis</b>: não podem acontecer ao mesmo tempo, \(A\cap B=\varnothing\).</li>
+<li><b>Contrários</b>: acontece sempre um e só um deles. O contrário de \(A\) é \(\ol A\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Contrários são sempre incompatíveis, mas o inverso não é verdade: «sair \(1\)» e «sair \(2\)» são incompatíveis e não são contrários.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.3: REGRA DE LAPLACE -->
+<section class="slide secao" data-id="sec-lap" data-title="Regra de Laplace" data-sec="Regra de Laplace">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.3</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 3 de 6</p>
+      <h1>Regra de Laplace</h1>
+      <p class="lead">Quando todos os resultados são igualmente prováveis, calcular uma probabilidade é contar.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace" data-title="Regra de Laplace" data-sec="Regra de Laplace">
+<div class="wrap">
+  <h2>Regra de Laplace</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Regra de Laplace</span>
+<p>Se os resultados elementares são <b>equiprováveis</b> (têm todos a mesma probabilidade):</p>
+\[P(A)=\frac{\text{número de casos favoráveis}}{\text{número de casos possíveis}}=\frac{\#A}{\#E}\]
+</div>
+<div class="box prop step"><span class="k">Consequências</span>
+<ul>
+<li>\(0\le P(A)\le1\)</li>
+<li>\(P(E)=1\) (acontecimento certo)</li>
+<li>\(P(\varnothing)=0\) (acontecimento impossível)</li>
+</ul>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Um saco tem \(5\) bolas azuis, \(3\) verdes e \(4\) amarelas, indistinguíveis ao tato. Tira-se uma bola ao acaso. Qual é a probabilidade de ser azul? E de não ser verde?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Casos possíveis: \(5+3+4=12\).</p>
+<p class="step">\(P(\text{azul})=\dfrac5{12}\)</p>
+<p class="step">\(P(\text{não verde})=\dfrac{5+4}{12}=\dfrac9{12}=\dfrac34\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Dizer que há três cores, logo a probabilidade é \(\frac13\), está errado: as cores <b>não</b> são equiprováveis. As bolas é que são.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dois-dados" data-title="Explorar: lançamento de dois dados" data-sec="Regra de Laplace" data-w="dados">
+<div class="wrap">
+  <h2>Explorar: lançamento de dois dados</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:56vh" role="img" aria-label="Tabela de seis por seis com os resultados de dois dados e os casos favoráveis destacados"></svg></div>
+</div>
+<div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Lançam-se dois dados, um azul e um laranja. Cada quadrado é um resultado possível. Escolha um acontecimento.</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+<div class="box ideia"><span class="k">Porque são 36 casos</span>
+<p>Os dados distinguem-se: \((2,5)\) e \((5,2)\) são resultados diferentes. As somas <b>não</b> são equiprováveis: há \(6\) maneiras de obter \(7\) e só uma de obter \(12\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-lap" data-title="Exercício aleatório: regra de Laplace" data-sec="Regra de Laplace" data-w="exlap">
+<div class="wrap">
+  <h2>Exercício aleatório: regra de Laplace</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Conte primeiro os casos possíveis.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="laplace-contagens" data-title="Exemplo: regra de Laplace com contagens" data-sec="Regra de Laplace">
+<div class="wrap">
+  <h2>Exemplo: regra de Laplace com contagens</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>De um grupo com \(5\) mulheres e \(4\) homens escolhem-se, ao acaso, \(3\) pessoas. Calcule a probabilidade de: a) serem todas mulheres; b) haver pelo menos um homem; c) serem duas mulheres e um homem.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Casos possíveis</span>
+<p>A ordem não interessa: \(\nC93=\dfrac{9\cdot8\cdot7}{3!}=84\).</p>
+</div>
+<div class="box ex step"><span class="k">a) Três mulheres</span>
+<p class="step">Casos favoráveis: \(\nC53=10\).</p>
+<p class="step">\(P=\dfrac{10}{84}=\dfrac5{42}\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Pelo menos um homem</span>
+<p>É o contrário de «três mulheres»:</p>
+<p class="step">\(P=1-\dfrac5{42}=\dfrac{37}{42}\)</p>
+</div>
+<div class="box ex step"><span class="k">c) Duas mulheres e um homem</span>
+<p class="step">Casos favoráveis: \(\nC52\cdot\nC41=10\cdot4=40\).</p>
+<p class="step">\(P=\dfrac{40}{84}=\dfrac{10}{21}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Conte os casos favoráveis e os possíveis <b>da mesma maneira</b>. Se a ordem não conta em baixo, também não conta em cima.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-lapc" data-title="Exercício aleatório: Laplace com contagens" data-sec="Regra de Laplace" data-w="exlapc">
+<div class="wrap">
+  <h2>Exercício aleatório: Laplace com contagens</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">A ordem interessa? A resposta é a mesma em cima e em baixo.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.4: PROPRIEDADES DA PROBABILIDADE -->
+<section class="slide secao" data-id="sec-prop" data-title="Propriedades da probabilidade" data-sec="Propriedades da probabilidade">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.4</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 4 de 6</p>
+      <h1>Propriedades da probabilidade</h1>
+      <p class="lead">Com poucas probabilidades conhecidas calculam-se muitas outras.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades" data-title="Propriedades da probabilidade" data-sec="Propriedades da probabilidade">
+<div class="wrap">
+  <h2>Propriedades da probabilidade</h2>
+<div class="cols mid">
+<div>
+<div class="box teo"><span class="k">Acontecimento contrário</span>
+\[P(\ol A)=1-P(A)\]
+</div>
+<div class="box teo step"><span class="k">Reunião de dois acontecimentos</span>
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B)\]
+<p>Se \(A\) e \(B\) são incompatíveis, \(P(A\cap B)=0\) e \(P(A\cup B)=P(A)+P(B)\).</p>
+</div>
+<div class="box teo step"><span class="k">Só um dos acontecimentos</span>
+\[P(A\cap\ol B)=P(A)-P(A\cap B)\]
+</div>
+<div class="box nota step"><span class="k">Notação</span>
+<p>\(P(A\cap\ol B)\) também se escreve \(P(A\setminus B)\): acontece \(A\) e não acontece \(B\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 300" data-fig="vprob" style="--grh:38vh" role="img" aria-label="Diagrama com as probabilidades das quatro partes"></svg>
+<div class="box ideia step"><span class="k">Porque se subtrai a interseção</span>
+<p>Em \(P(A)+P(B)\), a parte comum foi contada duas vezes. No diagrama, as quatro partes somam \(1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades-exemplo" data-title="Exemplo: internet e televisão" data-sec="Propriedades da probabilidade">
+<div class="wrap">
+  <h2>Exemplo: internet e televisão</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Numa zona, \(80\%\) das casas têm internet, \(55\%\) têm televisão por cabo e \(50\%\) têm os dois serviços. Escolhe-se uma casa ao acaso. Calcule a probabilidade de: a) ter pelo menos um dos serviços; b) não ter nenhum; c) ter só internet.</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Dados</span>
+<p>\(I\): «tem internet». \(T\): «tem televisão por cabo».</p>
+<p class="step">\(P(I)=0{,}8\), \(\;P(T)=0{,}55\;\) e \(\;P(I\cap T)=0{,}5\)</p>
+</div>
+<div class="box ex step"><span class="k">a) Pelo menos um</span>
+<p class="step">\(P(I\cup T)=0{,}8+0{,}55-0{,}5=0{,}85\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">b) Nenhum</span>
+<p class="step">\(P(\ol I\cap\ol T)=P(\ol{I\cup T})=1-0{,}85=0{,}15\)</p>
+</div>
+<div class="box ex step"><span class="k">c) Só internet</span>
+<p class="step">\(P(I\cap\ol T)=P(I)-P(I\cap T)=0{,}8-0{,}5=0{,}3\)</p>
+</div>
+<div class="box ideia step"><span class="k">Verificação</span>
+<p>Só internet \(0{,}3\), os dois \(0{,}5\), só televisão \(0{,}05\), nenhum \(0{,}15\). A soma é \(1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-prop" data-title="Exercício aleatório: propriedades da probabilidade" data-sec="Propriedades da probabilidade" data-w="exprop">
+<div class="wrap">
+  <h2>Exercício aleatório: propriedades da probabilidade</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Desenhe os dois conjuntos e preencha as quatro partes.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-prob" data-title="Perguntas rápidas: probabilidade" data-sec="Propriedades da probabilidade" data-w="mcq" data-set="pb">
+<div class="wrap">
+  <h2>Perguntas rápidas: probabilidade</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.5</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(A\cap B\)?</div></div><div class="fc-b"><div>Os elementos que estão em \(A\) <b>e</b> em \(B\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(A\cup B\)?</div></div><div class="fc-b"><div>Os elementos que estão em \(A\) <b>ou</b> em \(B\) (ou nos dois).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(\ol{A\cup B}\)?</div></div><div class="fc-b"><div>\(\ol A\cap\ol B\): nem \(A\) nem \(B\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o espaço de resultados?</div></div><div class="fc-b"><div>O conjunto de todos os resultados possíveis.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando são dois acontecimentos incompatíveis?</div></div><div class="fc-b"><div>Quando \(A\cap B=\varnothing\): não podem acontecer ao mesmo tempo.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a regra de Laplace?</div></div><div class="fc-b"><div>\(P(A)=\dfrac{\text{casos favoráveis}}{\text{casos possíveis}}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando se pode usar a regra de Laplace?</div></div><div class="fc-b"><div>Quando os resultados são equiprováveis.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Entre que valores está uma probabilidade?</div></div><div class="fc-b"><div>Entre \(0\) e \(1\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(P(\ol A)\)?</div></div><div class="fc-b"><div>\(1-P(A)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(P(A\cup B)\)?</div></div><div class="fc-b"><div>\(P(A)+P(B)-P(A\cap B)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula «pelo menos um»?</div></div><div class="fc-b"><div>\(1-P(\text{nenhum})\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantos resultados há ao lançar dois dados?</div></div><div class="fc-b"><div>\(6\cdot6=36\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Conjuntos</h3><div class="small">\(\cap\): e. \(\;\cup\): ou. \(\;\ol A\): não. \(\;\ol{A\cup B}=\ol A\cap\ol B\) e \(\ol{A\cap B}=\ol A\cup\ol B\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Regra de Laplace</h3><div class="small">\(P(A)=\frac{\#A}{\#E}\), quando os resultados são equiprováveis.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Contrário</h3><div class="small">\(P(\ol A)=1-P(A)\). Útil para «pelo menos um».</div></div>
+<div class="card" style="--c:var(--green)"><h3>Reunião</h3><div class="small">\[P(A\cup B)=P(A)+P(B)-P(A\cap B)\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Incompatíveis</h3><div class="small">\(A\cap B=\varnothing\): basta somar as probabilidades.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Com contagens</h3><div class="small">Contar da mesma maneira os casos favoráveis e os possíveis.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Um dado</span>
+<p>Lança-se um dado. Calcule a probabilidade de sair: a) um múltiplo de \(3\); b) um número menor do que \(5\).</p>
+</div>
+<div class="box erro"><span class="k">2. Dois dados</span>
+<p>Lançam-se dois dados. Qual é a probabilidade de a soma ser \(9\)?</p>
+</div>
+<div class="box erro"><span class="k">3. Cartas</span>
+<p>De um baralho de \(52\) cartas (\(4\) naipes de \(13\)) tiram-se \(2\) ao acaso, ao mesmo tempo. Qual é a probabilidade de serem ambas de copas?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Propriedades</span>
+<p>\(P(A)=0{,}6\), \(P(B)=0{,}3\) e \(P(A\cap B)=0{,}2\). Calcule \(P(A\cup B)\), \(P(\ol A\cap\ol B)\) e \(P(A\cap\ol B)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \(\frac26=\frac13\); b) \(\frac46=\frac23\)</li>
+<li>\((3,6),(4,5),(5,4),(6,3)\): \(\frac4{36}=\frac19\)</li>
+<li>\(\frac{\nC{13}2}{\nC{52}2}=\frac{78}{1326}=\frac1{17}\)</li>
+<li>\(0{,}7\); \(\;1-0{,}7=0{,}3\); \(\;0{,}6-0{,}2=0{,}4\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Moedas</span>
+<p>Lançam-se três moedas. Qual é a probabilidade de sair pelo menos uma coroa?</p>
+</div>
+<div class="box erro"><span class="k">6. Números</span>
+<p>Escolhe-se ao acaso um número de \(3\) algarismos (de \(100\) a \(999\)). Qual é a probabilidade de ter os três algarismos diferentes?</p>
+</div>
+<div class="box erro"><span class="k">7. Dado viciado</span>
+<p>Num dado viciado, \(P(6)=\frac14\) e as outras faces são igualmente prováveis. Qual é a probabilidade de sair um número par?</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Controlo de qualidade</span>
+<p>Uma caixa tem \(10\) lâmpadas, das quais \(3\) estão fundidas. Tiram-se \(2\) ao acaso. Qual é a probabilidade de ambas funcionarem?</p>
+</div>
+<div class="box erro"><span class="k">9. Descobrir a interseção</span>
+<p>\(P(A)=0{,}5\), \(P(B)=0{,}4\) e \(P(\ol A\cap\ol B)=0{,}2\). Calcule \(P(A\cap B)\).</p>
+</div>
+<div class="box erro"><span class="k">10. Lugares</span>
+<p>Quatro pessoas sentam-se ao acaso numa fila de \(4\) lugares. Qual é a probabilidade de duas delas, a Inês e o Tiago, ficarem lado a lado?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>Há \(2^3=8\) resultados e só um sem coroas: \(1-\frac18=\frac78\).</li>
+<li>Possíveis: \(900\). Favoráveis: \(9\cdot9\cdot8=648\). \(\;\frac{648}{900}=\frac{18}{25}=0{,}72\).</li>
+<li>As outras cinco faces têm probabilidade \(\frac{1-\frac14}{5}=\frac3{20}\). Par: \(\frac3{20}+\frac3{20}+\frac14=\frac{11}{20}\).</li>
+<li>\(\frac{\nC72}{\nC{10}2}=\frac{21}{45}=\frac7{15}\).</li>
+<li>\(P(A\cup B)=1-0{,}2=0{,}8\) e \(0{,}8=0{,}5+0{,}4-P(A\cap B)\): \(\;P(A\cap B)=0{,}1\).</li>
+<li>\(\frac{3!\cdot2!}{4!}=\frac{12}{24}=\frac12\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.6</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: um resultado surpreendente com dias de aniversário e a probabilidade de ganhar o Euromilhões.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-aniversarios" data-title="Aplicação: o problema dos aniversários" data-sec="Explorar em casa" data-w="aniv">
+<div class="wrap">
+  <h2>Aplicação: o problema dos aniversários</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Numa sala com \(n\) pessoas, qual é a probabilidade de pelo menos duas fazerem anos no mesmo dia? Considera-se um ano com \(365\) dias equiprováveis.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>É mais simples calcular o contrário: todas fazem anos em dias diferentes.</p>
+<p class="step">Casos possíveis: \(365^n\).</p>
+<p class="step">Casos favoráveis ao contrário: \(\nA{365}{n}\).</p>
+<p class="step">\(P=1-\dfrac{\nA{365}{n}}{365^n}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Com \(23\) pessoas já é mais provável haver uma coincidência do que não haver. Com \(50\), é quase certo.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" style="--grh:40vh" role="img" aria-label="Probabilidade de haver uma coincidência em função do número de pessoas"></svg>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-euromilhoes" data-title="Aplicação: a probabilidade de ganhar o Euromilhões" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: a probabilidade de ganhar o Euromilhões</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Numa aposta do Euromilhões escolhem-se \(5\) números de \(1\) a \(50\) e \(2\) estrelas de \(1\) a \(12\). Qual é a probabilidade de acertar em tudo com uma aposta?</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: casos possíveis</span>
+<p>A ordem não interessa, nem nos números nem nas estrelas:</p>
+<p class="step">\(\nC{50}5=2\,118\,760\)</p>
+<p class="step">\(\nC{12}2=66\)</p>
+<p class="step">\(2\,118\,760\cdot66=139\,838\,160\) chaves</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: probabilidade</span>
+<p class="step">\(P=\dfrac1{139\,838\,160}\approx0{,}000000007\)</p>
+</div>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Para ter uma ideia</span>
+<p>Quem fizesse \(2\) apostas por semana, todas as semanas, demoraria em média mais de \(1\) milhão de anos a acertar uma vez.</p>
+</div>
+<div class="box ex step"><span class="k">E acertar só nos 5 números</span>
+<p>Há \(1\) maneira de acertar nos números e \(\nC{12}2-1=65\) de não acertar nas duas estrelas:</p>
+<p class="step">\(P=\dfrac{65}{139\,838\,160}\approx0{,}00000046\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const fat=n=>n<2?1:n*fat(n-1),nA=(n,p)=>{let r=1;for(let i=0;i<p;i++)r*=n-i;return r},nC=(n,p)=>p<0||p>n?0:Math.round(nA(n,p)/fat(p)),mil=v=>String(v).replace(/\B(?=(\d{3})+$)/g,v>=1e4?'\\,':'');
+const frT=(a,b)=>{const q=Q(a,b);return H`\dfrac{${mil(a)}}{${mil(b)}}`+(q.d!==b?'='+(q.d===1?q.n:H`\dfrac{${mil(q.n)}}{${mil(q.d)}}`):'')};
+const conT=L=>L.length?H`\{${L.join(',')}\}`:H`\varnothing`;
+W.vennop={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),D={i:['i',H`Interseção: $A\cap B$`,H`Elementos que estão em $A$ <b>e</b> em $B$.`],u:['aib',H`Reunião: $A\cup B$`,H`Elementos que estão em $A$ <b>ou</b> em $B$ (ou nos dois).`],c:['bf',H`Complementar: $\ol A$`,H`Elementos do universo $E$ que <b>não</b> estão em $A$.`],d:['a',H`Diferença: $A\setminus B$`,H`Elementos que estão em $A$ e <b>não</b> estão em $B$. É o mesmo que $A\cap\ol B$.`]};
+  segBtns($('[data-out=tseg]',s),[['i',H`$A\cap B$`],['u',H`$A\cup B$`],['c',H`$\ol A$`],['d',H`$A\setminus B$`]],k=>{venn(svg,D[k][0]);setTeX(o,BX('def',D[k][1],'<p>'+D[k][2]+'</p>'))},'i');venn(svg,'i');setTeX(o,BX('def',D.i[1],'<p>'+D.i[2]+'</p>'))}};
+FIGS.morgan1=s=>venn(s,'f');FIGS.morgan2=s=>venn(s,'abf');
+FIGS.vprob=s=>venn(s,'i',{nums:['0,3','0,5','0,05','0,15']});
+W.exconj={init(s){exAleat(s,null,()=>{const n=pick([8,9,10]),E=Array.from({length:n},(_,i)=>i+1),sub=()=>E.filter(()=>Math.random()<.5),A=sub(),B=sub(),I=A.filter(x=>B.includes(x));if(A.length<3||B.length<3||A.length>7||B.length>7||!I.length||I.length===A.length||I.length===B.length)return null;const U=E.filter(x=>A.includes(x)||B.includes(x)),n_=L=>E.filter(x=>!L.includes(x)),df=A.filter(x=>!B.includes(x)),q=pick([0,1,2]),L=[[H`\ol{A\cup B}`,n_(U),H`Elementos de $E$ que não estão em $A\cup B$`],[H`\ol{A\cap B}`,n_(I),H`Elementos de $E$ que não estão em $A\cap B$`],[H`A\cap\ol B`,df,H`Elementos de $A$ que não estão em $B$`]][q];
+  return{en:H`<p>No universo $E=\{1,2,\dots,${n}\}$, considere</p>$$A=${conT(A)}\qquad B=${conT(B)}$$<p>Determine $A\cap B$, $A\cup B$ e $${L[0]}$.</p>`,h:XS('1. Interseção',H`$A\cap B=${conT(I)}$`)+XS('2. Reunião',H`$A\cup B=${conT(U)}$`)+XS('Resultado',H`${L[2]}: $\;${L[0]}=${conT(L[1])}$`,true)}})}};
+const grelha=(s,f)=>{s.innerHTML='';const g=S('g',{},s),x0=62,y0=30,u=54;for(let i=1;i<=6;i++){T(g,x0+(i-.5)*u,y0-9,String(i),'',{'text-anchor':'middle',style:'font-size:18px;font-weight:600;fill:'+K.az});T(g,x0-16,y0+(i-.5)*u+6,String(i),'',{'text-anchor':'middle',style:'font-size:18px;font-weight:600;fill:'+K.lr});for(let j=1;j<=6;j++){const on=f(i,j);S('rect',{x:x0+(i-1)*u+2,y:y0+(j-1)*u+2,width:u-4,height:u-4,rx:8,style:on?'fill:'+K.tq+';fill-opacity:.8':'fill:var(--muted);fill-opacity:.12'},g);T(g,x0+(i-.5)*u,y0+(j-.5)*u+6,String(i+j),'',{'text-anchor':'middle',style:'font-size:17px;font-weight:600;fill:'+(on?'var(--surface)':'var(--muted)')})}}T(g,x0+3*u,y0+6*u+28,'em cada quadrado: soma dos dois dados','',{'text-anchor':'middle',style:'font-size:14px;fill:var(--muted)'});return g};
+W.dados={init(s){const svg=$('svg.pl',s),o=$('[data-out=leit]',s);let k='s',C;const F={s:[v=>(i,j)=>i+j===v,v=>'A soma é $'+v+'$'],m:[v=>(i,j)=>i+j>v,v=>'A soma é maior do que $'+v+'$'],d:[()=>(i,j)=>i===j,()=>'Os dois números são iguais'],p:[()=>(i,j)=>i===6||j===6,()=>'Sai pelo menos um $6$']};
+  const d=()=>{if(!C)return;const v=C.v.v,f=F[k][0](v);grelha(svg,f);let n=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(f(i,j))n++;setTeX(o,BX('def',F[k][1](v),H`<p>Casos possíveis: $36$. Casos favoráveis: $${n}$.</p><p>$P=${n?frT(n,36):'0'}$</p>`))};
+  segBtns($('[data-out=tseg]',s),[['s','soma igual a'],['m','soma maior do que'],['d','números iguais'],['p','pelo menos um 6']],x=>{k=x;d()},'s');C=cursores(s,[['v','Soma',2,12,1,7]],d);d()}};
+W.exlap={init(s){exAleat(s,[['s','Saco com bolas'],['d','Dados'],['c','Cartas']],tp=>{
+  if(tp==='s'){const a=entre(2,7),b=entre(2,7),c=entre(2,7),n=a+b+c,q=rnd(3),L=[['ser azul',a,H`Há $${a}$ bolas azuis.`],['não ser verde',a+c,H`Azuis ou amarelas: $${a}+${c}=${a+c}$.`],['ser verde ou amarela',b+c,H`Verdes ou amarelas: $${b}+${c}=${b+c}$.`]][q];return{en:H`<p>Um saco tem $${a}$ bolas azuis, $${b}$ verdes e $${c}$ amarelas. Tira-se uma ao acaso. Qual é a probabilidade de ${L[0]}?</p>`,h:XS('1. Casos possíveis',H`$${a}+${b}+${c}=${n}$`)+XS('2. Casos favoráveis',L[2])+XS('Resultado',H`$P=${frT(L[1],n)}$`,true)}}
+  if(tp==='c'){const L=pick([['ser de espadas',13,'Há $13$ cartas de espadas.'],['ser um ás',4,'Há $4$ ases, um em cada naipe.'],['ser uma figura (valete, dama ou rei)',12,'Há $3$ figuras em cada um dos $4$ naipes: $12$.'],['ser um ás ou uma carta de copas',16,'$4+13-1=16$. O ás de copas foi contado duas vezes.'],['ser um rei de um naipe vermelho',2,'Rei de copas e rei de ouros: $2$.'],['não ser de paus',39,'$52-13=39$ cartas.']]);return{en:H`<p>De um baralho de $52$ cartas ($4$ naipes de $13$) tira-se uma ao acaso. Qual é a probabilidade de ${L[0]}?</p>`,h:XS('1. Casos possíveis','$52$')+XS('2. Casos favoráveis',L[2])+XS('Resultado',H`$P=${frT(L[1],52)}$`,true)}}
+  const t=rnd(4),v=entre(3,11);let f,t1;if(t===0){f=(i,j)=>i+j===v;t1='a soma ser $'+v+'$'}else if(t===1){const m=entre(8,10);f=(i,j)=>i+j>m;t1='a soma ser maior do que $'+m+'$'}else if(t===2){const m=entre(1,2);f=(i,j)=>Math.abs(i-j)===m;t1='a diferença entre o maior e o menor ser $'+m+'$'}else{f=(i,j)=>i*j%2===1;t1='saírem dois números ímpares'}const C=[];for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(f(i,j))C.push('('+i+','+j+')');return{en:H`<p>Lançam-se dois dados. Qual é a probabilidade de ${t1}?</p>`,h:XS('1. Casos possíveis',H`$6\cdot6=36$`)+XS('2. Casos favoráveis',H`$${C.join(',\\;')}$: são $${C.length}$.`.replace(/((?:\(\d,\d\),\\;){5})/g,'$1$ $'))+XS('Resultado',H`$P=${frT(C.length,36)}$`,true)}})}};
+W.exlapc={init(s){exAleat(s,[['g','Grupos'],['c','Códigos e números'],['b','Bolas']],tp=>{const cb=(n,p)=>H`\nC{${n}}{${p}}`;
+  if(tp==='g'){const a=entre(4,7),b=entre(3,6),k=3,N=nC(a+b,k),t=rnd(3),L=[['serem todas mulheres',nC(a,k),H`$${cb(a,k)}=${nC(a,k)}$`],[H`haver exatamente um homem`,nC(a,2)*b,H`$${cb(a,2)}\cdot ${cb(b,1)}=${nC(a,2)}\cdot ${b}=${nC(a,2)*b}$`],['haver pelo menos um homem',N-nC(a,k),H`Total menos os grupos só com mulheres: $${N}-${nC(a,k)}=${N-nC(a,k)}$`]][t];return{en:H`<p>De $${a}$ mulheres e $${b}$ homens escolhem-se $${k}$ pessoas ao acaso. Qual é a probabilidade de ${L[0]}?</p>`,h:XS('1. Casos possíveis',H`$${cb(a+b,k)}=${N}$`)+XS('2. Casos favoráveis',L[2])+XS('Resultado',H`$P=${frT(L[1],N)}$`,true)}}
+  if(tp==='c'){const t=rnd(3),n=entre(5,8);if(t===0){const p=entre(3,4);return{en:H`<p>Escolhe-se ao acaso um código de $${p}$ algarismos. Qual é a probabilidade de serem todos diferentes?</p>`,h:XS('1. Casos possíveis',H`$10^{${p}}=${mil(10**p)}$`)+XS('2. Casos favoráveis',H`$\nA{10}{${p}}=${mil(nA(10,p))}$`)+XS('Resultado',H`$P=${frT(nA(10,p),10**p)}$`,true)}}
+    if(t===1){const N=fat(n-1)*2;return{en:H`<p>$${n}$ pessoas sentam-se ao acaso numa fila de $${n}$ lugares. Qual é a probabilidade de duas delas, a Rita e o Hugo, ficarem lado a lado?</p>`,h:XS('1. Casos possíveis',H`$${n}!=${mil(fat(n))}$`)+XS('2. Casos favoráveis',H`O par é um bloco: $${n-1}!\cdot2!=${mil(N)}$`)+XS('Resultado',H`$P=${frT(N,fat(n))}$`,true)}}
+    const im=Math.floor(n/2);return{en:H`<p>Com os algarismos de $1$ a $${n}$ forma-se ao acaso um número de $3$ algarismos diferentes. Qual é a probabilidade de ser par?</p>`,h:XS('1. Casos possíveis',H`$\nA{${n}}3=${nA(n,3)}$`)+XS('2. Casos favoráveis',H`O último algarismo é par: $${im}\cdot\nA{${n-1}}2=${im}\cdot ${nA(n-1,2)}=${im*nA(n-1,2)}$`)+XS('Resultado',H`$P=${frT(im*nA(n-1,2),nA(n,3))}$`,true)}}
+  const a=entre(3,7),b=entre(3,7),N=nC(a+b,2),t=rnd(2),v=t?nC(a,2)+nC(b,2):a*b;return{en:H`<p>Um saco tem $${a}$ bolas brancas e $${b}$ pretas. Tiram-se $2$ ao mesmo tempo. Qual é a probabilidade de terem ${t?'a mesma cor':'cores diferentes'}?</p>`,h:XS('1. Casos possíveis',H`$${cb(a+b,2)}=${N}$`)+XS('2. Casos favoráveis',t?H`Duas brancas ou duas pretas: $${cb(a,2)}+${cb(b,2)}=${nC(a,2)}+${nC(b,2)}=${v}$`:H`Uma branca e uma preta: $${a}\cdot ${b}=${v}$`)+XS('Resultado',H`$P=${frT(v,N)}$`,true)}})}};
+const d2=x=>dZ(x/100,2);
+W.exprop={init(s){exAleat(s,[['d','Diretas'],['i','Descobrir a interseção'],['c','Em contexto']],tp=>{const i=entre(1,6)*5,a=i+entre(1,8)*5,b=i+entre(1,8)*5,u=a+b-i;if(u>=100||a===b)return null;
+  if(tp==='d')return{en:H`<p>Sabe-se que $P(A)=${d2(a)}$, $P(B)=${d2(b)}$ e $P(A\cap B)=${d2(i)}$. Calcule $P(A\cup B)$, $P(\ol A\cap\ol B)$ e $P(A\cap\ol B)$.</p>`,h:XS('1. Reunião',H`$P(A\cup B)=${d2(a)}+${d2(b)}-${d2(i)}=${d2(u)}$`)+XS('2. Nem A nem B',H`$P(\ol A\cap\ol B)=P(\ol{A\cup B})=1-${d2(u)}=${d2(100-u)}$`)+XS('Resultado',H`$P(A\cap\ol B)=${d2(a)}-${d2(i)}=${d2(a-i)}$`,true)};
+  if(tp==='i'){const t=rnd(2);return{en:H`<p>Sabe-se que $P(A)=${d2(a)}$, $P(\ol B)=${d2(100-b)}$ e $${t?H`P(\ol A\cap\ol B)=${d2(100-u)}`:H`P(A\cup B)=${d2(u)}`}$. Calcule $P(A\cap B)$.</p>`,h:XS('1. Probabilidade de B',H`$P(B)=1-${d2(100-b)}=${d2(b)}$`)+(t?XS('2. Reunião',H`$P(\ol A\cap\ol B)=1-P(A\cup B)$, logo $P(A\cup B)=1-${d2(100-u)}=${d2(u)}$`):'')+XS((t?'3':'2')+'. Fórmula da reunião',H`$${d2(u)}=${d2(a)}+${d2(b)}-P(A\cap B)$`)+XS('Resultado',H`$P(A\cap B)=${d2(i)}$`,true)}}
+  const C=pick([['dos clientes de uma loja','pagam com cartão','usam a aplicação da loja'],['dos trabalhadores de uma empresa','falam inglês','falam espanhol'],['dos alunos de um curso','trabalham','têm filhos']]);return{en:H`<p>$${a}\%$ ${C[0]} ${C[1]}, $${b}\%$ ${C[2]} e $${i}\%$ fazem parte dos dois grupos. Escolhe-se uma pessoa ao acaso. Qual é a probabilidade de pertencer: a) a pelo menos um dos grupos; b) a nenhum; c) só ao segundo?</p>`,h:XS('a) Pelo menos um',H`$${d2(a)}+${d2(b)}-${d2(i)}=${d2(u)}$`)+XS('b) Nenhum',H`$1-${d2(u)}=${d2(100-u)}$`)+XS('c) Só ao segundo',H`$${d2(b)}-${d2(i)}=${d2(b-i)}$`,true)}})}};
+W.aniv={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),p=n=>{let q=1;for(let i=0;i<n;i++)q*=(365-i)/365;return 1-q};cursores(s,[['n','Número de pessoas',2,60,1,23]],v=>{svg.innerHTML='';const P=Graf(svg,{x:[-5,63],y:[-.11,1.12],tx:10,ty:.25,lx:'n',ly:'P'});for(let n=2;n<=60;n++)P.dot([n,p(n)],n===v.n?K.lr:K.tq,n===v.n?7:3);P.hl(.5,K.cz);setTeX(o,H`<p>Com $${v.n}$ pessoas: $\;P\approx ${dT(p(v.n),3)}$</p>`)})}};
+MCQS.pb=[
+  [H`O contrário de «sair pelo menos uma vez a face $6$» em três lançamentos é…`,'não sair nenhum $6$',['sair no máximo um $6$','saírem três $6$','sair pelo menos um número diferente de $6$'],H`$\ol{\text{pelo menos um}}=\text{nenhum}$.`],
+  [H`$\ol{A\cap B}$ é igual a…`,H`$\ol A\cup\ol B$`,[H`$\ol A\cap\ol B$`,H`$A\cup B$`,H`$\ol A\cap B$`],H`É uma das leis de De Morgan.`],
+  [H`Lançam-se dois dados. A probabilidade de a soma ser $12$ é…`,H`$\frac1{36}$`,[H`$\frac1{11}$`,H`$\frac1{12}$`,H`$\frac2{36}$`],H`Só o par $(6,6)$ serve, em $36$ possíveis.`],
+  [H`$A$ e $B$ são incompatíveis, com $P(A)=0{,}3$ e $P(B)=0{,}5$. $P(A\cup B)=$`,'$0{,}8$',['$0{,}15$','$0{,}2$','$0{,}65$'],H`Como $P(A\cap B)=0$, basta somar.`],
+  [H`Se $P(A)=0{,}7$ e $P(A\cap B)=0{,}25$, então $P(A\cap\ol B)=$`,'$0{,}45$',['$0{,}95$','$0{,}3$','$0{,}175$'],H`$0{,}7-0{,}25=0{,}45$.`],
+  [H`De $4$ pessoas escolhem-se $2$ ao acaso. A probabilidade de ser escolhido um certo par é…`,H`$\frac16$`,[H`$\frac14$`,H`$\frac12$`,H`$\frac1{12}$`],H`Há $\nC42=6$ pares, todos com a mesma probabilidade.`]];
+capaCenas({init:v=>v,n:3,leg:k=>['Dois dados: soma igual a 7','Dois dados: números iguais','Dois dados: pelo menos um 6'][k],dur:1300,
+  draw(v,k,u){const F=[(i,j)=>i+j===7,(i,j)=>i===j,(i,j)=>i===6||j===6],m=u*7;grelha(v,(i,j)=>F[k](i,j)&&i<=m)}});
+
+start();
+</script>
+</body>
+</html>

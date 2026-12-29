@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: limite de uma função num ponto, limites laterais, limites infinitos e no infinito, operações e indeterminações. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>2. Limites de funções · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="2">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 2 · Derivadas de Funções e Aplicações</p>
+      <h1>Limites de funções</h1>
+      <p class="lead">Para que valor se aproxima \(f(x)\) quando \(x\) se aproxima de \(a\)? A resposta não depende do que acontece em \(a\).</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-lim"><span><b>Limite num ponto</b><span class="small muted">Definição, limites laterais e funções por ramos.</span></span></li>
+      <li data-go="sec-inf"><span><b>Limites infinitos e no infinito</b><span class="small muted">Limites em \(\pm\infty\) e quocientes do tipo \(\frac k0\).</span></span></li>
+      <li data-go="sec-ope"><span><b>Operações e indeterminações</b><span class="small muted">Operações com limites, \(\frac00\), \(\frac\infty\infty\) e \(\infty-\infty\).</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Custo médio e um limite que não existe.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../../sucessoes-combinatoria-probabilidade/limites-sucessoes/index.html#sec-lim">Limite de uma sucessão</a>, <a href="../../sucessoes-combinatoria-probabilidade/limites-sucessoes/index.html#indeterminacoes">indeterminações</a> e <a href="../../funcoes-numeros-complexos/polinomios/index.html#sec-fat">fatorização de polinómios</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.1: LIMITE NUM PONTO -->
+<section class="slide secao" data-id="sec-lim" data-title="Limite num ponto" data-sec="Limite num ponto">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.1</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 1 de 5</p>
+      <h1>Limite num ponto</h1>
+      <p class="lead">O valor de que \(f(x)\) se aproxima quando \(x\) se aproxima de \(a\), sem chegar a \(a\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aproximar" data-title="Explorar: aproximar x de um valor" data-sec="Limite num ponto" data-w="aprox">
+<div class="wrap">
+  <h2>Explorar: aproximar \(x\) de um valor</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="gr" viewBox="0 0 460 340" style="--grh:46vh" role="img" aria-label="Gráfico de uma função e pontos que se aproximam de x igual a 1 pelos dois lados"></svg></div>
+</div>
+<div>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Ver o que acontece a \(f(x)\) quando \(x\) se aproxima de \(1\), por valores menores (a azul) e por valores maiores (a laranja).</p>
+</div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:9em></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="limite-def" data-title="Limite de uma função num ponto" data-sec="Limite num ponto">
+<div class="wrap">
+  <h2>Limite de uma função num ponto</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Diz-se que o <b>limite</b> de \(f(x)\) quando \(x\) tende para \(a\) é \(\rx L\), e escreve-se</p>
+\[\lim_{x\to a}f(x)=\rx L\]
+<p>se, para <b>qualquer</b> sucessão \((x_n)\) de elementos de \(D_f\setminus\{a\}\) com \(\lim x_n=a\), se tem \(\lim f(x_n)=\rx L\).</p>
+</div>
+<div class="box prop step"><span class="k">Unicidade</span>
+<p>Se o limite existe, é único.</p>
+</div>
+<div class="box ideia step"><span class="k">O que acontece em \(a\) não conta</span>
+<p>O limite só depende dos valores de \(f\) <b>perto</b> de \(a\). A função pode nem estar definida em \(a\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to2}(3x+1)\) e \(\lim_{x\to1}\dfrac{x^2-1}{x-1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Primeiro limite</span>
+<p class="step">Se \(\lim x_n=2\), então \(\lim(3x_n+1)=3\cdot2+1=7\).</p>
+<p class="step">\(\lim_{x\to2}(3x+1)=7\). Basta substituir.</p>
+</div>
+<div class="box ex step"><span class="k">Segundo limite</span>
+<p class="step">Em \(x=1\) a fração não está definida. Para \(x\ne1\):</p>
+<p class="step">\(\dfrac{x^2-1}{x-1}=\dfrac{(x-1)(x+1)}{x-1}=x+1\)</p>
+<p class="step">\(\lim_{x\to1}\dfrac{x^2-1}{x-1}=\lim_{x\to1}(x+1)=2\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="laterais" data-title="Limites laterais" data-sec="Limite num ponto">
+<div class="wrap">
+  <h2>Limites laterais</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<ul>
+<li>\(\az{\lim_{x\to a^-}f(x)}\): limite à <b>esquerda</b>, com \(x\lt a\).</li>
+<li>\(\lr{\lim_{x\to a^+}f(x)}\): limite à <b>direita</b>, com \(x\gt a\).</li>
+</ul>
+</div>
+<div class="box teo step"><span class="k">Existência de limite</span>
+<p>Se \(f\) está definida dos dois lados de \(a\), então \(\lim_{x\to a}f(x)\) existe se e só se os dois limites laterais existem e são <b>iguais</b>.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Existe \(\lim_{x\to1}f(x)\), com \(f(x)=\begin{cases}x+2&\text{se }x\lt 1\\4-2x&\text{se }x\ge1\end{cases}\)?</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Esquerda: \(\az{\lim_{x\to1^-}(x+2)=3}\)</p>
+<p class="step">Direita: \(\lr{\lim_{x\to1^+}(4-2x)=2}\)</p>
+<p class="step">\(3\ne2\): <b>não existe</b> limite quando \(x\to1\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="glat" style="--grh:46vh" role="img" aria-label="Gráfico da função por ramos do exemplo com um salto em x igual a 1"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-lat" data-title="Exercício aleatório: limites laterais" data-sec="Limite num ponto" data-w="exlat">
+<div class="wrap">
+  <h2>Exercício aleatório: limites laterais</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Use em cada lado a expressão do ramo certo.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.2: LIMITES INFINITOS E NO INFINITO -->
+<section class="slide secao" data-id="sec-inf" data-title="Limites infinitos e no infinito" data-sec="Limites infinitos e no infinito">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.2</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 2 de 5</p>
+      <h1>Limites infinitos e no infinito</h1>
+      <p class="lead">O que acontece quando \(x\) cresce sem limite ou quando \(f(x)\) cresce sem limite.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="infinito" data-title="Limites infinitos e limites no infinito" data-sec="Limites infinitos e no infinito">
+<div class="wrap">
+  <h2>Limites infinitos e limites no infinito</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">No infinito</span>
+<p>\(\lim_{x\to+\infty}f(x)=L\): \(f(x)\) aproxima-se de \(L\) quando \(x\) cresce sem limite. Do mesmo modo com \(x\to-\infty\).</p>
+</div>
+<div class="box def step"><span class="k">Limites infinitos</span>
+<p>\(\lim_{x\to a}f(x)=+\infty\): \(f(x)\) torna-se maior do que qualquer número quando \(x\) se aproxima de \(a\). Do mesmo modo com \(-\infty\).</p>
+</div>
+<div class="box ex step"><span class="k">A função \(\frac1x\)</span>
+<ul>
+<li>\(\lim_{x\to+\infty}\frac1x=0\;\) e \(\;\lim_{x\to-\infty}\frac1x=0\)</li>
+<li>\(\lim_{x\to0^+}\frac1x=+\infty\;\) e \(\;\lim_{x\to0^-}\frac1x=-\infty\)</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(+\infty\) não é um número. É uma forma de dizer que os valores crescem sem limite.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 380" data-fig="ginf" style="--grh:48vh" role="img" aria-label="Gráfico da função um sobre x"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="k-zero" data-title="Exemplo: limites do tipo k/0" data-sec="Limites infinitos e no infinito">
+<div class="wrap">
+  <h2>Exemplo: limites do tipo \(\frac k0\)</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Regra dos sinais</span>
+<p>Se o numerador tende para \(k\ne0\) e o denominador para \(0\), o quociente tende para \(+\infty\) ou \(-\infty\). O sinal decide-se com o sinal de \(k\) e o do denominador:</p>
+<ul>
+<li>\(0^+\): o denominador tende para \(0\) por valores <b>positivos</b>.</li>
+<li>\(0^-\): tende para \(0\) por valores <b>negativos</b>.</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule os limites laterais de \(f(x)=\dfrac{x+1}{x-2}\) quando \(x\to2\).</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">À direita</span>
+<p class="step">\(x\gt 2\), logo \(x-2\gt 0\): \(\;\lim_{x\to2^+}\dfrac{x+1}{x-2}=\dfrac3{0^+}=+\infty\)</p>
+</div>
+<div class="box ex step"><span class="k">À esquerda</span>
+<p class="step">\(x\lt 2\), logo \(x-2\lt 0\): \(\;\lim_{x\to2^-}\dfrac{x+1}{x-2}=\dfrac3{0^-}=-\infty\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p class="step">Os limites laterais são diferentes: não existe \(\lim_{x\to2}f(x)\).</p>
+</div>
+<div class="box nota step"><span class="k">Com um quadrado</span>
+<p>\(\lim_{x\to2}\dfrac1{(x-2)^2}=\dfrac1{0^+}=+\infty\), porque o quadrado é positivo dos dois lados.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-inf" data-title="Exercício aleatório: limites infinitos" data-sec="Limites infinitos e no infinito" data-w="exinf">
+<div class="wrap">
+  <h2>Exercício aleatório: limites infinitos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Substitua primeiro para ver de que tipo é o limite.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.3: OPERAÇÕES E INDETERMINAÇÕES -->
+<section class="slide secao" data-id="sec-ope" data-title="Operações e indeterminações" data-sec="Operações e indeterminações">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.3</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 3 de 5</p>
+      <h1>Operações e indeterminações</h1>
+      <p class="lead">As regras são as mesmas das sucessões. Quando não chegam, transforma-se a expressão.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-lim" data-title="Operações com limites" data-sec="Operações e indeterminações">
+<div class="wrap">
+  <h2>Operações com limites</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Se os limites existem e são finitos</span>
+<ul>
+<li>\(\lim(f+g)=\lim f+\lim g\)</li>
+<li>\(\lim(f\cdot g)=\lim f\cdot\lim g\)</li>
+<li>\(\lim\dfrac fg=\dfrac{\lim f}{\lim g}\), com \(\lim g\ne0\)</li>
+<li>\(\lim\sqrt f=\sqrt{\lim f}\), com \(\lim f\ge0\)</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Consequência</span>
+<p>Nos polinómios, e nas funções racionais em pontos do domínio, o limite calcula-se por substituição.</p>
+</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Com infinitos</span>
+<ul>
+<li>\(k+\infty=+\infty\qquad\infty\cdot\infty=\infty\) (com a regra dos sinais)</li>
+<li>\(\dfrac k\infty=0\qquad k\cdot\infty=\infty\), com \(k\ne0\) (com a regra dos sinais)</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Indeterminações</span>
+\[\frac00\qquad\frac\infty\infty\qquad\infty-\infty\qquad0\times\infty\]
+<p>Nestes casos o resultado não se conhece à partida: é preciso <b>transformar</b> a expressão.</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>\(\dfrac k0\), com \(k\ne0\), <b>não</b> é uma indeterminação: dá sempre infinito em cada lado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-ponto" data-title="Exemplo: indeterminação 0/0 num ponto" data-sec="Operações e indeterminações">
+<div class="wrap">
+  <h2>Exemplo: indeterminação \(\frac00\) num ponto</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to3}\dfrac{x^2-x-6}{x^2-9}\).</p>
+</div>
+<div class="box ideia step"><span class="k">Fatorizar</span>
+<p>Se o numerador e o denominador são \(0\) em \(x=3\), ambos têm o fator \(x-3\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Substituindo: \(\dfrac{9-3-6}{9-9}=\dfrac00\)</p>
+<p class="step">\(\dfrac{x^2-x-6}{x^2-9}=\dfrac{(x-3)(x+2)}{(x-3)(x+3)}=\dfrac{x+2}{x+3}\)</p>
+<p class="step">\(\lim_{x\to3}\dfrac{x+2}{x+3}=\dfrac56\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to3}\dfrac{\sqrt{x+1}-2}{x-3}\).</p>
+</div>
+<div class="box ideia step"><span class="k">Multiplicar pelo conjugado</span>
+<p>\((\sqrt{x+1}-2)(\sqrt{x+1}+2)=(x+1)-4=x-3\)</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Substituindo: \(\dfrac{2-2}{0}=\dfrac00\)</p>
+<p class="step">\(\dfrac{\sqrt{x+1}-2}{x-3}=\dfrac{x-3}{(x-3)(\sqrt{x+1}+2)}=\dfrac1{\sqrt{x+1}+2}\)</p>
+<p class="step">\(\lim_{x\to3}\dfrac1{\sqrt{x+1}+2}=\dfrac14\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ind-infinito" data-title="Exemplo: indeterminações no infinito" data-sec="Operações e indeterminações">
+<div class="wrap">
+  <h2>Exemplo: indeterminações no infinito</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Polinómios e funções racionais</span>
+<p>Quando \(x\to\pm\infty\), conta só o termo de <b>maior grau</b> de cada polinómio.</p>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to+\infty}\dfrac{3x^2-x}{2x^2+5}\) e \(\lim_{x\to-\infty}(x^3+4x^2)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\lim_{x\to+\infty}\dfrac{3x^2-x}{2x^2+5}=\lim_{x\to+\infty}\dfrac{3x^2}{2x^2}=\dfrac32\)</p>
+<p class="step">\(\lim_{x\to-\infty}(x^3+4x^2)=\lim_{x\to-\infty}x^3=-\infty\)</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Calcule \(\lim_{x\to-\infty}\dfrac{\sqrt{x^2+1}}x\) e \(\lim_{x\to+\infty}\left(\sqrt{x^2+4x}-x\right)\).</p>
+</div>
+<div class="box ex step"><span class="k">Pôr \(x^2\) em evidência</span>
+<p class="step">\(\sqrt{x^2+1}=|x|\sqrt{1+\dfrac1{x^2}}\) e, para \(x\lt 0\), \(|x|=-x\)</p>
+<p class="step">\(\lim_{x\to-\infty}\dfrac{-x\sqrt{1+\frac1{x^2}}}x=-1\)</p>
+</div>
+<div class="box ex step"><span class="k">Conjugado</span>
+<p class="step">\(\sqrt{x^2+4x}-x=\dfrac{4x}{\sqrt{x^2+4x}+x}=\dfrac4{\sqrt{1+\frac4x}+1}\) (com \(x\gt 0\))</p>
+<p class="step">O limite é \(\dfrac42=2\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ind" data-title="Exercício aleatório: levantar indeterminações" data-sec="Operações e indeterminações" data-w="exind">
+<div class="wrap">
+  <h2>Exercício aleatório: levantar indeterminações</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Confirme primeiro que há indeterminação.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-lim" data-title="Perguntas rápidas: limites" data-sec="Operações e indeterminações" data-w="mcq" data-set="li">
+<div class="wrap">
+  <h2>Perguntas rápidas: limites</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.4: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.4</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 4 de 5</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O valor de \(f(a)\) interessa para \(\lim_{x\to a}f(x)\)?</div></div><div class="fc-b"><div>Não. Só interessam os valores perto de \(a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é \(\lim_{x\to a^-}f(x)\)?</div></div><div class="fc-b"><div>O limite à esquerda, com \(x\lt a\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que existe limite em \(a\)?</div></div><div class="fc-b"><div>Quando os limites laterais existem e são iguais.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim_{x\to+\infty}\frac1x\)?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim_{x\to0^-}\frac1x\)?</div></div><div class="fc-b"><div>\(-\infty\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\frac50\) é uma indeterminação?</div></div><div class="fc-b"><div>Não. Dá \(+\infty\) ou \(-\infty\) de cada lado.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as indeterminações mais comuns?</div></div><div class="fc-b"><div>\(\frac00\), \(\frac\infty\infty\), \(\infty-\infty\) e \(0\times\infty\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se levanta \(\frac00\) com polinómios?</div></div><div class="fc-b"><div>Fatorizar e simplificar.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se levanta \(\frac00\) com raízes?</div></div><div class="fc-b"><div>Multiplicar pelo conjugado.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que conta num polinómio quando \(x\to\infty\)?</div></div><div class="fc-b"><div>O termo de maior grau.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(\sqrt{x^2}\) quando \(x\to-\infty\)?</div></div><div class="fc-b"><div>\(|x|=-x\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto é \(\lim_{x\to+\infty}\frac{2x}{5x+1}\)?</div></div><div class="fc-b"><div>\(\dfrac25\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Limite num ponto</h3><div class="small">\(f(x)\) aproxima-se de \(L\) quando \(x\) se aproxima de \(a\). O valor em \(a\) não conta.</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Limites laterais</h3><div class="small">Há limite se o da esquerda e o da direita forem iguais.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Limites infinitos</h3><div class="small">\(\frac k{0^\pm}\): estudar o sinal de cada lado.</div></div>
+<div class="card" style="--c:var(--green)"><h3>No infinito</h3><div class="small">\(\frac k\infty=0\). Em polinómios conta o termo de maior grau.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>\(\frac00\)</h3><div class="small">Fatorizar ou multiplicar pelo conjugado e simplificar.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>\(\frac\infty\infty\) e \(\infty-\infty\)</h3><div class="small">Termo de maior grau, pôr em evidência ou conjugado.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Substituição</span>
+<p>Calcule \(\lim_{x\to2}(x^2-3x+5)\) e \(\lim_{x\to-1}\frac{x+4}{x-2}\).</p>
+</div>
+<div class="box erro"><span class="k">2. Laterais</span>
+<p>Existe \(\lim_{x\to1}f(x)\), com \(f(x)=\begin{cases}x^2+1&\text{se }x\lt 1\\4-x&\text{se }x\ge1\end{cases}\)?</p>
+</div>
+<div class="box erro"><span class="k">3. Indeterminações</span>
+<p>Calcule \(\lim_{x\to4}\frac{x^2-16}{x-4}\) e \(\lim_{x\to+\infty}\frac{5x^2-1}{2x^2+x}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Tipo \(\frac k0\)</span>
+<p>Calcule os limites laterais de \(\frac{2x}{x-3}\) quando \(x\to3\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(3\); \(\;\frac3{-3}=-1\)</li>
+<li>Esquerda: \(2\). Direita: \(3\). Não existe.</li>
+<li>\(\lim_{x\to4}(x+4)=8\); \(\;\frac52\)</li>
+<li>\(x\to3^+\): \(\frac6{0^+}=+\infty\). \(\;x\to3^-\): \(\frac6{0^-}=-\infty\).</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Conjugado</span>
+<p>Calcule \(\lim_{x\to0}\frac{\sqrt{x+9}-3}x\).</p>
+</div>
+<div class="box erro"><span class="k">6. Polinómio no infinito</span>
+<p>Calcule \(\lim_{x\to-\infty}(-2x^3+x^2-1)\).</p>
+</div>
+<div class="box erro"><span class="k">7. Fatorizar com Ruffini</span>
+<p>Calcule \(\lim_{x\to2}\frac{x^3-8}{x^2-4}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Raiz em \(-\infty\)</span>
+<p>Calcule \(\lim_{x\to-\infty}\frac{\sqrt{4x^2+1}}{x-1}\).</p>
+</div>
+<div class="box erro"><span class="k">9. Parâmetro</span>
+<p>Determine \(k\) para que exista \(\lim_{x\to2}f(x)\), com \(f(x)=\begin{cases}kx+1&\text{se }x\lt 2\\x^2-k&\text{se }x\gt 2\end{cases}\).</p>
+</div>
+<div class="box erro"><span class="k">10. Diferença de infinitos</span>
+<p>Calcule \(\lim_{x\to+\infty}\left(\sqrt{x^2+6x}-x\right)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(\frac{x}{x(\sqrt{x+9}+3)}=\frac1{\sqrt{x+9}+3}\to\frac16\)</li>
+<li>\(\lim_{x\to-\infty}(-2x^3)=+\infty\)</li>
+<li>\(\frac{(x-2)(x^2+2x+4)}{(x-2)(x+2)}=\frac{x^2+2x+4}{x+2}\to\frac{12}4=3\)</li>
+<li>\(\frac{-x\sqrt{4+\frac1{x^2}}}{x\left(1-\frac1x\right)}\to-2\)</li>
+<li>\(2k+1=4-k\iff k=1\)</li>
+<li>\(\frac{6x}{\sqrt{x^2+6x}+x}=\frac6{\sqrt{1+\frac6x}+1}\to3\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.5: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.5</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 5 de 5</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o custo médio de uma produção grande e um limite que não existe.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-custo" data-title="Aplicação: custo médio de uma grande produção" data-sec="Explorar em casa" data-w="custo">
+<div class="wrap">
+  <h2>Aplicação: custo médio de uma grande produção</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma gráfica tem \(500\) € de custos fixos e gasta \(2\) € por cada livro. Quanto custa, em média, cada livro quando se imprimem muitos?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 320" style="--grh:42vh" role="img" aria-label="Custo médio por livro em função do número de livros"></svg>
+<div data-out="ctl"></div>
+</div>
+<div>
+<div class="box ex"><span class="k">Custo médio</span>
+<p class="step">\(C(x)=500+2x\;\) e \(\;M(x)=\dfrac{500+2x}x=\dfrac{500}x+2\)</p>
+</div>
+<div class="box ex step"><span class="k">Produções muito grandes</span>
+<p class="step">\(\lim_{x\to+\infty}\left(\dfrac{500}x+2\right)=0+2=2\)</p>
+</div>
+<div class="leit" data-out="leit" style=min-height:4em></div>
+<div class="box ideia step"><span class="k">Interpretação</span>
+<p>O custo fixo fica repartido por muitos livros. O custo médio aproxima-se de \(2\) €, mas é sempre maior do que \(2\) €.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="limite-inexistente" data-title="Exemplo: um limite que não existe" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: um limite que não existe</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Mostre que não existe \(\lim_{x\to0}\sin\dfrac1x\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box nota step"><span class="k">Ideia</span>
+<p>Se o limite existisse, seria o mesmo para <b>todas</b> as sucessões que tendem para \(0\). Basta encontrar duas com resultados diferentes.</p>
+</div>
+<div class="box ex step"><span class="k">Primeira sucessão</span>
+<p class="step">\(x_n=\dfrac1{n\pi}\to0\;\) e \(\;\sin\dfrac1{x_n}=\sin(n\pi)=0\to0\)</p>
+</div>
+<div class="box ex step"><span class="k">Segunda sucessão</span>
+<p class="step">\(y_n=\dfrac1{\frac\pi2+2n\pi}\to0\;\) e \(\;\sin\dfrac1{y_n}=\sin\left(\dfrac\pi2+2n\pi\right)=1\to1\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p class="step">\(0\ne1\): o limite não existe.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="gosc" style="--grh:44vh" role="img" aria-label="Gráfico de seno de um sobre x, que oscila cada vez mais depressa perto de zero"></svg>
+<div class="box ideia step"><span class="k">No gráfico</span>
+<p>Perto de \(0\), a função oscila cada vez mais depressa entre \(-1\) e \(1\) e não se aproxima de nenhum valor.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+W.aprox={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s),D={f:{t:H`f(x)=\frac{x^2-1}{x-1}`,e:x=>x+1,d:x=>x+1,v:null},s:{t:H`f(x)=\begin{cases}x+2&\text{se }x<1\\4-2x&\text{se }x\ge1\end{cases}`,e:x=>x+2,d:x=>4-2*x,v:2},i:{t:H`f(x)=\frac1{(x-1)^2}`,e:x=>1/(x-1)**2,d:x=>1/(x-1)**2,v:null,inf:1}},HS=[1.5,1,.7,.5,.3,.2,.1,.05,.01,.001];let k='f',C;
+  const nd=(v,n)=>dZ(Math.round(v*10**n)/10**n,n),d=()=>{if(!C)return;const q=D[k],i=C.v.h,h=HS[i];svg.innerHTML='';const P=Graf(svg,{x:[-1.4,3.8],y:q.inf?[-.8,8.6]:[-1.2,5.2],ty:q.inf?2:1}),a=1-h,b=1+h,ya=q.e(a),yb=q.d(b);P.fn(q.e,K.tq,null,q.inf?.99:1,3);P.fn(q.d,K.tq,q.inf?1.01:1,null,3);if(!q.inf){P.oco([1,q.e(1)],K.tq,5.5);if(q.v!=null)P.dot([1,q.v],K.tq,5.5)}else P.vl(1,'cz','5 5');[[a,ya,'az'],[b,yb,'lr']].forEach(([x,y,c])=>{const Y=Math.min(y,P.toWorld?8.4:8.4);P.seg([x,0],[x,Y],L_(c,1.8,'4 4'));if(y<8.6){P.seg([0,y],[x,y],L_(c,1.8,'4 4'));P.dot([x,y],K[c],6.5)}P.dot([x,0],K[c],5)});const n=h<.01?3:h<.1?2:1;
+    setTeX(o,H`<p style="margin:.2em 0">$${q.t}$</p><table class="tab"><tr><th class="hz">$x$ à esquerda</th><th class="hl">$x$ à direita</th></tr><tr><td>$f(${nd(a,3)})${q.inf?'=':'='}${nd(ya,3)}$</td><td>$f(${nd(b,3)})=${nd(yb,3)}$</td></tr></table><p style="margin:.2em 0">${k==='f'?'Dos dois lados, $f(x)$ aproxima-se de $2$, embora $f(1)$ não exista.':k==='s'?'À esquerda aproxima-se de $3$ e à direita de $2$.':'Dos dois lados, $f(x)$ cresce sem limite.'}</p>`)};
+  segBtns($('[data-out=tseg]',s),[['f','um ponto em falta'],['s','um salto'],['i','sem limite superior']],x=>{k=x;d()},'f');C=cursores(s,[['h','Aproximar de $1$',0,HS.length-1,1,3]],d,{h:i=>'a '+String(HS[i]).replace('.',',')});d()}};
+FIGS.glat=s=>{const P=Graf(s,{x:[-3.4,4.4],y:[-3.2,4.4]});P.fn(x=>x+2,K.az,null,1,3.2);P.fn(x=>4-2*x,K.lr,1,null,3.2);P.oco([1,3],K.az,6);P.dot([1,2],K.lr,6);P.seg([0,3],[1,3],L_('az',1.6,'4 4'));P.seg([0,2],[1,2],L_('lr',1.6,'4 4'));P.seg([1,0],[1,2],L_('cz',1.4,'4 4'))};
+FIGS.ginf=s=>{const P=Graf(s,{x:[-5.4,5.6],y:[-4.6,4.8]}),f=x=>1/x;P.fn(f,K.az,null,-.05,3.2);P.fn(f,K.lr,.05,null,3.2);P.txt([4,.25],'→ 0',K.lr,-6,-14,null,'');P.txt([.25,4],'→ +∞',K.lr,12,0,null,'');P.txt([-.25,-4],'→ −∞',K.az,-56,0,null,'');P.txt([-4,-.25],'→ 0',K.az,-20,26,null,'')};
+FIGS.gosc=s=>{const P=Graf(s,{x:[-.42,.44],y:[-1.5,1.6],tx:.1,ty:1,fx:v=>String(Math.round(v*10)/10).replace('.',',').replace('-','−')}),q=[];for(let x=.012;x<.44;x+=x*x*.06)q.push([x,Math.sin(1/x)]);P.path(q,L_('tq',1.6));P.path(q.map(([x,y])=>[-x,-y]),L_('tq',1.6))};
+const lin=(a,b)=>polyT([a,b],'x'),xt=a=>H`x\to ${a<0?a:' '+a}`;
+W.exlat={init(s){exAleat(s,null,()=>{const c=entre(-2,3),m1=nz(-3,3),b1=entre(-5,5),q=rnd(2),eq=rnd(2),e1=lin(m1,b1),L=m1*c+b1;let e2,R;if(q){const k=eq?L-c*c:entre(-5,5);e2=polyT([1,0,k],'x');R=c*c+k}else{const m2=nz(-3,3),b2=eq?L-m2*c:entre(-6,6);if(m2===m1)return null;e2=lin(m2,b2);R=m2*c+b2}if(Math.abs(R)>15||(!eq&&L===R))return null;return{en:H`<p>Averigue se existe $\lim_{${xt(c)}}f(x)$.</p>$$f(x)=\begin{cases}${e1}&\text{se }x<${c}\\${e2}&\text{se }x\ge ${c}\end{cases}$$`,h:XS('1. À esquerda',H`$\lim_{${xt(c)}^-}(${e1})=${L}$`)+XS('2. À direita',H`$\lim_{${xt(c)}^+}(${e2})=${R}$`)+XS('Resultado',L===R?H`Os limites laterais são iguais: $\lim_{${xt(c)}}f(x)=${L}$.`:H`$${L}\ne ${R}$: não existe $\lim_{${xt(c)}}f(x)$.`,true)}})}};
+const inf=s=>s>0?H`+\infty`:H`-\infty`;
+W.exinf={init(s){exAleat(s,[['k','Tipo k/0'],['p','Polinómio no infinito'],['q','k sobre infinito']],tp=>{
+  if(tp==='k'){const c=entre(-4,4),a=nz(-3,3),b=entre(-6,6),k=a*c+b,t=rnd(3),d=rnd(2)?1:-1;if(!k)return null;if(t===0)return{en:H`<p>Calcule $\lim_{${xt(c)}}\dfrac{${lin(a,b)}}{${xmp(c)}^2}$.</p>`,h:XS('1. Substituir',H`Numerador: $${k}$. Denominador: $0$. É do tipo $\frac k0$.`)+XS('2. Sinal do denominador','Um quadrado é positivo dos dois lados: $0^+$.')+XS('Resultado',H`$\lim_{${xt(c)}}\dfrac{${lin(a,b)}}{${xmp(c)}^2}=\dfrac{${k}}{0^+}=${inf(k)}$`,true)};const n=t===1,D=n?lin(-1,c):xm(c),sd=n?-d:d;return{en:H`<p>Calcule $\lim_{${xt(c)}^${d>0?'+':'-'}}\dfrac{${lin(a,b)}}{${D}}$.</p>`,h:XS('1. Substituir',H`Numerador: $${k}$. Denominador: $0$. É do tipo $\frac k0$.`)+XS('2. Sinal do denominador',H`Se $x${d>0?'>':'<'}${c}$, então $${D}${sd>0?'>':'<'}0$: $\;0^${sd>0?'+':'-'}$`)+XS('Resultado',H`$\lim_{${xt(c)}^${d>0?'+':'-'}}\dfrac{${lin(a,b)}}{${D}}=\dfrac{${k}}{0^${sd>0?'+':'-'}}=${inf(k*sd)}$`,true)}}
+  const d=rnd(2)?1:-1,X=H`x\to ${inf(d)}`;if(tp==='p'){const n=entre(2,4),c=[nz(-4,4)];for(let i=0;i<n;i++)c.push(rnd(3)?nz(-6,6):0);const sn=Math.sign(c[0])*(n%2?d:1);return{en:H`<p>Calcule $\lim_{${X}}\left(${polyT(c,'x')}\right)$.</p>`,h:XS('1. Termo de maior grau',H`$\lim_{${X}}\left(${polyT(c,'x')}\right)=\lim_{${X}}\left(${polyT([c[0]].concat(Array(n).fill(0)),'x')}\right)$`)+XS('2. Sinal',H`$x^${n}\to ${inf(n%2?d:1)}$ e o coeficiente é ${c[0]>0?'positivo':'negativo'}.`)+XS('Resultado',H`O limite é $${inf(sn)}$.`,true)}}
+  const k=nz(-9,9),a=nz(-4,4),b=entre(-6,6),L=entre(-5,5);return{en:H`<p>Calcule $\lim_{${X}}\left(${L}+\dfrac{${k}}{${lin(a,b)}}\right)$.</p>`,h:XS('1. Denominador',H`$${lin(a,b)}\to ${inf(a*d)}$`)+XS('2. Fração',H`$\dfrac{${k}}{${lin(a,b)}}\to0$, porque é do tipo $\frac k\infty$.`)+XS('Resultado',H`O limite é $${L}+0=${L}$.`,true)}})}};
+W.exind={init(s){exAleat(s,[['p','Num ponto'],['r','Com raízes'],['i','No infinito']],tp=>{
+  if(tp==='p'){const a=entre(-4,4),k=pick([1,1,1,2,-1]),p=entre(-6,6),q=entre(-6,6);if(p===a||q===a||p===q)return null;const N=[k,-k*(a+p),k*a*p],D=rnd(3)?[1,-(a+q),a*q]:null,L=D?Q(k*(a-p),a-q):Q(k*(a-p));const den=D?polyT(D,'x'):xm(a),nf=H`${co(k)}${xmp(a)}${xmp(p)}`;return{en:H`<p>Calcule</p>$$\lim_{${xt(a)}}\frac{${polyT(N,'x')}}{${den}}$$`,h:XS('1. Substituir',H`Com $x=${a}$ obtém-se $\frac00$: $${xm(a)}$ é fator dos dois.`)+XS('2. Fatorizar e simplificar',D?H`$$\frac{${nf}}{${xmp(a)}${xmp(q)}}=\frac{${lin(k,-k*p)}}{${xm(q)}}$$`:H`$$\frac{${nf}}{${xm(a)}}=${lin(k,-k*p)}$$`)+XS('Resultado',H`$$\lim_{${xt(a)}}${D?H`\frac{${lin(k,-k*p)}}{${xm(q)}}`:`(${lin(k,-k*p)})`}=${D&&Math.abs(a-q)!==1?H`\frac{${k*(a-p)}}{${a-q}}${L.d===Math.abs(a-q)&&a-q>0?'':'='+qT(L)}`:qT(L)}$$`,true)}}
+  if(tp==='r'){const t=rnd(3);if(t<2){const d=entre(1,5),a=entre(-4,6),b=d*d-a;if(!b&&!a)return null;const R=H`\sqrt{${xm(-b)}}`;return t===0?{en:H`<p>Calcule</p>$$\lim_{${xt(a)}}\frac{${R}-${d}}{${xm(a)}}$$`,h:XS('1. Substituir',H`Com $x=${a}$ obtém-se $\frac{${d}-${d}}{0}=\frac00$.`)+XS('2. Multiplicar pelo conjugado',H`$$\frac{(${R}-${d})(${R}+${d})}{${xmp(a)}(${R}+${d})}=\frac{${xm(a)}}{${xmp(a)}(${R}+${d})}=\frac1{${R}+${d}}$$`)+XS('Resultado',H`$$\frac1{${d}+${d}}=\frac1{${2*d}}$$`,true)}:{en:H`<p>Calcule</p>$$\lim_{${xt(a)}}\frac{${xm(a)}}{${R}-${d}}$$`,h:XS('1. Substituir',H`Com $x=${a}$ obtém-se $\frac0{${d}-${d}}=\frac00$.`)+XS('2. Multiplicar pelo conjugado',H`$$\frac{${xmp(a)}(${R}+${d})}{(${R}-${d})(${R}+${d})}=\frac{${xmp(a)}(${R}+${d})}{${xm(a)}}=${R}+${d}$$`)+XS('Resultado',H`$${d}+${d}=${2*d}$`,true)}}
+    const b=nz(-8,8);return{en:H`<p>Calcule</p>$$\lim_{x\to+\infty}\left(\sqrt{${polyT([1,b,0],'x')}}-x\right)$$`,h:XS('1. Tipo',H`É uma indeterminação $\infty-\infty$.`)+XS('2. Multiplicar pelo conjugado',H`$$\frac{(${polyT([1,b,0],'x')})-x^2}{\sqrt{${polyT([1,b,0],'x')}}+x}=\frac{${co(b)}x}{\sqrt{${polyT([1,b,0],'x')}}+x}$$`)+XS('3. Dividir por x',H`$$\frac{${b}}{\sqrt{1${b>0?'+':'-'}\frac{${Math.abs(b)}}x}+1}$$`)+XS('Resultado',H`O limite é $${b%2?H`\frac{${b}}2`:H`\frac{${b}}2=${b/2}`}$.`,true)}}
+  const m=entre(1,3),n=entre(1,3),d=rnd(2)?1:-1,X=H`x\to ${inf(d)}`,A=[nz(-5,5)],B=[nz(-5,5)];for(let i=0;i<m;i++)A.push(rnd(3)?nz(-6,6):0);for(let i=0;i<n;i++)B.push(rnd(3)?nz(-6,6):0);const tA=polyT([A[0]].concat(Array(m).fill(0)),'x'),tB=polyT([B[0]].concat(Array(n).fill(0)),'x'),r=Q(A[0],B[0]);let res,simp;if(m===n){simp='';res=qT(r)}else if(m<n){simp=n-m===1?'x':'x^'+(n-m);const k=r;simp=H`=\lim_{${X}}\frac{${k.n}}{${k.d===1?'':k.d}${simp}}`;res='0'}else{const e=m-n,sn=Math.sign(r.n)*(e%2?d:1);simp=H`=\lim_{${X}}${qeq(r,Q(1))?'':qeq(r,Q(-1))?'\\left(-':r.n<0?'\\left(':''}${qeq(qabs(r),Q(1))?'':qT(r)}x${e>1?'^'+e:''}${r.n<0?'\\right)':''}`;res=inf(sn)}
+  return{en:H`<p>Calcule</p>$$\lim_{${X}}\frac{${polyT(A,'x')}}{${polyT(B,'x')}}$$`,h:XS('1. Termos de maior grau',H`$$\lim_{${X}}\frac{${tA}}{${tB}}${simp}$$`)+XS('Resultado',H`$$${res}$$`,true)}})}};
+MCQS.li=[
+  [H`$\lim_{x\to2}\dfrac{x^2-4}{x-2}$ é igual a…`,'$4$',['$0$','não existe','$2$'],H`$\frac{(x-2)(x+2)}{x-2}=x+2\to4$.`],
+  [H`Se $\lim_{x\to3^-}f(x)=5$ e $\lim_{x\to3^+}f(x)=5$, então…`,H`$\lim_{x\to3}f(x)=5$`,['$f(3)=5$','não existe limite','é preciso conhecer $f(3)$'],H`Os limites laterais são iguais. O valor de $f(3)$ pode ser outro ou nem existir.`],
+  [H`$\lim_{x\to1^-}\dfrac2{x-1}$ é igual a…`,H`$-\infty$`,[H`$+\infty$`,'$0$','$2$'],H`Se $x<1$, então $x-1<0$: $\frac2{0^-}=-\infty$.`],
+  [H`$\lim_{x\to-\infty}\dfrac{4x-1}{2x+3}$ é igual a…`,'$2$',['$-2$',H`$-\infty$`,H`$-\frac13$`],H`$\frac{4x}{2x}=2$.`],
+  [H`Qual destas situações **não** é uma indeterminação?`.replace(/\*\*(.+?)\*\*/,'<b>$1</b>'),H`$\dfrac70$`,[H`$\dfrac00$`,H`$\infty-\infty$`,H`$\dfrac\infty\infty$`],H`$\frac70$ dá infinito em cada lado. Só falta estudar o sinal.`],
+  [H`$\lim_{x\to-\infty}(x^2+5x)$ é igual a…`,H`$+\infty$`,[H`$-\infty$`,'$0$','não existe'],H`Conta o termo de maior grau: $x^2\to+\infty$.`]];
+W.custo={init(s){const P=Graf($('svg.gr',s),{x:[-90,1080],y:[-1.3,13],tx:200,ty:2,lx:' ',ly:'€'}),o=$('[data-out=leit]',s),f=x=>500/x+2;cursores(s,[['x','Livros',50,1000,50,200]],({x})=>{P.clear();P.hl(2,'rx','6 5');P.fn(f,K.tq,45,1050,3.2);P.ler([x,f(x)]);P.dot([x,f(x)],K.lr,6.5);setTeX(o,BX('def',H`$${x}$ livros`,H`<p>$M(${x})=\dfrac{500}{${x}}+2${[50,100,200,250,400,500,1000].includes(x)?'=':H`\approx `}${dT(f(x),2)}$ € por livro</p>`))})}};
+capaCenas({init:v=>Graf(v,{x:[-1.2,5],y:[-.9,4.4],semNum:true}),n:2,leg:k=>['Aproximar pela esquerda','Aproximar pela direita'][k],dur:1900,
+  draw(P,k,u){P.clear();const f=x=>3-.35*(x-3)**2,a=2,x=k?a+2*(1-u)+.04:a-2.4*(1-u)-.04,c=k?K.lr:K.az;P.fn(f,K.tq,null,null,3.2);P.seg([0,f(a)],[a,f(a)],L_('rx',1.6,'6 5'));P.seg([x,0],[x,f(x)],'stroke:'+c+';stroke-width:2;stroke-dasharray:5 4');P.seg([0,f(x)],[x,f(x)],'stroke:'+c+';stroke-width:2;stroke-dasharray:5 4');P.dot([x,f(x)],c,7);P.oco([a,f(a)],K.tq,6)}});
+
+start();
+</script>
+</body>
+</html>

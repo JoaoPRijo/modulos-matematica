@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Derivadas de Funções e Aplicações, módulos de Matemática do Iscte: funções seno, cosseno e tangente, funções trigonométricas inversas, equações e inequações trigonométricas. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>1. Funções e equações trigonométricas · Derivadas de Funções e Aplicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="4" data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Derivadas de Funções e Aplicações</p>
+      <h1>Funções e equações trigonométricas</h1>
+      <p class="lead">Marés, som e corrente elétrica repetem-se ao fim de um certo tempo. O seno e o cosseno descrevem essas ondas.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-gra"><span><b>Funções trigonométricas</b><span class="small muted">Gráficos, período, domínio e contradomínio.</span></span></li>
+      <li data-go="sec-inv"><span><b>Funções trigonométricas inversas</b><span class="small muted">As funções \(\arcsin\), \(\arccos\) e \(\arctan\).</span></span></li>
+      <li data-go="sec-equ"><span><b>Equações trigonométricas</b><span class="small muted">\(\sin x=a\), \(\cos x=a\) e \(\tan x=a\).</span></span></li>
+      <li data-go="sec-ine"><span><b>Inequações trigonométricas</b><span class="small muted">Resolver num intervalo com a circunferência trigonométrica.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Altura da maré e equação do 2.º grau em \(\cos x\).</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../../geometria-trigonometria/trigonometria/index.html#circ-trig">Circunferência trigonométrica</a>, <a href="../../geometria-trigonometria/trigonometria/index.html#exatos-tabela">valores exatos</a>, <a href="../../funcoes-numeros-complexos/composta-inversa/index.html#sec-inv">função inversa</a> e <a href="../../funcoes-numeros-complexos/transformacoes-quadratica/index.html#sec-tra">transformações do gráfico</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: FUNÇÕES TRIGONOMÉTRICAS -->
+<section class="slide secao" data-id="sec-gra" data-title="Funções trigonométricas" data-sec="Funções trigonométricas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 6</p>
+      <h1>Funções trigonométricas</h1>
+      <p class="lead">A cada número real \(x\) corresponde um ângulo de \(x\) radianos e, portanto, um seno e um cosseno.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="onda" data-title="Explorar: da circunferência ao gráfico" data-sec="Funções trigonométricas" data-w="onda">
+<div class="wrap">
+  <h2>Explorar: da circunferência ao gráfico</h2>
+<svg class="gr" viewBox="0 0 700 270" style="--grh:44vh" role="img" aria-label="Circunferência trigonométrica e gráfico da função seno ou cosseno construído ponto a ponto"></svg>
+<div class="cols">
+<div>
+<div class="seg" data-out="tseg"></div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:3.5em></div>
+</div>
+<div>
+<div class="box def"><span class="k">Função periódica</span>
+<p>\(f\) é periódica de período \(T\gt 0\) se \(f(x+T)=f(x)\) para todo o \(x\in D_f\), sendo \(T\) o menor valor com esta propriedade. O gráfico repete-se de \(T\) em \(T\).</p>
+</div>
+<div class="box prop step"><span class="k">Seno e cosseno</span>
+<p>Uma volta completa são \(2\pi\) radianos: o seno e o cosseno têm período \(2\pi\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quadro-trig" data-title="Quadro-resumo: funções seno, cosseno e tangente" data-sec="Funções trigonométricas">
+<div class="wrap">
+  <h2>Quadro-resumo: funções seno, cosseno e tangente</h2>
+<div class="tbl-wrap"><table class="tab"><tr><th></th><th class="hl">\(f(x)=\sin x\)</th><th class="hz">\(f(x)=\cos x\)</th><th>\(f(x)=\tan x\)</th></tr><tr><th>Domínio</th><td>\(\R\)</td><td>\(\R\)</td><td>\(\R\setminus\left\{\frac\pi2+k\pi,\;k\in\Z\right\}\)</td></tr><tr><th>Contradomínio</th><td>\([-1,1]\)</td><td>\([-1,1]\)</td><td>\(\R\)</td></tr><tr><th>Período</th><td>\(2\pi\)</td><td>\(2\pi\)</td><td>\(\pi\)</td></tr><tr><th>Paridade</th><td>ímpar</td><td>par</td><td>ímpar</td></tr><tr><th>Zeros</th><td>\(k\pi,\;k\in\Z\)</td><td>\(\frac\pi2+k\pi,\;k\in\Z\)</td><td>\(k\pi,\;k\in\Z\)</td></tr></table></div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 520 270" data-fig="gtan" style="--grh:34vh" role="img" aria-label="Gráfico da função tangente com as retas verticais onde não está definida"></svg>
+</div>
+<div>
+<div class="box nota step"><span class="k">\(k\in\Z\)</span>
+<p>Quer dizer que \(k\) pode ser qualquer número inteiro: \(\ldots,-2,-1,0,1,2,\ldots\) É a forma de escrever infinitos valores de uma só vez.</p>
+</div>
+<div class="box ideia step"><span class="k">Tangente</span>
+<p>\(\tan x=\dfrac{\sin x}{\cos x}\) não existe quando \(\cos x=0\). É por isso que o domínio não é \(\R\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="amplitude" data-title="Exemplo: contradomínio e período de asin (bx)+d" data-sec="Funções trigonométricas">
+<div class="wrap">
+  <h2>Exemplo: contradomínio e período de \(a\sin(bx)+d\)</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine o contradomínio e o período de \(f(x)=3\sin(2x)+1\).</p>
+</div>
+<div class="box ex step"><span class="k">Contradomínio</span>
+<p class="step">\(-1\le\sin(2x)\le1\)</p>
+<p class="step">\(-3\le3\sin(2x)\le3\)</p>
+<p class="step">\(-2\le3\sin(2x)+1\le4\), logo \(CD_f=[-2,4]\).</p>
+</div>
+<div class="box ex step"><span class="k">Período</span>
+<p class="step">O argumento \(2x\) tem de avançar \(2\pi\): \(\;2T=2\pi\iff T=\pi\).</p>
+</div>
+<div class="box prop step"><span class="k">Em geral, com \(b\gt 0\)</span>
+<p>\(a\sin(bx)+d\) e \(a\cos(bx)+d\) têm período \(\dfrac{2\pi}b\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="gamp" style="--grh:40vh" role="img" aria-label="Gráfico de a sen(bx) mais d"></svg>
+<div data-out="ctl"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-gra" data-title="Exercício aleatório: contradomínio e período" data-sec="Funções trigonométricas" data-w="exgra">
+<div class="wrap">
+  <h2>Exercício aleatório: contradomínio e período</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece por \(-1\le\sin(\ldots)\le1\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: FUNÇÕES TRIGONOMÉTRICAS INVERSAS -->
+<section class="slide secao" data-id="sec-inv" data-title="Funções trigonométricas inversas" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 6</p>
+      <h1>Funções trigonométricas inversas</h1>
+      <p class="lead">Dado o seno, o cosseno ou a tangente, encontrar o ângulo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="arcos" data-title="Funções arcsin, arccos e arctan" data-sec="Funções trigonométricas inversas">
+<div class="wrap">
+  <h2>Funções \(\arcsin\), \(\arccos\) e \(\arctan\)</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Ideia</span>
+<p>O seno não é injetivo em \(\R\), por isso não tem inversa. Restringe-se o domínio a um intervalo em que é bijetivo.</p>
+</div>
+<div class="box def step"><span class="k">Definições</span>
+<ul>
+<li>\(\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right]\) \(\;\arcsin\lr y=x\iff\sin x=\lr y\)</li>
+<li>\(\arccos:[-1,1]\to[0,\pi]\) \(\;\arccos\az y=x\iff\cos x=\az y\)</li>
+<li>\(\arctan:\R\to\left]-\frac\pi2,\frac\pi2\right[\) \(\;\arctan y=x\iff\tan x=y\)</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<p class="step">\(\arcsin\frac12=\frac\pi6\qquad\arccos\left(-\frac{\sqrt2}2\right)=\frac{3\pi}4\qquad\arctan(-1)=-\frac\pi4\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erro frequente</span>
+<p>A calculadora escreve \(\sin^{-1}\), mas \(\sin^{-1}x\) <b>não</b> é \(\dfrac1{\sin x}\): é a função inversa, \(\arcsin x\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="garc" style="--grh:46vh" role="img" aria-label="Gráfico da função trigonométrica com o ramo injetivo destacado"></svg>
+<div class="seg" data-out="tseg"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-arc" data-title="Exercício aleatório: valores das funções inversas" data-sec="Funções trigonométricas inversas" data-w="exarc">
+<div class="wrap">
+  <h2>Exercício aleatório: valores das funções inversas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Que ângulo do intervalo certo tem esse seno, cosseno ou tangente?</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: EQUAÇÕES TRIGONOMÉTRICAS -->
+<section class="slide secao" data-id="sec-equ" data-title="Equações trigonométricas" data-sec="Equações trigonométricas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 6</p>
+      <h1>Equações trigonométricas</h1>
+      <p class="lead">Há quase sempre infinitas soluções: escrevem-se todas com a letra \(k\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-formulas" data-title="Equações sin x=sin α, cos x=cos α e tan x=tan α" data-sec="Equações trigonométricas">
+<div class="wrap">
+  <h2>Equações \(\sin x=\sin\alpha\), \(\cos x=\cos\alpha\) e \(\tan x=\tan\alpha\)</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Seno</span>
+\[\sin x=\sin\alpha\iff x=\alpha+2k\pi\;\lor\;x=\pi-\alpha+2k\pi\]
+</div>
+<div class="box prop step"><span class="k">Cosseno</span>
+\[\cos x=\cos\alpha\iff x=\alpha+2k\pi\;\lor\;x=-\alpha+2k\pi\]
+</div>
+<div class="box prop step"><span class="k">Tangente</span>
+\[\tan x=\tan\alpha\iff x=\alpha+k\pi\]
+</div>
+<div class="box nota step"><span class="k">Sempre com \(k\in\Z\)</span>
+<p>\(\sin x=a\) e \(\cos x=a\) só têm solução se \(-1\le a\le1\). \(\tan x=a\) tem sempre solução.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="eqc" style="--plw:48vh" role="img" aria-label="Circunferência trigonométrica com os dois ângulos que têm o mesmo seno, cosseno ou tangente"></svg>
+<div class="seg" data-out="tseg"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-exemplo" data-title="Exemplo: equações trigonométricas" data-sec="Equações trigonométricas">
+<div class="wrap">
+  <h2>Exemplo: equações trigonométricas</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva \(2\sin x-1=0\) em \(\R\) e em \([0,2\pi]\).</p>
+</div>
+<div class="box ex step"><span class="k">Em \(\R\)</span>
+<p class="step">\(\sin x=\dfrac12\iff\sin x=\sin\dfrac\pi6\)</p>
+<p class="step">\(x=\dfrac\pi6+2k\pi\;\lor\;x=\pi-\dfrac\pi6+2k\pi\)</p>
+<p class="step">\(x=\dfrac\pi6+2k\pi\;\lor\;x=\dfrac{5\pi}6+2k\pi,\;k\in\Z\)</p>
+</div>
+<div class="box ex step"><span class="k">Em \([0,2\pi]\)</span>
+<p class="step">Só \(k=0\) dá valores no intervalo: \(S=\left\{\dfrac\pi6,\dfrac{5\pi}6\right\}\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva \(\cos(2x)=-\dfrac12\) em \([0,\pi]\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(\cos(2x)=\cos\dfrac{2\pi}3\)</p>
+<p class="step">\(2x=\dfrac{2\pi}3+2k\pi\;\lor\;2x=-\dfrac{2\pi}3+2k\pi\)</p>
+<p class="step">\(x=\dfrac\pi3+k\pi\;\lor\;x=-\dfrac\pi3+k\pi\)</p>
+<p class="step">\(k=0\) na primeira e \(k=1\) na segunda: \(S=\left\{\dfrac\pi3,\dfrac{2\pi}3\right\}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Esquecer a segunda família de soluções.</li>
+<li>Dividir só \(\alpha\) por \(2\) e não o termo \(2k\pi\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-eq" data-title="Exercício aleatório: equações trigonométricas" data-sec="Equações trigonométricas" data-w="exeq">
+<div class="wrap">
+  <h2>Exercício aleatório: equações trigonométricas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Isole a função trigonométrica e procure um valor exato conhecido.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: INEQUAÇÕES TRIGONOMÉTRICAS -->
+<section class="slide secao" data-id="sec-ine" data-title="Inequações trigonométricas" data-sec="Inequações trigonométricas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 6</p>
+      <h1>Inequações trigonométricas</h1>
+      <p class="lead">Marca-se na circunferência a parte que interessa e leem-se os ângulos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="ineq-exemplo" data-title="Exemplo: inequações num intervalo" data-sec="Inequações trigonométricas">
+<div class="wrap">
+  <h2>Exemplo: inequações num intervalo</h2>
+<div class="cols mid">
+<div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Resolver a equação correspondente.</li>
+<li>Marcar na circunferência os pontos que servem.</li>
+<li>Ler os ângulos no intervalo pedido, por ordem crescente.</li>
+</ol>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Resolva em \([0,2\pi]\) as inequações \(\sin x\ge\dfrac12\) e \(\cos x\lt \dfrac{\sqrt2}2\).</p>
+</div>
+<div class="box ex step"><span class="k">Primeira</span>
+<p class="step">\(\sin x=\dfrac12\) em \(\dfrac\pi6\) e \(\dfrac{5\pi}6\). Servem os pontos de ordenada \(\ge\dfrac12\), os de cima.</p>
+<p class="step">\(S=\left[\dfrac\pi6,\dfrac{5\pi}6\right]\)</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="ineq" style="--plw:38vh" role="img" aria-label="Arco da circunferência que corresponde à solução da inequação"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ex step"><span class="k">Segunda</span>
+<p class="step">\(\cos x=\dfrac{\sqrt2}2\) em \(\dfrac\pi4\) e \(\dfrac{7\pi}4\). Servem os pontos de abcissa menor, os da esquerda.</p>
+<p class="step">\(S=\left]\dfrac\pi4,\dfrac{7\pi}4\right[\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-ine" data-title="Exercício aleatório: inequações trigonométricas" data-sec="Inequações trigonométricas" data-w="exine">
+<div class="wrap">
+  <h2>Exercício aleatório: inequações trigonométricas</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<svg class="pl" viewBox="0 0 400 400" data-q style="--plw:36vh" role="img" aria-label="Circunferência trigonométrica com a reta da inequação"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-trig" data-title="Perguntas rápidas: funções trigonométricas" data-sec="Inequações trigonométricas" data-w="mcq" data-set="tr">
+<div class="wrap">
+  <h2>Perguntas rápidas: funções trigonométricas</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 6</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o período de \(\sin x\)?</div></div><div class="fc-b"><div>\(2\pi\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o período de \(\tan x\)?</div></div><div class="fc-b"><div>\(\pi\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o contradomínio de \(\cos x\)?</div></div><div class="fc-b"><div>\([-1,1]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o contradomínio de \(2\sin x+5\)?</div></div><div class="fc-b"><div>\([3,7]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o período de \(\cos(4x)\)?</div></div><div class="fc-b"><div>\(\dfrac{2\pi}4=\dfrac\pi2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que valores pode tomar \(\arcsin\)?</div></div><div class="fc-b"><div>De \(-\frac\pi2\) a \(\frac\pi2\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que valores pode tomar \(\arccos\)?</div></div><div class="fc-b"><div>De \(0\) a \(\pi\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\sin^{-1}x\) é \(\frac1{\sin x}\)?</div></div><div class="fc-b"><div>Não. É \(\arcsin x\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Além de \(\alpha\), que ângulo tem o mesmo seno?</div></div><div class="fc-b"><div>\(\pi-\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Além de \(\alpha\), que ângulo tem o mesmo cosseno?</div></div><div class="fc-b"><div>\(-\alpha\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as soluções de \(\tan x=\tan\alpha\)?</div></div><div class="fc-b"><div>\(x=\alpha+k\pi\), \(k\in\Z\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas soluções tem \(\sin x=2\)?</div></div><div class="fc-b"><div>Nenhuma.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Funções</h3><div class="small">Seno e cosseno: período \(2\pi\) e valores de \(-1\) a \(1\). Tangente: período \(\pi\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>\(a\sin(bx)+d\)</h3><div class="small">Valores entre \(d-|a|\) e \(d+|a|\). Período \(\frac{2\pi}b\), com \(b\gt 0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Inversas</h3><div class="small">\(\arcsin\), \(\arccos\) e \(\arctan\) dão um ângulo num intervalo fixo.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Equações</h3><div class="small">Seno: \(\alpha\) e \(\pi-\alpha\). Cosseno: \(\alpha\) e \(-\alpha\). Somar \(2k\pi\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Tangente</h3><div class="small">\(x=\alpha+k\pi\): uma só família.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Inequações</h3><div class="small">Resolver a equação, marcar o arco e ler os ângulos.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Contradomínio e período</span>
+<p>Determine o contradomínio e o período de \(f(x)=2-5\cos(3x)\).</p>
+</div>
+<div class="box erro"><span class="k">2. Valores</span>
+<p>Calcule \(\arcsin\left(-\frac{\sqrt3}2\right)\), \(\arccos0\) e \(\arctan\sqrt3\).</p>
+</div>
+<div class="box erro"><span class="k">3. Equações</span>
+<p>Resolva em \(\R\): \(2\cos x+\sqrt3=0\) e \(\tan x=1\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Inequação</span>
+<p>Resolva em \([0,2\pi]\) a inequação \(2\sin x+1\lt 0\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\([-3,7]\) e período \(\frac{2\pi}3\)</li>
+<li>\(-\frac\pi3\); \(\;\frac\pi2\); \(\;\frac\pi3\)</li>
+<li>\(x=\pm\frac{5\pi}6+2k\pi\); \(\;x=\frac\pi4+k\pi\), com \(k\in\Z\)</li>
+<li>\(\sin x\lt -\frac12\): \(\;S=\left]\frac{7\pi}6,\frac{11\pi}6\right[\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Sem valor exato conhecido</span>
+<p>Resolva em \([0,2\pi]\) a equação \(\sin x=0{,}3\), com aproximação às centésimas.</p>
+</div>
+<div class="box erro"><span class="k">6. Argumento composto</span>
+<p>Resolva em \(\R\) a equação \(\sin\left(3x\right)=1\).</p>
+</div>
+<div class="box erro"><span class="k">7. Lei do anulamento</span>
+<p>Resolva em \([0,2\pi[\) a equação \(\sin x\cos x=\sin x\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Composta com a inversa</span>
+<p>Calcule \(\cos\left(\arcsin\frac35\right)\).</p>
+</div>
+<div class="box erro"><span class="k">9. Inequação</span>
+<p>Resolva em \([0,2\pi]\) a inequação \(2\cos x\ge1\).</p>
+</div>
+<div class="box erro"><span class="k">10. Domínio</span>
+<p>Determine o domínio de \(f(x)=\tan(2x)\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(x=\arcsin0{,}3\approx0{,}30\;\) ou \(\;x=\pi-\arcsin0{,}3\approx2{,}84\)</li>
+<li>\(3x=\frac\pi2+2k\pi\iff x=\frac\pi6+\frac{2k\pi}3,\;k\in\Z\)</li>
+<li>\(\sin x(\cos x-1)=0\iff\sin x=0\;\lor\;\cos x=1\): \(\;S=\{0,\pi\}\)</li>
+<li>\(\sin x=\frac35\) com \(x\) no 1.º quadrante: \(\cos x=\sqrt{1-\frac9{25}}=\frac45\)</li>
+<li>\(\cos x\ge\frac12\): \(\;S=\left[0,\frac\pi3\right]\cup\left[\frac{5\pi}3,2\pi\right]\)</li>
+<li>\(2x\ne\frac\pi2+k\pi\): \(\;D_f=\R\setminus\left\{\frac\pi4+\frac{k\pi}2,\;k\in\Z\right\}\)</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 6</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: a altura da maré e uma equação do 2.º grau em \(\cos x\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-mare" data-title="Aplicação: a altura da maré" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: a altura da maré</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Num porto, a altura da água, em metros, \(t\) horas depois da maré cheia, é aproximadamente \(h(t)=3+1{,}5\cos\left(\dfrac{\pi t}6\right)\). Um barco precisa de pelo menos \(2{,}25\) m de água. Em que períodos das primeiras \(12\) horas <b>não</b> pode entrar?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Altura máxima e mínima</span>
+<p class="step">\(CD_h=[1{,}5;\;4{,}5]\). Período: \(\dfrac{2\pi}{\pi/6}=12\) horas.</p>
+</div>
+<div class="box ex step"><span class="k">Quando é que \(h(t)=2{,}25\)</span>
+<p class="step">\(1{,}5\cos\left(\dfrac{\pi t}6\right)=-0{,}75\iff\cos\left(\dfrac{\pi t}6\right)=-\dfrac12\)</p>
+<p class="step">\(\dfrac{\pi t}6=\dfrac{2\pi}3\;\lor\;\dfrac{\pi t}6=\dfrac{4\pi}3\) (na primeira volta)</p>
+<p class="step">\(t=4\;\lor\;t=8\)</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 320" data-fig="mare" style="--grh:42vh" role="img" aria-label="Altura da maré ao longo de doze horas"></svg>
+<div class="box ideia step"><span class="k">Conclusão</span>
+<p>Entre as \(4\) e as \(8\) horas depois da maré cheia, a altura é inferior a \(2{,}25\) m e o barco não pode entrar.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="eq-segundo-grau" data-title="Exemplo: equação do 2.º grau em cos x" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: equação do 2.º grau em \(\cos x\)</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Resolva em \([0,2\pi]\) a equação \(2\sin^2x+\cos x=1\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: uma só função</span>
+<p>Pela fórmula fundamental, \(\sin^2x=1-\cos^2x\):</p>
+<p class="step">\(2(1-\cos^2x)+\cos x=1\)</p>
+<p class="step">\(2\cos^2x-\cos x-1=0\)</p>
+</div>
+<div class="box ex step"><span class="k">Passo 2: mudança de variável</span>
+<p>Com \(y=\cos x\):</p>
+<p class="step">\(2y^2-y-1=0\iff y=\dfrac{1\pm3}4\iff y=-\dfrac12\;\lor\;y=1\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: voltar a \(x\)</span>
+<p class="step">\(\cos x=1\): \(\;x=0\;\lor\;x=2\pi\)</p>
+<p class="step">\(\cos x=-\dfrac12\): \(\;x=\dfrac{2\pi}3\;\lor\;x=\dfrac{4\pi}3\)</p>
+<p class="step">\(S=\left\{0,\dfrac{2\pi}3,\dfrac{4\pi}3,2\pi\right\}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Verificação com \(\frac{2\pi}3\)</span>
+<p>\(2\cdot\left(\dfrac{\sqrt3}2\right)^2-\dfrac12=\dfrac32-\dfrac12=1\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const PI=Math.PI,RD=PI/180,sub=(s,x,y,w,h,vb)=>S('svg',{x,y,width:w,height:h,viewBox:vb},s),PO=(r,g)=>[r*Math.cos(g*RD),r*Math.sin(g*RD)];
+W.onda={init(s){const svg=$('svg.gr',s),A=sub(svg,0,0,270,270,'0 0 400 400'),B=sub(svg,285,0,415,270,'0 0 415 270'),P=trigC(A,1.3),G=Graf(B,{x:[-.5,2*PI+.35],y:[-1.45,1.6],tx:PI/2,ty:1,fx:fPi(2)});let f='s',C;const d=()=>{if(!C)return;const g=C.v.g,x=g*RD,p=P.pto(g),sn=f==='s',F=sn?Math.sin:Math.cos,c=sn?K.lr:K.az;P.clear();G.clear();P.seg([0,0],p,L_('cz',2));P.giro(g,'rx',44);if(sn)P.seg([p[0],0],p,L_('lr',6));else P.seg([0,0],[p[0],0],L_('az',6));P.dot(p,K.ink,7);G.fn(F,c,0,x||.001,3.4);G.fn(F,'var(--line)',x,2*PI,1.6);G.seg([x,0],[x,F(x)],'stroke:'+c+';stroke-width:4');G.dot([x,F(x)],c,6);const v=trigT(sn?'sin':'cos',g),k=sn?'sin':'cos';setTeX($('[data-out=leit]',s),H`<p style="margin:.2em 0">$x=${rT(g)}\;$ (${g}°): $\;\${k} x=${v&&!/undefined/.test(v)?v:H`${dT(F(x),2)}`}$${v&&!/undefined/.test(v)?'':' (aproximado)'}</p>`.replace(H`\${k}`,'\\'+k))};segBtns($('[data-out=tseg]',s),[['s',H`$\sin x$`],['c',H`$\cos x$`]],x=>{f=x;d()},'s');C=cursores(s,[['g','$x$',0,360,15,60]],d,{g:g=>g+'°'});d()}};
+FIGS.gtan=s=>{const P=Graf(s,{x:[-PI*1.55,PI*1.55],y:[-4,4.2],tx:PI/2,ty:2,fx:fPi(2)});[-1,0,1].forEach(k=>P.fn(Math.tan,K.tq,k*PI-PI/2+.02,k*PI+PI/2-.02,3));[-3,-1,1,3].forEach(k=>P.vl(k*PI/2,'cz','5 5'));[-1,0,1].forEach(k=>P.dot([k*PI,0],K.ink,4.5))};
+FIGS.gamp=s=>{const P=Graf(s,{x:[-.4,2*PI+.4],y:[-6.2,7.4],tx:PI/2,ty:2,fx:fPi(2)});cursores(s.closest('.slide'),[['a','$a$',1,4,1,3],['b','$b$',1,4,1,2],['d','$d$',-2,3,1,1]],({a,b,d})=>{P.clear();const f=x=>a*Math.sin(b*x)+d,T=2*PI/b;P.hl(d,'rx','6 5');P.hl(d+a,'cz','3 5');P.hl(d-a,'cz','3 5');P.fn(f,K.tq,-.4,2*PI+.4,3);P.fn(f,K.lr,0,T,4.4);P.seg([0,d-a-.7],[T,d-a-.7],L_('lr',2.4));P.txt([T/2,d-a-.7],'T',K.lr,-5,18)})};
+const ARC={s:{f:Math.sin,x:[-PI,PI],r:[-PI/2,PI/2],y:[-1.5,1.6],c:'lr',t:'sen x'},c:{f:Math.cos,x:[-PI/2,3*PI/2],r:[0,PI],y:[-1.5,1.6],c:'az',t:'cos x'},t:{f:Math.tan,x:[-PI,PI],r:[-PI/2,PI/2],y:[-3.4,3.6],c:'tq',t:'tan x'}};
+FIGS.garc=s=>{const sl=s.closest('.slide'),d=k=>{s.innerHTML='';const q=ARC[k],P=Graf(s,{x:[q.x[0]-.35,q.x[1]+.35],y:q.y,tx:PI/2,ty:1,fx:fPi(2)}),e=k==='t'?.02:0;if(k==='t'){P.fn(q.f,K.cz,-PI-.35,-PI/2-.02,1.8);P.fn(q.f,K.cz,PI/2+.02,PI+.35,1.8);P.vl(-PI/2,'cz','5 5');P.vl(PI/2,'cz','5 5')}else P.fn(q.f,K.cz,q.x[0]-.3,q.x[1]+.3,1.8);P.fn(q.f,K[q.c],q.r[0]+e,q.r[1]-e,4.4);P.seg([q.r[0],0],[q.r[1],0],'stroke:'+K.vd+';stroke-width:7;opacity:.4');if(k!=='t')q.r.forEach(x=>P.dot([x,q.f(x)],K[q.c],6))};segBtns($('[data-out=tseg]',sl),[['s','seno'],['c','cosseno'],['t','tangente']],d,'s');d('s')};
+FIGS.eqc=s=>{const P=trigC(s,1.4),d=k=>{P.clear();const a=k==='t'?40:k==='s'?35:50,b=k==='s'?180-a:k==='c'?-a:a+180,p=P.pto(a),q=P.pto(b);if(k==='s'){P.seg([-1.35,p[1]],[1.35,p[1]],L_('lr',2,'6 5'));P.seg([p[0],0],p,L_('lr',5));P.seg([q[0],0],q,L_('lr',5))}else if(k==='c'){P.seg([p[0],-1.35],[p[0],1.35],L_('az',2,'6 5'));P.seg([0,0],[p[0],0],L_('az',6))}else P.seg([p[0]*1.35,p[1]*1.35],[q[0]*1.35,q[1]*1.35],L_('tq',2,'6 5'));P.seg([0,0],p,L_('ink',2));P.seg([0,0],q,L_('ink',2));P.dot(p,K.vd,7);P.dot(q,K.rx,7);P.txt(p,'α',K.vd,12,-6);P.txt(q,k==='s'?'π − α':k==='c'?'−α':'π + α',K.rx,k==='c'?12:-48,k==='s'?-8:18)};segBtns($('[data-out=tseg]',s.closest('.slide')),[['s','mesmo seno'],['c','mesmo cosseno'],['t','mesma tangente']],d,'s');d('s')};
+/* arco dos ângulos que verificam a condição: f op v, em [0,360] */
+const arcoI=(P,f,v,maior,ab,sol)=>{const F=g=>trigV(f,g);for(let g=0;g<360;g+=2){const m=F(g+1);if(maior?m>v:m<v){const A=[P.pto(g),P.pto(g+1),P.pto(g+2)];if(sol)P.path(A,L_('vd',7))}}if(f==='sin')P.seg([-1.35,v],[1.35,v],L_('lr',2.2,ab?'':'6 5'));else P.seg([v,-1.35],[v,1.35],L_('az',2.2,ab?'':'6 5'))};
+FIGS.ineq=s=>{const P=trigC(s,1.4),d=k=>{P.clear();const sn=k==='s',v=sn?.5:Math.SQRT1_2;arcoI(P,sn?'sin':'cos',v,sn,sn,true);(sn?[30,150]:[45,315]).forEach((g,i)=>{const p=P.pto(g);P.seg([0,0],p,L_('cz',1.6));sn?P.dot(p,K.vd,7):S('circle',{cx:P.X(p[0]),cy:P.Y(p[1]),r:6.5,style:'fill:var(--surface);stroke:'+K.vd+';stroke-width:2.6'},P.dyn);P.txt([p[0]*1.18,p[1]*1.18],(sn?['π/6','5π/6']:['π/4','7π/4'])[i],K.vd,sn&&i?-30:-4,sn?-2:i?14:0,null,'')})};segBtns($('[data-out=tseg]',s.closest('.slide')),[['s',H`$\sin x\ge\frac12$`],['c',H`$\cos x<\frac{\sqrt2}2$`]],d,'s');d('s')};
+FIGS.mare=s=>{const P=Graf(s,{x:[-.9,12.9],y:[-.5,5.2],tx:2,ty:1,lx:'h',ly:'m'}),f=t=>3+1.5*Math.cos(PI*t/6);P.fn(f,K.tq,0,12.6,3);P.fn(f,K.vm,4,8,4.4);P.seg([0,2.25],[12.6,2.25],L_('lr',1.8,'6 5'));[4,8].forEach(t=>{P.seg([t,0],[t,2.25],L_('cz',1.4,'4 4'));P.dot([t,2.25],K.vm,6)});P.dot([0,4.5],K.tq,5)};
+const VS=[['0',0],[H`\frac12`,30],[H`\frac{\sqrt2}2`,45],[H`\frac{\sqrt3}2`,60],['1',90],[H`-\frac12`,-30],[H`-\frac{\sqrt2}2`,-45],[H`-\frac{\sqrt3}2`,-60],['-1',-90]],TS=[['0',0],[H`\frac{\sqrt3}3`,30],['1',45],[H`\sqrt3`,60],[H`-\frac{\sqrt3}3`,-30],['-1',-45],[H`-\sqrt3`,-60]],pr=t=>t.startsWith('-')?`(${t})`:t;
+W.exgra={init(s){exAleat(s,null,()=>{const a=nz(-5,5),b=entre(1,6),d=entre(-6,6),f=rnd(2)?H`\sin`:H`\cos`,A=Math.abs(a),B=b===1?' x':`(${b}x)`,T=Q(2,b),ax=co(a);return{en:H`<p>Determine o contradomínio e o período de</p>$$f(x)=${ax}${f}${B}${sg(d)}$$`,h:XS('1. Limites da função trigonométrica',H`$-1\le ${f}${B}\le1$`)+XS('2. Multiplicar por a',H`$-${A}\le ${ax}${f}${B}\le ${A}$${a<0?H`<br>Com $${a}<0$ os extremos trocam, mas o intervalo é o mesmo.`:''}`)+(d?XS('3. Somar d',H`$${d-A}\le f(x)\le ${d+A}$`):'')+XS('Período',b===1?H`$T=2\pi$`:H`$${b}T=2\pi\iff T=${piT(T.n,T.d)}$`)+XS('Resultado',H`$CD_f=[${d-A},${d+A}]\;$ e $\;T=${piT(T.n,T.d)}$`,true)}})}};
+W.exarc={init(s){exAleat(s,[['v','Valores'],['c','Composição']],tp=>{const t=rnd(3);
+  if(tp==='v'){const [v,g]=pick(t===2?TS:VS),r=t===1?90-g:g,n=[H`\arcsin`,H`\arccos`,H`\arctan`][t],f=[H`\sin`,H`\cos`,H`\tan`][t],I=[H`\left[-\frac\pi2,\frac\pi2\right]`,H`[0,\pi]`,H`\left]-\frac\pi2,\frac\pi2\right[`][t];const V=v.includes('frac')?H`\left(${v}\right)`:v.startsWith('-')?`(${v})`:' '+v;return{en:H`<p>Calcule $${n}${V}$.</p>`,h:XS('1. O que se procura',H`O ângulo $x\in ${I}$ com $${f} x=${v}$.`)+XS('Resultado',H`$${n}${V}=${rT(r)}$, porque $${f}${rT(r).startsWith('-')?'\\left('+rT(r)+'\\right)':' '+rT(r)}=${v}$`,true)}}
+  const [a,b,c]=pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17]]),sn=rnd(2),ng=rnd(2);const f1=sn?H`\cos`:H`\sin`,n=sn?H`\arcsin`:H`\arccos`,f2=sn?H`\sin`:H`\cos`,v=H`${ng?'-':''}\frac{${a}}{${c}}`;return{en:H`<p>Calcule $${f1}\left(${n}\left(${v}\right)\right)$.</p>`,h:XS('1. Dar um nome ao ângulo',H`$x=${n}\left(${v}\right)$, ou seja, $${f2} x=${v}\;$ com $\;x\in ${sn?H`\left[-\frac\pi2,\frac\pi2\right]`:H`[0,\pi]`}$`)+XS('2. Fórmula fundamental',H`$${f1}^2x=1-\frac{${a*a}}{${c*c}}=\frac{${b*b}}{${c*c}}$`)+XS('3. Sinal',H`Nesse intervalo, $${f1} x\ge0$.`)+XS('Resultado',H`$${f1}\left(${n}\left(${v}\right)\right)=\frac{${b}}{${c}}$`,true)}})}};
+const solG=(t,g)=>t==='s'?[g,180-g]:t==='c'?[g,-g]:[g],fam=(L,T,b)=>[...new Set(L)].map(g=>H`x=${g===0?'':piT(g,180*b)+'+'}${T==='t'?(b===1?H`k\pi`:H`\frac{k\pi}{${b}}`):(b===1?H`2k\pi`:qeq(Q(2,b),Q(1))?H`k\pi`:H`\frac{${2/gcd(2,b)===1?'':2/gcd(2,b)}k\pi}{${b/gcd(2,b)}}`)}`).join(H`\;\lor\;`);
+W.exeq={init(s){exAleat(s,[['s','Seno'],['c','Cosseno'],['t','Tangente'],['i','Num intervalo']],tp=>{const iv=tp==='i',t=iv?pick(['s','c']):tp,L=t==='t'?TS:VS,q=pick(L),v=q[0],g=t==='c'?90-q[1]:q[1],b=iv?1:pick([1,1,2,3]),f={s:H`\sin`,c:H`\cos`,t:H`\tan`}[t],X=b===1?' x':`(${b}x)`;
+  /* escrever a equação com coeficiente */const F={'0':[1,'0'],[H`\frac12`]:[2,'1'],[H`\frac{\sqrt2}2`]:[2,H`\sqrt2`],[H`\frac{\sqrt3}2`]:[2,H`\sqrt3`],'1':[1,'1'],[H`\frac{\sqrt3}3`]:[3,H`\sqrt3`],[H`\sqrt3`]:[1,H`\sqrt3`]},ng=v.startsWith('-'),[m,n]=F[ng?v.slice(1):v],eq=n==='0'?H`${pick([2,3,5])}${f}${X}=0`:H`${m===1?'':m}${f}${X}${ng?'+':'-'}${n}=0`;
+  const sol=solG(t,g),al=rT(g),dup=t!=='t'&&((sol[0]-sol[1])%360===0);const ger=dup?H`$${b===1?' x':b+'x'}=${al==='0'?'':al+'+'}2k\pi$`:sol.map(z=>H`$${b===1?'':b}x=${z===0?'':rT(z)+'+'}${t==='t'?'':2}k\pi$`).join(H`$\;\lor\;$`).replace(/\$\$\\;\\lor\\;\$\$/g,H`\;\lor\;`);
+  if(iv){let S=[];sol.forEach(z=>{for(let k=-2;k<3;k++){const x=z+360*k;if(x>=0&&x<=360)S.push(x)}});S=[...new Set(S)].sort((a,c)=>a-c);return{en:H`<p>Resolva em $[0,2\pi]$ a equação</p>$$${eq}$$`,h:XS('1. Isolar',H`$${f} x=${v}$`)+XS('2. Soluções em ℝ',H`$${f} x=${f}${al.startsWith('-')?H`\left(${al}\right)`:' '+al}$<br>${ger}, $k\in\Z$`)+XS('3. Escolher as do intervalo','Dar valores a $k$ e ficar com as soluções entre $0$ e $2\\pi$.')+XS('Resultado',H`$S=\left\{${S.map(rT).join(',\\;')}\right\}$`,true)}}
+  return{en:H`<p>Resolva em $\R$ a equação</p>$$${eq}$$`,h:XS('1. Isolar',H`$${f}${X}=${v}$`)+XS('2. Ângulo conhecido',H`$${f}${X}=${f}${al.startsWith('-')?H`\left(${al}\right)`:' '+al}$`)+(b===1?'':XS('3. Aplicar a fórmula',ger+H`, $k\in\Z$`))+XS('Resultado',H`$${fam(dup?[sol[0]]:sol,t,b)},\;k\in\Z$`,true)}})}};
+W.exine={init(s){const svg=$('[data-q]',s);let P;exAleat(s,null,()=>{const t=pick(['s','c']),q=pick(VS.filter(x=>Math.abs(x[1])<90)),v=q[0],g=t==='c'?90-q[1]:q[1],op=pick(['<','>',H`\le`,H`\ge`]),M=op==='>'||op===H`\ge`,ab=op.length>1,f=t==='s'?H`\sin`:H`\cos`;/* soluções da equação em [0,360] */const E=[...new Set((t==='s'?[g,180-g]:[g,-g]).map(z=>((z%360)+360)%360))].sort((a,b)=>a-b),val=x=>trigV(t==='s'?'sin':'cos',x),c=trigV(t==='s'?'sin':'cos',g),B=[0,...E.filter(x=>x>0),360],I=[];for(let i=0;i<B.length-1;i++){const m=val((B[i]+B[i+1])/2);if(M?m>c:m<c)I.push([B[i],B[i+1]])}
+  const inc=x=>{const w=val(x);return Math.abs(w-c)<1e-9?ab:(M?w>c:w<c)},iT=([a,b])=>H`\left ${inc(a)?'[':']'}${rT(a)},${rT(b)}\right ${inc(b)?']':'['}`;let extra='';if(ab&&g===0&&t==='s'){[0,360].forEach(x=>{if(!I.some(i=>i[0]===x||i[1]===x))extra+=H`\cup\{${rT(x)}\}`})}
+  return{en:H`<p>Resolva em $[0,2\pi]$ a inequação $${f} x${op} ${v}$.</p>`,h:XS('1. Equação correspondente',H`$${f} x=${v}\iff x=${[...new Set(E.concat(E.includes(0)?[360]:[]))].map(rT).join(H`\;\lor\;x=`)}$ (em $[0,2\pi]$)`)+XS('2. Marcar o arco',t==='s'?`Servem os pontos com ordenada ${M?'maior':'menor'}: os de ${M?'cima':'baixo'}.`:`Servem os pontos com abcissa ${M?'maior':'menor'}: os da ${M?'direita':'esquerda'}.`)+XS('Resultado',H`$S=${I.map(iT).join(H`\cup`)}${extra}$`,true),fim(){svg.innerHTML='';P=trigC(svg,1.4);arcoI(P,t==='s'?'sin':'cos',c,M,ab,true)}}})}};
+MCQS.tr=[
+  [H`O contradomínio de $f(x)=4\cos x-1$ é…`,H`$[-5,3]$`,[H`$[-4,4]$`,H`$[-1,1]$`,H`$[3,5]$`],H`$-4\le4\cos x\le4$. Subtraindo $1$: de $-5$ a $3$.`],
+  [H`O período de $f(x)=\sin(5x)$ é…`,H`$\dfrac{2\pi}5$`,[H`$10\pi$`,H`$5\pi$`,H`$2\pi$`],H`$5T=2\pi$.`],
+  [H`$\arccos\left(-\dfrac12\right)$ é igual a…`,H`$\dfrac{2\pi}3$`,[H`$-\dfrac\pi3$`,H`$\dfrac{4\pi}3$`,H`$\dfrac\pi3$`],H`$\arccos$ toma valores em $[0,\pi]$ e $\cos\frac{2\pi}3=-\frac12$.`],
+  [H`As soluções de $\sin x=\dfrac{\sqrt3}2$ em $[0,2\pi]$ são…`,H`$\dfrac\pi3$ e $\dfrac{2\pi}3$`,[H`só $\dfrac\pi3$`,H`$\dfrac\pi3$ e $\dfrac{5\pi}3$`,H`$\dfrac\pi3$ e $\dfrac{4\pi}3$`],H`$\alpha=\frac\pi3$ e $\pi-\alpha=\frac{2\pi}3$.`],
+  [H`A equação $\cos x=1{,}2$…`,'não tem soluções',['tem uma solução','tem duas soluções em $[0,2\\pi]$','tem infinitas soluções'],H`O cosseno nunca é maior do que $1$.`],
+  [H`As soluções de $\tan x=0$ são…`,H`$x=k\pi,\;k\in\Z$`,[H`$x=2k\pi,\;k\in\Z$`,H`$x=\frac\pi2+k\pi,\;k\in\Z$`,'só $x=0$'],H`A tangente é $0$ quando o seno é $0$.`]];
+capaCenas({init:v=>Graf(v,{x:[-.6,2*PI+.4],y:[-1.9,2.1],semNum:true}),n:3,leg:k=>['Seno','Cosseno','Duas ondas em cada volta'][k],dur:1700,
+  draw(P,k,u){P.clear();const f=[Math.sin,Math.cos,x=>Math.sin(2*x)][k],c=[K.lr,K.az,K.rx][k],x=2*PI*Math.max(.01,u);P.fn(f,'var(--line)',0,2*PI,1.8);P.fn(f,c,0,x,3.8);P.dot([x,f(x)],K.ink,6)}});
+
+start();
+</script>
+</body>
+</html>

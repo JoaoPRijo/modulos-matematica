@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Funções e Números Complexos, módulos de Matemática do Iscte: função, domínio, contradomínio, injetividade, operações com funções, zeros e sinal, monotonia e extremos. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>1. Generalidades sobre funções · Funções e Números Complexos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="3" data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Funções e Números Complexos</p>
+      <h1>Generalidades sobre funções</h1>
+      <p class="lead">Uma função liga duas grandezas: a cada valor de uma corresponde um único valor da outra. O gráfico mostra como variam em conjunto.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="gr" viewBox="0 0 440 340" aria-hidden="true"></svg>
+<figcaption><span data-out="cap" style="display:block;min-height:1.5em"></span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:64em">
+    <ol class="plan p2">
+      <li data-go="sec-fun"><span><b>Função e gráfico</b><span class="small muted">Domínio, conjunto de chegada, contradomínio e gráfico.</span></span></li>
+      <li data-go="sec-dom"><span><b>Domínio de uma expressão</b><span class="small muted">Denominadores, raízes quadradas e as duas condições ao mesmo tempo.</span></span></li>
+      <li data-go="sec-inj"><span><b>Funções injetivas, sobrejetivas e bijetivas</b><span class="small muted">Teste da reta horizontal e definições de sobrejetiva e bijetiva.</span></span></li>
+      <li data-go="sec-op"><span><b>Operações com funções</b><span class="small muted">Soma, diferença, produto, quociente e os respetivos domínios.</span></span></li>
+      <li data-go="sec-zer"><span><b>Zeros e sinal</b><span class="small muted">Zeros e quadro de sinal.</span></span></li>
+      <li data-go="sec-mon"><span><b>Monotonia, extremos e funções limitadas</b><span class="small muted">Intervalos de monotonia, tabela de variação, extremos e funções limitadas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Custo, receita e lucro e consumo de eletricidade.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../../sucessoes-combinatoria-probabilidade/sucessoes/index.html#intervalos">Intervalos de números reais</a> e <a href="../../geometria-trigonometria/pontos-retas/index.html#sec-ref">referencial no plano</a>. Resolução de equações e inequações do 1.º grau.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: FUNÇÃO E GRÁFICO -->
+<section class="slide secao" data-id="sec-fun" data-title="Função e gráfico" data-sec="Função e gráfico">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 8</p>
+      <h1>Função e gráfico</h1>
+      <p class="lead">O que é uma função, onde está definida e que valores toma.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="funcao" data-title="Função" data-sec="Função e gráfico">
+<div class="wrap">
+  <h2>Função</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Situação</span>
+<p>Uma lavandaria cobra \(3\) € por entrega e \(2\) € por quilo de roupa. O preço depende do peso.</p>
+</div>
+<div class="box def step"><span class="k">Definição</span>
+<p>Uma <b>função</b> \(f:A\to B\) faz corresponder a <b>cada</b> elemento \(\az x\) de \(A\) <b>um e um só</b> elemento de \(B\), representado por \(\lr{f(\az x)}\).</p>
+<ul>
+<li>\(A\) é o <b>domínio</b>, \(D_f\).</li>
+<li>\(B\) é o <b>conjunto de chegada</b>.</li>
+<li>O <b>contradomínio</b>, \(CD_f\), é o conjunto dos valores que a função toma: \(\{\lr{f(\az x)}:\az x\in D_f\}\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Na lavandaria</span>
+<p class="step">\(f(\az x)=2\az x+3\) dá o preço de \(\az x\) quilos.</p>
+<p class="step">\(f(\az5)=2\cdot\az5+3=\lr{13}\): o <b>objeto</b> \(\az5\) tem <b>imagem</b> \(\lr{13}\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 300" data-fig="setas" style="--grh:40vh" role="img" aria-label="Diagrama de setas de uma função de A em B"></svg>
+<div class="box ex step"><span class="k">No diagrama</span>
+<p>\(D_f=\{1,2,3\}\), conjunto de chegada \(\{4,5,6,7\}\) e \(CD_f=\{4,6\}\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O contradomínio está contido no conjunto de chegada, mas pode ser mais pequeno: ao \(5\) e ao \(7\) não chega nenhuma seta.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="grafico-funcao" data-title="Gráfico, domínio e contradomínio" data-sec="Função e gráfico">
+<div class="wrap">
+  <h2>Gráfico, domínio e contradomínio</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Gráfico de uma função</span>
+<p>É o conjunto dos pontos \((\az x,\lr{f(\az x)})\), com \(\az x\in D_f\).</p>
+</div>
+<div class="box prop step"><span class="k">Teste da reta vertical</span>
+<p>Uma curva é o gráfico de uma função quando <b>nenhuma</b> reta vertical a interseta em mais do que um ponto.</p>
+</div>
+<div class="box ex step"><span class="k">Ler no gráfico</span>
+<ul>
+<li>O <b>domínio</b> lê-se no eixo \(Ox\): \(\az{D_f=[-3,4[}\).</li>
+<li>O <b>contradomínio</b> lê-se no eixo \(Oy\): \(\lr{CD_f=[-2,3]}\).</li>
+<li>\(f(0)=1\): ao objeto \(0\) corresponde a imagem \(1\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Imagem e objeto</span>
+<p>Procurar a <b>imagem</b> de \(2\): calcular \(f(2)\). Procurar os <b>objetos</b> com imagem \(2\): resolver \(f(x)=2\). Pode haver vários.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="domcd" style="--grh:50vh" role="img" aria-label="Gráfico de uma função com o domínio marcado no eixo x e o contradomínio no eixo y"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-leitura" data-title="Exercício aleatório: ler o gráfico de uma função" data-sec="Função e gráfico" data-w="exler">
+<div class="wrap">
+  <h2>Exercício aleatório: ler o gráfico de uma função</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<svg class="gr" viewBox="0 0 460 340" data-q style="--grh:40vh" role="img" aria-label="Gráfico da função do exercício"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: DOMÍNIO DE UMA EXPRESSÃO -->
+<section class="slide secao" data-id="sec-dom" data-title="Domínio de uma expressão" data-sec="Domínio de uma expressão">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 8</p>
+      <h1>Domínio de uma expressão</h1>
+      <p class="lead">Quando só se conhece a expressão, o domínio é o conjunto dos números para os quais ela tem sentido.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="dominio" data-title="Domínio a partir da expressão" data-sec="Domínio de uma expressão">
+<div class="wrap">
+  <h2>Domínio a partir da expressão</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Condições a verificar</span>
+<ul>
+<li><b>Denominador</b>: tem de ser diferente de \(0\).</li>
+<li><b>Raiz quadrada</b>: o radicando tem de ser maior ou igual a \(0\).</li>
+<li>Nos polinómios não há restrições: o domínio é \(\R\).</li>
+</ul>
+</div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine o domínio de \(f(x)=\dfrac{x+1}{2x-6}\) e de \(g(x)=\sqrt{4-2x}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(2x-6\ne0\iff x\ne3\), logo \(D_f=\R\setminus\{3\}\).</p>
+<p class="step">\(4-2x\ge0\iff-2x\ge-4\iff x\le2\), logo \(D_g=\,]-\infty,2]\).</p>
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Determine o domínio de \(h(x)=\dfrac{\sqrt{x+5}}{x-1}\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p>As duas condições têm de se verificar ao mesmo tempo:</p>
+<p class="step">\(D_h=\{x\in\R:\;x+5\ge0\;\land\;x-1\ne0\}\)</p>
+<p class="step">\(x\ge-5\;\land\;x\ne1\)</p>
+<p class="step">\(D_h=[-5,+\infty[\,\setminus\{1\}\)</p>
+</div>
+<div class="box ideia step"><span class="k">Erros frequentes</span>
+<ul>
+<li>Ao dividir uma inequação por um número <b>negativo</b>, o sinal da desigualdade muda.</li>
+<li>O numerador pode ser \(0\). Só o denominador é que não pode.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-dom" data-title="Exercício aleatório: domínio de uma função" data-sec="Domínio de uma expressão" data-w="exdom">
+<div class="wrap">
+  <h2>Exercício aleatório: domínio de uma função</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Escreva primeiro as condições.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: FUNÇÕES INJETIVAS, SOBREJETIVAS E BIJETIVAS -->
+<section class="slide secao" data-id="sec-inj" data-title="Funções injetivas, sobrejetivas e bijetivas" data-sec="Funções injetivas, sobrejetivas e bijetivas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 8</p>
+      <h1>Funções injetivas, sobrejetivas e bijetivas</h1>
+      <p class="lead">Três propriedades que dizem como os objetos e as imagens se correspondem.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="injetiva" data-title="Injetiva, sobrejetiva e bijetiva" data-sec="Funções injetivas, sobrejetivas e bijetivas">
+<div class="wrap">
+  <h2>Injetiva, sobrejetiva e bijetiva</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Injetiva</span>
+<p>Objetos diferentes têm imagens <b>diferentes</b>:</p>
+\[x_1\ne x_2\ \Rightarrow\ f(x_1)\ne f(x_2)\]
+</div>
+<div class="box def step"><span class="k">Sobrejetiva</span>
+<p>Todos os elementos do conjunto de chegada são imagem de algum objeto: \(CD_f=B\).</p>
+</div>
+<div class="box def step"><span class="k">Bijetiva</span>
+<p>É injetiva <b>e</b> sobrejetiva.</p>
+</div>
+<div class="box prop step"><span class="k">Teste da reta horizontal</span>
+<p>Uma função é injetiva quando nenhuma reta horizontal interseta o seu gráfico em mais do que um ponto.</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 440 340" data-fig="inj" style="--grh:44vh" role="img" aria-label="Diagrama de setas do tipo escolhido"></svg>
+<div class="seg" data-out="tseg"></div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\(f(x)=x^2\), de \(\R\) em \(\R\), não é injetiva, porque \(f(-2)=f(2)=4\). Também não é sobrejetiva, porque nenhum objeto tem imagem negativa.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-inj" data-title="Exercício aleatório: a função é injetiva?" data-sec="Funções injetivas, sobrejetivas e bijetivas" data-w="banco" data-set="inj">
+<div class="wrap">
+  <h2>Exercício aleatório: a função é injetiva?</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:3em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Como decidir</span>
+<p>Imagine uma reta horizontal a subir e a descer. Se em alguma posição cortar o gráfico em dois ou mais pontos, a função não é injetiva.</p>
+</div>
+<svg class="gr" viewBox="0 0 460 340" data-q style="--grh:40vh" role="img" aria-label="Gráfico da função da pergunta"></svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: OPERAÇÕES COM FUNÇÕES -->
+<section class="slide secao" data-id="sec-op" data-title="Operações com funções" data-sec="Operações com funções">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 8</p>
+      <h1>Operações com funções</h1>
+      <p class="lead">As funções também se somam, subtraem, multiplicam e dividem.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-funcoes" data-title="Operações com funções" data-sec="Operações com funções">
+<div class="wrap">
+  <h2>Operações com funções</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Nos pontos que pertencem aos <b>dois</b> domínios:</p>
+<ul>
+<li>\((f+g)(x)=f(x)+g(x)\)</li>
+<li>\((f-g)(x)=f(x)-g(x)\)</li>
+<li>\((f\cdot g)(x)=f(x)\cdot g(x)\)</li>
+<li>\(\left(\dfrac fg\right)(x)=\dfrac{f(x)}{g(x)}\), com \(g(x)\ne0\)</li>
+</ul>
+</div>
+<div class="box prop step"><span class="k">Domínios</span>
+\[D_{f+g}=D_{f-g}=D_{f\cdot g}=D_f\cap D_g\]
+\[D_{\frac fg}=\{x\in D_f\cap D_g:\;g(x)\ne0\}\]
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Com \(f(x)=\sqrt{x+2}\) e \(g(x)=x-3\), determine \(\left(\dfrac fg\right)(x)\), o seu domínio e \((f\cdot g)(7)\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(D_f=[-2,+\infty[\;\) e \(\;D_g=\R\)</p>
+<p class="step">\(g(x)\ne0\iff x\ne3\)</p>
+<p class="step">\(\left(\dfrac fg\right)(x)=\dfrac{\sqrt{x+2}}{x-3}\), com domínio \([-2,+\infty[\,\setminus\{3\}\).</p>
+<p class="step">\((f\cdot g)(7)=\sqrt9\cdot4=12\)</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Determine o domínio <b>antes</b> de simplificar. \(\dfrac{x^2-9}{x-3}\) simplifica-se em \(x+3\), mas o domínio continua a ser \(\R\setminus\{3\}\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-op" data-title="Exercício aleatório: operações com funções" data-sec="Operações com funções" data-w="exop">
+<div class="wrap">
+  <h2>Exercício aleatório: operações com funções</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">Comece pelos domínios das duas funções.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: ZEROS E SINAL -->
+<section class="slide secao" data-id="sec-zer" data-title="Zeros e sinal" data-sec="Zeros e sinal">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 8</p>
+      <h1>Zeros e sinal</h1>
+      <p class="lead">Onde a função se anula, onde é positiva e onde é negativa.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="zeros-sinal" data-title="Zeros e sinal de uma função" data-sec="Zeros e sinal">
+<div class="wrap">
+  <h2>Zeros e sinal de uma função</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<ul>
+<li>\(a\) é um <b>zero</b> de \(f\) se \(f(a)=0\). No gráfico, é a abcissa de um ponto em que a curva interseta o eixo \(Ox\).</li>
+<li>\(f\) é <b>positiva</b> onde \(f(x)\gt 0\): o gráfico está acima do eixo \(Ox\).</li>
+<li>\(f\) é <b>negativa</b> onde \(f(x)\lt 0\): o gráfico está abaixo do eixo \(Ox\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">No gráfico</span>
+<ul>
+<li>Zeros: \(-2\) e \(3\).</li>
+<li>\(f(x)\gt 0\) em \(]-2,3[\).</li>
+<li>\(f(x)\lt 0\) em \(]-\infty,-2[\,\cup\,]3,+\infty[\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>O zero é o valor de \(x\), não o ponto. Escreve-se «o zero é \(3\)» e «o ponto é \((3,0)\)».</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="gsinal" style="--grh:42vh" role="img" aria-label="Gráfico com a parte positiva a verde e a negativa a vermelho"></svg>
+<div class="box ex step"><span class="k">Quadro de sinal</span>
+<table class="sinal"><tr><th>\(x\)</th><th>\(-\infty\)</th><th></th><th>\(-2\)</th><th></th><th>\(3\)</th><th></th><th>\(+\infty\)</th></tr><tr><th>\(f(x)\)</th><td></td><td class="neg">−</td><td>0</td><td class="pos">+</td><td>0</td><td class="neg">−</td><td></td></tr></table>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-zer" data-title="Exercício aleatório: zeros e sinal" data-sec="Zeros e sinal" data-w="exzer">
+<div class="wrap">
+  <h2>Exercício aleatório: zeros e sinal</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<svg class="gr" viewBox="0 0 460 340" data-q style="--grh:40vh" role="img" aria-label="Gráfico da função do exercício"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: MONOTONIA, EXTREMOS E FUNÇÕES LIMITADAS -->
+<section class="slide secao" data-id="sec-mon" data-title="Monotonia, extremos e funções limitadas" data-sec="Monotonia, extremos e funções limitadas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 8</p>
+      <h1>Monotonia, extremos e funções limitadas</h1>
+      <p class="lead">Onde a função cresce, onde decresce e entre que valores varia.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="monotonia" data-title="Monotonia de uma função" data-sec="Monotonia, extremos e funções limitadas">
+<div class="wrap">
+  <h2>Monotonia de uma função</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Num intervalo \(I\) do domínio, \(f\) é</p>
+<ul>
+<li><b>estritamente crescente</b> se \(x_1\lt x_2\Rightarrow f(x_1)\lt f(x_2)\);</li>
+<li><b>estritamente decrescente</b> se \(x_1\lt x_2\Rightarrow f(x_1)\gt f(x_2)\);</li>
+<li><b>constante</b> se toma sempre o mesmo valor.</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">No gráfico</span>
+<p>Lê-se da esquerda para a direita:</p>
+<ul>
+<li>crescente em \([-4,-1]\) e em \([3,5]\);</li>
+<li>decrescente em \([-1,3]\).</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>Os intervalos de monotonia são intervalos do <b>eixo \(Ox\)</b>. Escrevem-se com os valores de \(x\), não com os valores de \(f(x)\).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="gmon" style="--grh:48vh" role="img" aria-label="Gráfico com os intervalos de crescimento a verde e de decrescimento a vermelho"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="extremos" data-title="Extremos e tabela de variação" data-sec="Monotonia, extremos e funções limitadas">
+<div class="wrap">
+  <h2>Extremos e tabela de variação</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Extremos absolutos</span>
+<ul>
+<li>\(f(a)\) é o <b>máximo absoluto</b> se \(f(x)\le f(a)\) para todo o \(x\in D_f\).</li>
+<li>\(f(a)\) é o <b>mínimo absoluto</b> se \(f(x)\ge f(a)\) para todo o \(x\in D_f\).</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Extremos relativos</span>
+<p>A mesma comparação, mas só com os pontos do domínio <b>próximos</b> de \(a\). O valor \(f(a)\) é o extremo. O objeto \(a\) chama-se <b>maximizante</b> ou <b>minimizante</b>.</p>
+</div>
+<div class="box ex step"><span class="k">Tabela de variação do exemplo anterior</span>
+<table class="sinal"><tr><th>\(x\)</th><th>\(-4\)</th><th></th><th>\(-1\)</th><th></th><th>\(3\)</th><th></th><th>\(5\)</th></tr><tr><th>\(f(x)\)</th><td>\(-1\)</td><td class="seta c-vd">↗</td><td>\(4\)</td><td class="seta c-vm">↘</td><td>\(-2\)</td><td class="seta c-vd">↗</td><td>\(2\)</td></tr></table>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 360" data-fig="gext" style="--grh:40vh" role="img" aria-label="O mesmo gráfico com os extremos assinalados"></svg>
+<div class="box ex step"><span class="k">Extremos</span>
+<ul>
+<li>Máximo absoluto: \(4\), em \(x=-1\).</li>
+<li>Mínimo absoluto: \(-2\), em \(x=3\).</li>
+<li>Mínimo relativo: \(-1\), em \(x=-4\). Máximo relativo: \(2\), em \(x=5\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mon" data-title="Exercício aleatório: monotonia e extremos" data-sec="Monotonia, extremos e funções limitadas" data-w="exmon">
+<div class="wrap">
+  <h2>Exercício aleatório: monotonia e extremos</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<svg class="gr" viewBox="0 0 460 340" data-q style="--grh:40vh" role="img" aria-label="Gráfico da função do exercício"></svg>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="limitadas" data-title="Funções limitadas" data-sec="Monotonia, extremos e funções limitadas">
+<div class="wrap">
+  <h2>Funções limitadas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<ul>
+<li><b>Majorada</b>: existe \(M\) com \(f(x)\le M\) para todo o \(x\in D_f\).</li>
+<li><b>Minorada</b>: existe \(m\) com \(f(x)\ge m\) para todo o \(x\in D_f\).</li>
+<li><b>Limitada</b>: é majorada e minorada.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">No gráfico</span>
+<p>Uma função é limitada quando todo o seu gráfico fica entre duas retas horizontais.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\(f(x)=\sin x\) é limitada: \(-1\le\sin x\le1\).</li>
+<li>\(g(x)=x^2\) é minorada, porque \(x^2\ge0\), mas não é majorada.</li>
+<li>\(h(x)=2x+1\), com domínio \(\R\), não é majorada nem minorada.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-fun" data-title="Perguntas rápidas: funções" data-sec="Monotonia, extremos e funções limitadas" data-w="mcq" data-set="fu">
+<div class="wrap">
+  <h2>Perguntas rápidas: funções</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.7</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função de \(A\) em \(B\)?</div></div><div class="fc-b"><div>A cada elemento de \(A\) corresponde um e um só elemento de \(B\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o contradomínio?</div></div><div class="fc-b"><div>O conjunto dos valores que a função toma.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição impõe um denominador?</div></div><div class="fc-b"><div>Ser diferente de \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que condição impõe uma raiz quadrada?</div></div><div class="fc-b"><div>O radicando ser maior ou igual a \(0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função injetiva?</div></div><div class="fc-b"><div>Objetos diferentes têm imagens diferentes.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um zero de uma função?</div></div><div class="fc-b"><div>Um valor de \(x\) para o qual \(f(x)=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se testa a injetividade num gráfico?</div></div><div class="fc-b"><div>Nenhuma reta horizontal o corta em mais do que um ponto.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o domínio de \(f+g\)?</div></div><div class="fc-b"><div>\(D_f\cap D_g\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que cuidado há no domínio de \(\frac fg\)?</div></div><div class="fc-b"><div>É preciso \(g(x)\ne0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde é que \(f\) é negativa?</div></div><div class="fc-b"><div>Onde o gráfico está abaixo do eixo \(Ox\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Os intervalos de monotonia escrevem-se com que valores?</div></div><div class="fc-b"><div>Com os valores de \(x\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em «máximo \(4\) em \(x=-1\)», qual é o maximizante?</div></div><div class="fc-b"><div>\(-1\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Função</h3><div class="small">A cada \(x\in D_f\) corresponde um só \(f(x)\). O domínio lê-se em \(Ox\) e o contradomínio em \(Oy\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Domínio</h3><div class="small">Denominador diferente de \(0\). Radicando de raiz quadrada maior ou igual a \(0\).</div></div>
+<div class="card" style="--c:var(--green)"><h3>Injetiva</h3><div class="small">Objetos diferentes têm imagens diferentes: teste da reta horizontal.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Zeros e sinal</h3><div class="small">Zeros: \(f(x)=0\). Positiva acima de \(Ox\) e negativa abaixo.</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Operações</h3><div class="small">Domínio \(D_f\cap D_g\). No quociente, também \(g(x)\ne0\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Monotonia e extremos</h3><div class="small">Intervalos em \(x\). O extremo é o valor \(f(a)\). O maximizante ou minimizante é \(a\).</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Domínios</span>
+<p>Determine o domínio de \(f(x)=\frac{3}{x+4}\), \(g(x)=\sqrt{3x-9}\) e \(h(x)=\frac{1}{\sqrt{x-2}}\).</p>
+</div>
+<div class="box erro"><span class="k">2. Imagens e objetos</span>
+<p>Com \(f(x)=\frac{x+1}{x-2}\), calcule \(f(5)\) e determine o objeto que tem imagem \(4\).</p>
+</div>
+<div class="box erro"><span class="k">3. Injetividade</span>
+<p>Mostre que \(f(x)=x^2-4x\) não é injetiva.</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Operações</span>
+<p>Com \(f(x)=x^2-1\) e \(g(x)=x+1\), determine \(\frac fg\) e o seu domínio. Calcule \((f-g)(3)\).</p>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>\(\R\setminus\{-4\}\); \(\;[3,+\infty[\); \(\;]2,+\infty[\) (o denominador não pode ser \(0\))</li>
+<li>\(f(5)=\frac63=2\); \(\;x+1=4(x-2)\iff x=3\)</li>
+<li>\(f(0)=0\) e \(f(4)=0\): dois objetos com a mesma imagem.</li>
+<li>\(\frac{(x-1)(x+1)}{x+1}=x-1\), em \(\R\setminus\{-1\}\); \(\;f(3)-g(3)=8-4=4\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Domínio com duas condições</span>
+<p>Determine o domínio de \(f(x)=\frac{\sqrt{6-x}}{x+1}\).</p>
+</div>
+<div class="box erro"><span class="k">6. Contradomínio</span>
+<p>Determine o contradomínio de \(f(x)=2x-1\), com domínio \([-1,4]\).</p>
+</div>
+<div class="box erro"><span class="k">7. Soma de raízes</span>
+<p>Determine o domínio de \(f(x)=\sqrt{x+3}+\sqrt{5-x}\) e calcule \(f(1)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Bijetiva</span>
+<p>A função \(f:[0,+\infty[\,\to[0,+\infty[\), \(f(x)=x^2\), é bijetiva? Justifique.</p>
+</div>
+<div class="box erro"><span class="k">9. Tabela de variação</span>
+<p>\(f\) tem domínio \([0,6]\), com \(f(0)=2\), \(f(2)=5\) e \(f(6)=1\). É crescente em \([0,2]\) e decrescente em \([2,6]\). Indique o contradomínio e os extremos.</p>
+</div>
+<div class="box erro"><span class="k">10. Custo por unidade</span>
+<p>O custo de produzir \(x\) peças é \(C(x)=50+4x\) euros. Escreva a função custo por peça e o seu valor para \(25\) peças.</p>
+</div>
+<div class="box erro"><span class="k">11. Zero e sinal</span>
+<p>Determine o zero e o sinal de \(f(x)=10-2x\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>\(6-x\ge0\;\land\;x+1\ne0\): \(\;]-\infty,6]\setminus\{-1\}\).</li>
+<li>\(f\) é crescente, \(f(-1)=-3\) e \(f(4)=7\): \(CD_f=[-3,7]\).</li>
+<li>\(x\ge-3\;\land\;x\le5\): \(D_f=[-3,5]\). \(\;f(1)=\sqrt4+\sqrt4=4\).</li>
+<li>É injetiva, porque é crescente no domínio, e é sobrejetiva, porque cada \(y\ge0\) é imagem de \(\sqrt y\). Logo, é bijetiva.</li>
+<li>\(CD_f=[1,5]\). Máximo absoluto \(5\), em \(x=2\). Mínimo absoluto \(1\), em \(x=6\). Mínimo relativo \(2\), em \(x=0\).</li>
+<li>\(\frac{C(x)}x=\frac{50+4x}{x}=\frac{50}x+4\). Para \(25\) peças: \(2+4=6\) € por peça.</li>
+<li>\(10-2x=0\iff x=5\) e \(10-2x\gt 0\iff x\lt 5\): positiva em \(]-\infty,5[\) e negativa em \(]5,+\infty[\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.8</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: custo, receita e lucro de um pequeno negócio e a leitura de um gráfico de consumo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-lucro" data-title="Aplicação: custo, receita e lucro" data-sec="Explorar em casa" data-w="lucro">
+<div class="wrap">
+  <h2>Aplicação: custo, receita e lucro</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Uma pessoa vende bolos por encomenda. Tem \(120\) € de despesas fixas por mês e gasta \(5\) € por bolo. Vende cada bolo a um preço fixo. Quantos bolos tem de vender para ter lucro?</p>
+</div>
+<div class="cols mid">
+<div>
+<svg class="gr" viewBox="0 0 460 340" style="--grh:44vh" role="img" aria-label="Gráficos do custo, da receita e do lucro em função do número de bolos"></svg>
+</div>
+<div>
+<div class="box ex"><span class="k">Funções</span>
+<p class="step">Custo: \(\vm{C(x)=120+5x}\)</p>
+<p class="step">Receita, com preço \(p\): \(\az{R(x)=p\,x}\)</p>
+<p class="step">Lucro: \(\vd{L(x)=R(x)-C(x)}=(p-5)x-120\)</p>
+</div>
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:5em></div>
+<div class="box ideia step"><span class="k">Operações com funções</span>
+<p>O lucro é a <b>diferença</b> de duas funções. Há lucro quando o gráfico da receita está acima do gráfico do custo.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-consumo" data-title="Aplicação: o consumo de eletricidade ao longo do dia" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: o consumo de eletricidade ao longo do dia</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O gráfico mostra a potência, em kW, usada numa casa ao longo de um dia. Indique o domínio, o contradomínio, os extremos absolutos e os períodos em que o consumo aumenta.</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">Domínio: \([0,24]\) (horas do dia).</p>
+<p class="step">Máximo absoluto: \(4\) kW, às \(20\) h.</p>
+<p class="step">Mínimo absoluto: \(0{,}5\) kW, às \(4\) h.</p>
+<p class="step">Contradomínio: \([0{,}5,\,4]\).</p>
+<p class="step">O consumo aumenta das \(4\) às \(8\) h e das \(14\) às \(20\) h.</p>
+</div>
+<div class="box nota step"><span class="k">Extremos relativos</span>
+<p>Há ainda um máximo relativo às \(8\) h (\(2{,}5\) kW) e um mínimo relativo às \(14\) h (\(1\) kW).</p>
+</div>
+</div>
+<div>
+<svg class="gr" viewBox="0 0 460 340" data-fig="consumo" style="--grh:46vh" role="img" aria-label="Potência usada em cada hora do dia"></svg>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const setas=(s,A,B,L,o)=>{s.innerHTML='';o=o||{};const g=S('g',{},s),n=Math.max(A.length,B.length),Y=(k,m)=>52+(k+.5)*(236/m),ya=A.map((_,i)=>Y(i,A.length)),yb=B.map((_,i)=>Y(i,B.length));[[120,K.az,'A'],[320,K.lr,'B']].forEach(([x,c,l])=>{S('ellipse',{cx:x,cy:170,rx:62,ry:130,style:'fill:'+c+';fill-opacity:.07;stroke:'+c+';stroke-width:2'},g);T(g,x,28,l,'m',{'text-anchor':'middle',style:'fill:'+c+';font-size:20px'})});L.forEach(([i,j])=>{const x1=134,y1=ya[i],x2=302,y2=yb[j],a=Math.atan2(y2-y1,x2-x1);S('line',{x1,y1,x2:x2-8*Math.cos(a),y2:y2-8*Math.sin(a),style:'stroke:var(--ink);stroke-width:1.8;opacity:.75'},g);arrowAt(S('path',{d:AH,style:'fill:var(--ink)'},g),x2,y2,a*180/Math.PI)});A.forEach((a,i)=>T(g,118,ya[i]+6,String(a),'',{'text-anchor':'middle',style:'font-size:19px;font-weight:600;fill:'+K.az}));const im=new Set(L.map(l=>l[1]));B.forEach((b,i)=>T(g,322,yb[i]+6,String(b),'',{'text-anchor':'middle',style:'font-size:19px;font-weight:600;fill:'+(im.has(i)?K.lr:K.cz)}))};
+FIGS.setas=s=>{setas(s,[1,2,3],[4,5,6,7],[[0,0],[1,2],[2,2]]);s.setAttribute('viewBox','0 0 440 310')};
+FIGS.inj=s=>{const D={i:[[1,2,3],[4,5,6,7],[[0,0],[1,1],[2,3]]],s:[[1,2,3,4],[5,6,7],[[0,0],[1,1],[2,1],[3,2]]],b:[[1,2,3],[4,5,6],[[0,1],[1,0],[2,2]]],n:[[1,2,3],[4,5,6],[[0,0],[1,0],[2,2]]]},d=k=>setas(s,...D[k]);segBtns($('[data-out=tseg]',s.closest('.slide')),[['i','só injetiva'],['s','só sobrejetiva'],['b','bijetiva'],['n','nem uma nem outra']],d,'b');d('b')};
+const N0=[[-3,-2],[1.5,3],[4,-1]],faixa=(P,x0,x1,y0,y1)=>{P.seg([x0,0],[x1,0],'stroke:'+K.az+';stroke-width:7;opacity:.45');P.seg([0,y0],[0,y1],'stroke:'+K.lr+';stroke-width:7;opacity:.45')};
+FIGS.domcd=s=>{const P=Graf(s,{x:[-4.6,5.6],y:[-3.2,4.4]}),N=[[-3,-2],[0,1],[2,3],[4,-1]],f=x=>{if(x<0)return -2+3*(x+3)/3;if(x<=2)return 1+2*Math.sin(Math.PI*x/4);return 3-4*(1-Math.cos(Math.PI*(x-2)/4))/1};const g=x=>x<=2?f(x):3-4*(1-Math.cos(Math.PI*(x-2)/4));faixa(P,-3,4,-2,3);P.seg([-3,0],[-3,-2],L_('cz',1.3,'4 4'));P.seg([4,0],[4,-1],L_('cz',1.3,'4 4'));P.seg([0,3],[2,3],L_('cz',1.3,'4 4'));P.seg([0,-2],[-3,-2],L_('cz',1.3,'4 4'));P.fn(g,K.tq,-3,4,3);P.dot([-3,-2],K.tq,5.5);P.oco([4,-1],K.tq,5.5);P.dot([0,1],K.ink,5);P.txt([2.6,2.6],'f',K.tq,14,-8)};
+const mon=(P,N,w)=>{const f=fSuave(N);for(let i=0;i<N.length-1;i++)P.fn(f,N[i+1][1]>N[i][1]?K.vd:K.vm,N[i][0],N[i+1][0],w||3.4);[N[0],N[N.length-1]].forEach(p=>P.dot(p,K.ink,5))};
+const NM=[[-4,-1],[-1,4],[3,-2],[5,2]];
+FIGS.gmon=s=>{const P=Graf(s,{x:[-5.4,6.2],y:[-3.2,5.2]});mon(P,NM);[[-4,-1,'vd'],[-1,3,'vm'],[3,5,'vd']].forEach(([a,b,c])=>P.seg([a,0],[b,0],'stroke:'+K[c]+';stroke-width:6;opacity:.4'));P.seg([-1,0],[-1,4],L_('cz',1.3,'4 4'));P.seg([3,0],[3,-2],L_('cz',1.3,'4 4'))};
+FIGS.gext=s=>{const P=Graf(s,{x:[-5.4,6.2],y:[-3.2,5.2]});P.fn(fSuave(NM),K.tq,-4,5,3);[[-1,4],[3,-2]].forEach(p=>P.ler(p));NM.forEach((p,i)=>P.dot(p,i===1?K.vd:i===2?K.vm:K.ink,6));P.txt([-1,4],'máximo absoluto',K.vd,10,-6,null,'');P.txt([3,-2],'mínimo absoluto',K.vm,-52,20,null,'')};
+const NC=[[0,1.5],[4,.5],[8,2.5],[14,1],[20,4],[24,1.5]];
+FIGS.consumo=s=>{const P=Graf(s,{x:[-1.6,26],y:[-.45,4.8],tx:4,ty:1,lx:'h',ly:'kW'});grafN(P,NC,fSuave(NC),K.tq);NC.slice(1,-1).forEach(p=>P.dot(p,K.lr,5))};
+W.lucro={init(s){const svg=$('svg.gr',s),o=$('[data-out=leit]',s);cursores(s,[['p','Preço $p$ (€)',8,20,1,13]],v=>{svg.innerHTML='';const P=Graf(svg,{x:[-3.6,42],y:[-150,480],tx:10,ty:100,lx:' ',ly:'€'}),C=x=>120+5*x,R=x=>v.p*x,k=120/(v.p-5);P.fn(C,K.vm,0,42,2.6);P.fn(R,K.az,0,42,2.6);P.fn(x=>R(x)-C(x),K.vd,0,42,2.6);if(k<=41){P.dot([k,C(k)],K.ink,5.5);P.seg([k,0],[k,C(k)],L_('cz',1.4,'4 4'));P.dot([k,0],K.vd,5.5)}setTeX(o,BX('def','Resultado',H`<p>$L(x)=0\iff ${v.p-5}x=120\iff x=${qT(Q(120,v.p-5))}$</p><p>Há lucro a partir de $${Math.floor(k)+1}$ bolos por mês.</p>`))},{p:x=>String(x)})}};
+const lnT=L=>L.join(', ');
+W.exler={init(s){const svg=$('[data-q]',s);let N,f,ab,fe;exAleat(s,null,()=>{N=nosAl(4,-5,5,-4,4);f=fSuave(N);ab=rnd(3)>0;fe=rnd(3)>0;const ys=N.map(p=>p[1]),m=Math.min(...ys),M=Math.max(...ys),im=[...N.slice(1,-1)].map(p=>p[1]),fm=im.includes(m)||(N[0][1]===m&&ab)||(N[3][1]===m&&fe),fM=im.includes(M)||(N[0][1]===M&&ab)||(N[3][1]===M&&fe),q=N[1+rnd(2)];
+  return{en:H`<p>No gráfico está representada uma função $f$. Indique o domínio, o contradomínio e $f(${q[0]})$.</p>`,h:XS('1. Domínio, no eixo Ox',H`O gráfico vai de $x=${N[0][0]}$ (${ab?'incluído':'excluído'}) a $x=${N[3][0]}$ (${fe?'incluído':'excluído'}): $\;D_f=${intT(N[0][0],N[3][0],ab,fe)}$`)+XS('2. Contradomínio, no eixo Oy',H`Os valores vão de $${m}$ a $${M}$: $\;CD_f=${intT(m,M,fm,fM)}$`)+XS('Resultado',H`$f(${q[0]})=${q[1]}$`,true),fim(){svg.innerHTML='';const P=Graf(svg,{x:[-6.2,6.4],y:[-5.2,5.4]});grafN(P,N,f,K.tq,ab,fe)}}})}};
+FIGS.gsinal=s=>{const P=Graf(s,{x:[-5,6],y:[-4,4.6]}),f=x=>-.6*(x+2)*(x-3);P.fn(f,K.vm,-5,-2,3.2);P.fn(f,K.vd,-2,3,3.2);P.fn(f,K.vm,3,6,3.2);P.dot([-2,0],K.ink,6);P.dot([3,0],K.ink,6);[[.5,1.6,'+','vd'],[-4.1,-2,'−','vm'],[4.9,-2,'−','vm']].forEach(([x,y,t,c])=>P.txt([x,y],t,K[c],0,0,null,'').style.fontSize='26px')};
+W.exzer={init(s){const svg=$('[data-q]',s);let N;exAleat(s,null,()=>{const n=rnd(2)?3:4;const X=[];let x=-5;while(X.length<n+1){X.push(x);x+=entre(2,3)}if(X[n]>5)return null;/* zeros a meio de cada troço: extremos simétricos */const sg0=pick([1,-1]),Y=X.map((_,i)=>sg0*(i%2?1:-1)*entre(2,4)),z=[];N=X.map((x,i)=>[x,Y[i]]);const f=fPoli(N);for(let i=0;i<n;i++){const a=X[i],b=X[i+1],t=a-Y[i]*(b-a)/(Y[i+1]-Y[i]);if(!Number.isInteger(t))return null;z.push(t)}const pos=[],neg=[],B=[X[0],...z,X[n]];for(let i=0;i<=n;i++)(Y[i]>0?pos:neg).push(intT(B[i],B[i+1],i===0,i===n));const j=L=>L.join(H`\cup`);return{en:'<p>Indique os zeros e o sinal da função representada, com domínio '+H`$${intT(X[0],X[n],true,true)}$`+'.</p>',h:XS('1. Zeros',H`O gráfico interseta o eixo $Ox$ em $x=${z.join(',\\;')}$.`)+XS('2. Positiva',H`Acima do eixo: $\;${j(pos)}$`)+XS('Resultado',H`Negativa, abaixo do eixo: $\;${j(neg)}$`,true),fim(){svg.innerHTML='';const P=Graf(svg,{x:[-6.2,6.4],y:[-5.2,5.4]});grafN(P,N,f,K.tq)}}})}};
+W.exmon={init(s){const svg=$('[data-q]',s);let N;exAleat(s,null,()=>{N=nosAl(rnd(2)?4:5,-5,5,-4,4);const n=N.length,ys=N.map(p=>p[1]),m=Math.min(...ys),M=Math.max(...ys);if(ys.filter(y=>y===m).length>1||ys.filter(y=>y===M).length>1)return null;const up=[],dn=[],mx=[],mn=[];for(let i=0;i<n-1;i++)(N[i+1][1]>N[i][1]?up:dn).push('$'+intT(N[i][0],N[i+1][0],true,true)+'$');N.forEach((p,i)=>{const viz=i?N[i-1]:N[i+1],top=p[1]>viz[1];if(p[1]!==m&&p[1]!==M)(top?mx:mn).push(H`$${p[1]}$, em $x=${p[0]}$`)});const xm=N[ys.indexOf(m)][0],xM=N[ys.indexOf(M)][0],e=L=>L.length>1?L.slice(0,-1).join('; ')+' e '+L[L.length-1]:L[0];
+  return{en:'<p>Indique os intervalos de monotonia e os extremos da função representada.</p>',h:XS('1. Crescente',H`Em ${e(up)}.`)+XS('2. Decrescente',H`Em ${e(dn)}.`)+XS('3. Extremos absolutos',H`Máximo: $${M}$, em $x=${xM}$.<br>Mínimo: $${m}$, em $x=${xm}$.`)+XS('Resultado',(mx.length?'Máximo relativo: '+e(mx)+'. ':'')+(mn.length?'Mínimo relativo: '+e(mn)+'.':'')||'Não há outros extremos relativos.',true),fim(){svg.innerHTML='';const P=Graf(svg,{x:[-6.2,6.4],y:[-5.2,5.4]});grafN(P,N,fSuave(N),K.tq)}}})}};
+const lin=(a,b)=>polyT([a,b],'x');
+W.exdom={init(s){exAleat(s,[['f','Fração'],['r','Raiz'],['m','Duas condições']],tp=>{const a=nz(-4,4),b=nz(-9,9),z=Q(-b,a),RR=H`\R\setminus\{${qT(z)}\}`;
+  if(tp==='f'){const c=nz(-5,5),d=entre(-6,6);if(rnd(3)===0){const k=entre(1,6),k2=entre(1,9),pos=rnd(2);return{en:H`<p>Determine o domínio de</p>$$f(x)=\frac{${lin(c,d)}}{x^2${pos?'+'+k2:'-'+k*k}}$$`,h:XS('1. Condição',H`$x^2${pos?'+'+k2:'-'+k*k}\ne0$`)+XS('2. Resolver',pos?H`$x^2+${k2}$ é sempre positivo: nunca se anula.`:H`$x^2=${k*k}\iff x=${k}\;\lor\;x=-${k}$`)+XS('Resultado',pos?H`$D_f=\R$`:H`$D_f=\R\setminus\{-${k},${k}\}$`,true)}}return{en:H`<p>Determine o domínio de</p>$$f(x)=\frac{${lin(c,d)}}{${lin(a,b)}}$$`,h:XS('1. Condição',H`$${lin(a,b)}\ne0$`)+XS('2. Resolver',H`$${co(a)}x\ne ${-b}\iff x\ne ${qT(z)}$`)+XS('Resultado',H`$D_f=${RR}$`,true)}}
+  const pos=a>0,I=pos?intT(qv(z),Infinity,true,false):intT(-Infinity,qv(z),false,true),iv=pos?H`\left[${qT(z)},+\infty\right[`:H`\left]-\infty,${qT(z)}\right]`;
+  if(tp==='r')return{en:H`<p>Determine o domínio de</p>$$f(x)=\sqrt{${lin(a,b)}}$$`,h:XS('1. Condição',H`$${lin(a,b)}\ge0$`)+XS('2. Resolver',H`$${co(a)}x\ge ${-b}\iff x${pos?H`\ge`:H`\le`}${qT(z)}$${pos?'':'<br>Dividiu-se por um número negativo: a desigualdade muda de sentido.'}`)+XS('Resultado',H`$D_f=${iv}$`,true)};
+  const c=entre(-8,8),dn=(pos?c>qv(z):c<qv(z)),inv=rnd(3)===0;if(c===qv(z))return null;if(inv)return{en:H`<p>Determine o domínio de</p>$$f(x)=\frac{${nz(1,5)}}{\sqrt{${lin(a,b)}}}$$`,h:XS('1. Condição',H`A raiz está no denominador, logo o radicando tem de ser positivo: $\;${lin(a,b)}>0$`)+XS('2. Resolver',H`$x${pos?'>':'<'}${qT(z)}$`)+XS('Resultado',H`$D_f=${pos?H`\left]${qT(z)},+\infty\right[`:H`\left]-\infty,${qT(z)}\right[`}$`,true)};
+  return{en:H`<p>Determine o domínio de</p>$$f(x)=\frac{\sqrt{${lin(a,b)}}}{${xm(c)}}$$`,h:XS('1. Condições',H`$${lin(a,b)}\ge0\;\land\;${xm(c)}\ne0$`)+XS('2. Resolver',H`$x${pos?H`\ge`:H`\le`}${qT(z)}\;\land\;x\ne ${c}$`)+XS('Resultado',dn?H`$D_f=${iv}\setminus\{${c}\}$`:H`$${c}$ já não pertence ao intervalo, logo $D_f=${iv}$.`,true)}})}};
+W.exop={init(s){exAleat(s,[['v','Calcular valores'],['q','Quociente'],['s','Soma']],tp=>{const a=nz(-3,3),b=entre(-5,5),c=nz(-3,3),d=entre(-5,5),f=x=>x*x+a*x+b,F=polyT([1,a,b],'x'),G=lin(c,d);
+  if(tp==='v'){const x=entre(-3,4),t=rnd(3),g=c*x+d,L=[['f+g',f(x)+g,'+'],['f-g',f(x)-g,'-'],[H`f\cdot g`,f(x)*g,H`\cdot`]][t];return{en:H`<p>Com $f(x)=${F}$ e $g(x)=${G}$, calcule $(${L[0]})(${x})$ e escreva a expressão de $f-g$.</p>`,h:XS('1. Imagens',H`$f(${x})=${f(x)}\;$ e $\;g(${x})=${g}$`)+XS('2. Operação',H`$(${L[0]})(${x})=${f(x)}${L[2]}${ppT(g)}=${L[1]}$`)+XS('Resultado',H`$(f-g)(x)=${F}-(${G})=${polyT([1,a-c,b-d],'x')}$`,true)}}
+  if(tp==='q'){const r=entre(-6,6),k=entre(-6,6);if(r===k)return null;const z=pick([r,k]);return{en:H`<p>Com $f(x)=${polyT([1,-r-k,r*k],'x')}$ e $g(x)=${xm(z)}$, determine $\dfrac fg$ e o seu domínio, sabendo que $f(x)=${r===k?'':''}${xmp(r)}${xmp(k)}$.</p>`,h:XS('1. Domínio',H`$D_f=D_g=\R$ e $g(x)\ne0\iff x\ne ${z}$<br>$D_{\frac fg}=\R\setminus\{${z}\}$`)+XS('2. Simplificar',H`$$\frac{${xmp(r)}${xmp(k)}}{${xm(z)}}=${xm(z===r?k:r)}$$`)+XS('Resultado',H`$\left(\dfrac fg\right)(x)=${xm(z===r?k:r)}$, para $x\ne ${z}$.`,true)}}
+  const p=entre(-6,3),q=p+entre(2,8);return{en:H`<p>Com $f(x)=\sqrt{${xm(p)}}$ e $g(x)=\sqrt{${lin(-1,q)}}$, determine o domínio de $f+g$.</p>`,h:XS('1. Domínio de f',H`$${xm(p)}\ge0\iff x\ge ${p}$: $\;D_f=[${p},+\infty[$`)+XS('2. Domínio de g',H`$${lin(-1,q)}\ge0\iff x\le ${q}$: $\;D_g=\,]-\infty,${q}]$`)+XS('Resultado',H`$D_{f+g}=D_f\cap D_g=[${p},${q}]$`,true)}})}};
+BANCOS.inj={gen(){const h=entre(-2,2),k=entre(-2,1),s=pick([1,-1]),S='Sim, é injetiva',N='Não é injetiva',c='$f('+(h-1)+')=f('+(h+1)+')$',D=[
+  [x=>.8*s*x+k,1,'É estritamente '+(s>0?'crescente':'decrescente')+': qualquer reta horizontal corta o gráfico num único ponto.'],
+  [x=>.5*(x-h)**2-2,0,'Há retas horizontais que cortam o gráfico em dois pontos. Por exemplo, '+c+'.'],
+  [x=>s*(1.6**x-1),1,'É estritamente '+(s>0?'crescente':'decrescente')+': objetos diferentes têm imagens diferentes.'],
+  [x=>s*(.12*x*x*x-1.3*x),0,'Há retas horizontais que cortam o gráfico em três pontos. Por exemplo, o eixo $Ox$.'],
+  [x=>3-Math.abs(x-h),0,'Há retas horizontais que cortam o gráfico em dois pontos. Por exemplo, '+c+'.'],
+  [x=>x<0?NaN:.5*x*x-2,1,'O domínio é só $[0,+\\infty[$, onde a função é estritamente crescente: qualquer reta horizontal corta o gráfico, no máximo, num ponto.',-2],
+  [x=>x<0?NaN:k+Math.sqrt(x),1,'É estritamente crescente: qualquer reta horizontal corta o gráfico, no máximo, num ponto.',k]],d=pick(D);
+  return{q:'A função representada na figura'+(d[3]!=null?', com domínio $[0,+\\infty[$,':', com domínio $\\R$,')+' é injetiva?',ok:d[1]?S:N,maus:[d[1]?N:S],n:2,ordem:[S,N],exp:d[2],fig:g=>{const P=Graf(g,{x:[-5.5,5.7],y:[-4.2,4.6]});P.fn(d[0],K.tq,d[3]!=null?0:null,null,3);if(d[3]!=null)P.dot([0,d[3]],K.tq,5)}}}};
+MCQS.fu=[
+  [H`O domínio de $f(x)=\dfrac{x-5}{x+2}$ é…`,H`$\R\setminus\{-2\}$`,[H`$\R\setminus\{5\}$`,H`$\R\setminus\{-2,5\}$`,H`$]-2,+\infty[$`],H`Só o denominador não pode ser $0$. O numerador pode.`],
+  [H`O domínio de $g(x)=\sqrt{8-2x}$ é…`,H`$]-\infty,4]$`,[H`$[4,+\infty[$`,H`$]-\infty,4[$`,H`$]-\infty,-4]$`],H`$8-2x\ge0\iff x\le4$.`],
+  [H`Se $f(3)=7$, então…`,'$7$ é a imagem de $3$',['$3$ é a imagem de $7$','$7$ pertence ao domínio','o ponto $(7,3)$ pertence ao gráfico'],H`$3$ é o objeto e $7$ é a imagem. O ponto é $(3,7)$.`],
+  [H`Uma função estritamente crescente em todo o seu domínio é sempre…`,'injetiva',['sobrejetiva','bijetiva','positiva'],H`Objetos diferentes têm imagens diferentes. Pode não ser sobrejetiva.`],
+  [H`$f$ tem máximo absoluto $6$ em $x=2$. Então…`,H`$f(x)\le6$ para todo o $x\in D_f$`,[H`$f(6)=2$`,H`o contradomínio é $]-\infty,6]$`,H`$f$ é crescente em $D_f$`],H`O máximo é o maior valor que a função toma: $f(2)=6$.`],
+  [H`Com $f(x)=x^2$ e $g(x)=x-3$, o valor de $(f-g)(2)$ é…`,'$5$',['$3$','$1$','$-5$'],H`$f(2)-g(2)=4-(-1)=5$.`]];
+capaCenas({init:v=>Graf(v,{x:[-5,5.4],y:[-3.8,4.4],semNum:true}),n:3,leg:k=>['Uma função crescente','Uma função com um máximo','Uma função que sobe e desce'][k],dur:1500,
+  draw(P,k,u){P.clear();const F=[x=>.07*x*x*x*.35+.45*x+.4,x=>3.2-.28*x*x,x=>2.6*Math.sin(1.05*x)],A=F[(k+2)%3],B=F[k],f=x=>A(x)+(B(x)-A(x))*u;P.fn(f,K.tq,-4.6,4.6,3.4);const x=k===1?0:1.5;P.ler([x,f(x)]);P.dot([x,f(x)],K.lr,7)}});
+
+start();
+</script>
+</body>
+</html>

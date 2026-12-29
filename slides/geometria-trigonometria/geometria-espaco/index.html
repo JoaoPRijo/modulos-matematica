@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Geometria e Trigonometria, módulos de Matemática do Iscte: referencial no espaço, planos e retas paralelos aos eixos, distância, plano mediador e superfície esférica. Slides interativos com exemplos resolvidos e exercícios aleatórios.">
+<title>4. Geometria no espaço · Geometria e Trigonometria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-modulo="1" data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Geometria e Trigonometria</p>
+      <h1>Geometria no espaço</h1>
+      <p class="lead">Com uma terceira coordenada passamos do plano para o espaço. As ideias são as mesmas, com mais uma dimensão.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+<svg class="pl" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<figcaption>Um ponto do espaço e as suas três coordenadas</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:46em">
+    <ol class="plan">
+      <li data-go="sec-ref3"><span><b>Referencial no espaço</b><span class="small muted">Eixos, planos coordenados e coordenadas de um ponto.</span></span></li>
+      <li data-go="sec-plret"><span><b>Planos e retas paralelos aos eixos</b><span class="small muted">Planos \(x=a\), \(y=b\), \(z=c\) e retas definidas por duas condições.</span></span></li>
+      <li data-go="sec-dist3"><span><b>Distância e ponto médio no espaço</b><span class="small muted">Fórmula da distância e ponto médio.</span></span></li>
+      <li data-go="sec-mediador"><span><b>Plano mediador</b><span class="small muted">Definição e equação do plano mediador.</span></span></li>
+      <li data-go="sec-esf"><span><b>Superfície esférica e esfera</b><span class="small muted">Equação reduzida, interior, exterior e interseção com planos.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Flashcards, resumo e exercícios para praticar.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Alcance de um drone e completar o quadrado no espaço.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> <a href="../pontos-retas/index.html#sec-dist">distância entre dois pontos</a>, <a href="../circunferencia-regioes/index.html#sec-med">mediatriz</a> e <a href="../circunferencia-regioes/index.html#sec-circ">equação da circunferência</a>.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: REFERENCIAL NO ESPAÇO -->
+<section class="slide secao" data-id="sec-ref3" data-title="Referencial no espaço" data-sec="Referencial no espaço">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 7</p>
+      <h1>Referencial no espaço</h1>
+      <p class="lead">Para indicar a posição de um ponto no espaço são precisos três números.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="referencial-espaco" data-title="Referencial ortonormado no espaço" data-sec="Referencial no espaço">
+<div class="wrap">
+  <h2>Referencial ortonormado no espaço</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>Um <b>referencial ortonormado</b> do espaço, \(Oxyz\), tem três eixos perpendiculares dois a dois, com a mesma unidade e a mesma origem \(O\):</p>
+<ul>
+<li>\(\az{Ox}\), o eixo das <b class="c-az">abcissas</b>;</li>
+<li>\(\lr{Oy}\), o eixo das <b class="c-lr">ordenadas</b>;</li>
+<li>\(\vd{Oz}\), o eixo das <b class="c-vd">cotas</b>.</li>
+</ul>
+</div>
+<div class="box def step"><span class="k">Coordenadas de um ponto</span>
+<p>Um ponto \(P\) do espaço tem três coordenadas: \(P(\az{a},\lr{b},\vd{c})\). A terceira, a <b class="c-vd">cota</b>, indica a <b>altura</b> em relação ao plano \(xOy\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>Para chegar a \(P(\az{3},\lr{4},\vd{2})\) a partir da origem: \(\az{3}\) unidades na direção de \(Ox\), \(\lr{4}\) na direção de \(Oy\) e \(\vd{2}\) para cima.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="ref3" style="--plw:58vh" role="img" aria-label="Referencial no espaço com o ponto P(3,4,2) e o caminho das três coordenadas"></svg>
+<p class="small muted">Arraste o desenho para o rodar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="explorar-ponto3" data-title="Explorar: coordenadas de um ponto no espaço" data-sec="Referencial no espaço" data-w="ponto3">
+<div class="wrap">
+  <h2>Explorar: coordenadas de um ponto no espaço</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Ponto do espaço que se move com três cursores"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:6em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>Cada cursor muda uma coordenada. Arraste o desenho para o ver de outro ângulo.</p>
+</div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Ponha a cota a \(0\). Em que plano fica o ponto?</li>
+<li>Ponha duas coordenadas a \(0\). Onde fica o ponto?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="planos-coordenados" data-title="Planos coordenados e pontos especiais" data-sec="Referencial no espaço">
+<div class="wrap">
+  <h2>Planos coordenados e pontos especiais</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Planos coordenados</span>
+<p>Cada par de eixos define um plano:</p>
+<table class="tab"><tr><th>Plano</th><th>O que os seus pontos têm em comum</th><th>Equação</th></tr><tr><td>\(xOy\)</td><td>cota \(0\)</td><td>\(z=0\)</td></tr><tr><td>\(xOz\)</td><td>ordenada \(0\)</td><td>\(y=0\)</td></tr><tr><td>\(yOz\)</td><td>abcissa \(0\)</td><td>\(x=0\)</td></tr></table>
+</div>
+<div class="box prop step"><span class="k">Pontos dos eixos</span>
+<p>Têm <b>duas</b> coordenadas iguais a \(0\): \((\az{a},0,0)\) em \(Ox\), \((0,\lr{b},0)\) em \(Oy\) e \((0,0,\vd{c})\) em \(Oz\).</p>
+</div>
+<div class="box ex step"><span class="k">Exemplos</span>
+<ul>
+<li>\((3,-1,0)\) pertence ao plano \(xOy\).</li>
+<li>\((0,0,-4)\) pertence ao eixo \(Oz\).</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="planc" style="--plw:56vh" role="img" aria-label="Os três planos coordenados"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="paralelepipedo" data-title="Exemplo: vértices de um paralelepípedo" data-sec="Referencial no espaço">
+<div class="wrap">
+  <h2>Exemplo: vértices de um paralelepípedo</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O paralelepípedo da figura tem um vértice na origem, três arestas sobre os eixos e \(E(3,5,2)\) é o vértice oposto à origem. Indique as coordenadas de \(A\), \(B\), \(C\) e \(D\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(A\) está no eixo \(Ox\): \(\;A(3,0,0)\).</p>
+<p class="step">\(B\) está no plano \(xOy\), por baixo de \(E\): \(\;B(3,5,0)\).</p>
+<p class="step">\(C\) está no eixo \(Oz\): \(\;C(0,0,2)\).</p>
+<p class="step">\(D\) está no plano \(yOz\): \(\;D(0,5,2)\).</p>
+</div>
+<div class="box ideia step"><span class="k">Ideia</span>
+<p>Projetar um ponto num plano coordenado é pôr a \(0\) a coordenada que falta no nome do plano. De \(E\) para o plano \(xOy\), a cota passa a \(0\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="paralel" style="--plw:54vh" role="img" aria-label="Paralelepípedo com vértices O, A, B, C, D e E"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-ref3" data-title="Exercício aleatório: pontos do espaço" data-sec="Referencial no espaço" data-w="banco" data-set="ref3">
+<div class="wrap">
+  <h2>Exercício aleatório: pontos do espaço</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ol>
+<li>Conte quantas coordenadas são \(0\).</li>
+<li>Uma coordenada \(0\): o ponto está num plano coordenado.</li>
+<li>Duas coordenadas \(0\): o ponto está num eixo.</li>
+</ol>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: PLANOS E RETAS PARALELOS AOS EIXOS -->
+<section class="slide secao" data-id="sec-plret" data-title="Planos e retas paralelos aos eixos" data-sec="Planos e retas paralelos aos eixos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 7</p>
+      <h1>Planos e retas paralelos aos eixos</h1>
+      <p class="lead">No espaço, uma equação como \(x=2\) já não é uma reta.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="planos-paralelos" data-title="Planos paralelos aos planos coordenados" data-sec="Planos e retas paralelos aos eixos">
+<div class="wrap">
+  <h2>Planos paralelos aos planos coordenados</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Equações</span>
+<ul>
+<li>\(\az{x=a}\): plano paralelo a \(yOz\);</li>
+<li>\(\lr{y=b}\): plano paralelo a \(xOz\);</li>
+<li>\(\vd{z=c}\): plano paralelo a \(xOy\) (horizontal).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>O plano que passa em \(P(1,-2,4)\) e é paralelo a \(xOy\) é horizontal: todos os pontos têm cota \(4\). A sua equação é \(\vd{z=4}\).</p>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>A mesma equação representa conjuntos diferentes:</p>
+<ul>
+<li>no <b>plano</b>, \(x=2\) é uma <b>reta</b> vertical;</li>
+<li>no <b>espaço</b>, \(x=2\) é um <b>plano</b>: \(y\) e \(z\) podem tomar qualquer valor.</li>
+</ul>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="planx" style="--plw:58vh" role="img" aria-label="O plano x = 2 no espaço"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="retas-paralelas-eixos" data-title="Retas paralelas aos eixos" data-sec="Planos e retas paralelos aos eixos">
+<div class="wrap">
+  <h2>Retas paralelas aos eixos</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Duas condições definem uma reta</span>
+<p>Quando fixamos <b>duas</b> coordenadas, a terceira fica livre e obtemos uma reta:</p>
+<ul>
+<li>\(\az{x=a}\;\land\;\lr{y=b}\): reta paralela a \(Oz\);</li>
+<li>\(\az{x=a}\;\land\;\vd{z=c}\): reta paralela a \(Oy\);</li>
+<li>\(\lr{y=b}\;\land\;\vd{z=c}\): reta paralela a \(Ox\).</li>
+</ul>
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>A reta \(\az{x=2}\;\land\;\lr{y=3}\) é a interseção de dois planos. Todos os seus pontos têm a forma \((2,3,z)\): é uma reta vertical.</p>
+</div>
+<div class="box ideia step"><span class="k">Regra prática</span>
+<p>A reta é paralela ao eixo da coordenada que <b>não aparece</b> na condição.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="retax" style="--plw:58vh" role="img" aria-label="A reta x = 2 e y = 3, interseção de dois planos"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-plret" data-title="Exercício aleatório: planos e retas no espaço" data-sec="Planos e retas paralelos aos eixos" data-w="banco" data-set="plret">
+<div class="wrap">
+  <h2>Exercício aleatório: planos e retas no espaço</h2>
+  <div class="cols c64">
+    <div class="panel">
+      <div class="q" data-out="q" style="min-height:4em"></div>
+      <div class="qopts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+    <div>
+<div class="box nota"><span class="k">Passos</span>
+<ul>
+<li><b>Uma</b> condição: é um plano.</li>
+<li><b>Duas</b> condições ligadas por \(\land\): é uma reta.</li>
+</ul>
+</div>
+<div class="box ideia"><span class="k">Ideia</span>
+<p>A reta é paralela ao eixo da coordenada que não aparece na condição.</p>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: DISTÂNCIA E PONTO MÉDIO NO ESPAÇO -->
+<section class="slide secao" data-id="sec-dist3" data-title="Distância e ponto médio no espaço" data-sec="Distância e ponto médio no espaço">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 7</p>
+      <h1>Distância e ponto médio no espaço</h1>
+      <p class="lead">As fórmulas do plano ganham mais uma parcela.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="distancia3" data-title="Distância e ponto médio no espaço" data-sec="Distância e ponto médio no espaço">
+<div class="wrap">
+  <h2>Distância e ponto médio no espaço</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Distância entre dois pontos</span>
+<p>Entre \(A(a_1,a_2,a_3)\) e \(B(b_1,b_2,b_3)\):</p>
+\[d(A,B)=\sqrt{\az{(b_1-a_1)^2}+\lr{(b_2-a_2)^2}+\vd{(b_3-a_3)^2}}\]
+</div>
+<div class="box teo step"><span class="k">Ponto médio</span>
+<p>O ponto médio de \([AB]\) tem como coordenadas as médias:</p>
+\[M\left(\az{\tfrac{a_1+b_1}{2}},\;\lr{\tfrac{a_2+b_2}{2}},\;\vd{\tfrac{a_3+b_3}{2}}\right)\]
+</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>
+<p>Com \(A(1,-1,3)\) e \(B(3,5,0)\), calcule \(d(A,B)\) e o ponto médio de \([AB]\).</p>
+</div>
+<div class="box ex step"><span class="k">Resolução</span>
+<p class="step">\(d(A,B)=\sqrt{\az{2}^2+\lr{6}^2+\vd{(-3)}^2}\)</p>
+<p class="step">\(\phantom{d(A,B)}=\sqrt{4+36+9}=\sqrt{49}=7\)</p>
+<p class="step">\(M\left(\dfrac{1+3}{2},\;\dfrac{-1+5}{2},\;\dfrac{3+0}{2}\right)=\left(2,\;2,\;\dfrac32\right)\)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="distancia3-porque" data-title="Justificação: teorema de Pitágoras duas vezes" data-sec="Distância e ponto médio no espaço" data-w="etapas" data-set="pit3">
+<div class="wrap">
+  <h2>Justificação: teorema de Pitágoras duas vezes</h2>
+<div class="box erro"><span class="k">Objetivo</span>
+<p>Calcular o comprimento da diagonal \([OE]\) de um paralelepípedo com arestas \(\az{3}\), \(\lr{4}\) e \(\vd{12}\).</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:50vh" role="img" aria-label="Paralelepípedo com a diagonal da base e a diagonal do espaço"></svg></div>
+</div>
+<div>
+<div class="leit" data-out="txt" style="min-height:11em"></div>
+<div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="n"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-dist3" data-title="Exercício aleatório: distância e ponto médio" data-sec="Distância e ponto médio no espaço" data-w="exdist3">
+<div class="wrap">
+  <h2>Exercício aleatório: distância e ponto médio</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">São as fórmulas do plano com mais uma coordenada.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: PLANO MEDIADOR -->
+<section class="slide secao" data-id="sec-mediador" data-title="Plano mediador" data-sec="Plano mediador">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 7</p>
+      <h1>Plano mediador</h1>
+      <p class="lead">No espaço, os pontos à mesma distância de dois pontos formam um plano.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="plano-mediador" data-title="Plano mediador de um segmento de reta" data-sec="Plano mediador">
+<div class="wrap">
+  <h2>Plano mediador de um segmento de reta</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>
+<p>O <b>plano mediador</b> do segmento \([AB]\) é o conjunto dos pontos do espaço que estão à <b>mesma distância</b> de \(A\) e de \(B\).</p>
+</div>
+<div class="box prop step"><span class="k">Propriedades</span>
+<ul>
+<li>Passa no <b>ponto médio</b> de \([AB]\).</li>
+<li>É <b>perpendicular</b> a \([AB]\).</li>
+</ul>
+</div>
+<div class="box nota step"><span class="k">Ligação ao plano</span>
+<p>É o que no plano se chamava <a href="../circunferencia-regioes/index.html#mediatriz">mediatriz</a>. A equação obtém-se da mesma maneira: igualam-se os quadrados das distâncias a \(A\) e a \(B\).</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="mediador" style="--plw:58vh" role="img" aria-label="O segmento AB e o plano mediador, que passa no ponto médio"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mediador-exemplo" data-title="Exemplo: equação do plano mediador" data-sec="Plano mediador">
+<div class="wrap">
+  <h2>Exemplo: equação do plano mediador</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine uma equação do plano mediador de \([AB]\), com \(A(1,0,2)\) e \(B(3,4,-2)\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: igualar os quadrados das distâncias</span>
+\[(x-1)^2+y^2+(z-2)^2=(x-3)^2+(y-4)^2+(z+2)^2\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: desenvolver</span>
+<p>Os termos \(x^2\), \(y^2\) e \(z^2\) anulam-se:</p>
+<p class="step">\(-2x+1-4z+4=-6x+9-8y+16+4z+4\)</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: simplificar</span>
+<p class="step">\(4x+8y-8z=24\)</p>
+<p class="step">\(x+2y-2z=6\;\) (dividindo por \(4\))</p>
+</div>
+<div class="box nota step"><span class="k">Verificação</span>
+<p>O ponto médio é \(M(2,2,0)\) e pertence ao plano: \(2+2\cdot2-2\cdot0=6\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-mediador" data-title="Exercício aleatório: plano mediador" data-sec="Plano mediador" data-w="exmediador">
+<div class="wrap">
+  <h2>Exercício aleatório: plano mediador</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">No fim, confirme que o ponto médio verifica a equação.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: SUPERFÍCIE ESFÉRICA E ESFERA -->
+<section class="slide secao" data-id="sec-esf" data-title="Superfície esférica e esfera" data-sec="Superfície esférica e esfera">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 7</p>
+      <h1>Superfície esférica e esfera</h1>
+      <p class="lead">Os pontos do espaço à mesma distância de um centro.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="superficie-esferica" data-title="Superfície esférica e esfera" data-sec="Superfície esférica e esfera">
+<div class="wrap">
+  <h2>Superfície esférica e esfera</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Superfície esférica</span>
+<p>É o conjunto dos pontos do espaço à distância \(r\) do centro \(C(\az{a},\lr{b},\vd{c})\). A equação reduzida é</p>
+\[(x-\az{a})^2+(y-\lr{b})^2+(z-\vd{c})^2=\rx{r}^2\]
+</div>
+<div class="box def step"><span class="k">Esfera</span>
+<p>É a superfície esférica juntamente com o seu interior:</p>
+\[(x-\az{a})^2+(y-\lr{b})^2+(z-\vd{c})^2\le\rx{r}^2\]
+</div>
+<div class="box ex step"><span class="k">Exemplo</span>
+<p>\((x-1)^2+(y+2)^2+z^2=9\) tem centro \((1,-2,0)\) e raio \(3\).</p>
+</div>
+<div class="box nota step"><span class="k">Do plano para o espaço</span>
+<table class="tab"><tr><th>No plano</th><th>No espaço</th></tr><tr><td>mediatriz</td><td>plano mediador</td></tr><tr><td>circunferência</td><td>superfície esférica</td></tr><tr><td>círculo</td><td>esfera</td></tr></table>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="esf" style="--plw:54vh" role="img" aria-label="Uma superfície esférica com centro C e raio r"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="esfera-plano" data-title="Explorar: interseção com um plano horizontal" data-sec="Superfície esférica e esfera" data-w="cortes">
+<div class="wrap">
+  <h2>Explorar: interseção com um plano horizontal</h2>
+<div class="cols mid">
+<div>
+<div class="panel"><svg class="pl" viewBox="0 0 400 400" style="--plw:58vh" role="img" aria-label="Superfície esférica cortada por um plano horizontal que sobe e desce"></svg></div>
+</div>
+<div>
+<div class="panel">
+<div data-out="ctl"></div>
+<div class="leit" data-out="leit" style=min-height:8em></div>
+</div>
+<div class="box nota"><span class="k">Instruções</span>
+<p>A superfície esférica é \(x^2+y^2+z^2=25\). O cursor \(k\) move o plano \(\vd{z=k}\).</p>
+</div>
+<div class="box ideia"><span class="k">Como explorar</span>
+<ul>
+<li>Em que posição é que a circunferência é maior?</li>
+<li>O que acontece com \(k=5\)?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="esfera-plano-exemplo" data-title="Exemplo: interseção de uma superfície esférica com um plano" data-sec="Superfície esférica e esfera">
+<div class="wrap">
+  <h2>Exemplo: interseção de uma superfície esférica com um plano</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Caracterize a interseção da superfície esférica \((x-1)^2+(y-2)^2+(z+1)^2=25\) com o plano \(z=2\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: substituir \(z\) por \(2\)</span>
+<p class="step">\((x-1)^2+(y-2)^2+(2+1)^2=25\)</p>
+<p class="step">\((x-1)^2+(y-2)^2+9=25\)</p>
+<p class="step">\((x-1)^2+(y-2)^2=16\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>É a circunferência definida por</p>
+\[(x-1)^2+(y-2)^2=16\;\land\;z=2\]
+<p>com centro \((1,2,2)\) e raio \(4\).</p>
+</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Que resultados são possíveis</span>
+<p>Depois de substituir, fica \((x-a)^2+(y-b)^2=k\):</p>
+<ul>
+<li>\(k\gt 0\): uma <b>circunferência</b> de raio \(\sqrt k\);</li>
+<li>\(k=0\): um só <b>ponto</b>;</li>
+<li>\(k\lt 0\): o plano <b>não corta</b> a superfície esférica.</li>
+</ul>
+</div>
+<div class="box ideia step"><span class="k">Atenção</span>
+<p>É preciso escrever também \(z=2\). No espaço, \((x-1)^2+(y-2)^2=16\) sozinha não é uma circunferência, porque \(z\) ficaria livre.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-esf" data-title="Exercício aleatório: superfície esférica" data-sec="Superfície esférica e esfera" data-w="exesf">
+<div class="wrap">
+  <h2>Exercício aleatório: superfície esférica</h2>
+  <div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+<p class="small muted">O centro e o raio leem-se como na circunferência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas-esf" data-title="Perguntas rápidas: geometria no espaço" data-sec="Superfície esférica e esfera" data-w="mcq" data-set="espaco">
+<div class="wrap">
+  <h2>Perguntas rápidas: geometria no espaço</h2>
+  <div class="panel wmax">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">← Anterior</button><button class="btn primary" data-act="next">Seguinte →</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.6</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+  <div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se chama a terceira coordenada de um ponto?</div></div><div class="fc-b"><div>Cota.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que coordenada é \(0\) nos pontos do plano \(xOy\)?</div></div><div class="fc-b"><div>A cota: \(z=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que forma têm os pontos do eixo \(Oy\)?</div></div><div class="fc-b"><div>\((0,b,0)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(x=2\) no espaço?</div></div><div class="fc-b"><div>Um plano paralelo a \(yOz\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(x=2\) no plano?</div></div><div class="fc-b"><div>Uma reta vertical.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que representa \(x=1\;\land\;z=3\) no espaço?</div></div><div class="fc-b"><div>Uma reta paralela ao eixo \(Oy\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula a distância no espaço?</div></div><div class="fc-b"><div>Raiz da soma dos quadrados das três diferenças de coordenadas.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o plano mediador de \([AB]\)?</div></div><div class="fc-b"><div>O conjunto dos pontos do espaço à mesma distância de \(A\) e de \(B\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Equação da superfície esférica de centro \((a,b,c)\)?</div></div><div class="fc-b"><div>\((x-a)^2+(y-b)^2\) \(+(z-c)^2=r^2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que diferença há entre esfera e superfície esférica?</div></div><div class="fc-b"><div>A esfera inclui também o interior.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Que figura resulta de cortar uma superfície esférica por um plano?</div></div><div class="fc-b"><div>Uma circunferência, um ponto ou nada.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Centro e raio de \(x^2+y^2+z^2=4\)?</div></div><div class="fc-b"><div>Centro na origem, \((0,0,0)\), e raio \(2\).</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Coordenadas</h3><div class="small">\(P(\az{a},\lr{b},\vd{c})\): abcissa, ordenada e cota. Planos coordenados: \(x=0\), \(y=0\), \(z=0\).</div></div>
+<div class="card" style="--c:var(--blue)"><h3>Planos e retas</h3><div class="small">Uma condição (\(x=a\)): plano. Duas condições (\(x=a\land y=b\)): reta paralela ao eixo que falta.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Distância e ponto médio</h3><div class="small">As fórmulas do plano com mais uma parcela, a das cotas.</div></div>
+<div class="card" style="--c:var(--green)"><h3>Plano mediador</h3><div class="small">Pontos com \(d(P,A)=d(P,B)\). Passa no ponto médio e é perpendicular a \([AB]\).</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Superfície esférica</h3><div class="small">\[(x-a)^2+(y-b)^2+(z-c)^2=r^2\]</div></div>
+<div class="card" style="--c:var(--accent)"><h3>Interseção com \(z=k\)</h3><div class="small">Substituir \(z\) por \(k\) e escrever as duas condições.</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Planos e retas</span>
+<p>Escreva uma condição que defina:</p>
+<ol class="al">
+<li>o plano paralelo a \(xOz\) que passa em \(P(2,-3,1)\);</li>
+<li>a reta paralela a \(Oz\) que passa em \(P(2,-3,1)\).</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">2. Distância e ponto médio</span>
+<p>Com \(A(2,-1,4)\) e \(B(4,3,0)\), calcule \(d(A,B)\) e o ponto médio de \([AB]\).</p>
+</div>
+<div class="box erro"><span class="k">3. Plano mediador</span>
+<p>Determine uma equação do plano mediador de \([AB]\), com \(A(0,1,1)\) e \(B(2,3,5)\).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Superfície esférica</span>
+<p>Considere a superfície esférica de centro \(C(1,0,-2)\) que passa em \(P(3,-1,0)\).</p>
+<ol class="al">
+<li>Escreva a sua equação reduzida.</li>
+<li>Determine a interseção com o plano \(xOy\).</li>
+</ol>
+</div>
+<div class="box nota step"><span class="k">Soluções (para confirmar)</span>
+<ol>
+<li>a) \(y=-3\); b) \(x=2\;\land\;y=-3\)</li>
+<li>\(d(A,B)=\sqrt{4+16+16}=6\) e \(M(3,1,2)\)</li>
+<li>\(x+y+2z=9\)</li>
+<li>a) \(r=\sqrt{4+1+4}=3\): \(\;(x-1)^2+y^2+(z+2)^2=9\); b) \((x-1)^2+y^2=5\;\land\;z=0\): circunferência de centro \((1,0,0)\) e raio \(\sqrt5\)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Cubo</span>
+<p>Um cubo de aresta \(4\) tem um vértice na origem e três arestas sobre os semieixos positivos.</p>
+<ol class="al">
+<li>Indique as coordenadas do vértice oposto à origem.</li>
+<li>Calcule o comprimento da diagonal do cubo.</li>
+</ol>
+</div>
+<div class="box erro"><span class="k">6. Interior ou exterior</span>
+<p>O ponto \(P(2,3,1)\) está no interior, na superfície ou no exterior de \((x-1)^2+(y-1)^2+(z+1)^2=9\)?</p>
+</div>
+<div class="box erro"><span class="k">7. Triângulo</span>
+<p>Mostre que o triângulo de vértices \(A(1,2,0)\), \(B(3,2,2)\) e \(C(1,4,2)\) é equilátero (tem os três lados iguais).</p>
+</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Esfera tangente</span>
+<p>Escreva a equação da superfície esférica de centro \((3,-2,4)\) que toca o plano \(xOy\) num só ponto.</p>
+</div>
+<div class="box erro"><span class="k">9. Descobrir \(k\)</span>
+<p>Determine os valores de \(k\) para os quais o plano \(z=k\) corta a superfície esférica \(x^2+y^2+(z-1)^2=10\) numa circunferência de raio \(1\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota"><span class="k">Soluções (para confirmar)</span>
+<ol start="5">
+<li>a) \((4,4,4)\); b) \(\sqrt{4^2+4^2+4^2}=\sqrt{48}=4\sqrt3\).</li>
+<li>\((2-1)^2+(3-1)^2+(1+1)^2=1+4+4=9\). Está na superfície esférica.</li>
+<li>\(d(A,B)=\sqrt{4+0+4}=\sqrt8\), \(\;d(A,C)=\sqrt{0+4+4}=\sqrt8\;\) e \(\;d(B,C)=\sqrt{4+4+0}=\sqrt8\). Os três lados medem \(2\sqrt2\).</li>
+<li>A distância do centro ao plano \(z=0\) é a cota, \(4\). Logo \(r=4\) e a equação é \((x-3)^2+(y+2)^2+(z-4)^2=16\).</li>
+<li>\(x^2+y^2=10-(k-1)^2\). Para o raio ser \(1\): \(10-(k-1)^2=1\), ou seja, \((k-1)^2=9\). Logo \(k=-2\;\lor\;k=4\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.7</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: uma aplicação com um drone e a equação desenvolvida de uma superfície esférica.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="aplicacao-drone" data-title="Aplicação: alcance de um comando de drone" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: alcance de um comando de drone</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>O comando de um drone está no ponto \(C(0,0,1)\) e tem um alcance de \(13\) (unidade: dezena de metros). O drone está em \(D(3,4,h)\). a) Que condição define a zona alcançada? b) Qual é a altura máxima \(h\) que o drone pode atingir nessa posição?</p>
+</div>
+<div class="cols mid">
+<div>
+<div class="box ex step"><span class="k">a) Zona alcançada</span>
+<p>É a esfera de centro \(C\) e raio \(13\):</p>
+\[x^2+y^2+(z-1)^2\le169\]
+</div>
+<div class="box ex step"><span class="k">b) Altura máxima</span>
+<p class="step">\(3^2+4^2+(h-1)^2\le169\)</p>
+<p class="step">\((h-1)^2\le144\)</p>
+<p class="step">O maior valor possível é \(h-1=12\), ou seja, \(h=13\).</p>
+<p class="step">O drone pode subir até \(130\) metros.</p>
+</div>
+<div class="box nota step"><span class="k">Nota</span>
+<p>É um modelo simples: não tem em conta obstáculos nem as regras de voo.</p>
+</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="drone" style="--plw:54vh" role="img" aria-label="O comando, o drone e a distância entre os dois"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="esfera-quadrado" data-title="Exemplo: equação desenvolvida de uma superfície esférica" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: equação desenvolvida de uma superfície esférica</h2>
+<div class="box erro"><span class="k">Enunciado</span>
+<p>Determine o centro e o raio da superfície esférica \(x^2+y^2+z^2-2x+4y-4=0\).</p>
+</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: agrupar</span>
+\[\az{x^2-2x}+\lr{y^2+4y}+\vd{z^2}=4\]
+</div>
+<div class="box ex step"><span class="k">Passo 2: <a href="../circunferencia-regioes/index.html#quadrado-regra">completar o quadrado</a></span>
+<p class="step">\(\az{x^2-2x=(x-1)^2-1}\)</p>
+<p class="step">\(\lr{y^2+4y=(y+2)^2-4}\)</p>
+<p class="step">\(\vd{z^2}\) já é um quadrado.</p>
+</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: substituir</span>
+<p class="step">\((x-1)^2-1+(y+2)^2-4+z^2=4\)</p>
+<p class="step">\((x-1)^2+(y+2)^2+z^2=9\)</p>
+</div>
+<div class="box ex step"><span class="k">Conclusão</span>
+<p>O centro é \((1,-2,0)\) e o raio é \(3\).</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* H`…`: texto com fórmulas entre $…$, sem duplicar as barras */
+const H=String.raw;
+const XYZ=['x','y','z'],eqE=(C,r)=>C.map((c,i)=>xmp(c,XYZ[i])+'^2').join('+')+'='+r;
+FIGS.ref3=s=>v3(s,44,V=>{caixa3(V,[0,0,0],[3,4,2]);eixos3(V,[5,5.4,4.4]);coord3(V,[3,4,2],K.ink,'P(3, 4, 2)')},{cx:150,cy:215});
+W.ponto3={init(s){let p=[3,2,3];const V=v3($('svg.pl',s),35,V=>{caixa3(V,[0,0,0],p);eixos3(V,[5,5,5],{neg:[3,3,3]});coord3(V,p,K.ink,'P')},{cx:200,cy:225}),o=$('[data-out=leit]',s);
+  cursores(s,[['x','$\\az{x}$',-3,4,1,3],['y','$\\lr{y}$',-3,4,1,2],['z','$\\vd{z}$',-3,4,1,3]],v=>{p=[v.x,v.y,v.z];V.draw();const z=p.filter(x=>!x).length;const n=['yOz','xOz','xOy'],e=['Ox','Oy','Oz'];
+    setTeX(o,H`<p style="margin:.2em 0">$P${pcT(p)}$</p><p style="margin:.2em 0">${z===3?'$P$ é a origem do referencial.':z===2?'$P$ pertence ao eixo $'+e[p.findIndex(x=>x)]+'$: duas coordenadas são $0$.':z===1?'$P$ pertence ao plano $'+n[p.indexOf(0)]+'$: uma coordenada é $0$.':p[2]>0?'$P$ está acima do plano $xOy$.':'$P$ está abaixo do plano $xOy$.'}</p>`)})}};
+FIGS.planc=s=>v3(s,46,V=>{const L=[[0,3.4],[0,3.4],[0,3.4]];planoEixo(V,2,0,L,'vd',.2);planoEixo(V,1,0,L,'lr',.2);planoEixo(V,0,0,L,'az',.2);eixos3(V,[4.4,4.4,4.2],{semNum:true});V.txt([2.2,1.8,0],'xOy',K.vd,-8,4);V.txt([1.9,0,2.2],'xOz',K.lr,-16,4);V.txt([0,2,2],'yOz',K.az,-12,4)},{cx:170,cy:215,az:-2.2,el:.45});
+FIGS.paralel=s=>v3(s,42,V=>{V.poly([[0,0,0],[3,0,0],[3,5,0],[0,5,0]],'fill:var(--teal);fill-opacity:.12;stroke:none');caixa3(V,[0,0,0],[3,5,2],L_('tq',1.8));eixos3(V,[4.4,6,3.6],{semNum:true});[[[0,0,0],'O',-18,4],[[3,0,0],'A',-20,2],[[3,5,0],'B',2,20],[[0,0,2],'C',-20,2],[[0,5,2],'D',6,-8],[[3,5,2],'E',-6,-9]].forEach(([p,l,x,y])=>{V.dot(p,K.ink,4.2);V.txt(p,l,K.ink,x,y)})},{cx:115,cy:205});
+BANCOS.ref3={gen(){const t=rnd(3),p=[nz(-6,6),nz(-6,6),nz(-6,6)],n=['yOz','xOz','xOy'],e=['Ox','Oy','Oz'],i=rnd(3);
+  if(t===0){p[i]=0;return{q:H`A que plano coordenado pertence o ponto $${pT(p)}$?`,ok:H`$${n[i]}$`,maus:[...n.map(x=>H`$${x}$`),'A nenhum'],exp:H`A ${['abcissa','ordenada','cota'][i]} é $0$: o ponto está no plano $${n[i]}$, de equação $${XYZ[i]}=0$.`}}
+  if(t===1){const q=[0,0,0];q[i]=p[i];return{q:H`Onde está o ponto $${pT(q)}$?`,ok:H`No eixo $${e[i]}$`,maus:[...e.map(x=>H`No eixo $${x}$`),'Fora dos eixos e dos planos coordenados'],exp:H`Só a ${['abcissa','ordenada','cota'][i]} é diferente de $0$: o ponto está no eixo $${e[i]}$.`}}
+  const q=p.slice();q[i]=0;return{q:H`Qual é a projeção do ponto $${pT(p)}$ no plano $${n[i]}$?`,ok:H`$${pT(q)}$`,maus:[0,1,2].map(j=>{const r=p.slice();r[j]=0;return H`$${pT(r)}$`}).concat([H`$${pT(p.map((x,j)=>j===i?x:0))}$`]),exp:H`No plano $${n[i]}$ a ${['abcissa','ordenada','cota'][i]} é $0$. As outras coordenadas mantêm-se.`}}};
+FIGS.planx=s=>v3(s,38,V=>{planoEixo(V,0,2,[[0,0],[-1,4.6],[-1,4]],'az',.24);eixos3(V,[5,5.4,4.6],{neg:[1,1,1]});V.dot([2,0,0],K.az,5);V.txt([2,4.6,4],'x = 2',K.az,-20,-8)},{cx:170,cy:220});
+FIGS.retax=s=>v3(s,38,V=>{planoEixo(V,0,2,[[0,0],[-1,5],[-.6,4]],'az',.13);planoEixo(V,1,3,[[-1,4.4],[0,0],[-.6,4]],'lr',.13);eixos3(V,[5,5.8,4.6],{neg:[1,1,1]});V.ln([2,0,0],[2,3,0],L_('cz',1.4,'4 4'));V.ln([0,3,0],[2,3,0],L_('cz',1.4,'4 4'));V.ln([2,3,-1],[2,3,4.6],L_('ink',3.4));V.dot([2,3,0],K.ink,4.5);V.txt([2,3,4.6],'x = 2 ∧ y = 3',K.ink,-52,-9)},{cx:160,cy:225});
+BANCOS.plret={gen(){const t=rnd(4),P=[nz(-5,5),nz(-5,5),nz(-5,5)],i=rnd(3),pl=['yOz','xOz','xOy'],e=['Ox','Oy','Oz'],o=[0,1,2].filter(k=>k!==i),cd=k=>XYZ[k]+'='+P[k],re=j=>{const w=[0,1,2].filter(k=>k!==j);return '$'+cd(w[0])+H`\;\land\;`+cd(w[1])+'$'};if(new Set(P).size<3)return null;
+  if(t===0)return{q:H`No espaço, $${cd(i)}$ representa…`,ok:H`um plano paralelo a $${pl[i]}$`,maus:[H`um plano paralelo a $${pl[o[0]]}$`,H`uma reta paralela a $${e[i]}$`,H`uma reta paralela a $${e[o[0]]}$`,H`um plano paralelo a $${pl[o[1]]}$`],exp:H`Há uma só condição, logo é um plano. A ${['abcissa','ordenada','cota'][i]} é constante: é paralelo a $${pl[i]}$.`};
+  if(t===1)return{q:H`No espaço, ${re(i)} representa…`,ok:H`uma reta paralela a $${e[i]}$`,maus:[H`uma reta paralela a $${e[o[0]]}$`,H`uma reta paralela a $${e[o[1]]}$`,'um ponto',H`um plano paralelo a $${pl[i]}$`],exp:H`Há duas condições, logo é uma reta. A coordenada livre é $${XYZ[i]}$: é paralela a $${e[i]}$.`};
+  if(t===2)return{q:H`Que equação tem o plano paralelo a $${pl[i]}$ que passa em $P${pT(P)}$?`,ok:'$'+cd(i)+'$',maus:[...o.map(k=>'$'+cd(k)+'$'),'$'+XYZ[i]+'=0$',re(i)],exp:H`Todos os pontos têm a mesma ${['abcissa','ordenada','cota'][i]} que $P$.`};
+  return{q:H`Que condição define a reta paralela a $${e[i]}$ que passa em $P${pT(P)}$?`,ok:re(i),maus:[re(o[0]),re(o[1]),'$'+cd(i)+'$'],exp:H`A coordenada $${XYZ[i]}$ fica livre. As outras duas são as de $P$.`}}};
+ETAPAS.pit3={init:v=>({i:0,V:null,v:v}),draw(v,i,E){const f=V=>{const p=[3,4,4.6];caixa3(V,[0,0,0],p,'stroke:var(--muted);stroke-width:1.2');if(E.i>=1){V.poly([[0,0,0],[3,0,0],[3,4,0]],'fill:var(--purple);fill-opacity:.12;stroke:none');V.ln([0,0,0],[3,0,0],L_('az',3.2));V.ln([3,0,0],[3,4,0],L_('lr',3.2));V.ln([0,0,0],[3,4,0],L_('rx',3))}
+      if(E.i>=2){V.poly([[0,0,0],[3,4,0],p],'fill:var(--green);fill-opacity:.12;stroke:none');V.ln([3,4,0],p,L_('vd',3.2));V.ln([0,0,0],p,L_('ink',3.2))}
+      V.txt([1.5,0,0],'3',K.az,-18,8);V.txt([3,2,0],'4',K.lr,-2,22);V.txt([3,4,2.3],'12',K.vd,10,5);if(E.i>=1)V.txt([1.5,2,0],'5',K.rx,4,-6);if(E.i>=2)V.txt([1.5,2,2.3],'13',K.ink,-28,-6);[[[0,0,0],'O',-20,4],[p,'E',6,-8]].forEach(([q,l,x,y])=>{V.dot(q,K.ink,4.5);V.txt(q,l,K.ink,x,y)})};E.i=i;if(!E.V)E.V=v3(v,48,f,{cx:130,cy:290,az:-2.3,el:.35});else E.V.draw()},
+  txt:[BX('ex','Ideia',H`<p>A diagonal $[OE]$ não está em nenhuma face. Vamos usar dois triângulos retângulos, um na base e outro na vertical.</p>`),
+    BX('ex','Na base',H`<p>A diagonal da base é a hipotenusa de um triângulo de catetos $\az{3}$ e $\lr{4}$:</p>$$\rx{d}^2=\az{3}^2+\lr{4}^2=25,\quad\rx{d=5}$$`),
+    BX('ex','Na vertical',H`<p>$[OE]$ é a hipotenusa de um triângulo de catetos $\rx{5}$ e $\vd{12}$:</p>$$OE=\sqrt{\rx{5}^2+\vd{12}^2}=\sqrt{169}=13$$`),
+    BX('ex','Tudo junto',H`<p>Como $\rx{5}^2=\az{3}^2+\lr{4}^2$, podemos somar logo os três quadrados:</p>$$OE=\sqrt{\az{3}^2+\lr{4}^2+\vd{12}^2}=13$$`)]};
+W.exdist3={init(s){exAleat(s,[['i','Resultado inteiro'],['r','Resultado com raiz']],tp=>{const A=[entre(-5,5),entre(-5,5),entre(-5,5)],d=tp==='i'?shuf(pick([[1,2,2],[2,3,6],[1,4,8],[4,4,7],[2,6,9],[2,4,4],[2,6,3]]).slice()).map(x=>x*pick([1,-1])):[nz(-5,5),nz(-5,5),entre(-5,5)],n=iDot(d,d);if(tp==='r'&&sqrtParts(n)[1]===1)return null;const B=A.map((x,i)=>x+d[i]);
+  return{en:H`<p>Calcule $d(A,B)$ e o ponto médio de $[AB]$, com</p>$$A${pcT(A)}\quad B${pcT(B)}$$`,h:XS('1. Subtrair as coordenadas',H`$\az{${B[0]}-${ppT(A[0])}=${d[0]}}\;$, $\;\lr{${B[1]}-${ppT(A[1])}=${d[1]}}\;$ e $\;\vd{${B[2]}-${ppT(A[2])}=${d[2]}}$`)+XS('2. Distância',H`$d(A,B)=\sqrt{${d.map((x,i)=>cor2(i,x)+'^2').join('+')}}=\sqrt{${d.map(x=>x*x).join('+')}}$<br>$=${rootT(Q(n))}$`)+XS('3. Ponto médio',H`$$M\left(${A.map((x,i)=>'\\'+CORC[i]+H`{\tfrac{${x}+${ppT(B[i])}}{2}}`).join(',\\;')}\right)$$`)+XS('Resultado',H`$d(A,B)=${sqrtQT(Q(n))}$ e $M${pT(A.map((x,i)=>Q(x+B[i],2)))}$`,true)}})}};
+FIGS.mediador=s=>v3(s,38,V=>{const n=nz3([1,2,.4]),u=nz3([-2,1,0]),w=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]],M=[0,0,0],a=add3(M,mul3(-3.2,n)),b=add3(M,mul3(3.2,n)),q=(s,t)=>add3(M,add3(mul3(s,u),mul3(t,w)));V.ln(a,M,L_('ink',2.4));V.poly([q(-3.4,-2.8),q(3.4,-2.8),q(3.4,2.8),q(-3.4,2.8)],'fill:var(--teal);fill-opacity:.22;stroke:var(--teal);stroke-width:1.5');V.ln(M,b,L_('ink',2.4));const P=q(1.6,1.9);V.ln(P,a,L_('az',1.8,'5 4'));V.ln(P,b,L_('lr',1.8,'5 4'));[[a,'A',K.az],[b,'B',K.lr],[M,'M',K.rx],[P,'P',K.tq]].forEach(([p,l,c])=>{V.dot(p,c,5);V.txt(p,l,c,8,-8)})},{az:-.62,el:.28});
+W.exmediador={init(s){exAleat(s,null,()=>{const A=[entre(-4,4),entre(-4,4),entre(-4,4)],d=[2*entre(-2,2),2*entre(-2,2),2*entre(-3,3)];if(d.filter(x=>x).length<2)return null;const B=A.map((x,i)=>x+d[i]),na=iDot(A,A),nb=iDot(B,B),e=[2*d[0],2*d[1],2*d[2],nb-na],g=e.reduce((x,y)=>gcd(x,y),0)*(e.find(x=>x)<0?-1:1),f=e.map(x=>x/g),M=A.map((x,i)=>x+d[i]/2),l=P=>lcT([...P.map(x=>-2*x),iDot(P,P)],['x','y','z','']);
+  return{en:H`<p>Determine uma equação do plano mediador de $[AB]$, com</p>$$A${pcT(A)}\quad B${pcT(B)}$$`,h:XS('1. Igualar os quadrados das distâncias',H`$${A.map((c,i)=>xmp(c,XYZ[i])+'^2').join('+')}$<br>$=${B.map((c,i)=>xmp(c,XYZ[i])+'^2').join('+')}$`)+XS('2. Desenvolver e anular os quadrados iguais',H`$${l(A)}$<br>$=${l(B)}$`)+XS('3. Juntar os termos',H`$${lcT(e.slice(0,3),XYZ)}=${e[3]}$${g!==1?H`<br>Dividindo por $${g}$: $\;${lcT(f.slice(0,3),XYZ)}=${f[3]}$`:''}`)+XS('Resultado',H`$$${lcT(f.slice(0,3),XYZ)}=${f[3]}$$<span class="small">O ponto médio $M${pT(M)}$ verifica a equação.</span>`,true)}})}};
+FIGS.esf=s=>v3(s,52,V=>{const r=3,C=[0,0,0],p=mul3(3,nz3([1,1.8,1.2]));esfera3(V,C,r,'tq');V.ln(C,p,L_('rx',3));V.dot(C,K.ink,5);V.txt(C,'C',K.ink,-20,14);V.dot(p,K.tq,5);V.txt(p,'P',K.tq,9,-6);V.txt(mul3(.5,p),'r',K.rx,-4,-10)},{});
+W.cortes={init(s){let k=3;const V=v3($('svg.pl',s),27,V=>{const r2=25-k*k;planoEixo(V,2,k,[[-5.4,5.4],[-5.4,5.4],[0,0]],'vd',.13);esfera3(V,[0,0,0],5,'tq');eixos3(V,[6.6,6.6,6.4],{semNum:true});if(r2>0)circ3(V,[0,0,k],Math.sqrt(r2),[1,0,0],[0,1,0],'fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:3',true);else if(r2===0)V.dot([0,0,k],K.lr,6)},{el:.35,cy:215}),o=$('[data-out=leit]',s);
+  cursores(s,[['k','$\\vd{k}$',-6,6,1,3]],v=>{k=v.k;V.draw();const r2=25-k*k;setTeX(o,H`<p style="margin:.2em 0">$x^2+y^2+${ppT(k)}^2=25\iff x^2+y^2=${r2}$</p><p style="margin:.2em 0">${r2>0?H`Circunferência de centro $(0,0,${k})$ e raio $${sqrtQT(Q(r2))}$${sqrtParts(r2)[1]===1?'':H`$\;\approx ${dT(Math.sqrt(r2),1)}$`}.`:r2===0?H`Um só ponto: $(0,0,${k})$.`:'O plano não corta a superfície esférica: uma soma de quadrados não pode ser negativa.'}</p>`)})}};
+W.exesf={init(s){exAleat(s,[['l','Centro e raio'],['p','Centro e um ponto'],['c','Corte por um plano']],tp=>{const C=[entre(-4,4),entre(-4,4),entre(-4,4)],r=entre(2,7);if(C.filter(x=>x).length<2)return null;
+  if(tp==='l')return{en:H`<p>Indique o centro e o raio da superfície esférica</p>$$${eqE(C,r*r)}$$`,h:XS('1. Centro',H`Comparando com $(x-a)^2+(y-b)^2+(z-c)^2=r^2$, o centro é $${pcT(C)}$.`)+XS('2. Raio',H`$r=\sqrt{${r*r}}=${r}$`)+XS('Resultado',H`Centro $${pcT(C)}$ e raio $${r}$.`,true)};
+  if(tp==='p'){const d=[entre(-4,4),entre(-4,4),entre(-4,4)],n=iDot(d,d);if(n<3)return null;const P=C.map((x,i)=>x+d[i]);return{en:H`<p>Escreva a equação reduzida da superfície esférica de centro $C${pcT(C)}$ que passa em $P${pcT(P)}$.</p>`,h:XS('1. Quadrado do raio',H`$r^2=d(C,P)^2=${d.map((x,i)=>cor2(i,x)+'^2').join('+')}=${n}$`)+XS('Resultado',H`$$${eqE(C,n)}$$`,true)}}
+  const i=rnd(3),d=entre(0,r+1)*pick([1,-1]),k=C[i]+d,q=r*r-d*d,o=[0,1,2].filter(j=>j!==i),e=o.map(j=>xmp(C[j],XYZ[j])+'^2').join('+'),D=C.slice();D[i]=k;
+  return{en:H`<p>Caracterize a interseção da superfície esférica com o plano:</p>$$${eqE(C,r*r)}$$$$${XYZ[i]}=${k}$$`,h:XS('1. Substituir '+XYZ[i],H`$${e}+(${k}${sg(-C[i])})^2=${r*r}$<br>$${e}+${d*d}=${r*r}$`)+XS('2. Simplificar',H`$${e}=${q}$`)+XS('Resultado',q>0?H`Circunferência $${e}=${q}\;\land\;${XYZ[i]}=${k}$, de centro $${pT(D)}$ e raio $${sqrtQT(Q(q))}$.`:q===0?H`Um só ponto: $${pT(D)}$.`:'Não há interseção: uma soma de quadrados não pode ser negativa.',true)}})}};
+MCQS.espaco=[
+  [H`No espaço, a condição $y=3$ representa…`,'um plano',['uma reta','um ponto','uma circunferência'],H`Só a ordenada está fixa. $x$ e $z$ podem tomar qualquer valor.`],
+  [H`A distância entre $(0,0,0)$ e $(2,3,6)$ é…`,'$7$',['$11$','$49$',H`$\sqrt{11}$`],H`$\sqrt{4+9+36}=\sqrt{49}=7$.`],
+  [H`Que ponto pertence ao plano $xOz$?`,'$(4,0,-1)$',['$(0,4,-1)$','$(4,-1,0)$','$(1,1,1)$'],H`No plano $xOz$ a ordenada é $0$.`],
+  [H`O centro de $(x+1)^2+y^2+(z-5)^2=16$ é…`,'$(-1,0,5)$',['$(1,0,-5)$','$(-1,1,5)$','$(1,0,5)$'],H`Os sinais trocam, e $y^2=(y-0)^2$.`],
+  [H`Que conjunto de pontos do espaço está à mesma distância de $A$ e de $B$?`,'O plano mediador de $[AB]$',['A mediatriz de $[AB]$','A superfície esférica de diâmetro $[AB]$','Só o ponto médio de $[AB]$'],H`A mediatriz é a resposta no plano. No espaço é um plano.`],
+  [H`O plano $z=4$ corta a superfície esférica $x^2+y^2+z^2=16$ em…`,'um ponto',['uma circunferência de raio $4$','nenhum ponto','uma circunferência de raio $2$'],H`$x^2+y^2=16-16=0$: só o ponto $(0,0,4)$.`]];
+FIGS.drone=s=>v3(s,42,V=>{const k=.32;eixos3(V,[4.2,4.8,5.4],{semNum:true});const C=[0,0,k],D=[3*.9,4*.9,13*k];V.ln([0,0,0],[D[0],D[1],0],L_('cz',1.4,'4 4'));V.ln([D[0],D[1],0],D,L_('vd',2,'5 4'));V.ln(C,D,L_('rx',3));V.dot(C,K.ink,5.5);V.txt(C,'C',K.ink,-22,2);V.dot(D,K.lr,6);V.txt(D,'D(3, 4, h)',K.lr,-40,-10);V.txt([D[0]/2,D[1]/2,(C[2]+D[2])/2],'13',K.rx,-30,-4)},{cx:150,cy:275});
+W.capa={init(s){const V=v3($('svg',s),46,V=>{caixa3(V,[0,0,0],[3,3.4,2.6]);eixos3(V,[4.4,4.6,4],{semNum:true});coord3(V,[3,3.4,2.6],K.ink,'P(a, b, c)')},{spin:true,cy:235});s._enter=V.start;s._leave=V.stop}};
+
+start();
+</script>
+</body>
+</html>
