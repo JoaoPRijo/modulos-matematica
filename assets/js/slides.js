@@ -679,6 +679,39 @@ function grafN(P,N,f,cor,ab,fe){P.fn(f,cor||K.tq,N[0][0],N[N.length-1][0],3);[[N
 const zT=(a,b)=>{/* a+bi com a,b inteiros ou Q */const A=toQ(a),B=toQ(b);if(qz(A)&&qz(B))return'0';if(qz(B))return qT(A);const u=qabs(B),c=qeq(u,Q(1))?'':qT(u);return(qz(A)?'':qT(A))+(B.n<0?'-':(qz(A)?'':'+'))+c+'i'};
 const eixosC=P=>$$('text',P.svg).forEach(t=>{const c=t.textContent.trim();if(c==='x'){t.textContent='Re';t.setAttribute('text-anchor','end')}if(c==='y')t.textContent='Im'});
 
+/* ---------- quadro branco: ecrã todo branco, para escrever no quadro sem desligar o projetor ----------
+   Botão «Quadro branco» ou tecla Q. Volta ao mesmo diapositivo com Q, Esc, o apontador ou o botão do canto. */
+(function(){
+  const fs=document.getElementById('bFs');if(!fs)return;
+  fs.insertAdjacentHTML('beforebegin','<button class="nbtn" id="bQuadro" aria-label="Quadro branco" title="Quadro branco (tecla Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21l4-5 4 5"/></svg><span class="lb">Quadro branco</span></button>');
+  document.body.insertAdjacentHTML('beforeend','<div class="qbranco" id="qBranco" role="dialog" aria-modal="true" aria-label="Quadro branco" tabindex="-1" hidden><button type="button">Voltar aos slides (Q)</button></div>');
+  const q=document.getElementById('qBranco'),bt=document.getElementById('bQuadro'),d=document;
+  const fundo=['stage','idx'].map(i=>d.getElementById(i)).concat([...d.querySelectorAll('.topbar,.bottombar')]).filter(Boolean);
+  const SAIR=['q','Q','Escape','Enter',' ','ArrowRight','ArrowLeft','ArrowDown','ArrowUp','PageDown','PageUp'];
+  let antes=null,tempo=0,vigia=null,pus=false;
+  /* o botão e o cursor só aparecem quando o rato se mexe */
+  const mostrar=()=>{q.classList.add('ativo');clearTimeout(tempo);tempo=setTimeout(()=>q.classList.remove('ativo'),2500)};
+  /* enquanto se escreve no quadro, o computador não apaga o ecrã */
+  const acordado=async()=>{try{const v=await navigator.wakeLock.request('screen');if(q.hidden)v.release();else vigia=v}catch(_){}};
+  function abrir(){
+    antes=d.activeElement;q.hidden=false;fundo.forEach(e=>{e.inert=true});q.focus({preventScroll:true});mostrar();acordado();
+    /* em ecrã inteiro também desaparecem os separadores do browser */
+    pus=false;if(!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().then(()=>{if(q.hidden)d.exitFullscreen().catch(()=>{});else pus=true}).catch(()=>{})}
+  function fechar(){
+    if(q.hidden)return;q.hidden=true;clearTimeout(tempo);fundo.forEach(e=>{e.inert=false});
+    if(vigia){vigia.release().catch(()=>{});vigia=null}
+    if(pus&&d.fullscreenElement)d.exitFullscreen().catch(()=>{});pus=false;
+    if(antes&&antes!==bt&&antes!==d.body&&antes.focus)antes.focus({preventScroll:true});else if(d.activeElement)d.activeElement.blur()}
+  bt.addEventListener('click',abrir);q.firstChild.addEventListener('click',fechar);
+  ['pointermove','pointerdown'].forEach(k=>q.addEventListener(k,mostrar));
+  d.addEventListener('fullscreenchange',()=>{if(!d.fullscreenElement)fechar()});
+  d.addEventListener('visibilitychange',()=>{if(!d.hidden&&!q.hidden)acordado()});
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(q.hidden){if((e.key==='q'||e.key==='Q')&&!e.repeat&&!(e.target.closest&&e.target.closest('input:not([type=range]),textarea,select'))){e.preventDefault();e.stopPropagation();abrir()}return}
+    e.stopPropagation();if(SAIR.includes(e.key)){e.preventDefault();if(!e.repeat)fechar()}},true);
+})();
+
 
 /* ---------- arranque: chamar no fim do script de cada baralho ---------- */
 function start(){colaDOM($('#stage')||document.body);desenharFigs(document);buildIdx();buildSecs();bindSegs();

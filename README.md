@@ -53,3 +53,5 @@ Os títulos e a ordem dos temas estão na lista `MODULOS`, no início de `assets
 ## Teclas
 
 → ou ↓ avança, ← ou ↑ recua, I abre o índice, E liga o modo estudo, F põe em ecrã inteiro.
+Q abre o quadro branco: o ecrã fica todo branco, para escrever no quadro com o projetor ligado. Com Q, Esc ou o
+apontador, volta-se ao mesmo diapositivo, no mesmo passo.
